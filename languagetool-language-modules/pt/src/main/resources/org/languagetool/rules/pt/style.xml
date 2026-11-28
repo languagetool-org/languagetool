@@ -18397,36 +18397,41 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- QUE CHEGUE O DIA chegar o dia -->
-        <rulegroup id='SER_NC_QUE_VERBO_VINFINITIVO' name="✂️ V.Ser + NC + 'que + V.' → V.Inf." type='style'>
+        <rule id='SER_NC_QUE_VERBO_VINFINITIVO' name="✂️ 'É + adjetivo + que + V.Conj.' → 'É + adjetivo + V.Inf.'" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto, Portuguese rule 2023-02-22 (25-JUL-2022+) -->
-            <!--
-      É provável que chegue o dia em que estes serão os nossos mestres. → É provável chegar o dia em que estes serão os nossos mestres.
-      É provável que cheguem os dias em que estes serão os nossos mestres. → É provável chegarem os dias em que estes serão os nossos mestres.
-      -->
-            <rule>
-                <pattern>
-                    <and>
-                        <token regexp="no" inflected='yes'>ser</token>
-                        <token regexp='yes'>é|era|foi</token>
-                    </and>
-                    <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                    <marker>
-                        <token>que</token>
-                        <token postag='VMM03.+' postag_regexp='yes'>
-                            <exception regexp='yes' inflected='yes'>&verbos_muito_incomuns;|entre</exception> <!-- Verb "elar" fix -->
-                        </token>
-                    </marker>
-                    <token postag='(SPS00:)?DA.+|(SPS00:)?DD.+|(SPS00:)?DI.+|(SPS00:)?PI.+|VMG0000|VMP00.+|SPS00|NC.+|AQ.+|NP.+|RG|CS' postag_regexp='yes'/>
-                    <token postag='NC.+|AQ.+|NP.+|V.+|_PUNCT|DI.+|SPS00|DA.+|RG' postag_regexp='yes'/>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='VMM03(.)0' postag_regexp="yes" postag_replace='VMN03$10'/></suggestion>
-                <example correction="chegar">É provável <marker>que chegue</marker> o dia em que estes serão os nossos mestres.</example>
-                <example correction="chegarem">É provável <marker>que cheguem</marker> os dias em que estes serão os nossos mestres.</example>
-            </rule>
-        </rulegroup>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Avoid coordinated clauses -->
+            <antipattern>
+                <token>é</token>
+                <token regexp='yes'>provável|possível|necessário</token>
+                <token>que</token>
+                <token postag='VMSP3[SP]0' postag_regexp='yes' skip='-1'/>
+                <token regexp='yes'>e|ou|mas|nem</token>
+            </antipattern>
+
+            <pattern>
+                <token>é</token>
+                <token regexp='yes'>provável|possível|necessário</token>
+                <marker>
+                    <token>que</token>
+                    <token inflected='yes' regexp='yes' postag='VMSP3[SP]0' postag_regexp='yes'>chegar|surgir|ocorrer|acontecer|aparecer|existir</token>
+                </marker>
+                <token postag='D[AID].+' postag_regexp='yes'/>
+                <token postag='NC.+' postag_regexp='yes'/>
+            </pattern>
+            <message>&simplify_msg;</message>
+            <suggestion><match no='4' postag='VMSP3([SP]0)' postag_regexp='yes' postag_replace='VMN03$1'/></suggestion>
+            <example correction="chegar">É provável <marker>que chegue</marker> o dia em que estes serão os nossos mestres.</example>
+            <example correction="chegarem">É provável <marker>que cheguem</marker> os dias em que estes serão os nossos mestres.</example>
+            <example correction="ocorrerem">É possível <marker>que ocorram</marker> alguns atrasos.</example>
+            <example correction="surgirem">É possível <marker>que surjam</marker> algumas dificuldades.</example>
+            <example>É provável que chegue o dia e que tudo mude.</example>
+            <example>É provável que ele chegue amanhã.</example>
+            <example>É possível que compre o carro.</example>
+            <example>Era provável que chegasse o dia.</example>
+            <example>É verdade que existem problemas.</example>
+        </rule>
 
 
         <rule id='SER_PARA_SER_PARTPASSADO_VINFINITIVO' name="✂️ Ser + para + 'ser(em) + Part.Pass' → Infinitivo" type='style'>
