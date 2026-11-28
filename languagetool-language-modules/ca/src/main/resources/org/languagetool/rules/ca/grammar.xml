@@ -46344,7 +46344,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="l'ha">D'on <marker>la</marker> treta?</example>
                 <example correction="l'ha">Qui <marker>la</marker> feta?</example>
             </rule>
-            <rule default="temp_off">
+            <rule default="off">
                 <!-- too greedy -->
                 <pattern raw_pos="yes">
                     <token postag="NC[FC]S000|A..[FC]S.|V.P..SF." postag_regexp="yes"><exception negate_pos="yes" postag="NC[FC]S000|A..[FC]S.|V.P..SF.|_GN_FS" postag_regexp="yes"/></token>
@@ -70240,7 +70240,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <suggestion>què</suggestion>
                 <example correction="què">No sé ni <marker>que</marker> fer.</example>
             </rule>
-            <rule default="temp_off">
+            <rule default="off">
                 <pattern>
                     <token>què</token>
                     <token postag="V.N.*" postag_regexp="yes"/>
@@ -70254,7 +70254,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <suggestion>què</suggestion>
                 <example correction="què">No sé què dir ni <marker>que</marker> fer.</example>
             </rule>
-            <rule default="temp_off">
+            <rule default="off">
                 <pattern>
                     <token inflected="yes">saber</token>
                     <marker>
@@ -81380,39 +81380,41 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
         <rulegroup id="HI_REDUNDANT" name="pronom 'hi' redundant">
             <antipattern>
-                <marker>
-                    <token>hi</token>
-                    <token min="0" max="2" postag="V.*" postag_regexp="yes"><exception inflected="yes">haver</exception></token>
-                    <token inflected="yes">haver</token>
-                </marker>
+                <token>hi</token>
+                <token min="0" max="2" postag="V.*" postag_regexp="yes"><exception inflected="yes">haver</exception></token>
+                <token inflected="yes">haver</token>
             </antipattern>
             <antipattern>
-                <marker>
-                    <token regexp="yes">haver|havent</token>
-                    <token min="0" postag="P.*" postag_regexp="yes" spacebefore="no"/>
-                    <token inflected="yes" spacebefore="no">hi</token>
-                </marker>
+                <token regexp="yes">haver|havent</token>
+                <token min="0" postag="P.*" postag_regexp="yes" spacebefore="no"/>
+                <token inflected="yes" spacebefore="no">hi</token>
             </antipattern>
             <antipattern>
-                <marker>
-                    <token skip="4">on</token>
-                    <token>hi</token>
-                    <token inflected="yes">ser</token>
-                </marker>
+                <token skip="4">on</token>
+                <token>hi</token>
+                <token inflected="yes">ser</token>
             </antipattern>
             <antipattern>
-                <marker>
-                    <token>per</token>
-                    <token min="0">a</token>
-                    <token postag="V.N.*" postag_regexp="yes"/>
-                    <token min="0" max="2" spacebefore="no"><exception>-hi</exception></token>
-                    <token>-hi</token>
-                </marker>
+                <token>per</token>
+                <token min="0">a</token>
+                <token postag="V.N.*" postag_regexp="yes"/>
+                <token min="0" max="2" spacebefore="no"><exception>-hi</exception></token>
+                <token>-hi</token>
             </antipattern>
             <antipattern>
                 <token>s'</token>
                 <token>hi</token>
                 <token regexp="yes">val|valia</token>
+            </antipattern>
+            <antipattern>
+                <token regexp="yes">quals?</token>
+                <token regexp="yes">cosa|motiu|raó</token>
+            </antipattern>
+            <antipattern>
+                <token regexp="yes">cosa|motiu|raó</token>
+                <token inflected="yes">per</token>
+                <token postag="DA.*" postag_regexp="yes"/>
+                <token regexp="yes">quals?</token>
             </antipattern>
             <rule>
                 <pattern>
@@ -81496,20 +81498,35 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>És una situació en què tot s'hi val.</example>
             </rule>
             <rule>
-                <antipattern>
+                <pattern>
+                    <token postag="SPS00"><exception>de</exception></token>
+                    <token postag="DA.*" postag_regexp="yes"/>
+                    <token skip="6" regexp="yes">quals?<exception scope="next" postag="_PUNCT.*|C.*|.*LOC_CONJ.*" postag_regexp="yes"/></token>
                     <marker>
-                        <token regexp="yes">quals?</token>
-                        <token regexp="yes">cosa|motiu|raó</token>
+                        <token regexp="yes">s'|m'|t'</token>
+                        <token inflected="yes">hi</token>
+                        <token regexp="yes">h?[aeiou].*</token>
                     </marker>
-                </antipattern>
-                <antipattern>
+                </pattern>
+                <message>Possible redundància. Potser cal eliminar el pronom feble 'hi'.</message>
+                <suggestion>\4\6</suggestion>
+                <example correction="s'anava">Amb els quals <marker>s'hi anava</marker> a la consulta</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SPS00"><exception>de</exception></token>
+                    <token postag="DA.*" postag_regexp="yes"/>
+                    <token skip="6" regexp="yes">quals?<exception scope="next" postag="_PUNCT.*|C.*|.*LOC_CONJ.*" postag_regexp="yes"/></token>
                     <marker>
-                        <token regexp="yes">cosa|motiu|raó</token>
-                        <token inflected="yes">per</token>
-                        <token postag="DA.*" postag_regexp="yes"/>
-                        <token regexp="yes">quals?</token>
+                        <token regexp="yes">s'|m'|t'</token>
+                        <token inflected="yes">hi</token>
                     </marker>
-                </antipattern>
+                </pattern>
+                <message>Possible redundància. Potser cal eliminar el pronom feble 'hi'.</message>
+                <suggestion><match no="4" regexp_match="([smt])'" regexp_replace="e$1" case_conversion="preserve"/></suggestion>
+                <example correction="es">En els quals <marker>s'hi</marker> troba la consulta</example>
+            </rule>
+            <rule>
                 <pattern>
                     <token postag="SPS00"><exception>de</exception></token>
                     <token postag="DA.*" postag_regexp="yes"/>
@@ -84030,7 +84047,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
     </category>
     <category id="CASING" name="Majúscules i minúscules" type="typographical">
-        <rulegroup id="PARLAMENT_MAJ" name="Parlament en majúscula" default="temp_off">
+        <rulegroup id="PARLAMENT_MAJ" name="Parlament en majúscula">
             <rule>
                 <pattern>
                     <marker>
@@ -84044,7 +84061,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <suggestion><match no="1" case_conversion="firstupper"/></suggestion>
                 <example correction="Parlament">Vam visitar el <marker>parlament</marker> del Regne Unit.</example>
             </rule>
-            <rule>
+            <rule default="off">
                 <pattern>
                     <marker>
                         <token case_sensitive="yes">parlament</token>
@@ -130784,7 +130801,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
     </category>
     <category id="PREFERABLE_EXPRESSIONS" name="Expressions preferibles" default="on" type="style">
-        <rule id="REAFIRMARSE_REFERMARSE" name="reafirmar-se -> refermar-se" default="temp_off">
+        <rule id="REAFIRMARSE_REFERMARSE" name="reafirmar-se -> refermar-se" default="off">
             <pattern>
                 <and>
                     <token inflected="yes">reafirmar</token>
@@ -136567,7 +136584,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <rulegroup id="REALITZAR" name="realitzar (abusiu)">
             <url>https://esadir.cat/entrades/fitxa/id/2226</url>
             <!-- <url>https://www.ub.edu/llibre-estil/criteri.php?id=937</url> -->
-            <rule default="temp_off">
+            <rule>
                 <pattern>
                     <marker>
                         <token postag="V.*" postag_regexp="yes" inflected="yes">realitzar</token>
@@ -147329,7 +147346,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
         <rule id="SECAR" name="secar" tags="picky">
             <pattern>
-                <token postag="(V.+)" postag_regexp="yes" inflected="yes">secar<exception postag="_GN_FS"/></token>
+                <token postag="(V.+)" postag_regexp="yes" inflected="yes">secar<exception postag="_GN_FS"/><exception case_sensitive="yes">SECAM</exception></token>
             </pattern>
             <message>Paraula admesa només en alguns diccionaris.</message>
             <suggestion><match no="1" postag="(V.+)" postag_regexp="yes" postag_replace="$1">assecar</match></suggestion>
@@ -151023,9 +151040,10 @@ No t'ho explicaré, no cal que em burxis més-->
                 <example>Tota la resta, em sembla a mi, són estafes.</example>
             </antipattern>
             <rule id="COMMA_SUBJECTE_PREDICAT_WIKI" name="Jaume I (Montpeller-Vallència), fou sobirà." default="temp_off">
+                <!-- Ha de ser més restrictiu, estrictament noms propis -->
                 <pattern>
                     <token postag="SENT_START"/>
-                    <token postag="NP.*" postag_regexp="yes" skip="6"><exception scope="next">,</exception><exception postag="V.*|RG|LOC_ADV|A.*" postag_regexp="yes"/><exception scope="next" postag="V.*|RG|LOC_ADV" postag_regexp="yes"/><exception regexp="yes" inflected="yes">&professions;|&carrecs;</exception></token>
+                    <token postag="NP.*|UNKNOWN|AO0CN0" postag_regexp="yes" min="1" max="5" case_sensitive="yes" regexp="yes">\p{Lu}.*|[XIV]+<exception postag="V.*|RG|LOC_ADV" postag_regexp="yes"/><exception scope="next" postag="V.*|RG|LOC_ADV" postag_regexp="yes"/><exception regexp="yes" inflected="yes">&professions;|&carrecs;</exception></token>
                     <token skip="30">(</token>
                     <token>)</token>
                     <marker>
