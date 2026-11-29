@@ -10542,7 +10542,6 @@ Copyright (C) 2012 Jaume Ortolà i Font
             </disambig>
         </rule>
     </rulegroup>
-    
     <rulegroup id="llavors" name="llavors">
         <rule>
             <pattern>
@@ -10555,14 +10554,14 @@ Copyright (C) 2012 Jaume Ortolà i Font
             <disambig action="filter" postag="NCFP000"/>
         </rule>
         <rule>
-        <pattern>
-            <token><exception postag="D[^R]0FP0" postag_regexp="yes"/></token>
-            <marker>
-                <token>llavors</token>
-            </marker>
-            <token><exception postag="AQ.[FC][NP]." postag_regexp="yes"/></token>
-        </pattern>
-        <disambig action="filter" postag="RG.*"/>
+            <pattern>
+                <token><exception postag="D[^R]0FP0" postag_regexp="yes"/></token>
+                <marker>
+                    <token>llavors</token>
+                </marker>
+                <token><exception postag="AQ.[FC][NP]." postag_regexp="yes"/></token>
+            </pattern>
+            <disambig action="filter" postag="RG.*"/>
         </rule>
     </rulegroup>
     <rule id="bon" name="bon (adj)">
@@ -24514,6 +24513,31 @@ Copyright (C) 2012 Jaume Ortolà i Font
             </pattern>
             <disambig action="add">
                 <wd lemma="Mach" pos="NPCNSP0"/>
+            </disambig>
+        </rule>
+        <rule>
+            <pattern case_sensitive="yes">
+                <marker>
+                    <token>MiG</token>
+                </marker>
+                <token spacebefore="no">-</token>
+                <token spacebefore="no" regexp="yes">\d+</token>
+            </pattern>
+            <disambig action="add">
+                <wd lemma="MiG" pos="NPCNMN0"/>
+            </disambig>
+        </rule>
+        <rule>
+            <pattern case_sensitive="yes">
+                <marker>
+                    <token>MiG</token>
+                </marker>
+                <token>I</token>
+                <token spacebefore="no">-</token>
+                <token spacebefore="no" regexp="yes">\d+</token>
+            </pattern>
+            <disambig action="add">
+                <wd lemma="MiG" pos="NPCNMN0"/>
             </disambig>
         </rule>
     </rulegroup>
