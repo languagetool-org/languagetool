@@ -18499,21 +18499,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='VERBO_ESTAR_A_VERBO_INF' name="✂️ Verbo estar + a + V.Inf. → Verbo" type="style" tags="picky">
+        <rulegroup id='VERBO_ESTAR_A_VERBO_INF' name="✂️ V.Estar + a + V.Inf. → V.Conjugado / V.Estar + V.Gerúndio" type='style' tags='picky'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve passive and other participial constructions -->
             <antipattern>
                 <token inflected='yes'>estar</token>
                 <token>a</token>
                 <token postag='VMN0000'/>
                 <token postag='VMP00.+' postag_regexp='yes'/>
-                <token><exception postag='(SPS00:)?DA.+|VMIP3S0|RG|RM|CC|NC.+|AQ.+' postag_regexp='yes'/></token>
                 <example>A promoção do New Moon está a ser definida.</example>
                 <example>Esta compra uns ténis sem se dar conta que está a ser persuadida.</example>
                 <example>O meu carro está a ser reparado.</example>
                 <example>Um projecto de 3 anos (começou com AVB) que nos deu 3 campeonatos e uma liga europa está a ser trucidado.</example>
                 <example>O aparecimento “espontâneo” de vida, por outro lado, está a ser estudado.</example>
             </antipattern>
+
+            <!-- Preserve reported speech with attached pronouns -->
             <antipattern>
-                <token postag_regexp="yes" postag="V.+:PP3C.D00"/>
+                <token postag='V.+:PP3C.D00' postag_regexp='yes'/>
                 <token postag='CS'/>
                 <token inflected='yes'>estar</token>
                 <token>a</token>
@@ -18522,9 +18527,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Diga-lhe que estou a chegar.</example>
                 <example>Diga-lhes que estou a chegar.</example>
             </antipattern>
+
+            <!-- Preserve standalone descriptions of ongoing actions -->
             <antipattern>
                 <token regexp='yes'>[ao]s?
-                    <exception scope="previous" postag_regexp='no' postag='CS'/> <!-- "que" -->
+                    <exception scope='previous' postag='CS'/>
                 </token>
                 <token min='1' max='2' postag='NC.+|AQ.+' postag_regexp='yes'/>
                 <token inflected='yes'>estar</token>
@@ -18537,19 +18544,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>O telemóvel está a carregar.</example>
                 <example>A dívida nacional está a aumentar.</example>
             </antipattern>
+
+            <!-- Preserve explicit temporal references before the verb -->
+            <antipattern>
+                <token>agora</token>
+                <token inflected='yes'>estar</token>
+                <token>a</token>
+                <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
+                <example>Agora estou a trabalhar.</example>
+            </antipattern>
+
+            <!-- Preserve explicit temporal references after the verb -->
+            <antipattern>
+                <token inflected='yes'>estar</token>
+                <token>a</token>
+                <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
+                <token>agora</token>
+                <example>Eu estou a trabalhar agora.</example>
+            </antipattern>
+
             <rule>
                 <pattern>
-                    <token negate_pos="yes" postag='SENT_START'/>
+                    <token>
+                        <exception postag='SENT_START'/>
+                    </token>
                     <marker>
-                        <token postag_regexp="yes" postag="VMIP..0" inflected="yes">estar</token>
+                        <token inflected='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>estar</token>
                         <token>a</token>
-                        <token postag_regexp="yes" postag='VMN0000(:PP.+)?'/>
+                        <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
                     </marker>
                 </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:V.* postagFrom:2 postagSelect:V.+ postagReplace:keepPronoun"/>
+                <filter class='org.languagetool.rules.pt.AdvancedSynthesizerFilter' args='lemmaFrom:4 lemmaSelect:VMN0000.* postagFrom:2 postagSelect:VMIP[123][SP]0 postagReplace:keepPronoun'/>
                 <message>&simplify_msg;</message>
                 <suggestion>{suggestion}</suggestion>
-                <suggestion>\2 <match no='4' postag='VMN0000(:PP.+)?' postag_regexp="yes" postag_replace='VMG0000$1'/></suggestion>
+                <suggestion>\2 <match no='4' postag='VMN0000(:PP.+)?' postag_regexp='yes' postag_replace='VMG0000$1'/></suggestion>
                 <example correction="oriento|estou orientando">Temos diferentes perspetivas mediante a lógica pela qual me <marker>estou a orientar</marker>.</example>
                 <example correction="orientas|estás orientando">Temos diferentes perspetivas mediante a lógica pela qual me <marker>estás a orientar</marker>.</example>
                 <example correction="orienta|está orientando">Temos diferentes perspetivas mediante a lógica pela qual me <marker>está a orientar</marker>.</example>
