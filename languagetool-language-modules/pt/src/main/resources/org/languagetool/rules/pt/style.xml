@@ -14869,10 +14869,30 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <suggestion>tamanho único</suggestion>
             <example correction="tamanho único">As meias são <marker>um tamanho serve para todos</marker>.</example>
         </rule>
-        <!-- 	AS COISAS NÃO VÃO VERBO_INF nada vai Verb_info -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-02 (21-OCT-2020+)     -->
-        <rule id='AS_COISAS_NÃO_VÃO_VERBO_INF' name="✂️ Nada vai + verb_inf">
-            <!-- IDEA shorten_it -->
+
+
+        <rule id='AS_COISAS_NÃO_VÃO_VERBO_INF' name="✂️ As coisas não vão + V.Inf. → Nada vai + V.Inf." type='style' tags='picky'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <antipattern>
+                <token regexp='yes'>e|ou|nem</token>
+                <token>as</token>
+                <token>coisas</token>
+                <token>não</token>
+                <token>vão</token>
+                <token postag='VMN0000'/>
+            </antipattern>
+
+            <antipattern>
+                <token>as</token>
+                <token>coisas</token>
+                <token>não</token>
+                <token>vão</token>
+                <token postag='VMN0000'/>
+                <token regexp='yes'>todas|todos|e|ou|nem|mas</token>
+            </antipattern>
+
             <pattern>
                 <marker>
                     <token>as</token>
@@ -14880,10 +14900,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>não</token>
                     <token>vão</token>
                 </marker>
-                <token postag='VMN0000'/>
+                <token regexp='yes' postag='VMN0000'>melhorar|piorar|mudar</token>
             </pattern>
-            <message>Substitua por <suggestion>nada vai</suggestion>.</message>
+            <message>&simplify_msg;</message>
+            <suggestion>nada vai</suggestion>
             <example correction="nada vai">Em princípio <marker>as coisas não vão</marker> melhorar.</example>
+            <example correction="nada vai">Penso que <marker>as coisas não vão</marker> mudar.</example>
+            <example correction="Nada vai"><marker>As coisas não vão</marker> piorar.</example>
+            <example>As coisas não vão desaparecer.</example>
+            <example>As coisas não vão funcionar.</example>
+            <example>As pessoas e as coisas não vão mudar.</example>
+            <example>As coisas não vão mudar todas ao mesmo tempo.</example>
+            <example>As coisas não vão melhorar nem vão ficar mais simples.</example>
         </rule>
 
 
