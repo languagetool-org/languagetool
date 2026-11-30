@@ -15463,68 +15463,72 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- CORRER O RISCO arriscar-->
-        <rulegroup id='CORRER_RISCO_ARRISCAR' name="✂️ Correr o risco → arriscar" type='style'>
+        <rulegroup id='CORRER_RISCO_ARRISCAR' name="✂️ Correr (o) risco → arriscar" type='style'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-01-20/21 (Checked/Enhanced) (1-JAN-2022+)      -->
-            <!--
-      O Rui vai correr o risco de perder o carro. → O Rui vai arriscar perder o carro.
-      O Rui corre o risco de perder o carro. → O Rui arrisca perder o carro.
-      -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- CORRER O RISCO DE + V.INF -->
             <rule>
                 <antipattern>
                     <token postag='PI.+' postag_regexp='yes'/>
                     <token inflected='yes'>correr</token>
-                    <token min="0" max="1" regexp='yes'>os?</token>
+                    <token min='0' max='1' regexp='yes'>os?</token>
                     <token regexp='yes'>riscos?</token>
                     <token>de</token>
-
-                    <example>Tudo corre o risco de dar errado</example>
+                    <example>Tudo corre o risco de dar errado.</example>
                 </antipattern>
                 <pattern>
                     <marker>
-                        <token inflected='yes'>correr</token>
-                        <token min="0" max="1" regexp='yes'>os?</token>
+                        <token inflected='yes' postag='V.+' postag_regexp='yes'>correr</token>
+                        <token min='0' max='1' regexp='yes'>os?</token>
                         <token regexp='yes'>riscos?</token>
                         <token>de</token>
                     </marker>
-                    <or>
-                        <token postag='V.+' postag_regexp='yes'/>
-                        <token regexp='yes'>se|ser</token>
-                    </or>
+                    <token postag='VMN0000'/>
                 </pattern>
                 <message>&simplify_msg;</message>
                 <suggestion><match no='1' postag='V.+' postag_regexp='yes'>arriscar</match></suggestion>
-                <suggestion><match no='1' postag='V.+' postag_regexp='yes'>poder</match></suggestion>
-                <example correction="arriscar|poder">O Rui vai <marker>correr o risco de</marker> perder o carro.</example>
+                <example correction="arriscar">O Rui vai <marker>correr o risco de</marker> perder o carro.</example>
+                <example correction="arrisca">O Rui <marker>corre o risco de</marker> perder o carro.</example>
+                <example correction="arriscaram">Eles <marker>correram o risco de</marker> perder tudo.</example>
+                <example>O Rui corre o risco de se magoar.</example>
+                <example>O Rui corre o risco de vida.</example>
             </rule>
 
-            <!--
-      O Rui vai correr o risco para tentar vencer. → O Rui vai arriscar para tentar vencer.
-      -->
+            <!-- CORRER O RISCO PARA + V.INF -->
             <rule>
-                <antipattern>
-                    <token inflected='yes'>correr</token>
-                    <token regexp='yes'>riscos?</token>
-                    <token negate_pos='yes' postag_regexp='yes' postag='SENT_END|_PUNCT'/>
-                    <example>Deve levar ao pet sem correr riscos e sem muita demora</example>
-                </antipattern>
                 <pattern>
                     <marker>
-                        <token inflected='yes'>correr</token>
-                        <token min="0" max="1" regexp='yes'>os?</token>
+                        <token inflected='yes' postag='V.+' postag_regexp='yes'>correr</token>
+                        <token min='0' max='1' regexp='yes'>os?</token>
                         <token regexp='yes'>riscos?</token>
                     </marker>
-                    <or>
-                        <token postag='_PUNCT'/>
-                        <token regexp='yes'>às?|aos?|e|ou|n[ao]s?|para|por</token>
-                    </or>
+                    <token>para</token>
+                    <token postag='VMN0000'/>
                 </pattern>
                 <message>&simplify_msg;</message>
                 <suggestion><match no='1' postag='V.+' postag_regexp='yes'>arriscar</match></suggestion>
                 <example correction="arriscar">O Rui vai <marker>correr o risco</marker> para tentar vencer.</example>
+                <example correction="arrisca">O Rui <marker>corre riscos</marker> para alcançar os seus objetivos.</example>
+                <example>Deve levar ao pet sem correr riscos e sem muita demora.</example>
             </rule>
 
+            <!-- CORRER O RISCO + PONTUAÇÃO FINAL -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token inflected='yes' postag='V.+' postag_regexp='yes'>correr</token>
+                        <token min='0' max='1' regexp='yes'>os?</token>
+                        <token regexp='yes'>riscos?</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion><match no='1' postag='V.+' postag_regexp='yes'>arriscar</match></suggestion>
+                <example correction="arriscar">Não devemos <marker>correr riscos</marker>.</example>
+                <example correction="arriscar">Estás disposto a <marker>correr o risco</marker>?</example>
+                <example>Ele corre o risco, embora pequeno, de perder tudo.</example>
+            </rule>
         </rulegroup>
 
 
