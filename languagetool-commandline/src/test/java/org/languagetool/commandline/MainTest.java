@@ -471,6 +471,20 @@ public class MainTest extends AbstractSecurityTestCase {
   }
 
   @Test
+  public void testPolishLineNumbersLineByLine() throws Exception {
+    File input = writeToTempFile(
+        "Test.\n" +
+            "\n" +
+            "Test który wykaże błąd.\n" +
+            "Test.");
+
+    String[] args = {"-l", "pl", "-c", "utf-8", "--line-by-line", input.getAbsolutePath()};
+    Main.main(args);
+    String stdout = new String(this.out.toByteArray(), StandardCharsets.UTF_8);
+    assertTrue("Got: " + stdout, stdout.contains("Line 3, column 1, Rule ID: BRAK_PRZECINKA_KTORY"));
+  }
+
+  @Test
   public void testEnglishTagger() throws Exception {
     String[] args = {"-l", "en", "--taggeronly", getTestFilePath()};
     Main.main(args);
