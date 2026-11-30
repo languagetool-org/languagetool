@@ -15439,29 +15439,27 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- CONFORME IA REVENDO conforme revia -->
-        <rule id='CONFORME_IA_IAM_GERUNDIO_CONFORME_PASSADO' name="✂️ Conforme 'ia(m) + V.Gerúndio' → 'V.Passado.'" type="style" default='on'>
-            <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2023-04-13/14 (2-MAR-2023+) -->
-            <!--
-      O Marco, conforme ia revendo o texto da tese, melhorava a gramática. → O Marco, conforme revia o texto da tese, melhorava a gramática.
-      Os Marcos, conforme iam revendo o texto da tese, melhoravam a gramática. → Os Marcos, conforme reviam o texto da tese, melhoravam a gramática.
-      -->
+        <rule id='CONFORME_IA_IAM_GERUNDIO_CONFORME_PASSADO' name="✂️ Conforme + ia/iam + V.Gerúndio → Conforme + V.Pretérito Imperfeito" type='style' default='on'>
+            <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
                 <token>conforme</token>
-                <token min="0" max="1" regexp='yes'>&pronomes_obliquos;</token>
+                <token min='0' max='1' regexp='yes'>&pronomes_obliquos;</token>
                 <marker>
-                    <token inflected='yes'>ir
-                        <exception inflected='yes'>ser</exception>
-                    </token>
-                    <token postag='VMG0000' postag_regexp='no'/>
+                    <token regexp='yes' postag='VMII[13]S0|VMII3P0' postag_regexp='yes'>ia|iam</token>
+                    <token postag='VMG0000'/>
                 </marker>
             </pattern>
-            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:marker1 lemmaSelect:V.* postagFrom:marker postagSelect:V.*"/>
+            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:marker1 lemmaSelect:VMG0000 postagFrom:marker postagSelect:VMII[13]S0|VMII3P0"/>
             <message>&simplify_msg;</message>
             <suggestion>{suggestion}</suggestion>
             <example correction="revia">O Marco, conforme <marker>ia revendo</marker> o texto da tese, melhorava a gramática.</example>
             <example correction="reviam">Os Marcos, conforme <marker>iam revendo</marker> o texto da tese, melhoravam a gramática.</example>
+            <example correction="aproximavam">Conforme se <marker>iam aproximando</marker> da cidade, ficavam mais tranquilos.</example>
+            <example>Conforme vai lendo o livro, aprende coisas novas.</example>
+            <example>Conforme ia para casa, pensava na tese.</example>
+            <example>Conforme irão descobrindo a verdade, mudarão de opinião.</example>
         </rule>
 
 
