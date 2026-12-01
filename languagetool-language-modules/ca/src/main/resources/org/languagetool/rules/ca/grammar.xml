@@ -89557,6 +89557,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
     </category>
     <category id="INCORRECT_EXPRESSIONS" name="Expressions incorrectes" type="grammar">
+        <rule id="POSAR_ASSENTAR_CATEDRA" name="Calc de «poner/sentar cátedra»">
+            <pattern>
+                <token regexp="yes" inflected="yes">posar|sentar|assentar|sentir</token>
+                <token inflected="yes">càtedra</token>
+            </pattern>
+            <filter class="org.languagetool.rules.ca.AdjustVerbSuggestionsFilter" args="actions:None"/>
+            <message>Aquesta expressió és un calc del castellà. Useu una alternativa segons el context</message>
+            <suggestion>donar lliçons</suggestion>
+            <suggestion>pontificar</suggestion>
+            <suggestion>parlar ex cathedra</suggestion>
+            <suggestion>fer escola</suggestion>
+            <example correction="va donar lliçons|va pontificar|va parlar ex cathedra|va fer escola">El seu article <marker>va posar càtedra</marker> entre els experts.</example>
+            <example correction="dona lliçons|pontifica|parla ex cathedra|fa escola">Sempre <marker>senta càtedra</marker> en totes les reunions.</example>
+        </rule>
         <rule id="ENESIM" name="n-èsim">
             <pattern>
                 <token regexp="yes">[a-z]</token>
@@ -127247,6 +127261,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example>on s'assentaren els primers colonitzadors</example>
             <example>assentí</example>
             <example>tal negació s'assenta en un suport purament fàctic</example>
+            <example>La sentència que va dictar el tribunal va assentar un precedent.</example>
+            <example>La trobada va servir per a assentar les condicions d'aquell contracte.</example>
         </rule>
         <rulegroup id="SENTIR_ASSENTAR" name="*senten les bases">
             <rule>
@@ -127255,7 +127271,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                         <token inflected="yes" postag="V.*" postag_regexp="yes">sentir<exception>sent</exception></token>
                     </marker>
                     <token min="0" postag="D.*" postag_regexp="yes"/>
-                    <token inflected="yes" regexp="yes">base_[12]|fonament</token>
+                    <token inflected="yes" regexp="yes">base_[12]|fonament|precedent|condició</token>
                 </pattern>
                 <message>¿Volíeu dir <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">assentar</match></suggestion>?</message>
                 <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">establir</match></suggestion>
@@ -153874,7 +153890,7 @@ No t'ho explicaré, no cal que em burxis més-->
             <rule>
                 <pattern>
                     <marker>
-                        <token postag="NC.*" postag_regexp="yes" regexp="yes">\p{Ll}.+<exception postag="A.*|V.P.*|V.[NMSI].*|complement.*|DN.*|_GV_|LOC_ADV|_loc_meitat" postag_regexp="yes"/><exception regexp="yes">\p{Lu}.*</exception><exception regexp="yes" inflected="yes">neologismes?|prefix|prefixos|projectes?|símbols?|factors?|mots?|paraul(a|es)|termes?|expressi(ó|ons)|vocables?|nombres?|entrad(a|es)|lletr(a|es)|colors?|vegad(a|es)|volt(a|es)|cops?|ocasió|ocasions|noms?|majoria|substantius?|objectes?|&dies_setmana;|&unitats_temps;|tipus|tema|mini|micro|macro|feu|&parts_dia;|col·lega|col·legues|anomenada</exception></token>
+                        <token postag="NC.*" postag_regexp="yes" regexp="yes">\p{Ll}.+<exception postag="A.*|V.P.*|V.[NMSI].*|complement.*|DN.*|_GV_|LOC_ADV|_loc_meitat" postag_regexp="yes"/><exception regexp="yes">\p{Lu}.*</exception><exception regexp="yes" inflected="yes">denominació|denominacions|neologismes?|prefix|prefixos|projectes?|símbols?|factors?|mots?|paraul(a|es)|termes?|expressi(ó|ons)|vocables?|nombres?|entrad(a|es)|lletr(a|es)|colors?|vegad(a|es)|volt(a|es)|cops?|ocasió|ocasions|noms?|majoria|substantius?|objectes?|&dies_setmana;|&unitats_temps;|tipus|tema|mini|micro|macro|feu|&parts_dia;|col·lega|col·legues|anomenada</exception></token>
                         <token postag="NC.*" postag_regexp="yes" regexp="yes">\p{Ll}.+<exception postag="A.*|V.P.*|V.[NMSI].*|_GN_.*|DN.*|_loc_enma|LOC_ADV|_loc_meitat" postag_regexp="yes"/><exception regexp="yes">\p{Lu}.*|fra|don|&dies_setmana;|.+ador(a|s|es)?|caser(a|s|es)?|insígnia|top|fetitxe|crec|bleda|bledes|torracollons|tocacollons|alfa|beta</exception></token>
                     </marker>
                 </pattern>
