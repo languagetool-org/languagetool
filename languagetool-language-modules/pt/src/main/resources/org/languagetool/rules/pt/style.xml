@@ -16314,36 +16314,43 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="seguiam-me|seguiram-me">Vocês <marker>estavam a seguir-me</marker>.</example>
             </rule>
         </rulegroup>
-        <!-- MAS SIM QUE ERA DEVIDO mas era devido -->
-        <rulegroup id='MAS_QUE_ERA_VERBOPARTPASSADO_MAS_VERBOPARTPASSADO' name="✂️ mas/e + que + V.Ser + V.Part.Pass. → mas/e + V.Ser + V. Part.Pass." type='style'>
+
+
+        <rule id='MAS_QUE_ERA_VERBOPARTPASSADO_MAS_VERBOPARTPASSADO' name="✂️ Mas (sim) que + V.Ser + V.Part.Pass. → mas + V.Ser + V.Part.Pass." type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-10-20 (25-JUL-2022+) -->
-            <!--
-      Soube que o problema não se devia ao esgotamento, mas sim que era derivado a uma doença antiga. → Soube que o problema não se devia ao esgotamento, mas derivado a uma doença antiga.
-      -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <rule>
-                <pattern>
-                    <marker>
-                        <token regexp='yes'>mas|e</token>
-                        <token min="0" max="1">sim</token>
-                        <token>que</token>
-                        <!--
-            <token inflected='yes'>ser</token>
--->
-                        <token regexp='yes'>eram?|é|são|foi|foram|seriam?</token>
-                        <token postag='VMP00.+' postag_regexp='yes'/>
-                    </marker>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>\1 \4 \5</suggestion>
-                <suggestion>que \4 \5</suggestion>
-                <example correction="mas era derivado|que era derivado">Soube que o problema não se devia ao esgotamento, <marker>mas sim que era derivado</marker> a uma doença antiga.</example>
-                <example correction="mas era derivado|que era derivado">Soube que o problema não se devia ao esgotamento, <marker>mas que era derivado</marker> a uma doença antiga.</example>
-                <example correction="mas seria derivado|que seria derivado">Soube que o problema não se devia ao esgotamento, <marker>mas que seria derivado</marker> a uma doença antiga.</example>
-            </rule>
-
-        </rulegroup>
+            <pattern>
+                <token postag='CS'>que</token>
+                <token postag='DA.+' postag_regexp='yes'/>
+                <token postag='NC.+' postag_regexp='yes'/>
+                <token>não</token>
+                <token min='0' max='1'>se</token>
+                <token postag='VM[IS].+' postag_regexp='yes'/>
+                <token postag='SPS.+' postag_regexp='yes'/>
+                <token min='0' max='1' postag='DA.+' postag_regexp='yes'/>
+                <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                <token>,</token>
+                <marker>
+                    <token>mas</token>
+                    <token min='0' max='1'>sim</token>
+                    <token>que</token>
+                </marker>
+                <token regexp='yes'>eram?|é|são|foi|foram|seriam?</token>
+                <token postag='VMP00.+' postag_regexp='yes'/>
+            </pattern>
+            <message>&simplify_msg;</message>
+            <suggestion>mas</suggestion>
+            <example correction="mas">Soube que o problema não se devia ao esgotamento, <marker>mas sim que</marker> era derivado de uma doença antiga.</example>
+            <example correction="mas">Soube que o problema não se devia ao esgotamento, <marker>mas que</marker> era derivado de uma doença antiga.</example>
+            <example correction="mas">Soube que o problema não se devia ao esgotamento, <marker>mas que</marker> seria derivado de uma doença antiga.</example>
+            <example correction="mas">Confirmou que a avaria não resultou do impacto, <marker>mas que</marker> foi causada pela humidade.</example>
+            <example>Disse que o carro era antigo e que era estimado.</example>
+            <example>Não disse que era proibido, mas sim que era desaconselhado.</example>
+            <example>Explicou que o documento estava incompleto e que seria corrigido.</example>
+            <example>Disse que era necessário, mas que seria adiado.</example>
+            <example>Soube que o problema não se devia ao esgotamento, mas era derivado de uma doença antiga.</example>
+        </rule>
 
 
         <rule id='QUALQUER_QUE_SEJA_INDEPENDENTEMENTE_DE' name="✂️ 'qualquer que seja' → 'independentemente de'" type='style' tags='picky'>
