@@ -264,7 +264,7 @@ class Main {
             lt.sentenceTokenize(sb.toString()).size();
           }
         }
-        handleLine(ApiPrintMode.END_API, tmpLineOffset - 1, sb, level);
+        handleLine(ApiPrintMode.END_API, lineOffset, sb, level);
       }
     }
   }
