@@ -18263,8 +18263,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- Preserve coordinated finite predicates,
-                 including after long complements -->
+            <!-- Preserve finite predicates after long complements,
+                 including negation, adverbs and all grammatical persons.
+                 Exclude words with non-verbal readings. -->
             <antipattern>
                 <token>há</token>
                 <token postag='NC.+' postag_regexp='yes'/>
@@ -18274,13 +18275,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <exception scope='next' regexp='yes'>[.,;:!?]</exception>
                     <exception scope='next' regexp='yes'>que|porque|quando|embora</exception>
                 </token>
-                <token postag='VMI.3[SP]0' postag_regexp='yes'>
-                    <exception scope='previous' regexp='yes' negate='yes'>e|ou|mas</exception>
+                <token postag='VMI.+' postag_regexp='yes'>
+                    <exception postag='V.+' postag_regexp='yes' negate_pos='yes'/>
                 </token>
                 <example>Há organizações que investem em educação e ajudam os jovens.</example>
                 <example>Há pessoas que trabalham em casa e recebem um salário.</example>
-                <example>Há organizações que investem em projetos de educação para crianças de famílias pobres e ajudam os jovens.</example>
+                <example>Há pessoas que trabalham em casa e não recebem um salário.</example>
+                <example>Há pessoas que trabalham em casa e também recebem um salário.</example>
+                <example>Há pessoas que trabalham em casa e ainda não recebem um salário.</example>
+                <example>Há organizações que investem em educação e apoiamos financeiramente.</example>
                 <example>Há organizações que investem em educação e saúde e ajudam os jovens.</example>
+                <example>Há organizações que investem em projetos de educação para crianças de famílias pobres e ajudam os jovens.</example>
             </antipattern>
 
             <pattern>
@@ -18299,15 +18304,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <suggestion>a <match no='4' postag='VMIP3[SP]0' postag_regexp='yes' postag_replace='VMN0000'/></suggestion>
             <example correction="pondo|a pôr">Há organizações <marker>que põem</marker> em causa a segurança internacional.</example>
             <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em educação.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em educação e saúde.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em projetos de educação para crianças de famílias pobres.</example>
             <example correction="trabalhando|a trabalhar">Há pessoas <marker>que trabalham</marker> em casa.</example>
             <example correction="lutando|a lutar">Há pessoas <marker>que lutam</marker> em defesa da liberdade.</example>
             <example correction="participando|a participar">Há estudantes <marker>que participam</marker> em atividades científicas.</example>
             <example correction="colaborando|a colaborar">Há investigadores <marker>que colaboram</marker> em projetos internacionais.</example>
             <example correction="trabalhando|a trabalhar">Há alguém que disse que há pessoas <marker>que trabalham</marker> em Lisboa.</example>
-            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em educação e saúde.</example>
-            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em projetos de educação para crianças de famílias pobres.</example>
-            <example>Há organizações que investem em educação e ajudam os jovens.</example>
-            <example>Há pessoas que trabalham em casa e recebem um salário.</example>
             <example>Há pessoas que acreditam em milagres.</example>
             <example>Há pessoas que confiam em desconhecidos.</example>
             <example>Reparados pela injeção de vírus inofensivos que carregam em pessoas doentes.</example>
