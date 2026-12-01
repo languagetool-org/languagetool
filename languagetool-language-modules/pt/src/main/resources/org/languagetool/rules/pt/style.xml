@@ -18263,17 +18263,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- Preserve coordinated finite predicates -->
+            <!-- Preserve coordinated finite predicates,
+                 including after long complements -->
             <antipattern>
                 <token>há</token>
                 <token postag='NC.+' postag_regexp='yes'/>
                 <token>que</token>
                 <token postag='VMIP3[SP]0' postag_regexp='yes'/>
-                <token skip='5'>em</token>
-                <token regexp='yes'>e|ou|mas</token>
-                <token postag='VMI.+|VMS.+' postag_regexp='yes'/>
+                <token skip='-1'>em
+                    <exception scope='next' regexp='yes'>[.,;:!?]</exception>
+                    <exception scope='next' regexp='yes'>que|porque|quando|embora</exception>
+                </token>
+                <token postag='VMI.3[SP]0' postag_regexp='yes'>
+                    <exception scope='previous' regexp='yes' negate='yes'>e|ou|mas</exception>
+                </token>
                 <example>Há organizações que investem em educação e ajudam os jovens.</example>
                 <example>Há pessoas que trabalham em casa e recebem um salário.</example>
+                <example>Há organizações que investem em projetos de educação para crianças de famílias pobres e ajudam os jovens.</example>
+                <example>Há organizações que investem em educação e saúde e ajudam os jovens.</example>
             </antipattern>
 
             <pattern>
@@ -18297,6 +18304,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="participando|a participar">Há estudantes <marker>que participam</marker> em atividades científicas.</example>
             <example correction="colaborando|a colaborar">Há investigadores <marker>que colaboram</marker> em projetos internacionais.</example>
             <example correction="trabalhando|a trabalhar">Há alguém que disse que há pessoas <marker>que trabalham</marker> em Lisboa.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em educação e saúde.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em projetos de educação para crianças de famílias pobres.</example>
             <example>Há organizações que investem em educação e ajudam os jovens.</example>
             <example>Há pessoas que trabalham em casa e recebem um salário.</example>
             <example>Há pessoas que acreditam em milagres.</example>
