@@ -18259,51 +18259,72 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- QUE PÕE/PÕEM EM pondo em -->
-        <rule id='QUE_VERB_GERUND' name="✂️ Que + verbo + em → Gerúndio + em" type="style" tags='picky'>
+        <rule id='QUE_VERB_GERUND' name="✂️ Que + verbo + em → A + infinitivo / gerúndio" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-07-23 + 2021-07-25 (25-JUN-2021+)      -->
-            <!--
-      Há organizações que põem em causa a segurança internacional. → Há organizações pondo em causa a segurança internacional.
-      -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve finite predicates after long complements,
+                 including negation, adverbs and all grammatical persons.
+                 Exclude words with non-verbal readings. -->
             <antipattern>
-                <token postag='Z0.+|DA.+|DI.+|SPS.+|SENT_START' postag_regexp='yes'/>
-                <token postag='NC.+|AQ.+' postag_regexp='yes' skip='5' min='0'/>
+                <token>há</token>
+                <token postag='NC.+' postag_regexp='yes'/>
                 <token>que</token>
-                <token postag='VMIP3.+|VMM02S0' postag_regexp='yes'/>
-                <token>em</token>
-                <example>reparados pela injeção de vírus inofensivos que carregam em pessoas doentes</example>
-                <example>irritados pelo jogador que caminha em direção a eles</example>
-                <example>pelo que deixa em aberto a possibilidade de futura reivindicação</example>
-                <example>comenta as principais obras que colocam em cena visões do movimento</example>
-                <example>é uma ginasta canadense que compete em ginástica artística.</example>
-                <example>bem como a ginasta titular que compete em provas nacionais</example>
-                <example>Descubra, de seguida, algumas das correntes estéticas e decorativas que continuam em voga no segundo semestre</example>
-                <example>como a vasta série de painéis azulejados que corre em torno ao claustro</example>
-                <example>nas gerações subsequentes ou as características deletérias que desaparecem em organismos mais fracos.</example>
-                <example>uma espécie de vínculo empregatício temporário que dura em média 4 anos</example>
-                <example>Galinha que come em casa</example>
+                <token postag='VMIP3[SP]0' postag_regexp='yes'/>
+                <token skip='-1'>em
+                    <exception scope='next' regexp='yes'>[.,;:!?]</exception>
+                    <exception scope='next' regexp='yes'>que|porque|quando|embora</exception>
+                </token>
+                <token postag='VMI.+' postag_regexp='yes'>
+                    <exception postag='V.+' postag_regexp='yes' negate_pos='yes'/>
+                </token>
+                <example>Há organizações que investem em educação e ajudam os jovens.</example>
+                <example>Há pessoas que trabalham em casa e recebem um salário.</example>
+                <example>Há pessoas que trabalham em casa e não recebem um salário.</example>
+                <example>Há pessoas que trabalham em casa e também recebem um salário.</example>
+                <example>Há pessoas que trabalham em casa e ainda não recebem um salário.</example>
+                <example>Há organizações que investem em educação e apoiamos financeiramente.</example>
+                <example>Há organizações que investem em educação e saúde e ajudam os jovens.</example>
+                <example>Há organizações que investem em projetos de educação para crianças de famílias pobres e ajudam os jovens.</example>
             </antipattern>
+
             <pattern>
-                <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                <token>há</token>
+                <token postag='NC.+' postag_regexp='yes'/>
                 <marker>
                     <token>que</token>
-                    <token postag='VMIP3.+|VMM02S0' postag_regexp='yes'>
-                        <exception inflected='yes' regexp='yes'>acreditar|ser|estar|ficar|haver|suar|possuir|receber|aparecer|caminhar|existir</exception></token>
+                    <token postag='VMIP3[SP]0' postag_regexp='yes'>
+                        <exception inflected='yes' regexp='yes'>acreditar|ser|estar|ficar|haver|suar|possuir|receber|aparecer|caminhar|existir|consistir|confiar</exception>
+                    </token>
                 </marker>
                 <token>em</token>
-                <token postag='RG|NC.+|AQ0.+|NP.+' postag_regexp='yes'/>
-                <token min="0" max="1" postag='NP.+' postag_regexp='yes'/>
-                <token negate="yes" regexp='yes'>[.]</token>
             </pattern>
             <message>&simplify_msg;</message>
-            <suggestion><match no='3' postag='VMIP3.+|VMM02S0' postag_regexp="yes" postag_replace='VMG0000'/></suggestion>
-            <suggestion  suppress_misspelled="yes"><match no='3' postag='V....(.).' postag_regexp="yes" postag_replace='VMP00$1F'/></suggestion>
-            <suggestion  suppress_misspelled="yes"><match no='3' postag='V....(.).' postag_regexp="yes" postag_replace='VMP00$1M'/></suggestion>
-            <suggestion suppress_misspelled="yes"><match no='3' regexp_match="(.+)em" regexp_replace='$1ntes'/></suggestion>
-            <suggestion suppress_misspelled="yes"><match no='3' regexp_match="(.+)em" regexp_replace='$1idoras'/></suggestion>
-            <example correction="pondo|postas|postos">Há organizações <marker>que põem</marker> em causa a segurança internacional.</example>
-            <example correction="investindo|investidas|investidos|investidoras">Há organizações <marker>que investem</marker> em causa a segurança internacional.</example>
+            <suggestion><match no='4' postag='VMIP3[SP]0' postag_regexp='yes' postag_replace='VMG0000'/></suggestion>
+            <suggestion>a <match no='4' postag='VMIP3[SP]0' postag_regexp='yes' postag_replace='VMN0000'/></suggestion>
+            <example correction="pondo|a pôr">Há organizações <marker>que põem</marker> em causa a segurança internacional.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em educação.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em educação e saúde.</example>
+            <example correction="investindo|a investir">Há organizações <marker>que investem</marker> em projetos de educação para crianças de famílias pobres.</example>
+            <example correction="trabalhando|a trabalhar">Há pessoas <marker>que trabalham</marker> em casa.</example>
+            <example correction="lutando|a lutar">Há pessoas <marker>que lutam</marker> em defesa da liberdade.</example>
+            <example correction="participando|a participar">Há estudantes <marker>que participam</marker> em atividades científicas.</example>
+            <example correction="colaborando|a colaborar">Há investigadores <marker>que colaboram</marker> em projetos internacionais.</example>
+            <example correction="trabalhando|a trabalhar">Há alguém que disse que há pessoas <marker>que trabalham</marker> em Lisboa.</example>
+            <example>Há pessoas que acreditam em milagres.</example>
+            <example>Há pessoas que confiam em desconhecidos.</example>
+            <example>Reparados pela injeção de vírus inofensivos que carregam em pessoas doentes.</example>
+            <example>Irritados pelo jogador que caminha em direção a eles.</example>
+            <example>Pelo que deixa em aberto a possibilidade de futura reivindicação.</example>
+            <example>Comenta as principais obras que colocam em cena visões do movimento.</example>
+            <example>É uma ginasta canadense que compete em ginástica artística.</example>
+            <example>Bem como a ginasta titular que compete em provas nacionais.</example>
+            <example>Descubra, de seguida, algumas das correntes estéticas e decorativas que continuam em voga no segundo semestre.</example>
+            <example>Como a vasta série de painéis azulejados que corre em torno ao claustro.</example>
+            <example>Nas gerações subsequentes ou as características deletérias que desaparecem em organismos mais fracos.</example>
+            <example>Uma espécie de vínculo empregatício temporário que dura em média 4 anos.</example>
+            <example>Galinha que come em casa.</example>
+            <example>As organizações que põem em causa a segurança internacional serão investigadas.</example>
         </rule>
 
 
