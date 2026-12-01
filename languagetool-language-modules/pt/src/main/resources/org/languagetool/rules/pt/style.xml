@@ -16607,6 +16607,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
+            <!-- Preserve coordinated finite predicates after intervening complements -->
+            <antipattern>
+                <token regexp='yes'>perante|conforme|como|segundo|consoante</token>
+                <token regexp='yes'>os?</token>
+                <token>que</token>
+                <token regexp='yes'>está|estava|estão|estavam|é|era|são|eram|foi|fora|foram</token>
+                <token postag='VMP00.+' postag_regexp='yes' skip='8'>
+                    <exception scope='next' regexp='yes'>[.!?;:]</exception>
+                </token>
+                <token regexp='yes'>e|ou|nem|mas</token>
+                <token min='0' max='3' postag='RG|RN|RM|PP.+' postag_regexp='yes'/>
+                <token postag='V[MAS][ISM].+' postag_regexp='yes'/>
+                <example>Agimos conforme o que foi definido em reunião e não foi comunicado.</example>
+                <example>Agimos conforme o que foi estabelecido no contrato e posteriormente sofreu alterações.</example>
+                <example>Discursou perante os que foram selecionados em concurso e não receberam resposta.</example>
+                <example>Discursou perante os que foram selecionados em concurso mas posteriormente desistiram.</example>
+            </antipattern>
+
             <!-- SINGULAR -->
             <rule>
                 <pattern>
@@ -16627,11 +16645,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="o definido">Para a polícia agir como <marker>o que foi definido</marker>.</example>
                 <example correction="o estabelecido">Procedemos segundo <marker>o que foi estabelecido</marker>.</example>
                 <example correction="o acordado">Agiremos consoante <marker>o que foi acordado</marker>.</example>
+                <example correction="o definido">Agimos conforme <marker>o que foi definido</marker> em reuniões e conferências.</example>
                 <example>Não sei o que foi decidido.</example>
                 <example>Agimos conforme o que foi considerado uma prioridade.</example>
                 <example>Agimos conforme o que foi definido e posteriormente alterado.</example>
                 <example>Agimos conforme o que foi definido e não foi comunicado.</example>
                 <example>Agimos conforme o que está a ser preparado.</example>
+                <example>Agimos conforme o que foi definido em reunião e não foi comunicado.</example>
+                <example>Agimos conforme o que foi estabelecido no contrato e posteriormente sofreu alterações.</example>
             </rule>
 
             <!-- PLURAL -->
@@ -16652,9 +16673,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="os selecionados">Manifestou-se perante <marker>os que foram selecionados</marker>.</example>
                 <example correction="os inscritos">Discursou perante <marker>os que estavam inscritos</marker>.</example>
                 <example correction="os convidados">Apresentou-se perante <marker>os que foram convidados</marker>.</example>
+                <example correction="os selecionados">Discursou perante <marker>os que foram selecionados</marker> em concurso.</example>
                 <example>Conheço os que foram selecionados.</example>
                 <example>Discursou perante os que foram considerados os melhores alunos.</example>
                 <example>Discursou perante os que foram selecionados e não receberam resposta.</example>
+                <example>Discursou perante os que foram selecionados em concurso e não receberam resposta.</example>
+                <example>Discursou perante os que foram selecionados em concurso mas posteriormente desistiram.</example>
             </rule>
         </rulegroup>
 
