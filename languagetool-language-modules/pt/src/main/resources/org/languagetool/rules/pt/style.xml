@@ -16603,40 +16603,84 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- O QUE ESTÁ ESTIPULADO o estipulado -->
-        <rule id='O_QUE_ESTAR_SER_PARTICIPIOPASSADO' name="✂️ O que V.Estar/Ser + V.Part.Pass. → o + V.Part.Pass." type="style">
+        <rulegroup id='O_QUE_ESTAR_SER_PARTICIPIOPASSADO' name="✂️ O(s) que + V.Estar/Ser + V.Part.Pass. → o(s) + V.Part.Pass." type='style'>
             <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-11-04/5 + 2023-01-19/20 (25-JUL-2022+) -->
-            <!--
-      Agimos perante o que está estipulado no manual de utilizador. → Agimos perante o estipulado no manual de utilizador.
-      Para a polícia agir conforme o que foi definido. → Para a polícia agir conforme o definido.
-      Para a polícia agir como o que foi definido. → Para a polícia agir como o definido.
-      -->
-            <pattern>
-                <or>
-                    <token><exception scope='previous' postag_regexp='yes' postag='V.+|RG'/></token>
-                    <token postag='SPS00' postag_regexp='no'/>
-                </or>
-                <token min="0" max="1" postag='_PUNCT' postag_regexp='no'/>
-                <token postag='SPS00|NC.+|AQ.+' postag_regexp='yes'>
-                    <exception scope='previous' postag_regexp='yes' postag='SPS00:DA.+|NC.+|AQ.+|NP.+|CS'/>
-                    <exception postag_regexp='no' postag='VMN0000'/>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve coordinated finite predicates after intervening complements -->
+            <antipattern>
+                <token regexp='yes'>perante|conforme|como|segundo|consoante</token>
+                <token regexp='yes'>os?</token>
+                <token>que</token>
+                <token regexp='yes'>está|estava|estão|estavam|é|era|são|eram|foi|fora|foram</token>
+                <token postag='VMP00.+' postag_regexp='yes' skip='8'>
+                    <exception scope='next' regexp='yes'>[.!?;:]</exception>
                 </token>
-                <marker>
-                    <token regexp='yes'>os?</token>
-                    <token>que</token>
-                    <token regexp='yes'>está|estava|estão|foi|fora|foram|é|era|são</token>
-                    <token postag='VMP00.+' postag_regexp='yes'>
-                        <exception scope="next" postag_regexp='yes' postag='DA.+|SPS00|V.+|CC|CS'/>
-                    </token>
-                </marker>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>\4 \7</suggestion>
-            <example correction="o estipulado">Agimos perante <marker>o que está estipulado</marker> no manual de utilizador.</example>
-            <example correction="o definido">Para a polícia agir conforme <marker>o que foi definido</marker>.</example>
-            <example correction="o definido">Para a polícia agir como <marker>o que foi definido</marker>.</example>
-        </rule>
+                <token regexp='yes'>e|ou|nem|mas</token>
+                <token min='0' max='3' postag='RG|RN|RM|PP.+' postag_regexp='yes'/>
+                <token postag='V[MAS][ISM].+' postag_regexp='yes'/>
+                <example>Agimos conforme o que foi definido em reunião e não foi comunicado.</example>
+                <example>Agimos conforme o que foi estabelecido no contrato e posteriormente sofreu alterações.</example>
+                <example>Discursou perante os que foram selecionados em concurso e não receberam resposta.</example>
+                <example>Discursou perante os que foram selecionados em concurso mas posteriormente desistiram.</example>
+            </antipattern>
+
+            <!-- SINGULAR -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>perante|conforme|como|segundo|consoante</token>
+                    <marker>
+                        <token>o</token>
+                        <token>que</token>
+                        <token regexp='yes'>está|estava|é|era|foi|fora</token>
+                        <token postag='VMP00S[MC]' postag_regexp='yes'>
+                            <exception scope='next' postag='D.+|N.+|AQ.+|V.+|CC|CS' postag_regexp='yes'/>
+                        </token>
+                    </marker>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>\2 \5</suggestion>
+                <example correction="o estipulado">Agimos perante <marker>o que está estipulado</marker> no manual de utilizador.</example>
+                <example correction="o definido">Para a polícia agir conforme <marker>o que foi definido</marker>.</example>
+                <example correction="o definido">Para a polícia agir como <marker>o que foi definido</marker>.</example>
+                <example correction="o estabelecido">Procedemos segundo <marker>o que foi estabelecido</marker>.</example>
+                <example correction="o acordado">Agiremos consoante <marker>o que foi acordado</marker>.</example>
+                <example correction="o definido">Agimos conforme <marker>o que foi definido</marker> em reuniões e conferências.</example>
+                <example>Não sei o que foi decidido.</example>
+                <example>Agimos conforme o que foi considerado uma prioridade.</example>
+                <example>Agimos conforme o que foi definido e posteriormente alterado.</example>
+                <example>Agimos conforme o que foi definido e não foi comunicado.</example>
+                <example>Agimos conforme o que está a ser preparado.</example>
+                <example>Agimos conforme o que foi definido em reunião e não foi comunicado.</example>
+                <example>Agimos conforme o que foi estabelecido no contrato e posteriormente sofreu alterações.</example>
+            </rule>
+
+            <!-- PLURAL -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>perante|conforme|como|segundo|consoante</token>
+                    <marker>
+                        <token>os</token>
+                        <token>que</token>
+                        <token regexp='yes'>estão|estavam|são|eram|foram</token>
+                        <token postag='VMP00P[MC]' postag_regexp='yes'>
+                            <exception scope='next' postag='D.+|N.+|AQ.+|V.+|CC|CS' postag_regexp='yes'/>
+                        </token>
+                    </marker>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>\2 \5</suggestion>
+                <example correction="os selecionados">Manifestou-se perante <marker>os que foram selecionados</marker>.</example>
+                <example correction="os inscritos">Discursou perante <marker>os que estavam inscritos</marker>.</example>
+                <example correction="os convidados">Apresentou-se perante <marker>os que foram convidados</marker>.</example>
+                <example correction="os selecionados">Discursou perante <marker>os que foram selecionados</marker> em concurso.</example>
+                <example>Conheço os que foram selecionados.</example>
+                <example>Discursou perante os que foram considerados os melhores alunos.</example>
+                <example>Discursou perante os que foram selecionados e não receberam resposta.</example>
+                <example>Discursou perante os que foram selecionados em concurso e não receberam resposta.</example>
+                <example>Discursou perante os que foram selecionados em concurso mas posteriormente desistiram.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='O_QUE_TEM_DE_MAL_QUE_MAL_TEM' name="✂️ 'O que tem de mal' → 'Que mal tem'" type='style'>
