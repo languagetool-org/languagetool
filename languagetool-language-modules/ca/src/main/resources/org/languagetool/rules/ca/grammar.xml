@@ -8946,9 +8946,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <example>Una preposició seguida de verb conjugat.</example>
                 </antipattern>
                 <antipattern>
-                    <token inflected="yes">aula</token>
+                    <token inflected="yes" regexp="yes">aula|grup</token>
                     <token regexp="yes">de|d'</token>
-                    <token>dibuix</token>
+                    <token regexp="yes">dibuix|prova</token>
+                    <example>Eren el nostre grup de prova.</example>
                 </antipattern>
                 <antipattern>
                     <token regexp="yes">quantitat|percentatge</token>
@@ -11926,7 +11927,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <pattern>
                     <token skip="-1">si<exception postag="V.I[PIS].*|V.SI.*|C.*|PR.*" postag_regexp="yes" scope="next"/></token>
                     <marker>
-                        <token postag="V.(S.|I[FC]).*" postag_regexp="yes" skip="-1"><exception postag="V.I[PIS].*|V.SI.*" postag_regexp="yes"/><exception postag="C.*" postag_regexp="yes" scope="next"/></token>
+                        <token postag="V.(S.|I[FC]).*" postag_regexp="yes" skip="-1"><exception postag="V.I[PIS].*|V.SI.*" postag_regexp="yes"/><exception postag="C.*" postag_regexp="yes" scope="next"/><exception scope="next" regexp="yes">[:;]</exception></token>
                     </marker>
                     <token postag="V.I[FC].*" postag_regexp="yes"/>
                 </pattern>
@@ -16723,6 +16724,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <rule>
                 <antipattern>
                     <token postag="_GN_MS">vas</token>
+                </antipattern>
+                <antipattern>
+                    <token postag="VM.*" postag_regexp="yes"/>
+                    <token>força</token>
+                    <token postag="A.*|RG|LOC_ADV" postag_regexp="yes"/>
+                    <example>Vas força de pressa.</example>
                 </antipattern>
                 <pattern>
                     <token postag="SENT_START|CC|_PUNCT.*|V.[SI].*" postag_regexp="yes" skip="-1"><exception postag="PR.*" postag_regexp="yes" scope="next"/><exception scope="next">perquè</exception></token>
@@ -35008,6 +35015,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
     </category>
     <category id="CONFUSIONS" name="Confusions" type="grammar">
+        <rule id="SIGUEU_SEGUIU" name="sigueu + gerundi -> seguiu/continueu">
+            <pattern>
+                <marker>
+                    <token>sigueu</token>
+                </marker>
+                <token postag="V.G.*" postag_regexp="yes"/>
+            </pattern>
+            <message>¿Volíeu dir <suggestion>continueu</suggestion> o <suggestion>seguiu</suggestion> (del verb 'seguir')?</message>
+            <example correction="seguiu|continueu">L'important és que <marker>sigueu</marker> cobrant.</example>
+        </rule>
         <rule id="PLANTETA_PLANETA" name="planteta planeta">
             <pattern>
                 <token postag="D..M.." postag_regexp="yes"/>
@@ -40884,6 +40901,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="hauria d'esmenar">Els <marker>hauria d'esmena</marker>.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token postag="VM.*" postag_regexp="yes"/>
+                    <token>força</token>
+                    <token postag="A.*|RG|LOC_ADV" postag_regexp="yes"/>
+                    <example>Vas força de pressa.</example>
+                </antipattern>
                 <pattern raw_pos="yes">
                     <token regexp="yes">&anar_auxiliar;</token>
                     <token postag="NCFS000" regexp="yes">\p{Ll}.*a<exception postag="V.P.*|AQ.*" postag_regexp="yes"/><exception regexp="yes">&noms_que_no_donen_infinitiu;</exception></token>
