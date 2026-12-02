@@ -18924,114 +18924,82 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- PORQUE É por ser -->
-        <rulegroup id='PORQUE_É_POR_SER' name="Porque é → Por ser" type="style" tags='picky'>
-            <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-07-06 (25-JUN-2021+)      -->
-            <!--
-            Difere da guerra porque o conflito é uma luta entre radicais. → Difere da guerra por o conflito ser uma luta entre radicais.
-            Difere da guerra porque os conflitos são uma luta entre radicais. → Difere da guerra por os conflitos serem uma luta entre radicais.
-            -->
+        <rulegroup id='PORQUE_É_POR_SER' name="✂️ Porque é/são → Por ser/serem" type='style' tags='picky'>
+            <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- AP: Interrogative sentences -->
             <antipattern>
-                <token>porque
-                    <exception scope='previous' postag_regexp='yes' postag='SPS.+'/>
-                </token>
-                <token/>
-                <token postag='NP.+|AQ0.+|NC.+' postag_regexp='yes'/>
-                <and>
-                    <token inflected='yes'>ser
-                        <exception inflected='yes'>ir</exception>
-                    </token>
-                    <token postag='VMIP3.+' postag_regexp='yes' skip='-1'/>
-                </and>
+                <token skip='-1'>porque</token>
                 <token>?</token>
                 <example>Se ações são mais fortes que palavras, porque a caneta é mais poderosa que a espada?</example>
+                <example>Porque o livro é caro, devemos deixar de o comprar?</example>
             </antipattern>
+
+            <!-- SINGULAR: é → ser -->
             <rule>
                 <pattern>
+                    <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
                     <marker>
-                        <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
-                        <token>porque</token>
-                        <token postag='D.+' postag_regexp='yes' min='0'/>
-                        <token postag='NPMS.+|AQ0MS.+|NCMS.+' postag_regexp='yes'/>
-                        <and>
-                            <token inflected='yes' skip='-1'>ser
-                                <exception inflected='yes'>ir</exception>
-                            </token>
-                            <token postag='VMIP3.+' postag_regexp='yes'/>
-                        </and>
-                    </marker>
-                    <token>,</token>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>por \3 \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <suggestion>pelo \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <example correction="Por o conflito ser|Pelo conflito ser"><marker>Porque o conflito é</marker> uma luta entre radicais, isso acontece.</example>
-            </rule>
-            <rule>
-                <pattern>
-                    <marker>
-                        <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
                         <token>porque</token>
                         <token postag='D.+' postag_regexp='yes'/>
-                        <token postag='NPMP.+|AQ0MP.+|NCMP.+' postag_regexp='yes'/>
-                        <and>
-                            <token inflected='yes' skip='-1'>ser
-                                <exception inflected='yes'>ir</exception>
-                            </token>
-                            <token postag='VMIP3.+' postag_regexp='yes'/>
-                        </and>
+                        <token postag='NP[MFC]S.+|AQ0[MFC]S.+|NC[MFC]S.+' postag_regexp='yes'/>
+                        <token postag='VMIP3S0'>é</token>
                     </marker>
+                    <token min='1' max='12' regexp='yes'>[^,;:.!?]+
+                        <exception postag='V[MAS][ISM].*' postag_regexp='yes'/>
+                    </token>
                     <token>,</token>
+                    <token regexp='yes'>[^,;:.!?]+
+                        <exception regexp='yes'>e|ou|mas|nem</exception>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion>por \3 \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <suggestion>pelos \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <example correction="Por os conflitos serem|Pelos conflitos serem"><marker>Porque os conflitos são</marker> uma luta entre radicais, isso acontece.</example>
+                <suggestion>por \3 \4 ser</suggestion>
+                <example correction="Por o conflito ser"><marker>Porque o conflito é</marker> uma luta entre radicais, isso acontece.</example>
+                <example correction="Por a proposta ser"><marker>Porque a proposta é</marker> útil, vamos aceitá-la.</example>
+                <example correction="Por esta máquina ser"><marker>Porque esta máquina é</marker> pesada, precisamos de ajuda.</example>
+                <example correction="Por o livro ser"><marker>Porque o livro é</marker> caro e pesado, poucas pessoas o compram.</example>
+                <example correction="Por uma máquina ser"><marker>Porque uma máquina é</marker> pesada, precisamos de ajuda.</example>
+                <example>Porque o Rui é simpático e trabalha muito, todos gostam dele.</example>
+                <example>Porque o Rui é simpático e não cria problemas, todos gostam dele.</example>
+                <example>Porque o Rui é simpático, mas não sabe conversar, ninguém o compreende.</example>
+                <example>Porque o conflito é violento.</example>
+                <example>Porque o livro é tão caro?</example>
             </rule>
+
+            <!-- PLURAL: são → serem -->
             <rule>
                 <pattern>
+                    <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
                     <marker>
-                        <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
                         <token>porque</token>
-                        <token postag='D.+' postag_regexp='yes' min='0'/>
-                        <token postag='NPFS.+|AQ0FS.+|NCFS.+' postag_regexp='yes'/>
-                        <and>
-                            <token inflected='yes' skip='-1'>ser
-                                <exception inflected='yes'>ir</exception>
-                            </token>
-                            <token postag='VMIP3.+' postag_regexp='yes'/>
-                        </and>
+                        <token postag='D.+' postag_regexp='yes'/>
+                        <token postag='NP[MFC]P.+|AQ0[MFC]P.+|NC[MFC]P.+' postag_regexp='yes'/>
+                        <token postag='VMIP3P0'>são</token>
                     </marker>
+                    <token min='1' max='12' regexp='yes'>[^,;:.!?]+
+                        <exception postag='V[MAS][ISM].*' postag_regexp='yes'/>
+                    </token>
                     <token>,</token>
+                    <token regexp='yes'>[^,;:.!?]+
+                        <exception regexp='yes'>e|ou|mas|nem</exception>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion>por \3 \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <suggestion>pela \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <example correction="Por a ideia ser|Pela ideia ser"><marker>Porque a ideia é</marker> uma luta entre radicais, isso acontece.</example>
-            </rule>
-            <rule>
-                <pattern>
-                    <marker>
-                        <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
-                        <token>porque</token>
-                        <token postag='D.+' postag_regexp='yes' min='0'/>
-                        <token postag='NPFP.+|AQ0FP.+|NCFP.+' postag_regexp='yes'/>
-                        <and>
-                            <token inflected='yes' skip='-1'>ser
-                                <exception inflected='yes'>ir</exception>
-                            </token>
-                            <token postag='VMIP3.+' postag_regexp='yes'/>
-                        </and>
-                    </marker>
-                    <token>,</token>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>por \3 \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <suggestion>pelas \4 <match no='5' postag='(VM)(IP3)(.)(0)' postag_regexp="yes" postag_replace='$1N03$30'/></suggestion>
-                <example correction="Por as máquinas serem|Pelas máquinas serem"><marker>Porque as máquinas são</marker> uma luta entre radicais, isso acontece.</example>
+                <suggestion>por \3 \4 serem</suggestion>
+                <example correction="Por os conflitos serem"><marker>Porque os conflitos são</marker> violentos, devemos evitá-los.</example>
+                <example correction="Por as máquinas serem"><marker>Porque as máquinas são</marker> pesadas, precisamos de ajuda.</example>
+                <example correction="Por estas propostas serem"><marker>Porque estas propostas são</marker> úteis, vamos aceitá-las.</example>
+                <example correction="Por os livros serem"><marker>Porque os livros são</marker> caros e pesados, poucas pessoas os compram.</example>
+                <example>Porque os funcionários são competentes e trabalham muito, merecem respeito.</example>
+                <example>Porque os funcionários são competentes e não criam problemas, merecem respeito.</example>
+                <example>Porque os funcionários são competentes, mas trabalham pouco, existe um problema.</example>
+                <example>Porque os conflitos são violentos.</example>
+                <example>Porque os livros são tão caros?</example>
             </rule>
         </rulegroup>
+
 
         <!-- TER/HAVER COISAS MAIS IMPORTANTES A FAZER/PENSAR ter/haver prioridades -->
         <rulegroup id='COISAS_MAIS_IMPORTANTES_FAZER_PENSAR_PRIORIDADES' name="Ter/Haver prioridades" type="style" tags="picky">
