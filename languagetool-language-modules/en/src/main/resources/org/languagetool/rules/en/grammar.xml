@@ -64257,9 +64257,23 @@ USA
                 <example correction="all-time">He is the best <marker>all time</marker> goalscorer.</example>
             </rule>
             <rule>
+                <!-- existing: all time sheet(s) -->
                 <antipattern>
                     <token>time</token>
                     <token regexp="yes">sheets?</token>
+                </antipattern>
+                <!-- "at all time points", "in all time zones", "across all time intervals" -->
+                <antipattern>
+                    <token regexp="yes">at|in|during|across|throughout|over|for|within|between</token>
+                    <token>all</token>
+                    <token>time</token>
+                </antipattern>
+                <!-- "all time points are ...", "all time points, ..." (plural noun phrase, not a modifier) -->
+                <antipattern>
+                    <token>all</token>
+                    <token>time</token>
+                    <token regexp="yes">points?|intervals?|steps?|zones?|series|windows?|slots?|frames?|periods?|stamps?</token>
+                    <token postag="VB.*|MD|SENT_END|PCT|CC|IN|WRB" postag_regexp="yes" ><exception regexp="yes">records?</exception></token>
                 </antipattern>
                 <pattern>
                     <marker>
@@ -64271,9 +64285,12 @@ USA
                 </pattern>
                 <message>When <suggestion>\1-\2</suggestion> is used as a modifier, it is usually spelled with a hyphen.</message>
                 <example correction="all-time">He is the best <marker>all time</marker> goalscorer.</example>
+                <example correction="all-time">She holds the <marker>all time</marker> points record.</example>
                 <example>He is the best of all time.</example>
                 <example>Please update all time sheet records.</example>
                 <example>Because Antarctica surrounds the South Pole, it is theoretically located in all time zones.</example>
+                <example>Although all time points are foo, all time intervals are bar.</example>
+                <example>The values were measured at all time points.</example>
             </rule>
         </rulegroup>
         <rulegroup id="ALL_GIRLS_HYPHEN" name="missing hyphen in 'all girls'">
