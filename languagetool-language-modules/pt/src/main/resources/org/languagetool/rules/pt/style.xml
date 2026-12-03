@@ -19489,7 +19489,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <!-- Protect explicit references to calendar years -->
-            <!-- Search for the year itself to avoid stopping at an earlier preposition -->
+            <!-- Search for the year itself instead of the preceding preposition -->
             <antipattern>
                 <token>que</token>
                 <token postag='VMII.+' postag_regexp='yes' skip='-1'>
@@ -19500,11 +19500,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 </token>
             </antipattern>
 
+            <!-- Protect ambiguous verb forms with a present-indicative reading -->
+            <antipattern>
+                <token postag='VMIP.+' postag_regexp='yes'/>
+                <token postag='CS'>que</token>
+                <token postag='VMII.+' postag_regexp='yes'/>
+            </antipattern>
+
             <!-- EU/ELE/ELA/VOCÊ → INFINITIVO -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.[13]S0.*'
+                           postag='VMG0000|VMI[IS][13]S0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19519,6 +19526,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='ser'>Afirmou a sua inocência alegando <marker>que era</marker> canhoto.</example>
                 <example correction='estar'>Aleguei <marker>que estava</marker> doente.</example>
                 <example correction='possuir'>Declarou <marker>que possuía</marker> uma licença.</example>
+                <example correction='estar'>Garanti <marker>que estava</marker> doente.</example>
+                <example correction='ser'>Afirmava <marker>que era</marker> médico.</example>
+                <example correction='sofrer'>Confessou <marker>que sofria</marker> de ansiedade.</example>
+                <example correction='conhecer'>Afirmou <marker>que conhecia</marker> o local.</example>
                 <example correction='ser'>Alegou <marker>que era</marker> médico e professor.</example>
                 <example correction='ter'>Declarou <marker>que tinha</marker> já os documentos.</example>
                 <example correction='ser'>Nunca desistiu e afirmou <marker>que era</marker> médico.</example>
@@ -19527,6 +19538,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Nunca na sua vida disse que era médico.</example>
                 <example>Nunca em toda a sua vida disse que era médico.</example>
                 <example>Nunca afirmou que era médico.</example>
+                <example>Não afirmou que era médico.</example>
                 <example>Declarou que tinha perdido os documentos.</example>
                 <example>Declarou que tinha já perdido os documentos.</example>
                 <example>Declarou que tinha provavelmente já perdido os documentos.</example>
@@ -19540,6 +19552,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Hoje garanto que vivia em Lisboa em 1990.</example>
                 <example>Hoje garanto que vivia em Lisboa desde 1990.</example>
                 <example>Hoje garanto que vivia em Lisboa até 1990.</example>
+                <example>Em 2020, garantiu que vivia em Lisboa em 1990.</example>
+                <example>Garantiu que vivia em Lisboa desde 1990.</example>
+                <example>Garantiu que vivia em Lisboa até 1990.</example>
+                <example>Declarou que estava doente ontem.</example>
+                <example>Garanto que estava doente.</example>
+                <example>Asseguro que era inocente.</example>
+                <example>Confesso que sofria de ansiedade.</example>
+                <example>Reconheço que vivia em Lisboa.</example>
+                <example>Sustento que era responsável.</example>
+                <example>Afirmo que era médico.</example>
+                <example>Alego que estava doente.</example>
+                <example>Declaro que possuía uma licença.</example>
+                <example>Admito que tinha dificuldades.</example>
+                <example>Digo que conhecia o local.</example>
+                <example>Garantirei que estava doente.</example>
+                <example>Garantiria que estava doente.</example>
                 <example>Era evidente que estava doente.</example>
                 <example>A pessoa que era responsável saiu.</example>
                 <example>Afirmou que o irmão era inocente.</example>
@@ -19549,7 +19577,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.2S0.*'
+                           postag='VMG0000|VMI[IS]2S0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19567,13 +19595,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Alegaste que tinhas já perdido os documentos.</example>
                 <example>Afirmaste que eras inocente e não conhecias a vítima.</example>
                 <example>Nunca na tua vida disseste que eras médico.</example>
+                <example>Alegaste que eras médico e professor e que tinhas provas.</example>
+                <example>Garantes que estavas doente.</example>
+                <example>Afirmas que eras médico.</example>
+                <example>Dizes que conhecias o local.</example>
+                <example>Garantiste que vivias em Lisboa em 1990.</example>
             </rule>
 
             <!-- NÓS → INFINITIVO PESSOAL -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.1P0.*'
+                           postag='VMG0000|VMI[IS]1P0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19585,20 +19618,25 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion><match no='3' postag='VMII1P0' postag_regexp='yes' postag_replace='VMN01P0'/></suggestion>
                 <example correction='sermos'>Afirmámos a nossa inocência alegando <marker>que éramos</marker> canhotos.</example>
                 <example correction='estarmos'>Alegámos <marker>que estávamos</marker> doentes.</example>
-                <example correction='sermos'>Alegamos <marker>que éramos</marker> inocentes.</example>
+                <example correction='sermos'>Alegámos <marker>que éramos</marker> inocentes.</example>
                 <example correction='termos'>Declarámos <marker>que tínhamos</marker> já os documentos.</example>
                 <example>O João afirmou que éramos inocentes.</example>
                 <example>Alegámos que tínhamos perdido os documentos.</example>
                 <example>Alegámos que tínhamos já perdido os documentos.</example>
                 <example>Afirmámos que éramos inocentes e desconhecíamos os factos.</example>
+                <example>Alegámos que éramos médicos e professores e que tínhamos provas.</example>
+                <example>Garantimos que estávamos doentes.</example>
+                <example>Alegamos que éramos inocentes.</example>
+                <example>Afirmamos que éramos médicos.</example>
                 <example>Hoje garantimos que vivíamos em Lisboa em 1990.</example>
+                <example>Garantíamos que vivíamos em Lisboa em 1990.</example>
             </rule>
 
             <!-- VÓS → INFINITIVO PESSOAL -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.2P0.*'
+                           postag='VMG0000|VMI[IS]2P0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19614,13 +19652,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Alegastes que tínheis perdido os documentos.</example>
                 <example>Alegastes que tínheis já perdido os documentos.</example>
                 <example>Afirmastes que éreis inocentes e desconhecíeis os factos.</example>
+                <example>Alegastes que éreis médicos e professores e que tínheis provas.</example>
+                <example>Garantis que estáveis doentes.</example>
+                <example>Afirmais que éreis médicos.</example>
+                <example>Dizeis que conhecíeis o local.</example>
+                <example>Garantistes que vivíeis em Lisboa em 1990.</example>
             </rule>
 
             <!-- ELES/ELAS/VOCÊS → INFINITIVO PESSOAL -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.3P0.*'
+                           postag='VMG0000|VMI[IS]3P0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19638,7 +19681,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Alegaram que tinham já perdido os documentos.</example>
                 <example>Afirmaram que eram inocentes e não conheciam a vítima.</example>
                 <example>Alegaram que eram médicos e professores e que tinham provas.</example>
+                <example>Garantem que estavam doentes.</example>
+                <example>Afirmam que eram médicos.</example>
+                <example>Dizem que conheciam o local.</example>
                 <example>Hoje garantem que viviam em Lisboa em 1990.</example>
+                <example>Garantiram que viviam em Lisboa em 1990.</example>
             </rule>
         </rulegroup>
 
