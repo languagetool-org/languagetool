@@ -19446,56 +19446,65 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- Protect compound tenses -->
+            <!-- Protect compound tenses, including intervening adverbs -->
             <antipattern>
                 <token>que</token>
                 <token inflected='yes' regexp='yes'>ter|haver</token>
+                <token min='0' max='3' postag='R.+' postag_regexp='yes'/>
                 <token postag='VMP.+' postag_regexp='yes'/>
             </antipattern>
 
-            <!-- Protect negative declarative constructions -->
+            <!-- Protect negative declarative constructions within the same clause -->
             <antipattern>
-                <token regexp='yes' skip='2'>não|nunca</token>
-                <token inflected='yes' regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
+                <token regexp='yes'>não|nunca</token>
+                <token min='0' max='-1'
+                       postag='SPS.+|D.+|N.+|A.+|P.+|R.+|Z.*'
+                       postag_regexp='yes'>
+                    <exception regexp='yes'>e|ou|mas|nem|que|porque|quando|enquanto|embora|porém|contudo|todavia</exception>
+                </token>
+                <token inflected='yes' regexp='yes'
+                       postag='VMG0000|VMI.+'
+                       postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                 <token>que</token>
                 <token postag='VMII.+' postag_regexp='yes'/>
             </antipattern>
 
-            <!-- Protect coordinated finite predicates -->
+            <!-- Protect subsequent finite predicates, including coordination -->
+            <!-- Search for the finite verb itself instead of the first conjunction -->
             <antipattern>
                 <token>que</token>
                 <token postag='VMII.+' postag_regexp='yes' skip='-1'>
                     <exception scope='next' regexp='yes'>[.;:!?]</exception>
                 </token>
-                <token regexp='yes'>e|ou|mas|nem</token>
-                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
-                <token postag='VM[IS].+' postag_regexp='yes'/>
-            </antipattern>
-
-            <!-- Protect coordinated subordinate clauses -->
-            <antipattern>
-                <token>que</token>
-                <token postag='VMII.+' postag_regexp='yes' skip='-1'>
-                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
-                </token>
-                <token regexp='yes'>e|ou|mas|nem</token>
-                <token>que</token>
+                <token postag='V[MAS][IS].+' postag_regexp='yes'/>
             </antipattern>
 
             <!-- Protect explicit references to previous periods -->
             <antipattern>
                 <token>que</token>
                 <token postag='VMII.+' postag_regexp='yes' skip='-1'>
-                    <exception scope='next' regexp='yes'>[,.;:!?]</exception>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
                 </token>
                 <token regexp='yes'>antigamente|outrora|anteriormente|ontem</token>
+            </antipattern>
+
+            <!-- Protect explicit references to calendar years -->
+            <!-- Search for the year itself to avoid stopping at an earlier preposition -->
+            <antipattern>
+                <token>que</token>
+                <token postag='VMII.+' postag_regexp='yes' skip='-1'>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes'>[12][0-9]{3}
+                    <exception scope='previous' regexp='yes' negate='yes'>em|desde|até</exception>
+                </token>
             </antipattern>
 
             <!-- EU/ELE/ELA/VOCÊ → INFINITIVO -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.[13]S0'
+                           postag='VMG0000|VMI.[13]S0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19510,23 +19519,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='ser'>Afirmou a sua inocência alegando <marker>que era</marker> canhoto.</example>
                 <example correction='estar'>Aleguei <marker>que estava</marker> doente.</example>
                 <example correction='possuir'>Declarou <marker>que possuía</marker> uma licença.</example>
+                <example correction='ser'>Alegou <marker>que era</marker> médico e professor.</example>
+                <example correction='ter'>Declarou <marker>que tinha</marker> já os documentos.</example>
+                <example correction='ser'>Nunca desistiu e afirmou <marker>que era</marker> médico.</example>
+                <example correction='ser'>Nunca desistiu, mas afirmou <marker>que era</marker> médico.</example>
                 <example>Você nunca me disse que era um farmacêutico.</example>
+                <example>Nunca na sua vida disse que era médico.</example>
+                <example>Nunca em toda a sua vida disse que era médico.</example>
+                <example>Nunca afirmou que era médico.</example>
                 <example>Declarou que tinha perdido os documentos.</example>
+                <example>Declarou que tinha já perdido os documentos.</example>
+                <example>Declarou que tinha provavelmente já perdido os documentos.</example>
                 <example>Alegou que era inocente e desconhecia os factos.</example>
                 <example>Alegou que era inocente e não conhecia a vítima.</example>
                 <example>Afirmou que era inocente e que tinha provas.</example>
+                <example>Alegou que era médico e professor e que tinha provas.</example>
+                <example>Alegou que era médico e professor e trabalhava em Lisboa.</example>
+                <example>Alegou que era médico e professor e não conhecia a vítima.</example>
                 <example>Declarou que vivia antigamente em Lisboa.</example>
+                <example>Hoje garanto que vivia em Lisboa em 1990.</example>
+                <example>Hoje garanto que vivia em Lisboa desde 1990.</example>
+                <example>Hoje garanto que vivia em Lisboa até 1990.</example>
                 <example>Era evidente que estava doente.</example>
                 <example>A pessoa que era responsável saiu.</example>
                 <example>Afirmou que o irmão era inocente.</example>
-                <example correction='ser'>Alegou <marker>que era</marker> médico e professor.</example>
             </rule>
 
             <!-- TU → INFINITIVO PESSOAL -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.2S0'
+                           postag='VMG0000|VMI.2S0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19538,9 +19561,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion><match no='3' postag='VMII2S0' postag_regexp='yes' postag_replace='VMN02S0'/></suggestion>
                 <example correction='seres'>Afirmaste a tua inocência alegando <marker>que eras</marker> canhoto.</example>
                 <example correction='estares'>Alegaste <marker>que estavas</marker> doente.</example>
+                <example correction='teres'>Declaraste <marker>que tinhas</marker> já os documentos.</example>
                 <example>O João afirmou que eras inocente.</example>
                 <example>Alegaste que tinhas perdido os documentos.</example>
+                <example>Alegaste que tinhas já perdido os documentos.</example>
                 <example>Afirmaste que eras inocente e não conhecias a vítima.</example>
+                <example>Nunca na tua vida disseste que eras médico.</example>
             </rule>
 
             <!-- NÓS → INFINITIVO PESSOAL -->
@@ -19560,16 +19586,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='sermos'>Afirmámos a nossa inocência alegando <marker>que éramos</marker> canhotos.</example>
                 <example correction='estarmos'>Alegámos <marker>que estávamos</marker> doentes.</example>
                 <example correction='sermos'>Alegamos <marker>que éramos</marker> inocentes.</example>
+                <example correction='termos'>Declarámos <marker>que tínhamos</marker> já os documentos.</example>
                 <example>O João afirmou que éramos inocentes.</example>
                 <example>Alegámos que tínhamos perdido os documentos.</example>
+                <example>Alegámos que tínhamos já perdido os documentos.</example>
                 <example>Afirmámos que éramos inocentes e desconhecíamos os factos.</example>
+                <example>Hoje garantimos que vivíamos em Lisboa em 1990.</example>
             </rule>
 
             <!-- VÓS → INFINITIVO PESSOAL -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.2P0'
+                           postag='VMG0000|VMI.2P0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19583,13 +19612,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='estardes'>Alegastes <marker>que estáveis</marker> doentes.</example>
                 <example>O João afirmou que éreis inocentes.</example>
                 <example>Alegastes que tínheis perdido os documentos.</example>
+                <example>Alegastes que tínheis já perdido os documentos.</example>
+                <example>Afirmastes que éreis inocentes e desconhecíeis os factos.</example>
             </rule>
 
             <!-- ELES/ELAS/VOCÊS → INFINITIVO PESSOAL -->
             <rule>
                 <pattern>
                     <token inflected='yes' regexp='yes'
-                           postag='VMG0000|VMI.3P0'
+                           postag='VMG0000|VMI.3P0.*'
                            postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
                         <token postag='CS'>que</token>
@@ -19601,9 +19632,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion><match no='3' postag='VMII3P0' postag_regexp='yes' postag_replace='VMN03P0'/></suggestion>
                 <example correction='serem'>Afirmaram a sua inocência alegando <marker>que eram</marker> canhotos.</example>
                 <example correction='estarem'>Alegaram <marker>que estavam</marker> doentes.</example>
+                <example correction='terem'>Declararam <marker>que tinham</marker> já os documentos.</example>
                 <example>O João afirmou que eram inocentes.</example>
                 <example>Alegaram que tinham perdido os documentos.</example>
+                <example>Alegaram que tinham já perdido os documentos.</example>
                 <example>Afirmaram que eram inocentes e não conheciam a vítima.</example>
+                <example>Alegaram que eram médicos e professores e que tinham provas.</example>
+                <example>Hoje garantem que viviam em Lisboa em 1990.</example>
             </rule>
         </rulegroup>
 
