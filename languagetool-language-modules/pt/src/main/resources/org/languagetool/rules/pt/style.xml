@@ -19442,129 +19442,168 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id='QUE_VERBO' name="Que + Verbo > Verbo_inf" tags="picky">
+        <rulegroup id='QUE_VERBO' name="✂️ Que + verbo → Infinitivo" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-26 + 2020-11-27 (21-OCT-2020+)     -->
-            <!--
-            =EU=
-            Afirmei a minha inocência alegando que era canhoto.
-            =TU=
-            Afirmaste a tua inocência alegando que eras canhoto.
-            =ELE=
-            Afirmou a sua inocência alegando que era canhoto.
-            =NÓS=
-            Afirmámos a nossa inocência alegando que éramos canhotos.
-            =VÓS/VOCÊS/ELES=
-            Afirmaram a vossa inocência alegando que eram canhotos.
-            -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Protect compound tenses -->
+            <antipattern>
+                <token>que</token>
+                <token inflected='yes' regexp='yes'>ter|haver</token>
+                <token postag='VMP.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect negative declarative constructions -->
+            <antipattern>
+                <token regexp='yes' skip='2'>não|nunca</token>
+                <token inflected='yes' regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
+                <token>que</token>
+                <token postag='VMII.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect coordinated finite predicates -->
+            <antipattern>
+                <token>que</token>
+                <token postag='VMII.+' postag_regexp='yes' skip='-1'>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes'>e|ou|mas|nem</token>
+                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
+                <token postag='VM[IS].+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect coordinated subordinate clauses -->
+            <antipattern>
+                <token>que</token>
+                <token postag='VMII.+' postag_regexp='yes' skip='-1'>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes'>e|ou|mas|nem</token>
+                <token>que</token>
+            </antipattern>
+
+            <!-- Protect explicit references to previous periods -->
+            <antipattern>
+                <token>que</token>
+                <token postag='VMII.+' postag_regexp='yes' skip='-1'>
+                    <exception scope='next' regexp='yes'>[,.;:!?]</exception>
+                </token>
+                <token regexp='yes'>antigamente|outrora|anteriormente|ontem</token>
+            </antipattern>
+
+            <!-- EU/ELE/ELA/VOCÊ → INFINITIVO -->
             <rule>
-                <antipattern>
-                    <token postag='SPS.+|NC.+|AQ.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                </antipattern>
-                <antipattern>
-                    <token>que</token>
-                    <token inflected='yes'>ter</token>
-                    <token postag='VMP.+' postag_regexp='yes'/>
-                    <example>Achei que tínhamos ido bem.</example>
-                </antipattern>
-                <antipattern>
-                    <token regexp='yes' skip='-1'>nunca|não</token>
-                    <token>que</token>
-                    <token postag='VMII[13]S0' postag_regexp='yes'/>
-                    <example>Você nunca me disse que era um farmacêutico.</example>
-                </antipattern>
                 <pattern>
-                    <token inflected='yes' regexp='yes'>&verbos_que_infinitivo;
-                        <exception postag='VMN0000|VMM.+|VMP.+' postag_regexp="yes"/></token>
+                    <token inflected='yes' regexp='yes'
+                           postag='VMG0000|VMI.[13]S0'
+                           postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
-                        <token>que</token>
-                        <token postag='VMII[13]S0' postag_regexp='yes'>
-                            <exception inflected='yes' regexp='yes'>ir|costumar</exception></token>
+                        <token postag='CS'>que</token>
+                        <token inflected='yes' regexp='yes'
+                               postag='VMII[13]S0'
+                               postag_regexp='yes'>ser|estar|ter|possuir|sofrer|residir|viver|saber|conhecer</token>
                     </marker>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='3' postag='VMII[123]S0' postag_regexp="yes" postag_replace='VMN0000'/></suggestion>
+                <suggestion><match no='3' postag='VMII[13]S0' postag_regexp='yes' postag_replace='VMN0000'/></suggestion>
                 <example correction='ser'>Afirmei a minha inocência alegando <marker>que era</marker> canhoto.</example>
+                <example correction='ser'>Afirmou a sua inocência alegando <marker>que era</marker> canhoto.</example>
+                <example correction='estar'>Aleguei <marker>que estava</marker> doente.</example>
+                <example correction='possuir'>Declarou <marker>que possuía</marker> uma licença.</example>
+                <example>Você nunca me disse que era um farmacêutico.</example>
+                <example>Declarou que tinha perdido os documentos.</example>
+                <example>Alegou que era inocente e desconhecia os factos.</example>
+                <example>Alegou que era inocente e não conhecia a vítima.</example>
+                <example>Afirmou que era inocente e que tinha provas.</example>
+                <example>Declarou que vivia antigamente em Lisboa.</example>
+                <example>Era evidente que estava doente.</example>
+                <example>A pessoa que era responsável saiu.</example>
+                <example>Afirmou que o irmão era inocente.</example>
+                <example correction='ser'>Alegou <marker>que era</marker> médico e professor.</example>
             </rule>
 
-            <!-- TU → QUE ERAS -->
+            <!-- TU → INFINITIVO PESSOAL -->
             <rule>
-                <antipattern>
-                    <token>que</token>
-                    <token inflected='yes'>ter</token>
-                    <token postag='VMP.+' postag_regexp='yes'/>
-                    <example>Achaste que tínhamos ido bem.</example>
-                </antipattern>
-                <antipattern>
-                    <token postag='SPS.+|NC.+|AQ.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                </antipattern>
                 <pattern>
-                    <token postag='V.+' postag_regexp='yes'>
-                        <exception regexp='yes'>é|ser</exception></token>
+                    <token inflected='yes' regexp='yes'
+                           postag='VMG0000|VMI.2S0'
+                           postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
-                        <token>que</token>
-                        <token postag='VMII2S0'/>
+                        <token postag='CS'>que</token>
+                        <token inflected='yes' regexp='yes'
+                               postag='VMII2S0'>ser|estar|ter|possuir|sofrer|residir|viver|saber|conhecer</token>
                     </marker>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='3' postag='VMII2S0' postag_regexp="yes" postag_replace='VMN02S0'/></suggestion>
+                <suggestion><match no='3' postag='VMII2S0' postag_regexp='yes' postag_replace='VMN02S0'/></suggestion>
                 <example correction='seres'>Afirmaste a tua inocência alegando <marker>que eras</marker> canhoto.</example>
+                <example correction='estares'>Alegaste <marker>que estavas</marker> doente.</example>
+                <example>O João afirmou que eras inocente.</example>
+                <example>Alegaste que tinhas perdido os documentos.</example>
+                <example>Afirmaste que eras inocente e não conhecias a vítima.</example>
             </rule>
 
-            <!-- NÓS → QUE ÉRAMOS -->
+            <!-- NÓS → INFINITIVO PESSOAL -->
             <rule>
-                <antipattern>
-                    <token>que</token>
-                    <token inflected='yes'>ter</token>
-                    <token postag='VMP.+' postag_regexp='yes'/>
-                    <example>Achamos que tínhamos ido bem.</example>
-                </antipattern>
-                <antipattern>
-                    <token postag='SPS.+|NC.+|AQ.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                </antipattern>
                 <pattern>
-                    <token postag='V.+' postag_regexp='yes'>
-                        <exception regexp='yes'>é|ser</exception></token>
+                    <token inflected='yes' regexp='yes'
+                           postag='VMG0000|VMI.1P0.*'
+                           postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
-                        <token>que</token>
-                        <token postag='VMII1P0'/>
+                        <token postag='CS'>que</token>
+                        <token inflected='yes' regexp='yes'
+                               postag='VMII1P0'>ser|estar|ter|possuir|sofrer|residir|viver|saber|conhecer</token>
                     </marker>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='3' postag='VMII1P0' postag_regexp="yes" postag_replace='VMN01P0'/></suggestion>
+                <suggestion><match no='3' postag='VMII1P0' postag_regexp='yes' postag_replace='VMN01P0'/></suggestion>
                 <example correction='sermos'>Afirmámos a nossa inocência alegando <marker>que éramos</marker> canhotos.</example>
+                <example correction='estarmos'>Alegámos <marker>que estávamos</marker> doentes.</example>
+                <example correction='sermos'>Alegamos <marker>que éramos</marker> inocentes.</example>
+                <example>O João afirmou que éramos inocentes.</example>
+                <example>Alegámos que tínhamos perdido os documentos.</example>
+                <example>Afirmámos que éramos inocentes e desconhecíamos os factos.</example>
             </rule>
 
-            <!-- VÓS/VOCÊS/ELES → QUE ERAM -->
+            <!-- VÓS → INFINITIVO PESSOAL -->
             <rule>
-                <antipattern>
-                    <token>que</token>
-                    <token inflected='yes'>ter</token>
-                    <token postag='VMP.+' postag_regexp='yes'/>
-                    <example>Acharam que tínhamos ido bem.</example>
-                </antipattern>
-                <antipattern>
-                    <token postag='SPS.+|NC.+|AQ.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                </antipattern>
                 <pattern>
-                    <token postag='V.+' postag_regexp='yes'>
-                        <exception regexp='yes'>é|ser</exception></token>
+                    <token inflected='yes' regexp='yes'
+                           postag='VMG0000|VMI.2P0'
+                           postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
                     <marker>
-                        <token>que</token>
-                        <token postag='VMII3P0'/>
+                        <token postag='CS'>que</token>
+                        <token inflected='yes' regexp='yes'
+                               postag='VMII2P0'>ser|estar|ter|possuir|sofrer|residir|viver|saber|conhecer</token>
                     </marker>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='3' postag='VMII3P0' postag_regexp="yes" postag_replace='VMN03P0'/></suggestion>
-                <example correction='serem'>Afirmaram a vossa inocência inocência alegando <marker>que eram</marker> canhotos.</example>
+                <suggestion><match no='3' postag='VMII2P0' postag_regexp='yes' postag_replace='VMN02P0'/></suggestion>
+                <example correction='serdes'>Afirmastes a vossa inocência alegando <marker>que éreis</marker> canhotos.</example>
+                <example correction='estardes'>Alegastes <marker>que estáveis</marker> doentes.</example>
+                <example>O João afirmou que éreis inocentes.</example>
+                <example>Alegastes que tínheis perdido os documentos.</example>
+            </rule>
+
+            <!-- ELES/ELAS/VOCÊS → INFINITIVO PESSOAL -->
+            <rule>
+                <pattern>
+                    <token inflected='yes' regexp='yes'
+                           postag='VMG0000|VMI.3P0'
+                           postag_regexp='yes'>alegar|afirmar|assegurar|declarar|confessar|admitir|reconhecer|sustentar|garantir|dizer</token>
+                    <marker>
+                        <token postag='CS'>que</token>
+                        <token inflected='yes' regexp='yes'
+                               postag='VMII3P0'>ser|estar|ter|possuir|sofrer|residir|viver|saber|conhecer</token>
+                    </marker>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion><match no='3' postag='VMII3P0' postag_regexp='yes' postag_replace='VMN03P0'/></suggestion>
+                <example correction='serem'>Afirmaram a sua inocência alegando <marker>que eram</marker> canhotos.</example>
+                <example correction='estarem'>Alegaram <marker>que estavam</marker> doentes.</example>
+                <example>O João afirmou que eram inocentes.</example>
+                <example>Alegaram que tinham perdido os documentos.</example>
+                <example>Afirmaram que eram inocentes e não conheciam a vítima.</example>
             </rule>
         </rulegroup>
 
