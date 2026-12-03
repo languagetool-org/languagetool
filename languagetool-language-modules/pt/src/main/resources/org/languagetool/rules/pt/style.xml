@@ -19212,32 +19212,52 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <!-- AP: Coordinated subordinate clauses -->
+            <!-- Stop before the first subordinate-clause boundary. -->
+            <!-- Allow nominal coordination inside the complement. -->
             <antipattern>
                 <token>que</token>
                 <token min='0' max='1'>não</token>
-                <token skip='-1'>há</token>
-                <token regexp='yes'>e|ou|mas</token>
-                <token postag='RG|RN' postag_regexp='yes' min='0' max='2'/>
+                <token>há</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>que|quem|cuj[oa]s?|onde|quando|porque|embora|enquanto|conforme|como|se|caso</exception>
+                    <exception scope='next'>que</exception>
+                </token>
+                <token postag='CC|RG|RN' postag_regexp='yes'/>
                 <token>que</token>
                 <example>O relatório confirmou que há problemas e que será necessário resolvê-los.</example>
                 <example>Foi confirmado que não há problemas e que tudo funciona.</example>
                 <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
                 <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
+                <example>Confirmo que há problemas e dificuldades no sistema e que tudo funciona.</example>
+                <example>Confirmo que não há problemas nem dificuldades no sistema e que tudo funciona.</example>
+                <example>Confirmo que há problemas, dificuldades e limitações no sistema e que tudo funciona.</example>
             </antipattern>
 
             <!-- AP: Coordinated finite predicates -->
+            <!-- Search directly for the finite verb. -->
+            <!-- Stop at subordinate-clause boundaries. -->
+            <!-- Check the preceding surface form instead of its POS tags. -->
+            <!-- Preserve ambiguous verbal readings such as "são". -->
+            <!-- Avoid false exclusions caused by prepositions such as "entre". -->
             <antipattern>
                 <token>que</token>
                 <token min='0' max='1'>não</token>
-                <token skip='-1'>há</token>
-                <token regexp='yes'>e|ou|mas</token>
-                <token postag='RG|RN' postag_regexp='yes' min='0' max='2'/>
-                <token postag='VM[IS].+' postag_regexp='yes'/>
+                <token skip='-1'>há
+                    <exception scope='next' regexp='yes'>que|quem|cuj[oa]s?|onde|quando|porque|embora|enquanto|conforme|como|se|caso</exception>
+                </token>
+                <token postag='VM[IS].+' postag_regexp='yes'>
+                    <exception scope='previous' regexp='yes'>(?!(?:e|ou|mas|nem|porém|contudo|todavia|entretanto|não|também|ainda|já|nunca|jamais|sempre|igualmente|tampouco|apenas|só|até|provavelmente|possivelmente|certamente)$).+</exception>
+                </token>
                 <example>O relatório confirmou que há problemas e são necessárias alterações.</example>
                 <example>O relatório confirmou que há problemas e não existem soluções.</example>
+                <example>O relatório confirmou que não há problemas, mas existem algumas falhas.</example>
                 <example>Foi confirmado que não há problemas e também não existem falhas.</example>
                 <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e não existem soluções.</example>
                 <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e também não existem falhas.</example>
+                <example>Confirmo que há problemas e dificuldades no sistema e não existem soluções.</example>
+                <example>Confirmo que não há problemas nem dificuldades no sistema e também não existem falhas.</example>
+                <example>Confirmo que há problemas, dificuldades e limitações no sistema e são necessárias alterações.</example>
+                <example>Confirmo que há uma relação entre os acontecimentos e são necessárias alterações.</example>
             </antipattern>
 
             <!-- PASSIVE CONSTRUCTION: QUE HÁ -->
@@ -19265,12 +19285,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="haver">Foi confirmado <marker>que há</marker> uns problemas no sistema.</example>
                 <example correction="haver">Foi confirmado <marker>que há</marker> alguns riscos.</example>
                 <example correction="haver">Foi confirmado <marker>que há</marker> problemas e dificuldades no sistema.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> um problema no sistema da empresa que afirmou que recebeu uma mensagem urgente e que vai responder amanhã.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> um problema no sistema da empresa que recebeu uma mensagem urgente e vai responder amanhã.</example>
                 <example>Foi confirmado que há três anos ocorreu um acidente.</example>
                 <example>Foi demonstrado que há muitas décadas existia outra teoria.</example>
                 <example>Foi confirmado que há problemas e que será necessário resolvê-los.</example>
                 <example>Foi confirmado que há problemas e não existem soluções.</example>
+                <example>Foi confirmado que há problemas e são necessárias alterações.</example>
                 <example>Foi confirmado que há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
                 <example>Foi confirmado que há problemas no sistema de gestão de dados da nova plataforma da empresa e não existem soluções.</example>
+                <example>Foi confirmado que há problemas e dificuldades no sistema e que tudo funciona.</example>
+                <example>Foi confirmado que há problemas e dificuldades no sistema e não existem soluções.</example>
+                <example>Foi confirmado que há uma relação entre os acontecimentos e são necessárias alterações.</example>
                 <example>O fato é que há títulos do governo sendo rejeitados às taxas de juros vigentes.</example>
                 <example>O que é que há de novo nesse projeto?</example>
                 <example>Tudo o que sei é que há algo mais acontecendo.</example>
@@ -19302,11 +19328,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="não haver">Foi confirmado <marker>que não há</marker> um problema grave.</example>
                 <example correction="não haver">Foi confirmado <marker>que não há</marker> nenhum perigo.</example>
                 <example correction="não haver">Foi confirmado <marker>que não há</marker> problemas ou dificuldades no sistema.</example>
+                <example correction="não haver">Foi confirmado <marker>que não há</marker> nenhum problema no sistema da empresa que afirmou que recebeu uma mensagem urgente e que vai responder amanhã.</example>
+                <example correction="não haver">Foi confirmado <marker>que não há</marker> problemas no sistema da empresa que recebeu uma mensagem urgente e vai responder amanhã.</example>
                 <example>Foi confirmado que não há muito tempo ocorreu um acidente.</example>
                 <example>Foi confirmado que não há problemas e que tudo funciona.</example>
                 <example>Foi confirmado que não há problemas e também não existem falhas.</example>
+                <example>Foi confirmado que não há problemas, mas existem algumas falhas.</example>
                 <example>Foi confirmado que não há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
                 <example>Foi confirmado que não há problemas no sistema de gestão de dados da nova plataforma da empresa e também não existem falhas.</example>
+                <example>Foi confirmado que não há problemas nem dificuldades no sistema e que tudo funciona.</example>
+                <example>Foi confirmado que não há problemas nem dificuldades no sistema e também não existem falhas.</example>
+                <example>Foi confirmado que não há nenhuma relação entre os acontecimentos, mas existem algumas coincidências.</example>
                 <example>O problema é que não há dinheiro.</example>
                 <example>Será que não há outra solução?</example>
                 <example>Pode-se dizer que não há vida para aqueles que não têm tempo.</example>
@@ -19336,11 +19368,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="haver">Confirmo <marker>que há</marker> uns problemas no sistema.</example>
                 <example correction="haver">Reconheço <marker>que há</marker> alguns riscos.</example>
                 <example correction="haver">Confirmo <marker>que há</marker> problemas no sistema de gestão de dados da nova plataforma da empresa e dificuldades na sua manutenção.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> um problema no sistema da empresa que afirmou que recebeu uma mensagem urgente e que vai responder amanhã.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> um problema no sistema da empresa que recebeu uma mensagem urgente e vai responder amanhã.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> problemas, dificuldades e limitações no sistema.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> uma relação entre os acontecimentos.</example>
                 <example>O investigador afirmou que há três anos realizou uma experiência.</example>
                 <example>O relatório confirmou que há problemas e que será necessário resolvê-los.</example>
                 <example>O relatório confirmou que há problemas e não existem soluções.</example>
+                <example>O relatório confirmou que há problemas e são necessárias alterações.</example>
                 <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
                 <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e não existem soluções.</example>
+                <example>Confirmo que há problemas e dificuldades no sistema e que tudo funciona.</example>
+                <example>Confirmo que há problemas e dificuldades no sistema e não existem soluções.</example>
+                <example>Confirmo que há problemas, dificuldades e limitações no sistema e que tudo funciona.</example>
+                <example>Confirmo que há problemas, dificuldades e limitações no sistema e são necessárias alterações.</example>
+                <example>Confirmo que há uma relação entre os acontecimentos e são necessárias alterações.</example>
                 <example>Acho que há um homem lá.</example>
                 <example>Acho que há algo errado com você.</example>
                 <example>Eu sei que há algo que você não quer me dizer.</example>
@@ -19379,11 +19421,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="não haver">Garanto <marker>que não há</marker> nenhum perigo.</example>
                 <example correction="não haver">Confirmo <marker>que não há</marker> problemas ou dificuldades no sistema.</example>
                 <example correction="não haver">Confirmo <marker>que não há</marker> problemas no sistema de gestão de dados da nova plataforma da empresa nem dificuldades na sua manutenção.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> nenhum problema no sistema da empresa que afirmou que recebeu uma mensagem urgente e que vai responder amanhã.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> problemas no sistema da empresa que recebeu uma mensagem urgente e vai responder amanhã.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> problemas nem dificuldades no sistema.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> nenhuma relação entre os acontecimentos.</example>
                 <example>O investigador afirmou que não há muito tempo realizou uma experiência.</example>
                 <example>O relatório confirmou que não há problemas e que tudo funciona.</example>
                 <example>O relatório confirmou que não há problemas, mas existem algumas falhas.</example>
                 <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
                 <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e também não existem falhas.</example>
+                <example>Confirmo que não há problemas nem dificuldades no sistema e que tudo funciona.</example>
+                <example>Confirmo que não há problemas nem dificuldades no sistema e também não existem falhas.</example>
+                <example>Confirmo que não há nenhuma relação entre os acontecimentos, mas existem algumas coincidências.</example>
                 <example>Acho que não há problema.</example>
                 <example>Eu sei que não há dinheiro.</example>
                 <example>Ele pensa que não há alternativas.</example>
