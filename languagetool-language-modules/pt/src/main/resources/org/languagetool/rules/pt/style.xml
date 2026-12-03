@@ -19108,49 +19108,65 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- DO MUNDO REAL real/reais -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-01-02 + 2021-02-18 (1-JAN-2021+)      -->
-        <!--
-        Isto permite lidar com uma situação real.
-        Isto permite lidar com situações reais.
-        Isto permite lidar com pobres reais.
-        -->
-
-        <rulegroup id='DO_MUNDO_REAL_real_reais' name="Do mundo real → Real/Reais" type='style' tags='picky'>
+        <rulegroup id='DO_MUNDO_REAL_real_reais' name="✂️ Do mundo real → real/reais" type='style' tags='picky'>
             <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve contrasts between different worlds. -->
+            <antipattern>
+                <token>do</token>
+                <token>mundo</token>
+                <token>real</token>
+                <token regexp='yes'>e|ou</token>
+                <token regexp='yes' min='0' max='1'>do|de|dos?</token>
+                <token min='0' max='1'>mundo</token>
+                <token regexp='yes'>virtual|digital|imaginário|ficcional|fictício|fantástico|simulado|artificial</token>
+            </antipattern>
 
             <!-- SINGULAR -->
             <rule>
                 <pattern>
-                    <token postag='NC.S.+' postag_regexp='yes'/>
+                    <token regexp='yes' postag='NC.S.+' postag_regexp='yes'>situação|problema|caso|exemplo|acontecimento|evento|ocorrência|incidente|dificuldade|desafio</token>
                     <marker>
                         <token>do</token>
                         <token>mundo</token>
                         <token>real</token>
                     </marker>
                 </pattern>
-                <message>Substitua por <suggestion>real</suggestion>.</message>
-                <suggestion>da realidade</suggestion>
-                <suggestion>realista</suggestion>
-                <suggestion>palpável</suggestion>
-                <example correction="real|da realidade|realista|palpável">Isto permite lidar com uma situação <marker>do mundo real</marker>.</example>
+                <message>Para tornar o texto mais conciso, considere substituir esta expressão por <suggestion>real</suggestion>.</message>
+                <example correction="real">Isto permite lidar com uma situação <marker>do mundo real</marker>.</example>
+                <example correction="real">Estamos perante um problema <marker>do mundo real</marker>.</example>
+                <example correction="real">O professor apresentou um exemplo <marker>do mundo real</marker>.</example>
                 <example>Isto permite lidar com uma situação real.</example>
+                <example>Foi criada uma simulação do mundo real.</example>
+                <example>O programa apresenta um mapa do mundo real.</example>
+                <example>Trata-se de uma representação do mundo real.</example>
+                <example>O estudo utiliza dados do mundo real.</example>
+                <example>É um problema do mundo real e do mundo virtual.</example>
             </rule>
 
             <!-- PLURAL -->
             <rule>
                 <pattern>
-                    <token postag='NC.P.+' postag_regexp='yes'/>
+                    <token regexp='yes' postag='NC.P.+' postag_regexp='yes'>situações|problemas|casos|exemplos|acontecimentos|eventos|ocorrências|incidentes|dificuldades|desafios</token>
                     <marker>
                         <token>do</token>
                         <token>mundo</token>
                         <token>real</token>
                     </marker>
                 </pattern>
-                <message>Substitua por <suggestion>reais</suggestion>.</message>
+                <message>Para tornar o texto mais conciso, considere substituir esta expressão por <suggestion>reais</suggestion>.</message>
                 <example correction="reais">Isto permite lidar com situações <marker>do mundo real</marker>.</example>
+                <example correction="reais">Os alunos resolveram problemas <marker>do mundo real</marker>.</example>
+                <example correction="reais">O livro apresenta exemplos <marker>do mundo real</marker>.</example>
+                <example correction="reais">Temos de enfrentar desafios <marker>do mundo real</marker>.</example>
                 <example>Isto permite lidar com situações reais.</example>
                 <example>Isto permite lidar com pobres reais.</example>
+                <example>Isto permite lidar com pobres do mundo real.</example>
+                <example>Foram criadas simulações do mundo real.</example>
+                <example>O jogo apresenta mapas do mundo real.</example>
+                <example>Existem problemas do mundo real e do mundo virtual.</example>
+                <example>Existem situações do mundo real ou imaginário.</example>
             </rule>
 
         </rulegroup>
