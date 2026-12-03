@@ -19215,25 +19215,29 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <antipattern>
                 <token>que</token>
                 <token min='0' max='1'>não</token>
-                <token skip='10'>há</token>
+                <token skip='-1'>há</token>
                 <token regexp='yes'>e|ou|mas</token>
                 <token postag='RG|RN' postag_regexp='yes' min='0' max='2'/>
                 <token>que</token>
                 <example>O relatório confirmou que há problemas e que será necessário resolvê-los.</example>
                 <example>Foi confirmado que não há problemas e que tudo funciona.</example>
+                <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
+                <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
             </antipattern>
 
             <!-- AP: Coordinated finite predicates -->
             <antipattern>
                 <token>que</token>
                 <token min='0' max='1'>não</token>
-                <token skip='10'>há</token>
+                <token skip='-1'>há</token>
                 <token regexp='yes'>e|ou|mas</token>
                 <token postag='RG|RN' postag_regexp='yes' min='0' max='2'/>
                 <token postag='VM[IS].+' postag_regexp='yes'/>
                 <example>O relatório confirmou que há problemas e são necessárias alterações.</example>
                 <example>O relatório confirmou que há problemas e não existem soluções.</example>
                 <example>Foi confirmado que não há problemas e também não existem falhas.</example>
+                <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e não existem soluções.</example>
+                <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e também não existem falhas.</example>
             </antipattern>
 
             <!-- PASSIVE CONSTRUCTION: QUE HÁ -->
@@ -19245,7 +19249,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>que</token>
                         <token>há</token>
                     </marker>
-                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer</token>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|um|uns|umas?|outr[ao]s?|algum|alguns|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer</token>
                     <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
                     <token postag='NC.+|NP.+' postag_regexp='yes'/>
                 </pattern>
@@ -19256,10 +19260,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="haver">Foi demonstrado <marker>que há</marker> uma relação entre os acontecimentos.</example>
                 <example correction="haver">Foi confirmado <marker>que há</marker> graves problemas no sistema.</example>
                 <example correction="haver">É sabido <marker>que há</marker> várias alternativas.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> um problema.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> algum risco.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> uns problemas no sistema.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> alguns riscos.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> problemas e dificuldades no sistema.</example>
                 <example>Foi confirmado que há três anos ocorreu um acidente.</example>
                 <example>Foi demonstrado que há muitas décadas existia outra teoria.</example>
                 <example>Foi confirmado que há problemas e que será necessário resolvê-los.</example>
                 <example>Foi confirmado que há problemas e não existem soluções.</example>
+                <example>Foi confirmado que há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
+                <example>Foi confirmado que há problemas no sistema de gestão de dados da nova plataforma da empresa e não existem soluções.</example>
                 <example>O fato é que há títulos do governo sendo rejeitados às taxas de juros vigentes.</example>
                 <example>O que é que há de novo nesse projeto?</example>
                 <example>Tudo o que sei é que há algo mais acontecendo.</example>
@@ -19278,7 +19289,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>não</token>
                         <token>há</token>
                     </marker>
-                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer|nenhuns?|nenhumas?</token>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|um|uns|umas?|outr[ao]s?|algum|alguns|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer|nenhum|nenhuns|nenhumas?</token>
                     <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
                     <token postag='NC.+|NP.+' postag_regexp='yes'/>
                 </pattern>
@@ -19288,9 +19299,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="não haver">Foi confirmado <marker>que não há</marker> problemas no sistema.</example>
                 <example correction="não haver">Foi demonstrado <marker>que não há</marker> nenhuma relação entre os acontecimentos.</example>
                 <example correction="não haver">Foi comprovado <marker>que não há</marker> qualquer perigo.</example>
+                <example correction="não haver">Foi confirmado <marker>que não há</marker> um problema grave.</example>
+                <example correction="não haver">Foi confirmado <marker>que não há</marker> nenhum perigo.</example>
+                <example correction="não haver">Foi confirmado <marker>que não há</marker> problemas ou dificuldades no sistema.</example>
                 <example>Foi confirmado que não há muito tempo ocorreu um acidente.</example>
                 <example>Foi confirmado que não há problemas e que tudo funciona.</example>
                 <example>Foi confirmado que não há problemas e também não existem falhas.</example>
+                <example>Foi confirmado que não há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
+                <example>Foi confirmado que não há problemas no sistema de gestão de dados da nova plataforma da empresa e também não existem falhas.</example>
                 <example>O problema é que não há dinheiro.</example>
                 <example>Será que não há outra solução?</example>
                 <example>Pode-se dizer que não há vida para aqueles que não têm tempo.</example>
@@ -19304,7 +19320,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>que</token>
                         <token>há</token>
                     </marker>
-                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer</token>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|um|uns|umas?|outr[ao]s?|algum|alguns|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer</token>
                     <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
                     <token postag='NC.+|NP.+' postag_regexp='yes'/>
                 </pattern>
@@ -19314,10 +19330,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="haver">O investigador afirmou <marker>que há</marker> uma explicação científica.</example>
                 <example correction="haver">As autoridades reconheceram <marker>que há</marker> graves dificuldades.</example>
                 <example correction="haver">O especialista garantiu <marker>que há</marker> várias soluções.</example>
+                <example correction="haver">O relatório confirmou <marker>que há</marker> problemas e dificuldades no sistema.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> um problema.</example>
+                <example correction="haver">Reconheço <marker>que há</marker> algum risco.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> uns problemas no sistema.</example>
+                <example correction="haver">Reconheço <marker>que há</marker> alguns riscos.</example>
+                <example correction="haver">Confirmo <marker>que há</marker> problemas no sistema de gestão de dados da nova plataforma da empresa e dificuldades na sua manutenção.</example>
                 <example>O investigador afirmou que há três anos realizou uma experiência.</example>
                 <example>O relatório confirmou que há problemas e que será necessário resolvê-los.</example>
                 <example>O relatório confirmou que há problemas e não existem soluções.</example>
-                <example correction="haver">O relatório confirmou <marker>que há</marker> problemas e dificuldades no sistema.</example>
+                <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
+                <example>Confirmo que há problemas no sistema de gestão de dados da nova plataforma da empresa e não existem soluções.</example>
                 <example>Acho que há um homem lá.</example>
                 <example>Acho que há algo errado com você.</example>
                 <example>Eu sei que há algo que você não quer me dizer.</example>
@@ -19342,7 +19365,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>não</token>
                         <token>há</token>
                     </marker>
-                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer|nenhuns?|nenhumas?</token>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|um|uns|umas?|outr[ao]s?|algum|alguns|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer|nenhum|nenhuns|nenhumas?</token>
                     <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
                     <token postag='NC.+|NP.+' postag_regexp='yes'/>
                 </pattern>
@@ -19352,9 +19375,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="não haver">O especialista garantiu <marker>que não há</marker> qualquer perigo.</example>
                 <example correction="não haver">As autoridades afirmaram <marker>que não há</marker> nenhuma ameaça.</example>
                 <example correction="não haver">O investigador reconheceu <marker>que não há</marker> provas suficientes.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> um problema grave.</example>
+                <example correction="não haver">Garanto <marker>que não há</marker> nenhum perigo.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> problemas ou dificuldades no sistema.</example>
+                <example correction="não haver">Confirmo <marker>que não há</marker> problemas no sistema de gestão de dados da nova plataforma da empresa nem dificuldades na sua manutenção.</example>
                 <example>O investigador afirmou que não há muito tempo realizou uma experiência.</example>
                 <example>O relatório confirmou que não há problemas e que tudo funciona.</example>
                 <example>O relatório confirmou que não há problemas, mas existem algumas falhas.</example>
+                <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e que tudo funciona.</example>
+                <example>Confirmo que não há problemas no sistema de gestão de dados da nova plataforma da empresa e também não existem falhas.</example>
                 <example>Acho que não há problema.</example>
                 <example>Eu sei que não há dinheiro.</example>
                 <example>Ele pensa que não há alternativas.</example>
