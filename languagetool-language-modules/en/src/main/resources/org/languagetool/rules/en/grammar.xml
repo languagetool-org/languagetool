@@ -8345,8 +8345,14 @@ USA
             <example correction="was">Or <marker>way</marker> that a very recent change in Qt?</example>
         </rule>
         <rule id="DT_RESPONDS" name="the/a responds (response)">
+            <antipattern><!-- Part A responds to five prompts. / If A responds, ... / In the model, A responds to B. -->
+                <token case_sensitive="yes">A
+                    <exception scope="previous" postag="SENT_START"/>
+                </token>
+                <token>responds</token>
+            </antipattern>
             <pattern>
-                <token postag="DT"><exception case_sensitive="yes">that</exception></token>
+                <token regexp="yes">an?|the|every|no</token>
                 <marker>
                     <token>responds</token>
                 </marker>
@@ -8355,6 +8361,7 @@ USA
             <short>Possible typo</short>
             <example correction="response">Thanks for the <marker>responds</marker>.</example>
             <example>Is there an audience that <marker>responds</marker> more strongly?</example>
+            <example>This responds to the growing demand for more natural content.</example>
         </rule>
         <rulegroup id="PRP_RESPONSE" name="responds vs. response">
             <rule>
