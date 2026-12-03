@@ -19001,80 +19001,72 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- TER/HAVER COISAS MAIS IMPORTANTES A FAZER/PENSAR ter/haver prioridades -->
-        <rulegroup id='COISAS_MAIS_IMPORTANTES_FAZER_PENSAR_PRIORIDADES' name="Ter/Haver prioridades" type="style" tags="picky">
+        <rulegroup id='COISAS_MAIS_IMPORTANTES_FAZER_PENSAR_PRIORIDADES' name="✂️ Ter/Haver coisas mais importantes → Ter/Haver outras prioridades" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-10-21 (25-JUN-2021+)      -->
-            <!--
-            Há coisas mais importantes a fazer. → Há prioridades.
-            Há coisas mais importantes para fazer. → Há prioridades.
-            Há coisas mais importantes em mente. → Há prioridades.
-            Há coisas mais importantes em que pensar. → Há prioridades.
-            -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- TASKS -->
             <rule>
                 <pattern>
-                    <token regexp='yes' inflected='yes'>ter|haver</token>
+                    <token regexp='yes' inflected='yes'>ter|haver
+                        <exception scope='previous' regexp='yes'>não|nunca|jamais|nem</exception>
+                    </token>
                     <marker>
-                        <token>coisas</token>
+                        <token regexp='yes'>coisas|tarefas</token>
                         <token>mais</token>
                         <token>importantes</token>
-                        <token>a</token>
+                        <token regexp='yes'>a|para</token>
                         <token>fazer</token>
                     </marker>
+                    <token regexp='yes'>[.!;]</token>
                 </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>prioridades</suggestion>
+                <message>Considere uma formulação mais concisa, de acordo com o sentido pretendido.</message>
+                <suggestion>tarefas mais importantes</suggestion>
                 <suggestion>outras prioridades</suggestion>
-                <example correction="prioridades|outras prioridades">Há <marker>coisas mais importantes a fazer</marker>.</example>
+                <example correction="tarefas mais importantes|outras prioridades">Há <marker>coisas mais importantes a fazer</marker>.</example>
+                <example correction="tarefas mais importantes|outras prioridades">Tenho <marker>coisas mais importantes para fazer</marker>.</example>
+                <example correction="tarefas mais importantes|outras prioridades">Temos <marker>tarefas mais importantes a fazer</marker>.</example>
+                <example correction="tarefas mais importantes|outras prioridades">Eles tinham <marker>coisas mais importantes para fazer</marker>.</example>
+                <example correction="tarefas mais importantes|outras prioridades">Deve haver <marker>coisas mais importantes a fazer</marker>.</example>
+                <example>Tenho coisas mais importantes a fazer do que discutir contigo.</example>
+                <example>Há coisas mais importantes para fazer do que jogar.</example>
+                <example>Tenho coisas mais importantes a fazer em casa.</example>
+                <example>Temos coisas mais importantes para fazer amanhã.</example>
+                <example>Tenho coisas mais importantes a fazer contigo.</example>
+                <example>Tenho coisas mais importantes a fazer e a resolver.</example>
+                <example>Não tenho coisas mais importantes a fazer.</example>
+                <example>Nunca tive coisas mais importantes para fazer.</example>
+                <example>Tens coisas mais importantes a fazer?</example>
             </rule>
+
+            <!-- THOUGHTS -->
             <rule>
                 <pattern>
-                    <token regexp='yes' inflected='yes'>ter|haver</token>
+                    <token regexp='yes' inflected='yes'>ter|haver
+                        <exception scope='previous' regexp='yes'>não|nunca|jamais|nem</exception>
+                    </token>
                     <marker>
-                        <token>coisas</token>
-                        <token>mais</token>
-                        <token>importantes</token>
-                        <token>para</token>
-                        <token>fazer</token>
-                    </marker>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>prioridades</suggestion>
-                <suggestion>outras prioridades</suggestion>
-                <example correction="prioridades|outras prioridades">Há <marker>coisas mais importantes para fazer</marker>.</example>
-            </rule>
-            <rule>
-                <pattern>
-                    <token regexp='yes' inflected='yes'>ter|haver</token>
-                    <marker>
-                        <token>coisas</token>
-                        <token>mais</token>
-                        <token>importantes</token>
-                        <token>em</token>
-                        <token>mente</token>
-                    </marker>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>prioridades</suggestion>
-                <suggestion>outras prioridades</suggestion>
-                <example correction="prioridades|outras prioridades">Há <marker>coisas mais importantes em mente</marker>.</example>
-            </rule>
-            <rule>
-                <pattern>
-                    <token regexp='yes' inflected='yes'>ter|haver</token>
-                    <marker>
-                        <token>coisas</token>
+                        <token regexp='yes'>coisas|assuntos</token>
                         <token>mais</token>
                         <token>importantes</token>
                         <token>em</token>
                         <token>que</token>
                         <token>pensar</token>
                     </marker>
+                    <token regexp='yes'>[.!;]</token>
                 </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>prioridades</suggestion>
+                <message>Considere uma formulação mais concisa, de acordo com o sentido pretendido.</message>
+                <suggestion>assuntos mais importantes</suggestion>
                 <suggestion>outras prioridades</suggestion>
-                <example correction="prioridades|outras prioridades">Há <marker>coisas mais importantes em que pensar</marker>.</example>
+                <example correction="assuntos mais importantes|outras prioridades">Há <marker>coisas mais importantes em que pensar</marker>.</example>
+                <example correction="assuntos mais importantes|outras prioridades">Tenho <marker>coisas mais importantes em que pensar</marker>.</example>
+                <example correction="assuntos mais importantes|outras prioridades">Temos <marker>assuntos mais importantes em que pensar</marker>.</example>
+                <example correction="assuntos mais importantes|outras prioridades">Tinham <marker>coisas mais importantes em que pensar</marker>.</example>
+                <example>Tenho coisas mais importantes em que pensar do que esse problema.</example>
+                <example>Tenho coisas mais importantes em que pensar neste momento.</example>
+                <example>Tenho coisas mais importantes em que pensar e com que me preocupar.</example>
+                <example>Não tenho coisas mais importantes em que pensar.</example>
+                <example>Tens coisas mais importantes em que pensar?</example>
             </rule>
         </rulegroup>
 
