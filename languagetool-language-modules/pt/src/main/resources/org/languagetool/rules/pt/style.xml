@@ -19195,130 +19195,175 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- QUE [NÃO] HÁ [não] haver -->
-        <rulegroup id='QUE_HÁ_QUE_NÃO_HÁ' name="Que [não] há → [Não] haver" type="style" tags="picky">
+        <rulegroup id='QUE_HÁ_QUE_NÃO_HÁ' name="✂️ Que [não] há → [Não] haver" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-07-10 + 2021-07-11 + 2022-07-14 (25-JUN-2021+)      -->
-            <!--
-            É assumido que há substituição de jogadores durante a partida. → É assumido haver substituição de jogadores durante a partida.
-            É assumido que não há substituição de jogadores durante a partida. → É assumido não haver substituição de jogadores durante a partida.
-            -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
+            <!-- AP: Temporal expressions -->
             <antipattern>
-                <token regexp='no' inflected='no'>é</token>
-                <token>que</token>
-                <token>há</token>
-                <example>O fato é que há títulos do governo sendo rejeitados às taxas de juros vigentes.</example>
-                <example>O que é que há de novo nesse projeto?</example>
-                <example>Tudo o que sei é que há algo mais acontecendo.</example>
-                <example>O que eu quero dizer é que há limites que precisam ser estabelecidos e respeitados.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='V.+' postag_regexp='yes'/>
                 <token>que</token>
                 <token min='0' max='1'>não</token>
-                <token skip='4'>há</token>
-                <token postag='Z0.+' postag_regexp='yes'/>
-                <token regexp='yes'>&expressoes_de_tempo_simples;</token>
+                <token skip='2'>há</token>
+                <token regexp='yes'>&expressoes_de_tempo_simples;|tempo|tempos|milénios?|milênios?</token>
+                <example>Foi confirmado que há três anos ocorreu um acidente.</example>
+                <example>Foi confirmado que há poucas décadas ocorreu uma mudança.</example>
+                <example>Afirmou que não há muito tempo ocorreu um acidente.</example>
                 <example>Jamais esquecerei que há uns vinte anos me disseste isso.</example>
             </antipattern>
 
+            <!-- AP: Coordinated subordinate clauses -->
+            <antipattern>
+                <token>que</token>
+                <token min='0' max='1'>não</token>
+                <token skip='10'>há</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token postag='RG|RN' postag_regexp='yes' min='0' max='2'/>
+                <token>que</token>
+                <example>O relatório confirmou que há problemas e que será necessário resolvê-los.</example>
+                <example>Foi confirmado que não há problemas e que tudo funciona.</example>
+            </antipattern>
+
+            <!-- AP: Coordinated finite predicates -->
+            <antipattern>
+                <token>que</token>
+                <token min='0' max='1'>não</token>
+                <token skip='10'>há</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token postag='RG|RN' postag_regexp='yes' min='0' max='2'/>
+                <token postag='VM[IS].+' postag_regexp='yes'/>
+                <example>O relatório confirmou que há problemas e são necessárias alterações.</example>
+                <example>O relatório confirmou que há problemas e não existem soluções.</example>
+                <example>Foi confirmado que não há problemas e também não existem falhas.</example>
+            </antipattern>
+
+            <!-- PASSIVE CONSTRUCTION: QUE HÁ -->
             <rule>
-                <antipattern>
-                    <token postag='VMIP1S0' postag_regexp='no'/>
-                    <token>que</token>
-                    <token>há</token>
-                    <token postag='[DP][ADIPR].+|SPS00:[DP][ADIPR].+|SPS00|CC|CS|RG|I|RM|RN|NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                    <example>Acho que há um homem lá.</example>
-                    <example>Acho que há algo errado com você.</example>
-                    <example>Eu sei que há algo que você não quer me dizer.</example>
-                    <example>Acredito que há muitos que comem compulsivamente devido a estresse.</example>
-                    <example>Acho que há um problema.</example>
-                    <example>Eu sei que há um quarto disponível.</example>
-                    <example>Acho que há ratos no sótão.</example>
-                </antipattern>
-
-                <antipattern>
-                    <token postag='PP.+' postag_regexp='yes'/>
-                    <token postag='VMIP3S0|VMII3S0' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token>há</token>
-                    <token postag='[DP][ADIPR].+|SPS00:[DP][ADIPR].+|SPS00|CC|CS|RG|I|RM|RN|NP.+' postag_regexp='yes'>
-                        <exception postag_regexp='yes' postag='NC.+|AQ.+'/>
-                    </token>
-                    <example>Ele acha que há um espião entre nós.</example>
-                    <example>Você sabia que há uma cidade no Brasil chamada Natal?</example>
-                    <example>Você acha que há alguém nos vendo?</example>
-                </antipattern>
-
                 <pattern>
-                    <token postag='V.+' postag_regexp='yes'>
-                        <exception>sendo</exception>
-                        <exception scope="previous" regexp='yes'>mais|menos|sempre|como|onde</exception> <!-- Some RG caused false positives, adding here the ones I found doing that. -->
-                        <exception scope="previous" regexp='yes'>se</exception> <!-- Some CS caused false positives, adding here the ones I found doing that. -->
-                        <exception postag_regexp='yes' postag='VMIF3.+|VMN0000|VMSF1S0'/>
-                    </token>
+                    <token regexp='yes'>é|era|foi|fora|será|seria|seja|fosse</token>
+                    <token regexp='yes'>afirmado|alegado|assumido|comprovado|confirmado|constatado|declarado|demonstrado|reconhecido|sabido|verificado</token>
                     <marker>
                         <token>que</token>
                         <token>há</token>
                     </marker>
-                    <or>
-                        <token negate_pos="yes" postag='Z0.+|DI.+|(SPS00:)?PP.+|SPS00' postag_regexp='yes'/>
-                        <token regexp='yes'>um|uns|umas?|outr[ao]s?|nenhum|nenhuns|qualquer|quaisquer|algum|alguns|algumas?|vári[ao]s|muit[ao]s?</token>
-                    </or>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
                 </pattern>
                 <message>&simplify_msg;</message>
                 <suggestion>haver</suggestion>
                 <example correction="haver">É assumido <marker>que há</marker> substituição de jogadores durante a partida.</example>
-                <example>Pode-se afirmar que há poucas décadas a antropologia conquistou seu lugar entre as ciências.</example>
-                <example>Penso haver um homem lá.</example>
-                <example>Lajos disse que há três anos queria morar em Szeged.</example>
-                <example>As simulações são o mais realistas que há.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> problemas no sistema.</example>
+                <example correction="haver">Foi demonstrado <marker>que há</marker> uma relação entre os acontecimentos.</example>
+                <example correction="haver">Foi confirmado <marker>que há</marker> graves problemas no sistema.</example>
+                <example correction="haver">É sabido <marker>que há</marker> várias alternativas.</example>
+                <example>Foi confirmado que há três anos ocorreu um acidente.</example>
+                <example>Foi demonstrado que há muitas décadas existia outra teoria.</example>
+                <example>Foi confirmado que há problemas e que será necessário resolvê-los.</example>
+                <example>Foi confirmado que há problemas e não existem soluções.</example>
+                <example>O fato é que há títulos do governo sendo rejeitados às taxas de juros vigentes.</example>
+                <example>O que é que há de novo nesse projeto?</example>
+                <example>Tudo o que sei é que há algo mais acontecendo.</example>
                 <example>Por favor, onde é que há um telefone?</example>
-                <example>Será que há a possibilidade da volta do banco de reserva?</example>
                 <example>Será que há vida em Marte?</example>
-                <example>Será que há vida extraterrestre?</example>
                 <example>Há poucos erros, se é que há algum.</example>
-                <example>Pode-se dizer que não há vida para aqueles que não têm tempo.</example>
-                <example>Que é que há contigo, cavaleiro armado?</example>
-                <example>O que é que há de errado comigo?</example>
             </rule>
+
+            <!-- PASSIVE CONSTRUCTION: QUE NÃO HÁ -->
             <rule>
                 <pattern>
-                    <token postag='V.+' postag_regexp='yes'>
-                        <exception>sendo</exception>
-                        <exception scope="previous" regexp='yes'>mais|menos|sempre|como|onde</exception> <!-- Some RG caused false positives, adding here the ones I found doing that. -->
-                        <exception scope="previous" regexp='yes'>se</exception> <!-- Some CS caused false positives, adding here the ones I found doing that. -->
-                        <exception postag_regexp='yes' postag='VMIF3.+|VMN0000'/> <!-- With "não" there is no VMN0000+VMSF1S0 because it won't repeat two infinitive verbs: "É uma ilusão acreditar que não há ilusões." -->
-                    </token>
+                    <token regexp='yes'>é|era|foi|fora|será|seria|seja|fosse</token>
+                    <token regexp='yes'>afirmado|alegado|assumido|comprovado|confirmado|constatado|declarado|demonstrado|reconhecido|sabido|verificado</token>
                     <marker>
                         <token>que</token>
-                        <token postag='RN'/>
+                        <token>não</token>
                         <token>há</token>
                     </marker>
-                    <or>
-                        <token negate_pos="yes" postag='Z0.+|DI.+|(SPS00:)?PP.+' postag_regexp='yes'/> <!-- With "não" there is no SPS00 -->
-                        <token regexp='yes'>um|uns|umas?|outr[ao]s?|nenhum|nenhuns|qualquer|quaisquer|algum|alguns|algumas?|vári[ao]s|muit[ao]s?</token>
-                    </or>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer|nenhuns?|nenhumas?</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion>\3 haver</suggestion>
+                <suggestion>não haver</suggestion>
                 <example correction="não haver">É assumido <marker>que não há</marker> substituição de jogadores durante a partida.</example>
-                <example>Pode-se afirmar que há poucas décadas a antropologia conquistou seu lugar entre as ciências.</example>
-                <example>Penso haver um homem lá.</example>
+                <example correction="não haver">Foi confirmado <marker>que não há</marker> problemas no sistema.</example>
+                <example correction="não haver">Foi demonstrado <marker>que não há</marker> nenhuma relação entre os acontecimentos.</example>
+                <example correction="não haver">Foi comprovado <marker>que não há</marker> qualquer perigo.</example>
+                <example>Foi confirmado que não há muito tempo ocorreu um acidente.</example>
+                <example>Foi confirmado que não há problemas e que tudo funciona.</example>
+                <example>Foi confirmado que não há problemas e também não existem falhas.</example>
+                <example>O problema é que não há dinheiro.</example>
+                <example>Será que não há outra solução?</example>
+                <example>Pode-se dizer que não há vida para aqueles que não têm tempo.</example>
+            </rule>
+
+            <!-- ACTIVE CONSTRUCTION: QUE HÁ -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='VMI[PSI][123][SP]0' postag_regexp='yes'>admitir|afirmar|alegar|comprovar|confirmar|constatar|declarar|demonstrar|garantir|reconhecer|referir|sustentar|verificar</token>
+                    <marker>
+                        <token>que</token>
+                        <token>há</token>
+                    </marker>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>haver</suggestion>
+                <example correction="haver">O relatório confirmou <marker>que há</marker> problemas no sistema.</example>
+                <example correction="haver">O investigador afirmou <marker>que há</marker> uma explicação científica.</example>
+                <example correction="haver">As autoridades reconheceram <marker>que há</marker> graves dificuldades.</example>
+                <example correction="haver">O especialista garantiu <marker>que há</marker> várias soluções.</example>
+                <example>O investigador afirmou que há três anos realizou uma experiência.</example>
+                <example>O relatório confirmou que há problemas e que será necessário resolvê-los.</example>
+                <example>O relatório confirmou que há problemas e não existem soluções.</example>
+                <example correction="haver">O relatório confirmou <marker>que há</marker> problemas e dificuldades no sistema.</example>
+                <example>Acho que há um homem lá.</example>
+                <example>Acho que há algo errado com você.</example>
+                <example>Eu sei que há algo que você não quer me dizer.</example>
+                <example>Acredito que há muitos que comem compulsivamente devido a estresse.</example>
+                <example>Acho que há um problema.</example>
+                <example>Eu sei que há um quarto disponível.</example>
+                <example>Acho que há ratos no sótão.</example>
+                <example>Ele acha que há um espião entre nós.</example>
+                <example>Você sabia que há uma cidade no Brasil chamada Natal?</example>
+                <example>Você acha que há alguém nos vendo?</example>
                 <example>Lajos disse que há três anos queria morar em Szeged.</example>
                 <example>As simulações são o mais realistas que há.</example>
-                <example>Por favor, onde é que há um telefone?</example>
-                <example>Será que há a possibilidade da volta do banco de reserva?</example>
-                <example>Será que há vida em Marte?</example>
-                <example>Será que há vida extraterrestre?</example>
-                <example>Há poucos erros, se é que há algum.</example>
+                <example>Pode-se afirmar que há poucas décadas a antropologia conquistou seu lugar entre as ciências.</example>
+            </rule>
+
+            <!-- ACTIVE CONSTRUCTION: QUE NÃO HÁ -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='VMI[PSI][123][SP]0' postag_regexp='yes'>admitir|afirmar|alegar|comprovar|confirmar|constatar|declarar|demonstrar|garantir|reconhecer|referir|sustentar|verificar</token>
+                    <marker>
+                        <token>que</token>
+                        <token>não</token>
+                        <token>há</token>
+                    </marker>
+                    <token regexp='yes' min='0' max='1'>[oa]s?|uns?|umas?|outr[ao]s?|alguns?|algumas?|muit[ao]s?|pouc[ao]s?|vári[ao]s|divers[ao]s|bastantes?|qualquer|quaisquer|nenhuns?|nenhumas?</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>não haver</suggestion>
+                <example correction="não haver">O relatório confirmou <marker>que não há</marker> problemas no sistema.</example>
+                <example correction="não haver">O especialista garantiu <marker>que não há</marker> qualquer perigo.</example>
+                <example correction="não haver">As autoridades afirmaram <marker>que não há</marker> nenhuma ameaça.</example>
+                <example correction="não haver">O investigador reconheceu <marker>que não há</marker> provas suficientes.</example>
+                <example>O investigador afirmou que não há muito tempo realizou uma experiência.</example>
+                <example>O relatório confirmou que não há problemas e que tudo funciona.</example>
+                <example>O relatório confirmou que não há problemas, mas existem algumas falhas.</example>
+                <example>Acho que não há problema.</example>
+                <example>Eu sei que não há dinheiro.</example>
+                <example>Ele pensa que não há alternativas.</example>
+                <example>É uma ilusão acreditar que não há ilusões.</example>
                 <example>Pode-se dizer que não há vida para aqueles que não têm tempo.</example>
-                <example>Que é que há contigo, cavaleiro armado?</example>
-                <example>O que é que há de errado comigo?</example>
             </rule>
         </rulegroup>
+
+
         <rulegroup id='QUE_VERBO' name="Que + Verbo > Verbo_inf" tags="picky">
             <!--IDEA shorten_it-->
             <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-26 + 2020-11-27 (21-OCT-2020+)     -->
