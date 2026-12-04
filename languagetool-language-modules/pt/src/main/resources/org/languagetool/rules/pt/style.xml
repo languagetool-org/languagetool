@@ -14788,42 +14788,111 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='SER_NECESSARIO_NECESSARIO_V2' name="✂️ Ser necessário → necessário">
+        <rule id='SER_NECESSARIO_NECESSARIO_V2' name="✂️ Que é/são necessário(a)(s) → necessário(a)(s)" type='style' tags='picky'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve coordinated finite predicates after intervening complements -->
             <antipattern>
-                <token postag="V.+|NC.+" postag_regexp='yes'/>
                 <token>que</token>
                 <token regexp='yes'>é|são</token>
-                <token regexp='yes'>necessários?</token>
-                <token postag='VMN.+|RG|CS' postag_regexp='yes'/>
-                <token min='0' max='1' postag='SPS00'/>
-                <token postag='(SPS00:)?D[AI].+|VMN.+' postag_regexp='yes'/>
-                <example>Sinceramente, não recomendo esse tipo de pratica pois entendo que é necessário sempre um ambiente profissional para garantir a qualidade e a produtividade.</example>
-                <example>Todos nós sabemos que é necessário acelerar o Programa de Aceleração do Crescimento", emendou ele, usando um trocadilho para se referi...</example>
-                <example>Com a incorporação da Adequação Sociotécnica à Teoria, passa-se a entender que é necessário que um processo seja concebido nas condições em que ele acontecerá.</example>
-                <example>Para atingir esta missão fundamental da Igreja, o documento declara que é necessário dar aos católicos "uma 'consciência de Igreja' mais coerente, para que também se possam valorizar a...</example>
-                <example>O efeito espectador introduzido por Darley e Latane (1968) demonstra que o comportamento de grupo faz com que os indivíduos monitorem se os outros pensam que é necessário reagir em uma situação e, assim, basear seu comportamento neste julgamento.</example>
-                <example>de aguadeiro os versos que é necessário deixar voar!</example>
+                <token regexp='yes' skip='-1'>necessári[oa]s?
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes' skip='-1'>e|ou|mas|nem
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token postag='VMI.+|VMS[PI].+|VMM.+' postag_regexp='yes'>
+                    <exception postag='NC.+|NP.+|AQ.+|VMN.+|VMP.+' postag_regexp='yes'/>
+                </token>
+            </antipattern>
+
+            <!-- Preserve coordinated clauses with an explicit nominal subject -->
+            <antipattern>
+                <token>que</token>
+                <token regexp='yes'>é|são</token>
+                <token regexp='yes' skip='-1'>necessári[oa]s?
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes'>e|ou|mas|nem</token>
+                <token postag='D[ADIP].+' postag_regexp='yes'/>
+                <token min='0' max='2' postag='AQ.+' postag_regexp='yes'/>
+                <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                <token min='0' max='2' postag='AQ.+' postag_regexp='yes'/>
+                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
+                <token postag='VMI.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Preserve coordinated subordinate clauses -->
+            <antipattern>
+                <token>que</token>
+                <token regexp='yes'>é|são</token>
+                <token regexp='yes' skip='-1'>necessári[oa]s?
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes'>e|ou|mas|nem</token>
+                <token>que</token>
+            </antipattern>
+
+            <!-- Preserve incorrect agreement for grammar rules -->
+            <antipattern>
+                <token>é</token>
+                <token regexp='yes'>necessári[oa]s</token>
+            </antipattern>
+
+            <antipattern>
+                <token>são</token>
+                <token regexp='yes'>necessári[oa]</token>
             </antipattern>
 
             <pattern>
-                <token postag='V.+|NC.+|AQ.+' postag_regexp='yes'>
-                    <exception scope='previous' postag_regexp='yes' postag='SPS00:[DP][ADIPRT].+'/>
-                </token>
-                <token min='0' max='1' postag='_QUOT|_PUNCT|RG' postag_regexp='yes'/>
+                <token regexp='yes' inflected='yes' postag='VMIP.+' postag_regexp='yes'>achar|considerar|julgar</token>
+                <token min='0' max='1' postag='RG'/>
                 <marker>
                     <token>que</token>
                     <token regexp='yes'>é|são</token>
-                    <token regexp='yes'>necessários?
-                        <exception scope='next' postag='RG'/>
-                    </token>
+                    <token regexp='yes'>necessári[oa]s?</token>
                 </marker>
+                <token min='0' max='1' regexp='yes'>mais|menos</token>
+                <token postag='VMN.+|PP.+|D[ADIP].+|NC.+|NP.+|AQ.+|Z.+' postag_regexp='yes'/>
             </pattern>
             <message>&simplify_msg;</message>
             <suggestion>\5</suggestion>
             <example correction="necessário">Acho <marker>que é necessário</marker> você ir lá.</example>
             <example correction="necessários">Ele considera sempre <marker>que são necessários</marker> 2/3 de energia.</example>
+            <example correction="necessário">Acho <marker>que é necessário</marker> rever o documento.</example>
+            <example correction="necessária">Considero <marker>que é necessária</marker> uma revisão.</example>
+            <example correction="necessárias">Julgo <marker>que são necessárias</marker> novas medidas.</example>
+            <example correction="necessários">Consideramos <marker>que são necessários</marker> mais recursos.</example>
+            <example correction="necessários">Considero <marker>que são necessários</marker> menos recursos.</example>
+            <example correction="necessário">Acho <marker>que é necessário</marker> comprar pão e leite.</example>
+            <example correction="necessário">Considero <marker>que é necessário</marker> estudar e trabalhar.</example>
+            <example correction="necessário">Acho <marker>que é necessário</marker> estudar e depois trabalhar.</example>
+            <example correction="necessário">Acho <marker>que é necessário</marker> comprar o pão e o leite.</example>
+            <example>Todos nós sabemos que é necessário acelerar o programa.</example>
             <example>O médico disse à polícia que é necessário fazer uma necropsia para saber a causa da morte da mulher.</example>
-            <example>Eles mesmo ao se defrontar com o site indicado foram tentar descobrir a função das ferramentas e isto foi fundamental para perceberem que é necessário a cada dia aprender.</example>
+            <example>Foi fundamental para perceberem que é necessário a cada dia aprender.</example>
+            <example>O documento declara que é necessário dar mais apoio aos cidadãos.</example>
+            <example>Espero que seja necessário alterar o documento.</example>
+            <example>Achava que é necessário rever o documento.</example>
+            <example>Consideraram que são necessárias novas medidas.</example>
+            <example>Acho que era necessário rever o documento.</example>
+            <example>Acho que é necessário que todos participem.</example>
+            <example>Considero que são necessários.</example>
+            <example>Acho que é necessário.</example>
+            <example>Acho que é necessário sempre algum cuidado.</example>
+            <example>Acho que é necessário estudar e devemos trabalhar.</example>
+            <example>Acho que é necessário comprar pão e leite e não devemos esquecer a manteiga.</example>
+            <example>Considero que são necessárias novas medidas de segurança e que devemos agir rapidamente.</example>
+            <example>Acho que é necessário rever o documento, mas não podemos alterar o conteúdo.</example>
+            <example>Julgo que é necessário rever cuidadosamente o relatório financeiro e a direção deve aprová-lo.</example>
+            <example>Julgo que é necessário rever o relatório e a direção deve aprová-lo.</example>
+            <example>Julgo que é necessário rever o relatório e a direção não deve aprová-lo.</example>
+            <example>Julgo que é necessário rever o relatório e a direção financeira deve aprová-lo.</example>
+            <example>Considero que é necessário alterar o documento e os responsáveis devem aprová-lo.</example>
+            <example>Acho que é necessário estudar o problema e a nova equipa deve apresentar uma solução.</example>
+            <example>Acho que é necessários recursos.</example>
+            <example>Considero que são necessária uma revisão.</example>
         </rule>
 
 
