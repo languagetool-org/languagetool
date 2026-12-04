@@ -21536,89 +21536,122 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- 	VERBO TER + PARTICÍPIO PASSADO Pret. Perf. Ind. Part. Passado -->
-        <rulegroup id='SIMPLIFICAR_VERBO_TER_MAIS_PARTICIPIO_PASSADO' name="✂️ V. Ter + Part. Passado → V. Pret. Perf. Ind. Part. Passado" type="style" tags='picky'>
+        <rulegroup id='SIMPLIFICAR_VERBO_TER_MAIS_PARTICIPIO_PASSADO' name="✂️ V. Ter + Part. Passado → Mais-que-perfeito simples" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-02-23 (Checked/Enhanced) (1-JAN-2022+)      -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Potential nominal constructions -->
+            <antipattern>
+                <token regexp='yes'>tinha|tinhas|tínhamos|tínheis|tinham</token>
+                <token regexp='yes'>sentido|apego|seguro|namorado|vestido|empregado|criado|soldado</token>
+                <example>Ele tinha sentido de humor.</example>
+                <example>Ela tinha namorado.</example>
+                <example>Ele tinha seguro de saúde.</example>
+            </antipattern>
+
+            <!-- Ambiguous participle/noun readings -->
+            <antipattern>
+                <token regexp='yes'>tinha|tinhas|tínhamos|tínheis|tinham</token>
+                <and>
+                    <token postag='VMP00SM'/>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                </and>
+            </antipattern>
+
+            <!-- Coordinated participles sharing the auxiliary -->
+            <antipattern>
+                <token regexp='yes'>tinha|tinhas|tínhamos|tínheis|tinham</token>
+                <token postag='VMP00SM' skip='-1'>
+                    <exception scope='next' postag='V[MAS][IS].*|SENT_END' postag_regexp='yes'/>
+                </token>
+                <token regexp='yes'>e|ou|nem|mas|,</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token postag='VMP00SM'/>
+                <example>Ele tinha comprado pão e vendido leite.</example>
+                <example>Ele tinha comprado pão e também vendido leite.</example>
+                <example>Ela tinha preparado, organizado e terminado o trabalho.</example>
+            </antipattern>
+
+            <!-- FIRST AND THIRD PERSON SINGULAR -->
             <rule>
-                <antipattern>
-                    <token regexp='yes' inflected='yes'>pensar|achar|saber|acreditar|parecer</token>
-                    <token skip='-1'>que</token>
+                <pattern>
                     <token>tinha</token>
-                    <example>Pensei que tinha trancado a porta.</example>
-                </antipattern>
-                <pattern>
-                    <token negate='yes'>já</token>
-                    <marker>
-                        <token>tinha</token>
-                        <token postag='VMP00SM'><exception regexp='yes'>sentido|apego|seguro|namorado</exception></token>
-                    </marker>
-                    <token negate_pos="yes" postag='SENT_END|_PUNCT|PP.+|VMP00SM' postag_regexp='yes'/>
+                    <token postag='VMP00SM'/>
                 </pattern>
-                <message>&simplify_msg; Se preferir, use o verbo &quot;haver&quot;.</message>
-                <suggestion><match no='3' postag='VMP00SM' postag_regexp="yes" postag_replace='VMIS1S0|VMIS3S0|VMIM3S0'/></suggestion>
-                <suggestion><match no='2' postag='V.+' postag_regexp='yes'>haver</match> \3</suggestion>
-                <example correction="foi|fora|fui|havia sido">Essa honra <marker>tinha sido</marker> entregue a Ernest Hemingway.</example>
+                <message>Para uma redação mais concisa e formal, considere usar o pretérito mais-que-perfeito simples. Em alternativa, pode usar o verbo &quot;haver&quot;.</message>
+                <suggestion><match no='2' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIM3S0'/></suggestion>
+                <suggestion>havia \2</suggestion>
+                <example correction="fora|havia sido">Essa honra <marker>tinha sido</marker> entregue a Ernest Hemingway.</example>
+                <example correction="trancara|havia trancado">Pensei que <marker>tinha trancado</marker> a porta.</example>
+                <example correction="terminara|havia terminado">Já <marker>tinha terminado</marker>.</example>
+                <example>Ele tinha sentido de humor.</example>
+                <example>Ele tinha comprado pão e vendido leite.</example>
+                <example>Ele tinha comprado pão e também vendido leite.</example>
+                <example>Ela tinha namorado.</example>
+                <example>Ele tinha seguro de saúde.</example>
+                <example>Ele tinha um carro estacionado na rua.</example>
+                <example>Ele tem terminado os trabalhos a tempo.</example>
+                <example>Ele terá terminado o trabalho.</example>
             </rule>
+
+            <!-- SECOND PERSON SINGULAR -->
             <rule>
-                <antipattern>
-                    <token regexp='yes' inflected='yes'>pensar|achar|saber|acreditar|parecer</token>
-                    <token skip='-1'>que</token>
+                <pattern>
                     <token>tinhas</token>
-                    <example>Pensei que tinhas trancado a porta.</example>
-                </antipattern>
-                <pattern>
-                    <token negate='yes'>já</token>
-                    <marker>
-                        <token>tinhas</token>
-                        <token postag='VMP00SM'><exception regexp='yes'>sentido|apego|seguro|namorado</exception></token>
-                    </marker>
-                    <token negate_pos="yes" postag='SENT_END|_PUNCT|VMP00SM' postag_regexp='yes'/>
+                    <token postag='VMP00SM'/>
                 </pattern>
-                <message>&simplify_msg; Se preferir, use o verbo &quot;haver&quot;.</message>
-                <suggestion><match no='3' postag='VMP00SM' postag_regexp="yes" postag_replace='VMIS2P0|VMIM2S0|VMIS2S0'/></suggestion>
-                <suggestion><match no='2' postag='V.+' postag_regexp='yes'>haver</match> \3</suggestion>
-                <example correction="estiveras|estiveste|estivestes|havias estado">Tu <marker>tinhas estado</marker> na feira.</example>
+                <message>Para uma redação mais concisa e formal, considere usar o pretérito mais-que-perfeito simples. Em alternativa, pode usar o verbo &quot;haver&quot;.</message>
+                <suggestion><match no='2' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIM2S0'/></suggestion>
+                <suggestion>havias \2</suggestion>
+                <example correction="terminaras|havias terminado">Tu <marker>tinhas terminado</marker> o trabalho.</example>
+                <example correction="trancaras|havias trancado">Pensei que <marker>tinhas trancado</marker> a porta.</example>
+                <example>Tu tinhas seguro de saúde.</example>
+                <example>Tu tinhas comprado pão e vendido leite.</example>
             </rule>
+
+            <!-- FIRST PERSON PLURAL -->
             <rule>
-                <antipattern>
-                    <token regexp='yes' inflected='yes'>pensar|achar|saber|acreditar|parecer</token>
-                    <token skip='-1'>que</token>
-                    <token>tinham</token>
-                    <example>Pensei que tinham trancado a porta.</example>
-                </antipattern>
                 <pattern>
-                    <token negate='yes'>já</token>
-                    <marker>
-                        <token>tinham</token>
-                        <token postag='VMP00SM'><exception regexp='yes'>sentido|apego|seguro|namorado</exception></token>
-                    </marker>
-                    <token negate_pos="yes" postag='SENT_END|_PUNCT|VMP00SM' postag_regexp='yes'/>
-                </pattern>
-                <message>&simplify_msg; Se preferir, use o verbo &quot;haver&quot;.</message>
-                <suggestion><match no='3' postag='VMP00SM' postag_regexp="yes" postag_replace='VMIS3P0'/></suggestion>
-                <suggestion><match no='2' postag='V.+' postag_regexp='yes'>haver</match> \3</suggestion>
-                <example correction="foram|haviam sido">Essas honras <marker>tinham sido</marker> entregues a Ernest Hemingway.</example>
-            </rule>
-            <rule>
-                <antipattern>
-                    <token regexp='yes' inflected='yes'>pensar|achar|saber|acreditar|parecer</token>
-                    <token skip='-1'>que</token>
                     <token>tínhamos</token>
-                    <example>Pensei que tínhamos trancado a porta.</example>
-                </antipattern>
-                <pattern>
-                    <token negate='yes'>já</token>
-                    <marker>
-                        <token>tínhamos</token>
-                        <token postag='VMP00SM'><exception regexp='yes'>sentido|apego|seguro|namorado</exception></token>
-                    </marker>
-                    <token negate_pos="yes" postag='SENT_END|_PUNCT|VMP00SM' postag_regexp='yes'/>
+                    <token postag='VMP00SM'/>
                 </pattern>
-                <message>&simplify_msg; Se preferir, use o verbo &quot;haver&quot;.</message>
-                <suggestion><match no='3' postag='VMP00SM' postag_regexp="yes" postag_replace='VMIS1P0'/></suggestion>
-                <suggestion><match no='2' postag='V.+' postag_regexp='yes'>haver</match> \3</suggestion>
-                <example correction="fomos|havíamos sido">Nós <marker>tínhamos sido</marker> entregues à polícia.</example>
+                <message>Para uma redação mais concisa e formal, considere usar o pretérito mais-que-perfeito simples. Em alternativa, pode usar o verbo &quot;haver&quot;.</message>
+                <suggestion><match no='2' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIM1P0'/></suggestion>
+                <suggestion>havíamos \2</suggestion>
+                <example correction="fôramos|havíamos sido">Nós <marker>tínhamos sido</marker> entregues à polícia.</example>
+                <example correction="trancáramos|havíamos trancado">Pensei que <marker>tínhamos trancado</marker> a porta.</example>
+                <example>Nós tínhamos seguro de saúde.</example>
+                <example>Nós tínhamos comprado pão e vendido leite.</example>
+            </rule>
+
+            <!-- SECOND PERSON PLURAL -->
+            <rule>
+                <pattern>
+                    <token>tínheis</token>
+                    <token postag='VMP00SM'/>
+                </pattern>
+                <message>Para uma redação mais concisa e formal, considere usar o pretérito mais-que-perfeito simples. Em alternativa, pode usar o verbo &quot;haver&quot;.</message>
+                <suggestion><match no='2' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIM2P0'/></suggestion>
+                <suggestion>havíeis \2</suggestion>
+                <example correction="fôreis|havíeis sido">Vós <marker>tínheis sido</marker> avisados.</example>
+                <example>Vós tínheis seguro de saúde.</example>
+                <example>Vós tínheis comprado pão e vendido leite.</example>
+            </rule>
+
+            <!-- THIRD PERSON PLURAL -->
+            <!-- Avoid temporal ambiguity between the simple past
+                 and the simple pluperfect. -->
+            <rule>
+                <pattern>
+                    <token>tinham</token>
+                    <token postag='VMP00SM'/>
+                </pattern>
+                <message>Se pretender variar a redação, considere usar o verbo &quot;haver&quot;, preservando o sentido temporal da frase.</message>
+                <suggestion>haviam \2</suggestion>
+                <example correction="haviam sido">Essas honras <marker>tinham sido</marker> entregues a Ernest Hemingway.</example>
+                <example correction="haviam trancado">Pensei que <marker>tinham trancado</marker> a porta.</example>
+                <example>Eles tinham seguro de saúde.</example>
+                <example>Eles tinham comprado pão e vendido leite.</example>
             </rule>
         </rulegroup>
 
