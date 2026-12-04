@@ -19791,25 +19791,45 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- ACONTECE DESDE OS ANOS remonta aos anos -->
-        <rule id='DESDE_TEMPO_REMONTA_TEMPO' name="✂️ Desde tempo → remontar tempo" type="style" tags="picky">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-09-06/7 (25-JUL-2022+) -->
-            <!--
-            Isto acontece desde os anos 1990s. → Isto remonta aos anos 1990s.
-            -->
+        <rule id='DESDE_TEMPO_REMONTA_TEMPO' name="✂️ Desde → Remontar a" type='style' tags='picky'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Exclude temporal intervals with an explicit endpoint. -->
+            <antipattern>
+                <token regexp='yes' inflected='yes'>acontecer|ocorrer|suceder|existir|vir</token>
+                <token>desde</token>
+                <token regexp='yes'>o|a|os|as</token>
+                <token regexp='yes' skip='5'>anos?|séculos?|décadas?|épocas?|tempos?|períodos?|eras?</token>
+                <token>até</token>
+            </antipattern>
+
             <pattern>
+                <token regexp='yes'>tradiç(ão|ões)|costumes?|práticas?|ritual|rituais|ritos?|hábitos?</token>
                 <marker>
-                    <token regexp='yes' inflected='yes'>acontecer|ocorrer|ir|suceder
-                        <exception postag_regexp='no' postag='VMG0000'/>
-                    </token>
+                    <token regexp='yes' inflected='yes' postag='VMIP3[SP]0' postag_regexp='yes'>acontecer|ocorrer|suceder|existir|vir</token>
                     <token>desde</token>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token regexp='yes'>&expressoes_de_tempo_simples;</token>
+                    <token regexp='yes' postag='DA0[MF][SP]0' postag_regexp='yes'>o|a|os|as</token>
+                    <token regexp='yes'>anos?|séculos?|décadas?|épocas?|tempos?|períodos?|eras?</token>
                 </marker>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion><match no='1' postag='V.+' postag_regexp='yes'>remontar</match> <match no='3' postag='DA0(..)0' postag_replace='SPS00:DA0$10'>a:o</match> \4</suggestion>
-            <example correction="remonta aos anos">Isto <marker>acontece desde os anos</marker> 1990s.</example>
+            <message>Se pretende indicar a origem temporal, considere usar uma expressão mais concisa.</message>
+            <suggestion><match no='2' postag='VMIP3[SP]0' postag_regexp='yes'>remontar</match> <match no='4' postag='DA0([MF][SP])0' postag_regexp='yes' postag_replace='SPS00:DA0$10'>a:o</match> \5</suggestion>
+            <example correction="remonta aos anos">Esta tradição <marker>existe desde os anos</marker> 90.</example>
+            <example correction="remonta ao século">Este costume <marker>existe desde o século</marker> XIX.</example>
+            <example correction="remonta à década">Esta prática <marker>ocorre desde a década</marker> de 1980.</example>
+            <example correction="remontam aos tempos">Estes rituais <marker>ocorrem desde os tempos</marker> medievais.</example>
+            <example correction="remontam às épocas">Estas tradições <marker>existem desde as épocas</marker> mais remotas.</example>
+            <example correction="remonta aos anos">Este ritual <marker>acontece desde os anos</marker> 80.</example>
+            <example>Os acidentes ocorrem desde os anos 90.</example>
+            <example>O comboio vai desde a estação central.</example>
+            <example>Isto acontece desde os anos 90.</example>
+            <example>Esta tradição não existe desde os anos 90.</example>
+            <example>Esta tradição existiu desde os anos 80 até 2010.</example>
+            <example>Esta tradição existe desde os anos 80 até aos dias de hoje.</example>
+            <example>Esta tradição está a acontecer desde o ano passado.</example>
+            <example>Esta tradição existe desde segunda-feira.</example>
+            <example>Esta tradição remonta aos anos 90.</example>
         </rule>
 
 
