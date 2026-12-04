@@ -30,6 +30,10 @@ Try one of the following projects for a community-contributed Docker file:
 [`Erikvl87/docker-languagetool`](https://github.com/Erikvl87/docker-languagetool) | [`erikvl87/languagetool`](https://hub.docker.com/r/erikvl87/languagetool)
 [`silvio/docker-languagetool`](https://github.com/silvio/docker-languagetool)     | [`silviof/docker-languagetool`](https://hub.docker.com/r/silviof/docker-languagetool)
 
+You can also deploy it on your own server with Appdonia:
+
+[![Deploy on Appdonia](https://appdonia.com/images/badges/deploy-on-appdonia.svg)](https://appdonia.com/self-host/languagetool)
+
 ## Contributions
 
 [The development overview](https://dev.languagetool.org/development-overview) describes
