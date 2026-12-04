@@ -13504,18 +13504,30 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <message>Substitua por <suggestion>\1 \2</suggestion>.</message>
             <example correction="é denominada">Por isso <marker>é denominada como sendo a</marker> resiliência.</example>
         </rule>
-        <!-- 	DESCULPAR ESTE DESABAFO desculpar o desabafo -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-04 (21-OCT-2020+)     -->
-        <rule id='DESCULPAR_DESABAFO' name="Desculpar o desabafo">
+
+
+        <rule id='DESCULPAR_DESABAFO' name="✂️ Desculpar este desabafo → Desculpar o desabafo" type='style' tags='picky'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
-                <token inflected='yes'>desculpar</token>
+                <token regexp='yes'>desculpa|desculpe|desculpem|desculpai</token>
                 <marker>
-                    <token postag='DD0MS0'/>
+                    <token>este</token>
                 </marker>
                 <token>desabafo</token>
             </pattern>
-            <message>Substitua por <suggestion>o</suggestion>.</message>
+            <message>Para tornar a expressão mais natural e concisa, considere usar o artigo definido.</message>
+            <suggestion>o</suggestion>
             <example correction="o">Desculpem <marker>este</marker> desabafo.</example>
+            <example correction="o">Desculpa <marker>este</marker> desabafo.</example>
+            <example correction="o">Por favor, desculpe <marker>este</marker> desabafo.</example>
+            <example correction="o">Desculpai <marker>este</marker> desabafo.</example>
+            <example>Desculpem o desabafo.</example>
+            <example>Desculpem esse desabafo.</example>
+            <example>Desculpem aquele desabafo.</example>
+            <example>Não consigo desculpar este desabafo.</example>
+            <example>Desculpem este longo desabafo.</example>
         </rule>
 
 
