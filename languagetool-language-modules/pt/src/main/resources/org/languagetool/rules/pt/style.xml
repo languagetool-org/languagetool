@@ -13405,47 +13405,59 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id="REMOÇÃO_SUBSTANTIVO_APÓS_MESMO" name="Redação Avançada: remoção de substantivos após 'mesmo'" tone_tags="objective">
+        <rulegroup id="REMOÇÃO_SUBSTANTIVO_APÓS_MESMO" name="✂️ Simplificar elementos nominais repetidos após «mesmo»" type='style' tags='picky' tone_tags='objective'>
             <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- #1: 1 noun -->
+            <!-- #1: NOUN + NOUN/ADJECTIVE/PAST PARTICIPLE -->
             <rule>
                 <pattern>
-                    <token postag_regexp='yes' postag='SPS00|(SPS00:)?[DP].+'/>
-                    <token postag_regexp='yes' postag='NC.+|AQ.+'/>
-                    <token min='0' max='1' postag='_PUNCT'/>
-                    <token regexp='yes'>[ao]s?</token>
-                    <marker>
-                        <token regexp='yes'>mesm[ao]s?</token>
-                        <token><match no='1'/></token>
-                    </marker>
-                    <token/>
-                </pattern>
-                <message>Considere omitir o substantivo após &quot;mesmo&quot; nesta perífrase.</message>
-                <suggestion>\5</suggestion>
-                <example correction="mesmo">Escolha o ficheiro, o <marker>mesmo ficheiro</marker> anterior.</example>
-                <example correction="mesmo">Escolha um ficheiro, o <marker>mesmo ficheiro</marker> anterior.</example>
-            </rule>
-
-            <!-- #2: 2 nouns -->
-            <rule>
-                <pattern>
-                    <token postag_regexp='yes' postag='SPS00|(SPS00:)?[DP].+'/>
-                    <token postag_regexp='yes' postag='NC.+|AQ.+'/>
-                    <token postag_regexp='yes' postag='NC.+|AQ.+|V.+'/>
-                    <token min='0' max='1' postag='_PUNCT'/>
+                    <token postag_regexp='yes' postag='D.+'/>
+                    <token postag_regexp='yes' postag='NC.+'/>
+                    <token postag_regexp='yes' postag='NC.+|AQ.+|VMP.+'/>
+                    <token>,</token>
                     <token regexp='yes'>[ao]s?</token>
                     <marker>
                         <token regexp='yes'>mesm[ao]s?</token>
                         <token><match no='1'/></token>
                         <token><match no='2'/></token>
                     </marker>
-                    <token/>
+                    <token>que</token>
                 </pattern>
-                <message>Considere omitir os substantivos após &quot;mesmo&quot; nesta perífrase.</message>
+                <message>Para tornar a redação mais concisa, considere omitir os elementos nominais repetidos após &quot;mesmo&quot;.</message>
                 <suggestion>\6</suggestion>
-                <example correction="mesmo">Escolha o ficheiro aberto, o <marker>mesmo ficheiro aberto</marker> anterior.</example>
-                <example correction="mesmo">Escolha um ficheiro aberto, o <marker>mesmo ficheiro aberto</marker> anterior.</example>
+                <example correction="mesmo">Selecione um ficheiro aberto, o <marker>mesmo ficheiro aberto</marker> que utilizou ontem.</example>
+                <example correction="mesma">Recebi uma proposta comercial, a <marker>mesma proposta comercial</marker> que tinha analisado ontem.</example>
+                <example correction="mesmos">Encontrei os documentos originais, os <marker>mesmos documentos originais</marker> que procurava.</example>
+                <example correction="mesmas">Recebi umas informações confidenciais, as <marker>mesmas informações confidenciais</marker> que já conhecia.</example>
+                <example>Selecione um ficheiro aberto, o mesmo que utilizou ontem.</example>
+                <example>Recebi uma proposta comercial, a mesma proposta financeira que analisámos ontem.</example>
+                <example>Escolha o ficheiro aberto, o mesmo ficheiro aberto anteriormente.</example>
+            </rule>
+
+            <!-- #2: SINGLE NOUN -->
+            <rule>
+                <pattern>
+                    <token postag_regexp='yes' postag='D.+'/>
+                    <token postag_regexp='yes' postag='NC.+'/>
+                    <token>,</token>
+                    <token regexp='yes'>[ao]s?</token>
+                    <marker>
+                        <token regexp='yes'>mesm[ao]s?</token>
+                        <token><match no='1'/></token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Para tornar a redação mais concisa, considere omitir o substantivo repetido após &quot;mesmo&quot;.</message>
+                <suggestion>\5</suggestion>
+                <example correction="mesmo">Escolha um ficheiro, o <marker>mesmo ficheiro</marker> que utilizou ontem.</example>
+                <example correction="mesma">Comprei uma revista, a <marker>mesma revista</marker> que me recomendaste.</example>
+                <example correction="mesmos">Encontrei os livros, os <marker>mesmos livros</marker> que procurava.</example>
+                <example correction="mesmas">Recebi umas cartas, as <marker>mesmas cartas</marker> que tinha enviado anteriormente.</example>
+                <example>Escolha um ficheiro, o mesmo que utilizou ontem.</example>
+                <example>Escolha um ficheiro, o mesmo ficheiro de configuração.</example>
+                <example>Escolha um ficheiro, o mesmo ficheiro anterior.</example>
+                <example>Recebi uma carta, a mesma mensagem que esperava.</example>
             </rule>
 
         </rulegroup>
