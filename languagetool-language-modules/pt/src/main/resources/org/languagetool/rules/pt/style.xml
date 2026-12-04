@@ -19833,17 +19833,36 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- NÃO VÁLIDA inválida -->
-        <rule id='NÃO_VÁLIDA_INVÁLIDA' name="Não válid[ao](s) → inválid[ao](s)">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-01-23 (1-JAN-2022+)      -->
+        <rule id='NÃO_VÁLIDA_INVÁLIDA' name="✂️ Não válido → inválido" type='style' tags='picky'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
-                <token>não</token>
-                <token regexp='yes' inflected='yes'>estar|ser</token>
-                <token regexp='yes'>válid[ao]s?</token>
+                <marker>
+                    <token>não</token>
+                    <token regexp='yes' inflected='yes' postag='VMI.+' postag_regexp='yes'>estar|ser</token>
+                    <token regexp='yes'>válid[ao]s?</token>
+                </marker>
+                <token regexp='yes'>[.!]</token>
             </pattern>
-            <message>Melhore a redação podendo usar a negação em alguns casos.</message>
+            <message>Considere utilizar o antónimo para tornar a frase mais concisa.</message>
             <suggestion>\2 in\3</suggestion>
             <example correction="está inválida">A identificação do Rui <marker>não está válida</marker>.</example>
+            <example correction="é inválido">Este documento <marker>não é válido</marker>.</example>
+            <example correction="são inválidos">Estes argumentos <marker>não são válidos</marker>.</example>
+            <example correction="são inválidas">Estas justificações <marker>não são válidas</marker>.</example>
+            <example correction="era inválida">A autorização <marker>não era válida</marker>.</example>
+            <example correction="será inválido">O certificado <marker>não será válido</marker>.</example>
+            <example correction="estavam inválidos">Os certificados <marker>não estavam válidos</marker>.</example>
+            <example correction="é inválido">Este código <marker>não é válido</marker>!</example>
+            <example>O documento não é válido apenas em Portugal.</example>
+            <example>O argumento não é válido em todos os casos.</example>
+            <example>O bilhete não é válido para todos os passageiros.</example>
+            <example>O certificado não é válido exclusivamente neste país.</example>
+            <example>O documento não é válido?</example>
+            <example>O argumento não é necessariamente válido.</example>
+            <example>O documento não é válido nem está assinado.</example>
+            <example>É possível que o documento não seja válido.</example>
         </rule>
 
 
