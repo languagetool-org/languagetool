@@ -20429,8 +20429,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example type='correct'>Não sabemos como são os casos apresentados.</example>
             </rule>
 
-            <!-- COMO É O CASO EM: COMO ACONTECE EM -->
+            <!-- LOCATIVE COMPLEMENTS: COMO ACONTECE EM -->
             <rule>
+                <!-- Preserve literal nominal modifiers -->
+                <antipattern>
+                    <token>como</token>
+                    <token>é</token>
+                    <token>o</token>
+                    <token>caso</token>
+                    <token>em</token>
+                    <token regexp='yes'>análise|andamento|apreciação|apreço|avaliação|causa|concreto|consideração|curso|debate|discussão|epígrafe|estudo|evidência|exame|foco|investigação|julgamento|litígio|observação|particular|pauta|questão|referência|revisão|tratamento</token>
+                </antipattern>
                 <pattern>
                     <token postag='SENT_START|_PUNCT_COMMA' postag_regexp='yes'/>
                     <token>como</token>
@@ -20440,15 +20449,42 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>caso</token>
                     </marker>
                     <token>em</token>
-                    <token postag='NC.+|NP.+|DA.+|DI.+|AQ.+' postag_regexp='yes'/>
+                    <or>
+                        <token postag='NP.+' postag_regexp='yes'/>
+                        <token regexp='yes'>computador(?:es)?|servidor(?:es)?|dispositivos?|sistemas?|equipamentos?|país(?:es)?|cidades?|regi(?:ão|ões)|localidades?|escolas?|universidades?|hospita(?:l|is)|empresas?|organizações|organização|ambientes?|plataformas?</token>
+                    </or>
                 </pattern>
                 <message>&simplify_msg;</message>
                 <suggestion>acontece</suggestion>
                 <example correction="acontece">O problema manifesta-se em vários países, como <marker>é o caso</marker> em Portugal.</example>
                 <example correction="acontece">O programa pode falhar, como <marker>é o caso</marker> em computadores antigos.</example>
+                <example correction="acontece">O erro pode ocorrer, como <marker>é o caso</marker> em servidores antigos.</example>
                 <example type='correct'>O problema manifesta-se em vários países, como acontece em Portugal.</example>
                 <example type='correct'>Como é o caso em Portugal?</example>
                 <example type='correct'>Não sei como é o caso em Portugal.</example>
+            </rule>
+
+            <!-- NOMINAL MODIFIERS: COMO NO CASO EM -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START|_PUNCT_COMMA' postag_regexp='yes'/>
+                    <token>como</token>
+                    <marker>
+                        <token>é</token>
+                        <token>o</token>
+                    </marker>
+                    <token>caso</token>
+                    <token>em</token>
+                    <token regexp='yes'>análise|andamento|apreciação|apreço|avaliação|causa|concreto|consideração|curso|debate|discussão|epígrafe|estudo|evidência|exame|foco|investigação|julgamento|litígio|observação|particular|pauta|questão|referência|revisão|tratamento</token>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>no</suggestion>
+                <example correction="no">Existem processos complexos, como <marker>é o</marker> caso em apreço.</example>
+                <example correction="no">Existem situações semelhantes, como <marker>é o</marker> caso em análise.</example>
+                <example correction="no">Há vários problemas relacionados, como <marker>é o</marker> caso em estudo.</example>
+                <example correction="no">Existem outros processos, como <marker>é o</marker> caso em discussão.</example>
+                <example type='correct'>Existem processos complexos, como no caso em apreço.</example>
+                <example type='correct'>Não sabemos como é o caso em análise.</example>
             </rule>
         </rulegroup>
 
