@@ -20362,30 +20362,95 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- COMO É O CASO DE como no/o caso de -->
-        <rule id='SIMPLIFICAR_COMO_É_O_CASO_DO_DA_DAS_DOS_DE_NO_CASO' name="✂️ Como é o caso d[ao](s)/de/em → Como no/o caso d[ao](s)/de/em" type="style">
+        <rulegroup id='SIMPLIFICAR_COMO_É_O_CASO_DO_DA_DAS_DOS_DE_NO_CASO' name="✂️ Como é o caso de → Como no caso de" type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-12-31 (Checked/Enhanced) (25-JUL-2022+) -->
-            <!--
-            Como é o caso do Firefox. → Como no caso do Firefox.
-            -->
-            <pattern>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Exclude interrogative sentences -->
+            <antipattern>
                 <token>como</token>
-                <marker>
-                    <token regexp='yes'>é|são</token>
-                    <token regexp='yes'>os?</token>
-                </marker>
+                <token regexp='yes'>é|são</token>
+                <token regexp='yes'>o|os</token>
+                <token regexp='yes' skip='-1'>casos?</token>
+                <token>?</token>
+            </antipattern>
+
+            <!-- Exclude relative clauses -->
+            <antipattern>
+                <token>como</token>
+                <token regexp='yes'>é|são</token>
+                <token regexp='yes'>o|os</token>
                 <token regexp='yes'>casos?</token>
-                <or>
-                    <token regexp='yes'>d[ao]s?|de|em</token>
-                    <token postag='V.+|NC.+|AQ.+' postag_regexp='yes'/>
-                </or>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion><match no='3' postag='DA0(..)0' postag_replace='SPS00:DA0$10'>em:o</match></suggestion>
-            <suggestion>\3</suggestion>
-            <example correction="no|o">Como <marker>é o</marker> caso do Firefox.</example>
-        </rule>
+                <token regexp='yes'>de|em</token>
+                <token>que</token>
+            </antipattern>
+
+            <!-- SINGULAR: COMO NO CASO DE -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START|_PUNCT_COMMA' postag_regexp='yes'/>
+                    <token>como</token>
+                    <marker>
+                        <token>é</token>
+                        <token>o</token>
+                    </marker>
+                    <token>caso</token>
+                    <token regexp='yes'>de|do|da|dos|das</token>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>no</suggestion>
+                <example correction="no">Como <marker>é o</marker> caso do Firefox.</example>
+                <example correction="no">O problema ocorre noutros países, como <marker>é o</marker> caso de Portugal.</example>
+                <example correction="no">A medida foi aplicada noutros setores, como <marker>é o</marker> caso da indústria.</example>
+                <example type='correct'>Como no caso do Firefox.</example>
+                <example type='correct'>Como é o caso do Firefox?</example>
+                <example type='correct'>Não sei como é o caso do Firefox.</example>
+                <example type='correct'>Como é o caso de que falámos?</example>
+            </rule>
+
+            <!-- PLURAL: COMO NOS CASOS DE -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START|_PUNCT_COMMA' postag_regexp='yes'/>
+                    <token>como</token>
+                    <marker>
+                        <token>são</token>
+                        <token>os</token>
+                    </marker>
+                    <token>casos</token>
+                    <token regexp='yes'>de|do|da|dos|das</token>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>nos</suggestion>
+                <example correction="nos">Existem problemas semelhantes, como <marker>são os</marker> casos de Portugal e Espanha.</example>
+                <example correction="nos">Há situações particulares, como <marker>são os</marker> casos dos países mencionados.</example>
+                <example type='correct'>Como nos casos de Portugal e Espanha.</example>
+                <example type='correct'>Como são os casos de Portugal e Espanha?</example>
+                <example type='correct'>Não sabemos como são os casos apresentados.</example>
+            </rule>
+
+            <!-- COMO É O CASO EM: COMO ACONTECE EM -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START|_PUNCT_COMMA' postag_regexp='yes'/>
+                    <token>como</token>
+                    <marker>
+                        <token>é</token>
+                        <token>o</token>
+                        <token>caso</token>
+                    </marker>
+                    <token>em</token>
+                    <token postag='NC.+|NP.+|DA.+|DI.+|AQ.+' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>acontece</suggestion>
+                <example correction="acontece">O problema manifesta-se em vários países, como <marker>é o caso</marker> em Portugal.</example>
+                <example correction="acontece">O programa pode falhar, como <marker>é o caso</marker> em computadores antigos.</example>
+                <example type='correct'>O problema manifesta-se em vários países, como acontece em Portugal.</example>
+                <example type='correct'>Como é o caso em Portugal?</example>
+                <example type='correct'>Não sei como é o caso em Portugal.</example>
+            </rule>
+        </rulegroup>
 
 
         <!-- E QUE e -->
