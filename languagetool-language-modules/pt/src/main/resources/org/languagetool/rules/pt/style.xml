@@ -13389,19 +13389,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- TRAZEDOR(ES) DA JUSTIÇA justiceiro(s) -->
-        <rule id='ERRO_TRADUÇÃO_TRAZEDORES_DA_JUSTIÇA' name="[Erro tradução] 'trazedor de justiça' → 'justiceiro'" tone_tags="objective">
-            <!-- IDEA shorten_it formal-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-01-06 (Checked/Enhanced) (1-JAN-2022+)      -->
+        <rule id='ERRO_TRADUÇÃO_TRAZEDORES_DA_JUSTIÇA' name="Redação avançada: «Trazedor de justiça» → «Justiceiro»" type='style' tags='picky' tone_tags='objective'>
+            <!-- IDEA shorten_it formal -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
-                <token regexp="yes">trazedora?|trazedor[ae]s</token>
-                <token regexp="yes">d[ae]</token>
+                <token regexp='yes'>trazedor(a|es|as)?</token>
+                <token regexp='yes'>d[ae]</token>
                 <token>justiça</token>
             </pattern>
-            <message>Expressão não pode ser traduzida literalmente.</message>
-            <suggestion><match no='1' postag='NC(..)000' postag_replace='NC$1000'>justiceiro</match></suggestion>
+            <message>Se pretende designar alguém que procura fazer justiça, considere usar uma expressão mais idiomática.</message>
+            <suggestion><match no='1' regexp_match='(?i)^trazed(?:(o)r(?:e(?=s))?|or(a))(s)?$' regexp_replace='justiceir$1$2$3' case_conversion='preserve'/></suggestion>
             <example correction="justiceiro">O terrorista julga ser <marker>trazedor da justiça</marker>.</example>
             <example correction="justiceiros">Os terroristas julgam ser <marker>trazedores da justiça</marker>.</example>
+            <example correction="justiceira">A heroína considera-se uma <marker>trazedora de justiça</marker>.</example>
+            <example correction="justiceiras">Elas consideram-se <marker>trazedoras de justiça</marker>.</example>
+            <example correction="JUSTICEIRO">Ele é <marker>TRAZEDOR da justiça</marker>.</example>
+            <example correction="JUSTICEIRAS">Elas são <marker>TRAZEDORAS de justiça</marker>.</example>
+            <example correction="Justiceiro"><marker>Trazedor de justiça</marker> era o título que reclamava.</example>
+            <example>Ele era um trazedor de boas notícias.</example>
+            <example>Ela era uma trazedora de esperança.</example>
         </rule>
 
 
