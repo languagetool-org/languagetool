@@ -13349,41 +13349,60 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='DE_FORA_EXTERNO_DE_DENTRO_INTERNO' name="✂️ de dentro/fora → interno/externo">
-            <!--IDEA shorten_it-->
+        <rulegroup id='DE_FORA_EXTERNO_DE_DENTRO_INTERNO' name="✂️ De dentro/fora → Interno/externo" type='style' tags='picky'>
+            <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
             <!-- #1: de dentro → interno -->
             <rule>
                 <pattern>
-                    <token regexp='yes' inflected='yes'>aceitar|contratar|empregar|passar|permitir|promover|ser|ter</token> <!-- Add verbs here when found -->
-                    <token min='0' max='1' regexp='yes' inflected='yes'>o|a:o</token>
+                    <token regexp='yes' inflected='yes' postag='V.+' postag_regexp='yes'>contratar|empregar|recrutar|selecionar|promover</token>
+                    <token min='0' max='1' postag='D[AI].+' postag_regexp='yes'/>
+                    <token regexp='yes' postag='NC[MF][SP]000' postag_regexp='yes'>pessoas?|funcionári[oa]s?|colaborador(?:a|es|as)?|trabalhador(?:a|es|as)?|empregad[oa]s?|candidat[oa]s?|técnic[oa]s?|consultor(?:a|es|as)?|auditor(?:a|es|as)?</token>
                     <marker>
-                        <token postag='NC.+|AQ.+' postag_regexp='yes'/>
                         <token>de</token>
                         <token>dentro</token>
                     </marker>
-                    <token postag='_PUNCT|RM' postag_regexp='yes'/>
+                    <token regexp='yes'>[.!?;]</token>
                 </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>\3 <match no='3' postag='NC.+' postag_regexp='yes'>interno</match></suggestion>
-                <example correction="pessoas internas">Nesta empresa só é permitido <marker>pessoas de dentro</marker>.</example>
+                <message>Se se refere à pertença a uma organização, considere usar um adjetivo mais conciso.</message>
+                <suggestion><match no='3' postag='NC([MF][SP])000' postag_regexp='yes' postag_replace='AQ0$10'>interno</match></suggestion>
+                <example correction="internas">Nesta empresa só é permitido contratar pessoas <marker>de dentro</marker>.</example>
+                <example correction="interno">A empresa decidiu promover um funcionário <marker>de dentro</marker>.</example>
+                <example correction="interna">A administração decidiu selecionar uma candidata <marker>de dentro</marker>.</example>
+                <example correction="internos">A organização prefere recrutar colaboradores <marker>de dentro</marker>.</example>
+                <example>A empresa decidiu contratar pessoas de dentro da região.</example>
+                <example>A empresa prefere recrutar trabalhadores de dentro do país.</example>
+                <example>Ele retirou os documentos de dentro.</example>
+                <example>É possível ouvir as pessoas de dentro.</example>
+                <example>A empresa prefere contratar pessoas de dentro e de fora.</example>
+                <example>A empresa decidiu contratar funcionários internos.</example>
             </rule>
 
             <!-- #2: de fora → externo -->
             <rule>
                 <pattern>
-                    <token regexp='yes' inflected='yes'>aceitar|contratar|empregar|passar|permitir|promover|ser|ter</token> <!-- Add verbs here when found -->
-                    <token min='0' max='1' regexp='yes' inflected='yes'>o|a:o</token>
+                    <token regexp='yes' inflected='yes' postag='V.+' postag_regexp='yes'>contratar|empregar|recrutar|selecionar|promover</token>
+                    <token min='0' max='1' postag='D[AI].+' postag_regexp='yes'/>
+                    <token regexp='yes' postag='NC[MF][SP]000' postag_regexp='yes'>pessoas?|funcionári[oa]s?|colaborador(?:a|es|as)?|trabalhador(?:a|es|as)?|empregad[oa]s?|candidat[oa]s?|técnic[oa]s?|consultor(?:a|es|as)?|auditor(?:a|es|as)?</token>
                     <marker>
-                        <token postag='NC.+|AQ.+' postag_regexp='yes'/>
                         <token>de</token>
                         <token>fora</token>
                     </marker>
-                    <token postag='_PUNCT|RM' postag_regexp='yes'/>
+                    <token regexp='yes'>[.!?;]</token>
                 </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>\3 <match no='3' postag='NC.+' postag_regexp='yes'>externo</match></suggestion>
-                <example correction="pessoas externas">Nesta empresa só é permitido <marker>pessoas de fora</marker>.</example>
+                <message>Se se refere a alguém que não pertence à organização, considere usar um adjetivo mais conciso.</message>
+                <suggestion><match no='3' postag='NC([MF][SP])000' postag_regexp='yes' postag_replace='AQ0$10'>externo</match></suggestion>
+                <example correction="externas">A empresa decidiu contratar pessoas <marker>de fora</marker>.</example>
+                <example correction="externo">A administração decidiu contratar um auditor <marker>de fora</marker>.</example>
+                <example correction="externa">A organização decidiu contratar uma consultora <marker>de fora</marker>.</example>
+                <example correction="externos">A empresa pretende recrutar colaboradores <marker>de fora</marker>.</example>
+                <example>A empresa decidiu contratar trabalhadores de fora do país.</example>
+                <example>A organização pretende recrutar pessoas de fora da cidade.</example>
+                <example>Ele pintou a parede de fora.</example>
+                <example>Ele observou as pessoas de fora.</example>
+                <example>A empresa decidiu contratar pessoas de fora e de dentro.</example>
+                <example>A empresa decidiu contratar consultores externos.</example>
             </rule>
 
         </rulegroup>
