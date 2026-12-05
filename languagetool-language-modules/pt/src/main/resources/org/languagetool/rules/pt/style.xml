@@ -13337,6 +13337,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes' inflected='yes'>cliente|comprador</token>
             </antipattern>
 
+            <!-- Payment methods -->
+            <antipattern>
+                <token regexp='yes'>pag[ao]s?</token>
+                <token regexp='yes'>por|via</token>
+                <token>transferência</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>pag[ao]s?</token>
+                <token regexp='yes'>a|em|com</token>
+                <token regexp='yes'>dinheiro|numerário</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>pag[ao]s?</token>
+                <token regexp='yes'>por|com|em</token>
+                <token regexp='yes'>cheque|cartão</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>pag[ao]s?</token>
+                <token>por</token>
+                <token>débito</token>
+                <token regexp='yes'>dire[ct]*to</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>pag[ao]s?</token>
+                <token>por</token>
+                <token>depósito</token>
+                <token>bancário</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>pag[ao]s?</token>
+                <token regexp='yes'>por|via</token>
+                <token>Multibanco</token>
+            </antipattern>
+
             <pattern>
                 <token inflected='yes' regexp='yes'>aceitar|arranjar|conseguir|desempenhar|encontrar|exercer|fazer|obter|procurar|realizar|ser|ter</token>
                 <token min='0' max='1' postag='DA.+|DI.+|DD.+|DP.+' postag_regexp='yes'/>
@@ -13360,15 +13394,25 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="remunerado">Procura um emprego <marker>pago</marker>.</example>
             <example correction="remuneradas">Ela realiza tarefas mal <marker>pagas</marker>.</example>
             <example correction="remunerado">Ele conseguiu um emprego tão bem <marker>pago</marker>.</example>
+            <example correction="remunerado">Ele conseguiu um emprego bem <marker>pago</marker> por uma empresa internacional.</example>
             <example>Ele fez um trabalho pago antecipadamente.</example>
             <example>Ele realizou um trabalho pago a prestações.</example>
-            <example>Ele fez um trabalho pago na totalidade.</example>
+            <example>Ele realizou um trabalho pago na totalidade.</example>
             <example>Ele realizou um trabalho pago pelo cliente.</example>
             <example>Ele realizou um trabalho pago pelo seu cliente.</example>
             <example>Ele fez um trabalho pago parcialmente.</example>
             <example>Ele tem um trabalho bem remunerado.</example>
             <example>Ele tem um trabalho bem PAGO.</example>
             <example>Ele comprou um produto já pago.</example>
+            <example>Ela realizou uma tarefa paga por transferência bancária.</example>
+            <example>Ela realizou uma tarefa paga via transferência bancária.</example>
+            <example>Ele fez um trabalho pago em dinheiro.</example>
+            <example>Ele fez um trabalho pago em numerário.</example>
+            <example>Ele realizou um trabalho pago por cheque.</example>
+            <example>Ele realizou um trabalho pago com cartão.</example>
+            <example>Ele realizou um trabalho pago por débito direto.</example>
+            <example>Ele realizou um trabalho pago por depósito bancário.</example>
+            <example>Ele realizou um trabalho pago por Multibanco.</example>
         </rule>
 
 
