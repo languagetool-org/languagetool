@@ -13333,6 +13333,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <antipattern>
                 <token regexp='yes'>pag[ao]s?</token>
                 <token regexp='yes'>pel[ao]s?</token>
+                <token min='0' max='1' postag='DP.+' postag_regexp='yes'/>
                 <token regexp='yes' inflected='yes'>cliente|comprador</token>
             </antipattern>
 
@@ -13341,7 +13342,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token min='0' max='1' postag='DA.+|DI.+|DD.+|DP.+' postag_regexp='yes'/>
                 <token regexp='yes' inflected='yes'>cargo|emprego|função|tarefa|trabalho</token>
                 <token min='0' max='1'>não</token>
-                <token min='0' max='1' regexp='yes'>bastante|extremamente|mais|menos|muito|pouco|razoavelmente|relativamente</token>
+                <token min='0' max='1' regexp='yes'>bastante|extremamente|mais|menos|muito|pouco|razoavelmente|relativamente|tão</token>
                 <token min='0' max='1' regexp='yes'>bem|mal</token>
                 <marker>
                     <token regexp='yes' case_sensitive='yes'>pag[ao]s?</token>
@@ -13358,11 +13359,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="remunerado">Ele tem um trabalho não muito bem <marker>pago</marker>.</example>
             <example correction="remunerado">Procura um emprego <marker>pago</marker>.</example>
             <example correction="remuneradas">Ela realiza tarefas mal <marker>pagas</marker>.</example>
+            <example correction="remunerado">Ele conseguiu um emprego tão bem <marker>pago</marker>.</example>
             <example>Ele fez um trabalho pago antecipadamente.</example>
             <example>Ele realizou um trabalho pago a prestações.</example>
             <example>Ele fez um trabalho pago na totalidade.</example>
             <example>Ele realizou um trabalho pago pelo cliente.</example>
-            <example>Ele realizou um trabalho pago parcialmente.</example>
+            <example>Ele realizou um trabalho pago pelo seu cliente.</example>
+            <example>Ele fez um trabalho pago parcialmente.</example>
             <example>Ele tem um trabalho bem remunerado.</example>
             <example>Ele tem um trabalho bem PAGO.</example>
             <example>Ele comprou um produto já pago.</example>
