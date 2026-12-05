@@ -13090,44 +13090,89 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
         </rulegroup>
 
-        <!-- COM + E/OU COM com -->
-        <rule id='ELIMINAÇÃO_REPETIÇÃO_COM_ADJETIVO' name="Simplificar atribuição de adjetivo a sintagma nominal" tone_tags="objective" type="style">
+
+        <rulegroup id='ELIMINAÇÃO_REPETIÇÃO_COM_ADJETIVO' name="✂️ Eliminar a repetição de adjetivos coordenados" tone_tags='objective' type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-06-01/2 (24-MAY-2022+)      -->
-            <!--
-      Pareço um maluco com a barba grande e com o cabelo grande. → Pareço um maluco com a barba e o cabelo grandes.
-      Pareço um maluco com a barba grande e o cabelo grande. → Pareço um maluco com a barba e o cabelo grandes.
-      Pareço um maluco com a barba grande ou o cabelo grande. → Pareço um maluco com a barba ou o cabelo grandes.
-      -->
-            <!--
-      1 com
-      2 a
-      3 barba
-      4 grande
-      5 e
-      6 com [optional]
-      7 o
-      8 cabelo
-      9 grande
-      -->
-            <pattern>
-                <marker>
-                    <token>com</token>
-                    <token postag='D[ADIP].+' postag_regexp='yes'/>
-                    <token postag='NC.+' postag_regexp='yes'/>
-                    <token postag='AQ.+' postag_regexp='yes'/>
-                    <token regexp='yes'>e|ou</token>
-                    <token min="0" max="1">com</token>
-                    <token postag='D[ADIP].+' postag_regexp='yes'/>
-                    <token postag='NC.+' postag_regexp='yes'/>
-                    <token><match no="3"/></token>
-                </marker>
-            </pattern>
-            <message>Os adjetivos que modificam os substantivos podem ser simplificados, utilizando-se apenas um.</message>
-            <suggestion>\1 \2 \3 \5 \7 \8 <match no='4' postag='AQ.+' postag_regexp="yes" postag_replace='AQ..P0'/></suggestion>
-            <example correction="com a barba e o cabelo grandes">Pareço um maluco <marker>com a barba grande e com o cabelo grande</marker>.</example>
-            <example correction="com a barba e o cabelo grandes">Pareço um maluco <marker>com a barba grande e o cabelo grande</marker>.</example>
-        </rule>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- #1: Adjectives common to both genders -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>com</token>
+                        <token postag='D[ADIP].+' postag_regexp='yes'/>
+                        <token postag='NC[MFC][SP].*' postag_regexp='yes'/>
+                        <token postag='AQ.C[SP]0' postag_regexp='yes'/>
+                        <token regexp='yes'>e|ou</token>
+                        <token min='0' max='1'>com</token>
+                        <token postag='D[ADIP].+' postag_regexp='yes'/>
+                        <token postag='NC[MFC][SP].*' postag_regexp='yes'/>
+                        <token postag='AQ.C[SP]0' postag_regexp='yes'><match no='3'/></token>
+                    </marker>
+                    <token regexp='yes'>[.!?;]</token>
+                </pattern>
+                <message>Para tornar a frase mais concisa, considere utilizar um único adjetivo no plural para modificar ambos os substantivos.</message>
+                <suggestion>\1 \2 \3 \5 \7 \8 <match no='4' postag='AQ(.)C[SP]0' postag_regexp='yes' postag_replace='AQ$1CP0'/></suggestion>
+                <example correction="com a barba e o cabelo grandes">Pareço um maluco <marker>com a barba grande e com o cabelo grande</marker>.</example>
+                <example correction="com a barba e o cabelo grandes">Pareço um maluco <marker>com a barba grande e o cabelo grande</marker>.</example>
+                <example correction="com a barba ou o cabelo grandes">Pareço um maluco <marker>com a barba grande ou o cabelo grande</marker>.</example>
+                <example correction="com as portas e as janelas enormes">A casa ficou <marker>com as portas enormes e com as janelas enormes</marker>.</example>
+                <example>Pareço um maluco com a barba grande e o cabelo pequeno.</example>
+                <example>Está com a barba grande e o cabelo grande demais.</example>
+                <example>Está com a barba e o cabelo grandes.</example>
+            </rule>
+
+            <!-- #2: Masculine adjectives -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>com</token>
+                        <token postag='D[ADIP].+' postag_regexp='yes'/>
+                        <token postag='NC[MC][SP].*' postag_regexp='yes'/>
+                        <token postag='AQ.M[SP]0' postag_regexp='yes'/>
+                        <token regexp='yes'>e|ou</token>
+                        <token min='0' max='1'>com</token>
+                        <token postag='D[ADIP].+' postag_regexp='yes'/>
+                        <token postag='NC[MC][SP].*' postag_regexp='yes'/>
+                        <token postag='AQ.M[SP]0' postag_regexp='yes'><match no='3'/></token>
+                    </marker>
+                    <token regexp='yes'>[.!?;]</token>
+                </pattern>
+                <message>Para tornar a frase mais concisa, considere utilizar um único adjetivo no plural para modificar ambos os substantivos.</message>
+                <suggestion>\1 \2 \3 \5 \7 \8 <match no='4' postag='AQ(.)M[SP]0' postag_regexp='yes' postag_replace='AQ$1MP0'/></suggestion>
+                <example correction="com o computador e o monitor novos">Fiquei <marker>com o computador novo e com o monitor novo</marker>.</example>
+                <example correction="com o casaco e o chapéu pretos">Saiu <marker>com o casaco preto e o chapéu preto</marker>.</example>
+                <example correction="com os livros e os cadernos novos">Fiquei <marker>com os livros novos e os cadernos novos</marker>.</example>
+                <example>Fiquei com o computador novo e o monitor antigo.</example>
+                <example>Saiu com o casaco preto e o chapéu preto de lã.</example>
+            </rule>
+
+            <!-- #3: Feminine adjectives -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>com</token>
+                        <token postag='D[ADIP].+' postag_regexp='yes'/>
+                        <token postag='NC[FC][SP].*' postag_regexp='yes'/>
+                        <token postag='AQ.F[SP]0' postag_regexp='yes'/>
+                        <token regexp='yes'>e|ou</token>
+                        <token min='0' max='1'>com</token>
+                        <token postag='D[ADIP].+' postag_regexp='yes'/>
+                        <token postag='NC[FC][SP].*' postag_regexp='yes'/>
+                        <token postag='AQ.F[SP]0' postag_regexp='yes'><match no='3'/></token>
+                    </marker>
+                    <token regexp='yes'>[.!?;]</token>
+                </pattern>
+                <message>Para tornar a frase mais concisa, considere utilizar um único adjetivo no plural para modificar ambos os substantivos.</message>
+                <suggestion>\1 \2 \3 \5 \7 \8 <match no='4' postag='AQ(.)F[SP]0' postag_regexp='yes' postag_replace='AQ$1FP0'/></suggestion>
+                <example correction="com a camisa e a gravata novas">Saiu <marker>com a camisa nova e com a gravata nova</marker>.</example>
+                <example correction="com a mesa e a cadeira brancas">Fiquei <marker>com a mesa branca e a cadeira branca</marker>.</example>
+                <example correction="com as camisas e as gravatas novas">Fiquei <marker>com as camisas novas e as gravatas novas</marker>.</example>
+                <example>Saiu com a camisa branca e a gravata preta.</example>
+                <example>Saiu com a camisa branca e a gravata branca de seda.</example>
+            </rule>
+        </rulegroup>
+
 
         <rule id='MULTIPLE_VERBS_IN_A_ROW' name='Uso excessivo de verbos consecutivos' type="style" default='off'> <!-- TODO re-enable when pseudo-chunker is implemented -->
             <!-- Created by Tiago F. Santos , Portuguese rule, 2017-01-20 -->
