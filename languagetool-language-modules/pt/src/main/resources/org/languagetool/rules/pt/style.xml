@@ -13194,20 +13194,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example type='incorrect'>A reunião <marker>irá poder ser marcada</marker> às 15h00.</example>
             <example>A reunião poderá ser às 15h00.</example>
         </rule>
-        <!-- PORQUE + VERBO_EU_ELE + A(S)/O(S) por/ao verbo_inf a(s)/o(s) -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-17 (21-OCT-2020+)     -->
-        <rule id='PORQUE_VERBOEUELE_AS_OS_POR_AO_VERBOINF_AS_OS' name="Porque + Verbo Eu/ele + A(s)/O(s) > Por/Ao + Verbo_inf + a(s)/o(s)" tags="picky" tone_tags="objective">
+
+
+        <rule id='PORQUE_VERBOEUELE_AS_OS_POR_AO_VERBOINF_AS_OS' name="✂️ Porque + verbo → por + infinitivo" type='style' tags='picky' tone_tags='objective'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
+                <token postag='VMIS1S0'/>
+                <token min='0' max='4' postag='DA.+|NC.+|AQ.+|RM' postag_regexp='yes'/>
                 <marker>
                     <token>porque</token>
-                    <token postag='VMIS1S0|VMIS3S0' postag_regexp='yes'/>
+                    <token postag='VMIS1S0'/>
                 </marker>
-                <token regexp='yes'>as?|os?</token>
+                <token regexp='yes' postag='DA0[MF][SP]0' postag_regexp='yes'>[ao]s?</token>
+                <token postag='NC.+' postag_regexp='yes'/>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>ao <match no='2' postag='VMIS1S0|VMIS3S0' postag_regexp="yes" postag_replace='VMN0000'/></suggestion>
-            <suggestion>por <match no='2' postag='VMIS1S0|VMIS3S0' postag_regexp="yes" postag_replace='VMN0000'/></suggestion>
-            <example correction="ao sentir|por sentir">Comentei o sucedido <marker>porque senti</marker> os efeitos rapidamente.</example>
+            <message>Considere utilizar uma construção mais concisa com o infinitivo, caso pretenda manter o sentido causal da frase.</message>
+            <suggestion>por <match no='4' postag='VMIS1S0' postag_regexp='yes' postag_replace='VMN0000'/></suggestion>
+            <example correction="por sentir">Comentei o sucedido <marker>porque senti</marker> os efeitos rapidamente.</example>
+            <example correction="por perder">Fiquei triste <marker>porque perdi</marker> o emprego.</example>
+            <example correction="por encontrar">Sorri <marker>porque encontrei</marker> a solução.</example>
+            <example correction="por receber">Festejei <marker>porque recebi</marker> a notícia.</example>
+            <example>Comentei o sucedido porque sentiu os efeitos rapidamente.</example>
+            <example>O Rui saiu porque tocou o telefone.</example>
+            <example>A Maria telefonou porque chegou o médico.</example>
+            <example>O Pedro ficou triste porque perdeu o emprego.</example>
+            <example>Saí e o Rui ficou porque perdi o telemóvel.</example>
         </rule>
 
 
