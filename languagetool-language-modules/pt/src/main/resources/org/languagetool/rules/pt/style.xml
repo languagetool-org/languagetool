@@ -13200,24 +13200,56 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- QUE NUNCA MAIS ACABA(M) sem fim -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-30 (21-OCT-2020+)     -->
-        <rule id='SEM_FIM' name="Sem fim" tags="picky" tone_tags="objective">
+        <rulegroup id='SEM_FIM' name="✂️ Que nunca mais acaba(m) → Sem fim/Interminável(is)" type='style' tags='picky' tone_tags='objective'>
             <!--IDEA shorten_it-->
-            <pattern>
-                <token postag='NC.+|AQ.+' postag_regexp='yes'/>
-                <marker>
-                    <token>que</token>
-                    <token>nunca</token>
-                    <token>mais</token>
-                    <token regexp='yes'>acabam?</token>
-                </marker>
-            </pattern>
-            <message>Substitua por <suggestion>sem fim</suggestion>.</message>
-            <suggestion>inacabável</suggestion>
-            <suggestion>inacabáveis</suggestion>
-            <example correction="sem fim|inacabável|inacabáveis">Temos livros <marker>que nunca mais acabam</marker>.</example>
-        </rule>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- #1: Singular -->
+            <rule>
+                <pattern>
+                    <token postag='NC.S.+' postag_regexp='yes'/>
+                    <token postag='AQ..S.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>que</token>
+                        <token>nunca</token>
+                        <token>mais</token>
+                        <token>acaba</token>
+                    </marker>
+                    <token regexp='yes'>[.!?…;:]</token>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>sem fim</suggestion>
+                <suggestion>interminável</suggestion>
+                <example correction="sem fim|interminável">É uma história <marker>que nunca mais acaba</marker>.</example>
+                <example correction="sem fim|interminável">É uma discussão política <marker>que nunca mais acaba</marker>.</example>
+                <example>Conheço um aluno que nunca mais acaba de escrever.</example>
+                <example>É uma pessoa que nunca mais acaba por decidir.</example>
+                <example>É um processo que nunca mais acaba e que exige muita paciência.</example>
+            </rule>
+
+            <!-- #2: Plural -->
+            <rule>
+                <pattern>
+                    <token postag='NC.P.+' postag_regexp='yes'/>
+                    <token postag='AQ..P.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>que</token>
+                        <token>nunca</token>
+                        <token>mais</token>
+                        <token>acabam</token>
+                    </marker>
+                    <token regexp='yes'>[.!?…;:]</token>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>sem fim</suggestion>
+                <suggestion>intermináveis</suggestion>
+                <example correction="sem fim|intermináveis">Temos livros <marker>que nunca mais acabam</marker>.</example>
+                <example correction="sem fim|intermináveis">São reuniões administrativas <marker>que nunca mais acabam</marker>.</example>
+                <example>Há alunos que nunca mais acabam de escrever.</example>
+                <example>São pessoas que nunca mais acabam por decidir.</example>
+                <example>Temos problemas que nunca mais acabam e que afetam toda a equipa.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='TORNAR_MAIS_DIFICIL_FACIL' name='✂️ Tornar mais difícil/fácil → dificultar/facilitar' type='style' tone_tags='objective'>
