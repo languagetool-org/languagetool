@@ -13330,22 +13330,65 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='CAUSAR_DIFICULDADE_DIFICULTAR' name="✂️ 'Causar dificuldade' → Dificultar" tone_tags="objective">
+        <rule id='CAUSAR_DIFICULDADE_DIFICULTAR' name="✂️ Causar dificuldades → Dificultar" type='style' tags='picky' tone_tags='objective'>
             <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve coordinated prepositional complements,
+                 including optional determiners, without crossing
+                 finite verbs or including temporal clauses -->
+            <antipattern>
+                <token regexp='yes' inflected='yes'>causar|criar|originar|provocar</token>
+                <token regexp='yes'>dificuldades?</token>
+                <token regexp='yes'>n[ao]s?</token>
+                <token skip='-1' postag='NC.+' postag_regexp='yes'>
+                    <exception scope='next' postag='VM[ISC].+' postag_regexp='yes'/>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
+                <token regexp='yes'>e|ou|,</token>
+                <token regexp='yes'>em|n[ao]s?</token>
+                <token min='0' max='1' postag='D.+' postag_regexp='yes'/>
+                <token postag='NC.+|AQ.+' postag_regexp='yes'>
+                    <exception regexp='yes'>segunda(-feira)?|terça(-feira)?|quarta(-feira)?|quinta(-feira)?|sexta(-feira)?|sábados?|domingos?|dias?|semanas?|mês|meses|anos?|manhãs?|tardes?|noites?|madrugadas?|vésperas?|horas?|minutos?|janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro</exception>
+                </token>
+            </antipattern>
+
             <pattern>
                 <marker>
-                    <token regexp="yes" inflected='yes'>causar|criar|originar|provocar</token>
-                    <token regexp="yes">dificuldades?</token>
+                    <token regexp='yes' inflected='yes'>causar|criar|originar|provocar</token>
+                    <token regexp='yes'>dificuldades?</token>
+                    <token regexp='yes'>n[ao]s?</token>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>acesso|adaptação|análise|aplicação|aprendizagem|aprovação|aquisição|avaliação|compreensão|comunicação|construção|criação|decisão|desenvolvimento|distribuição|elaboração|execução|funcionamento|gestão|identificação|implementação|instalação|interpretação|investigação|manutenção|negociação|obtenção|operação|organização|pagamento|planeamento|preparação|processamento|produção|realização|recuperação|resolução|seleção|transmissão|transporte|tratamento|utilização|validação|verificação</token>
                 </marker>
-                <token postag='SPS00|(SPS00:)?[DP].+' postag_regexp='yes'>
-                    <exception regexp='yes'>com|para</exception> <!-- Specific SPS00, add more if found -->
-                </token>
             </pattern>
             <message>&simplify_msg;</message>
-            <suggestion><match no='1' postag='V.+' postag_regexp='yes'>dificultar</match></suggestion>
-            <example correction="dificultar">A equação vai <marker>causar dificuldades</marker> a criar o algoritmo.</example>
-            <example correction="dificultar">A equação vai <marker>causar dificuldades</marker> na criação do algoritmo.</example>
+            <suggestion><match no='1' postag='V.+' postag_regexp='yes'>dificultar</match> <match no='3' regexp_match='(?i)n([ao]s?)' regexp_replace='$1'/> \4</suggestion>
+            <example correction="dificultar a criação">A equação vai <marker>causar dificuldades na criação</marker> do algoritmo.</example>
+            <example correction="dificultou o desenvolvimento">A alteração <marker>causou dificuldades no desenvolvimento</marker> do programa.</example>
+            <example correction="dificultaram as operações">As avarias <marker>criaram dificuldades nas operações</marker> de resgate.</example>
+            <example correction="dificultará os pagamentos">A crise <marker>provocará dificuldades nos pagamentos</marker>.</example>
+            <example correction="dificultando a comunicação">O ruído aumentou, <marker>causando dificuldades na comunicação</marker>.</example>
+            <example correction="dificultou a compreensão">A explicação <marker>originou dificuldades na compreensão</marker> do problema.</example>
+            <example correction="dificultou a instalação">A avaria <marker>causou dificuldade na instalação</marker> do equipamento.</example>
+            <example correction="dificultou a criação">A alteração <marker>causou dificuldades na criação</marker> do algoritmo e na segunda-feira foi revertida.</example>
+            <example correction="dificultou a execução">A alteração <marker>causou dificuldades na execução</marker> dos testes e no dia seguinte foi revertida.</example>
+            <example correction="dificultou a implementação">A decisão <marker>causou dificuldades na implementação</marker> do projeto e na semana seguinte foi anulada.</example>
+            <example correction="dificultou a criação">A alteração <marker>causou dificuldades na criação</marker> do algoritmo e foi revertida na empresa.</example>
+            <example>A equação vai causar dificuldades a criar o algoritmo.</example>
             <example>Retomou a teoria aristotélica sobre a eternidade do mundo, o que lhe causou dificuldades com os círculos islâmicos ortodoxos.</example>
+            <example>A decisão causou dificuldades aos alunos.</example>
+            <example>A situação criou dificuldades para os trabalhadores.</example>
+            <example>A crise causou dificuldades na empresa.</example>
+            <example>O incidente provocou dificuldades no país.</example>
+            <example>A alteração causou dificuldades na criação e na implementação do algoritmo.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo e na execução dos testes.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo, na execução dos testes e na validação dos resultados.</example>
+            <example>A alteração causou dificuldades na execução dos trabalhos e no orçamento.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo e em outras atividades.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo e em várias operações.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo e em algumas tarefas.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo e em determinados processos.</example>
+            <example>A alteração causou dificuldades na criação do algoritmo e em diversos projetos.</example>
         </rule>
 
 
