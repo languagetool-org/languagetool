@@ -12919,18 +12919,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- DE N EM N a cada N -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-10-22 (21-OCT-2020+)     -->
-        <rule id='DE_N_EM_N-A_CADA_N' name="A cada N" tone_tags="objective">
+        <rule id='DE_N_EM_N-A_CADA_N' name="✂️ De N em N → a cada N" type='style' tags='picky' tone_tags='objective'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
-                <token>de</token>
-                <token postag='Z0[CFM][SPN]0' postag_regexp='yes'/>
-                <token>em</token>
-                <token><match no="1"/></token>
+                <marker>
+                    <token>de</token>
+                    <token postag='Z0[CFM][SPN]0' postag_regexp='yes'/>
+                    <token>em</token>
+                    <token><match no='1'/></token>
+                </marker>
+                <token regexp='yes'>&expressoes_de_tempo_simples;</token>
             </pattern>
-            <message>Substitua por <suggestion>a cada \2</suggestion>.</message>
+            <message>Para tornar a frase mais concisa, considere utilizar <suggestion>a cada \2</suggestion>.</message>
             <example correction="a cada dois">O Rui fala <marker>de dois em dois</marker> minutos.</example>
+            <example correction="a cada três">O medicamento é administrado <marker>de três em três</marker> horas.</example>
+            <example correction="a cada cinco">O sistema é atualizado <marker>de cinco em cinco</marker> segundos.</example>
+            <example correction="a cada quatro">As eleições realizam-se <marker>de quatro em quatro</marker> anos.</example>
+            <example correction="a cada 10">O programa guarda os dados <marker>de 10 em 10</marker> minutos.</example>
+            <example correction="a cada duas">O Rui faz uma pausa <marker>de duas em duas</marker> horas.</example>
+            <example>Os alunos entraram de dois em dois.</example>
+            <example>Os números aumentam de três em três unidades.</example>
+            <example>O Rui fala de dois a três minutos.</example>
+            <example>O intervalo varia de dois em três minutos.</example>
         </rule>
+
+
         <!-- HÁ TEMPO QUE VERBO verbo há tempo -->
         <rulegroup id='HÁ_TEMPO_QUE_VERBO_V2' name="Há + Tempo + que + Verbo → Verbo + há + Tempo" type='style' tags="picky">
             <!--IDEA shorten_it-->
