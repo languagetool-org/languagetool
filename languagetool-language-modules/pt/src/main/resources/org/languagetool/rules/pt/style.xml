@@ -22399,9 +22399,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
             </antipattern>
 
-            <!-- Preserve interface labels after "prima" -->
+            <!-- Preserve interface labels after imperative "prima" -->
             <!-- The tagger may interpret "prima" as "primar" -->
             <antipattern>
+                <token postag='SENT_START'/>
                 <token>prima</token>
                 <token regexp='yes' min='0' max='1'>["'«“‘]</token>
                 <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
@@ -22433,6 +22434,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>Prima "Ok" para confirmar.</example>
             <example>Prima «ok» para fechar a aplicação.</example>
             <example>PRIMA «Ok» PARA CONTINUAR.</example>
+            <example correction="OK">Considero a minha prima <marker>ok</marker>.</example>
+            <example correction="OK">A minha prima está <marker>ok</marker>.</example>
+            <example correction="OK">Encontrei a tua prima <marker>ok</marker>.</example>
         </rule>
 
 
