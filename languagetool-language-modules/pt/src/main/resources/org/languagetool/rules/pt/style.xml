@@ -22358,12 +22358,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id="OK_EM_MINUSCULA" name="🖌️ Preferência por 'OK' em vez de 'ok'" tags='picky'>
+        <rule id="OK_EM_MINUSCULA" name="🖌️ Preferência por «OK» em vez de «ok»" tags='picky'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
-                <token case_sensitive='yes'>ok</token>
+                <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
             </pattern>
-            <message>Prefira <suggestion>OK</suggestion>.</message>
+            <message>Por uma questão de uniformidade estilística, prefira a grafia <suggestion>OK</suggestion>.</message>
             <example correction="OK">Está tudo <marker>ok</marker> com ela?</example>
+            <example correction="OK"><marker>Ok</marker>, podemos começar.</example>
+            <example correction="OK">Está tudo <marker>oK</marker>.</example>
+            <example correction="OK">Se estiver tudo <marker>ok</marker>, podemos avançar.</example>
+            <example correction="OK">Carregue no botão <marker>Ok</marker> para continuar.</example>
+            <example correction="OK">Ele respondeu que estava <marker>ok</marker>.</example>
+            <example>Está tudo OK com ela?</example>
+            <example>OK, podemos começar.</example>
+            <example>Carregue no botão OK para continuar.</example>
+            <example>Oklahoma é um estado norte-americano.</example>
         </rule>
 
 
