@@ -23973,6 +23973,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
         <rulegroup name="influenciar *en/*sobre" id="INFLUENCIAR_EN">
             <antipattern>
+                <token>en</token>
+                <token>part</token>
+            </antipattern>
+            <antipattern>
                 <token regexp="yes">influencia|influencies</token>
                 <token regexp="yes">de|d'</token>
             </antipattern>
@@ -24602,7 +24606,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token>a</token>
                     <token postag="D[IN].*|CC|RG|A.*" postag_regexp="yes" min="1" max="5"/>
                     <token regexp="yes" min="0" max="2">grapat|parell|de|d'</token>
-                    <token regexp="yes" inflected="yes">metre|quilòmetre|kilòmetre|m|cm|mm|dm|centímetre|milímetre|distància|profunditat|altura|alçada|alçària|altitud|km|veu|ritme|milla|iarda|polzada|escala|nivell|mitjana|temps|carrer|pas|passa|etapa|peu|edat|temperatura|grau|°|°C|º|ºC|costat|&unitats_temps;|euro|dòlar|€|$|pesseta|lliura|&carrecs;|&professions;|gent</token>
+                    <token regexp="yes" inflected="yes">metre|quilòmetre|kilòmetre|m|cm|mm|dm|msnm|centímetre|milímetre|distància|profunditat|altura|alçada|alçària|altitud|km|veu|ritme|milla|iarda|polzada|escala|nivell|mitjana|temps|carrer|pas|passa|etapa|peu|edat|temperatura|grau|°|°C|º|ºC|costat|&unitats_temps;|euro|dòlar|€|$|pesseta|lliura|&carrecs;|&professions;|gent</token>
                     <example>situada a dues hores i mitja de Nova York</example>
                     <example>L'ermita queda a una horeta d'aquí.</example>
                     <example>Les accions estan a vint euros.</example>
@@ -65371,7 +65375,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <pattern>
                     <token>ex</token>
                     <token>-</token>
-                    <token postag="[NA].*|V.P.*" postag_regexp="yes"><exception regexp="yes">\p{Lu}.*|primer|primera|primers|primeres|alt|alta|altes|altes|x.+|número|mà</exception></token>
+                    <token postag="[NA].*|V.P.*" postag_regexp="yes"><exception regexp="yes">\p{Lu}.*|primer|primera|primers|primeres|alt|alta|altes|x.+|número|mà</exception></token>
                 </pattern>
                 <message>Normalment s'escriu sense guionet.</message>
                 <suggestion><match no="1"/><match no="3"/></suggestion>
@@ -101829,6 +101833,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token regexp="yes" inflected="yes">semblar|parèixer</token>
                 </antipattern>
                 <antipattern>
+                    <token regexp="yes" inflected="yes" skip="5">influir|influenciar</token>
+                    <token>pe</token>
+                    <token>l</token>
+                    <token>que</token>
+                </antipattern>
+                <antipattern>
                     <token>pe</token>
                     <token>l</token>
                     <token skip="4">que</token>
@@ -117470,7 +117480,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token postag="SENT_START"/>
                     <marker>
                         <token min="0" max="3" regexp="yes">\p{P}</token>
-                        <token case_sensitive="yes">Opera<exception postag="NC.*|_IS_URL" postag_regexp="yes"/></token>
+                        <token case_sensitive="yes">Opera<exception postag="NC.*|_IS_URL|_english_ignore_" postag_regexp="yes"/></token>
                     </marker>
                 </pattern>
                 <message>¿Volíeu dir <suggestion>Òpera</suggestion>? "Opera" (sense accent) pot ser el nom d'un navegador d'internet, una paraula en un altre idioma, o una forma del verb 'operar'.</message>
@@ -117484,7 +117494,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <pattern>
-                    <token case_sensitive="yes">Opera<exception postag="NC.*|_IS_URL" postag_regexp="yes"/></token>
+                    <token case_sensitive="yes">Opera<exception postag="NC.*|_IS_URL|_english_ignore_" postag_regexp="yes"/></token>
                 </pattern>
                 <message>¿Volíeu dir <suggestion>Òpera</suggestion>? "Opera" (sense accent) pot ser el nom d'un navegador d'internet o una paraula en un altre idioma.</message>
                 <example correction="Òpera">L'<marker>Opera</marker> de Nova York.</example>
