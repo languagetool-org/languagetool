@@ -12871,36 +12871,63 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
     </category>
 
+
+
     <category id='OBJECTIVE' name='Linguagem objetiva' type='style' tone_tags="objective">
 
 
-        <rule id='MAGOADO_RESSENTIDO' name="Magoado → ressentido" tone_tags='objective'>
-            <!-- Used ChatGPT 4.5 with Deep research -->
+        <rulegroup id='MAGOADO_RESSENTIDO' name="Magoado → ressentido (mágoa persistente)" type='style' tags='picky'>
+            <!-- Originally developed with ChatGPT 4.5 -->
+            <!-- Redesigned with ChatGPT 6.2 for 2026+ -->
 
-            <antipattern> <!-- Removes sentences that don't match ChatGPT's suggested words but keeps proper names -->
-                <token inflected='yes'>magoar</token>
-                <token regexp='yes'>com|em|contra|da</token>
-                <token min='0' max='1'>relação</token>
-                <token skip='2' regexp='yes'>às?|aos?|[ao]s?</token>
-                <token postag_regexp='yes' postag='NC.+'>
-                    <exception regexp='yes' inflected='yes'>pai|irmão|filho|marido|namorado|amigo|chefe|patrão|colega|professor|sogro|vizinho|governo|sistema|mundo|país|destino|passado|resultado|desfecho|acontecimento|acidente|incidente|problema|fracasso|erro|tratamento|comportamento|descaso|desprezo|abandono|silêncio|racismo|preconceito|trabalho|time|desrespeito|egoísmo|desdém|vida|situação|decisão|escolha|atitude|conduta|injustiça|humilhação|traição|mentira|ofensa|provocação|piada|brincadeira|ingratidão|indiferença|negligência|demora|rejeição|exclusão|discriminação|violência|guerra|corrupção|sociedade|política|família|empresa|instituição|organização|escola|faculdade|cidade|infância|juventude|criação|perda|morte|demissão|punição|chefia|torcida|hipocrisia|falsidade|grosseria|justiça|imprensa</exception>
-                </token>
-            </antipattern>
-            <pattern>
-                <marker>
-                    <token inflected='yes'>magoar<exception scope='previous' regexp='no' inflected='yes'>ter</exception></token>
-                </marker>
-                <token regexp='yes'>com|em|contra|da</token>
-                <token min='0' max='1'>relação</token>
-                <token skip='2' regexp='yes'>às?|aos?|[ao]s?</token>
-                <token postag_regexp='yes' postag='N.+'/>
-            </pattern>
-            <message>Prefira &quot;ressentido&quot; (rancor duradouro) em vez de &quot;magoado&quot; (dor momentânea).</message>
-            <suggestion><match no='1' postag='V.+' postag_regexp='yes'>ressentir</match></suggestion>
-            <example correction="ressentido">Estou <marker>magoado</marker> com a Ana.</example>
-            <example>Estou ressentido com a vida.</example>
-            <example>Foi um milagre não se ter magoado com a brincadeira.</example>
-        </rule>
+            <!-- #1: Duration before the adjective -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>estar|continuar|permanecer</token>
+                    <token>há</token>
+                    <token min='0' max='1' regexp='yes'>[0-9]+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|alguns|algumas|vários|várias|muitos|muitas</token>
+                    <token regexp='yes'>mês|meses|ano|anos|década|décadas</token>
+                    <marker>
+                        <token regexp='yes'>magoad[ao]s?</token>
+                    </marker>
+                    <token>com</token>
+                </pattern>
+                <message>Se pretende transmitir a ideia de ressentimento por uma ofensa passada, considere utilizar <suggestion><match no='5' regexp_match='(?i)^magoa' regexp_replace='ressenti' case_conversion='alllower'/></suggestion>.</message>
+                <example correction="ressentido">Ele está há vários anos <marker>magoado</marker> com o irmão.</example>
+                <example correction="ressentida">Ela continua há meses <marker>magoada</marker> com a irmã.</example>
+                <example correction="ressentidos">Eles permanecem há anos <marker>magoados</marker> com o pai.</example>
+                <example>Ele está magoado com o irmão.</example>
+                <example>Ela está há dois dias magoada com a irmã.</example>
+                <example>Ele está há meses magoado no joelho.</example>
+            </rule>
+
+            <!-- #2: Duration after the complement -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>estar|continuar|permanecer</token>
+                    <marker>
+                        <token regexp='yes'>magoad[ao]s?</token>
+                    </marker>
+                    <token>com</token>
+                    <token min='0' max='1' regexp='yes'>[ao]s?</token>
+                    <token postag='N[CP].+' postag_regexp='yes'/>
+                    <token>há</token>
+                    <token min='0' max='1' regexp='yes'>[0-9]+|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|alguns|algumas|vários|várias|muitos|muitas</token>
+                    <token regexp='yes'>mês|meses|ano|anos|década|décadas</token>
+                </pattern>
+                <message>Se pretende transmitir a ideia de ressentimento por uma ofensa passada, considere utilizar <suggestion><match no='2' regexp_match='(?i)^magoa' regexp_replace='ressenti' case_conversion='alllower'/></suggestion>.</message>
+                <example correction="ressentido">Ele continua <marker>magoado</marker> com o irmão há vários anos.</example>
+                <example correction="ressentida">Ela está <marker>magoada</marker> com a Ana há meses.</example>
+                <example correction="ressentidas">Elas permanecem <marker>magoadas</marker> com o pai há anos.</example>
+                <example correction="ressentido">Ele continua <marker>magoado</marker> com Pedro há anos.</example>
+                <example>Estou magoado com a Ana.</example>
+                <example>Estou ressentido com a vida.</example>
+                <example>Foi um milagre não se ter magoado com a brincadeira.</example>
+                <example>Ela está magoada com a irmã desde ontem.</example>
+                <example>Ele ficou magoado com a decisão.</example>
+                <example>Ele está magoado com o irmão há dois dias.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='PAÍSES_DO_TERCEIRO_MUNDO' name="✂️ Países do terceiro mundo → Terceiro Mundo" type='style' tags='picky' tone_tags='objective'>
