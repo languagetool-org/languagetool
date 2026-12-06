@@ -21751,142 +21751,175 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='SIMPLIFICAR_QUE_E_TEM_TÊM' name="✂️ Que/E tem/têm → com" tags='picky'>
-            <!--IDEA shorten_it-->
+        <rulegroup id='SIMPLIFICAR_QUE_E_TEM_TÊM' name="✂️ Que/e tem/têm → com" type='style' tags='picky' tone_tags='objective'>
+            <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <antipattern>
-                <token postag='NC.+|AQ.+|NP.+|SENT_START' postag_regexp='yes'>
-                    <exception postag_regexp='yes' postag='V.+'/>
-                    <exception scope="previous" postag_regexp='yes' postag='PI.+|SPS00|V.+|_PUNCT'/>
-                </token>
-                <token postag='CC'/>
-                <token min='1' max='3' postag='NC.+|AQ.+|NP.+' postag_regexp='yes'>
-                    <exception postag_regexp='yes' postag='VMP00.+'/>
-                </token>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token regexp="yes">que|e</token>
-                <token regexp="yes">t[eê]m</token>
-                <token postag='NC.+|AQ.+|NP.+|Z0.+|DA.+' postag_regexp='yes'>
-                    <exception scope="next" postag_regexp='yes' postag='SPS00|V.+'/>
-                </token>
+            <!-- #1: Relative clauses expressing descriptive characteristics -->
+            <rule>
+                <!-- Exclude immediate causal and explanatory contexts -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token/>
+                    <token regexp='yes'>porque|pois|porquanto</token>
+                </antipattern>
+
+                <!-- Exclude longer causal and explanatory contexts -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token skip='5'>
+                        <exception scope='next' regexp='yes'>[.!?;:]</exception>
+                    </token>
+                    <token regexp='yes'>porque|pois|porquanto</token>
+                </antipattern>
+
+                <!-- Exclude potentially ambiguous prepositional complements -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token/>
+                    <token regexp='yes'>com|sobre</token>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: no intermediate tokens -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: one intermediate token -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+|VMP00.+|RG|Z0.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: two intermediate tokens -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='SPS00|SPS00:DA.+|NC.+|AQ.+|RG|DA.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+|VMP00.+|RG|Z0.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: three intermediate tokens -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='SPS00|SPS00:DA.+|NC.+|AQ.+|RG|DA.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='SPS00|SPS00:DA.+|NC.+|AQ.+|RG|DA.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+|VMP00.+|RG|Z0.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <pattern>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='AQ.+' postag_regexp='yes'/>
+                    <marker>
+                        <token>que</token>
+                        <token regexp='yes'>t[eê]m</token>
+                    </marker>
+                    <!-- Expand this list with safe descriptive nouns -->
+                    <token regexp='yes'>milhões|milhares|centenas|dezenas|palavras?|piscinas?|varandas?|jardim|jardins|garagem|garagens|elevador(?:es)?|quartos?|janelas?|portas?|árvores?|ingredientes?|funcionalidades?|características?</token>
+                </pattern>
+                <message>Para tornar a frase mais concisa, considere introduzir a característica com a preposição &quot;com&quot;.</message>
+                <suggestion>com</suggestion>
+                <example correction="com">São dicionários <marker>que têm</marker> milhões de palavras.</example>
+                <example correction="com">Comprámos uma casa <marker>que tem</marker> jardim.</example>
+                <example correction="com">Procuro apartamentos <marker>que têm</marker> varandas.</example>
+                <example correction="com">É um edifício moderno <marker>que tem</marker> elevadores.</example>
+                <example correction="com">São programas <marker>que têm</marker> funcionalidades avançadas.</example>
+                <example correction="com">São programas <marker>que têm</marker> características interessantes.</example>
+                <example correction="com">Escolhemos um hotel <marker>que tem</marker> piscina.</example>
+                <example correction="COM">SÃO DICIONÁRIOS <marker>QUE TÊM</marker> MILHÕES DE PALAVRAS.</example>
                 <example>Qual o preço e cores que têm disponíveis?</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START|CC' postag_regexp='yes'/>
-                <token postag='VMIP3.+|VMM02.+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token regexp='yes'>que|e</token>
-                <token regexp='yes'>t[eê]m</token>
                 <example>Ainda hoje é uma acomodada e pensa que tem sangue azul, imagine-se!</example>
                 <example>E olha que tem muitos afilhados para estas vagas de coordenadores!</example>
-            </antipattern>
+                <example>Uma realidade construída pelo homem que tem a ver com a interação das pessoas.</example>
+                <example>Ao se concentrar em palavras-chave que têm a ver de perto com a sua marca, você aumenta a sua notoriedade.</example>
+                <example>Existem razões que têm a ver conosco.</example>
+                <example>Vamos para casa do meu tio que tem camas decentes.</example>
+                <example>Esses são ricos que têm amigos.</example>
+                <example>O direito que tem o leão não é o mesmo que tem o asno.</example>
+                <example>As sequências que têm lugar em Nova York foram filmadas em Croydon.</example>
+                <example>É um evento cognitivo que tem lugar na mente dos indivíduos.</example>
+                <example>A preocupação e dedicação que têm um com o outro.</example>
+                <example>Os servidores públicos que tem registro com número final dentre 0 e 4 também recebem este ano.</example>
+                <example>São lugares que tem relação com filmes ou livros.</example>
+                <example>«Está sabendo do Bill?» «Não, que tem ele?»</example>
+                <example>Há pessoas que têm filhos porque não podem manter um cachorro.</example>
+                <example>É preciso colher junto à criança as informações que tem sobre o assunto.</example>
+                <example>Como é formosa a humanidade! Ó admirável mundo novo, Que tem pessoas assim!</example>
+                <example>O livro que tem o João é interessante.</example>
+                <example>São hotéis que têm piscinas porque os clientes assim o exigem.</example>
+                <example>São hotéis que têm piscinas exteriores porque os clientes assim o exigem.</example>
+                <example>São hotéis que têm piscinas de grandes dimensões porque os clientes assim o exigem.</example>
+                <example>São programas que têm funcionalidades com problemas.</example>
+                <example>Os hotéis que têm piscinas e oferecem pequeno-almoço são caros.</example>
+                <example>Escolhemos hotéis que têm piscinas e oferecem pequeno-almoço.</example>
+                <example>Escolhemos hotéis que têm piscinas exteriores e oferecem pequeno-almoço.</example>
+                <example>São dicionários que têm milhões de palavras e incluem termos científicos.</example>
+                <example>São programas que têm funcionalidades avançadas e permitem exportar dados.</example>
+                <example correction="com">Escolhemos um hotel <marker>que tem</marker> piscina.</example>
+                <example correction="com">Escolhemos hotéis <marker>que têm</marker> piscinas e jardins.</example>
+                <example correction="com">São programas <marker>que têm</marker> funcionalidades avançadas.</example>
+                <example>São dicionários que têm milhões de palavras inglesas e incluem termos científicos.</example>
+            </rule>
 
-            <antipattern>
-                <token regexp="yes">que|e</token>
-                <token regexp="yes">t[eê]m</token>
-                <token>a</token>
-                <token postag='VMN0000'/>
-                <example>uma realidade construída pelo homem que tem a ver com a interação das pessoas.</example>
-                <example>Ao se concentrar em palavras chave que têm a ver de perto com a sua marca, você aumenta a sua notoriedade, expande sua intercomunicação e aten...</example>
-                <example>...o benevolentes, que estão aqui para nos ajudar, para acabar com a guerra, curar o câncer, por razões que têm a ver conosco e muito pouco a ver com eles.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SPS00:DA.+|NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token postag='DP.+|V.+' postag_regexp='yes'>
-                    <exception postag_regexp='yes' postag='SPS00:DA.+'/> <!-- pel[ao]s? -->
-                </token>
-                <token min='1' max='3' postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token regexp='yes'>que|e</token>
-                <token regexp="yes">t[eê]m</token>
-                <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <example>Olhe, me dói muito as costas, então acho que vamos para casa do meu tio que tem camas decentes, se não se ofende.</example>
-                <example>E aí, é apaixonado por números, ama resolver problemas e tem raciocínio lógico para tudo na vida?</example>
+            <!-- #2: Coordinated clauses in descriptive copular sentences -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token regexp='yes'>é|são</token>
+                    <token regexp='yes'>um|uma|uns|umas|dois|duas</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='AQ.+' postag_regexp='yes'/>
+                    <marker>
+                        <token>e</token>
+                        <token regexp='yes'>t[eê]m</token>
+                    </marker>
+                    <!-- Expand this list cautiously -->
+                    <token regexp='yes'>piscinas?|varandas?|jardim|jardins|garagem|garagens|elevador(?:es)?|quartos?|janelas?|portas?|árvores?</token>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>Para tornar a descrição mais concisa, considere utilizar a preposição &quot;com&quot;.</message>
+                <suggestion>com</suggestion>
+                <example correction="com">É um hotel moderno <marker>e tem</marker> piscina.</example>
+                <example correction="com">É uma casa <marker>e tem</marker> jardim.</example>
+                <example correction="com">São dois edifícios <marker>e têm</marker> elevadores.</example>
+                <example correction="com">É uma moradia espaçosa <marker>e tem</marker> garagem.</example>
+                <example correction="COM">É UM HOTEL MODERNO <marker>E TEM</marker> PISCINA.</example>
+                <example>É apaixonado por números, ama resolver problemas e tem raciocínio lógico para tudo na vida?</example>
                 <example>Tom desenha quadrinhos e tem enorme prazer com isso.</example>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes' inflected='yes'>ser|estar|ter|haver|fazer
-                    <exception scope='previous' postag_regexp='yes' postag='SENT_START|D[AI].+'/> <!-- "UM SER humano" -->
-                </token>
-                <token postag='VMP00.+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token regexp='yes'>que|e</token>
-                <token regexp='yes'>t[eê]m</token>
-                <token min='1' max='3' postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token postag='SPS00|DA.+|_PUNCT' postag_regexp='yes'/>
                 <example>Contudo, os simuladores não são perfeitos e têm limitações.</example>
                 <example>Quando o negócio é fechado, o plano é detalhado, e tem início a fase de avaliação dos profissionais.</example>
                 <example>Você é casada e tem filhos.</example>
                 <example>O peso ainda está subvalorizado e tem espaço para apreciar.</example>
-                <example>Isso e o gesto com o braço, parece que nosso suspeito é casado e tem filhos.</example>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes' inflected='yes'>ser|estar|ter|haver|fazer
-                    <exception scope='previous' postag_regexp='yes' postag='SENT_START|D[AI].+'/> <!-- "UM SER humano" -->
-                </token>
-                <token min='1' max='3' postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token regexp='yes'>que|e</token>
-                <token regexp='yes'>t[eê]m</token>
-                <token min='0' max='1' postag='DA.+' postag_regexp='yes'/>
-                <token postag='NC.+|AQ.+|NP.+|DA.+' postag_regexp='yes'/>
-                <example>Todo o material do site, salvo quando citada a fonte, é original e tem os direitos reservados.</example>
-                <example>O que observamos é que os seres humanos são obsessivos e têm a estranha tendência de serem os donos das suas paixões, são vingativos e matam ?por amor?.</example>
+                <example>Parece que nosso suspeito é casado e tem filhos.</example>
+                <example>Todo o material do site é original e tem os direitos reservados.</example>
+                <example>Os seres humanos são obsessivos e têm a estranha tendência de serem os donos das suas paixões.</example>
                 <example>ADOREI porque é saudável e tem ingredientes saborosos!!!</example>
-                <example>Esses são ricos que têm amigos.</example>
                 <example>O mal é fácil, e tem formas infinitas.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START|_PUNCT|SPS00' postag_regexp='yes'>
-                    <exception>para</exception>
-                </token>
-                <token regexp='yes'>[ao]s?</token>
-                <token min='1' max='3' postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token regexp='yes'>que|e</token>
-                <token regexp='yes'>t[eê]m</token>
-                <token min='0' max='1' regexp='yes'>[ao]s?</token>
-                <token min='1' max='3' postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token><exception regexp='yes' inflected='yes'>de:o|de|o|ser</exception></token>
-                <example>O direito que tem o leão não é o mesmo que tem o asno.</example>
                 <example>Simpatiza com a música e tem talento para tocar violino.</example>
-                <example>As sequências que têm lugar em Nova York foram na verdade filmadas em Croydon, subúrbio londrino do condado de Surrey nas...</example>
-            </antipattern>
-
-            <pattern>
-                <token postag='N.+|AQ.+|VMP00.+' postag_regexp='yes'>
-                    <exception scope='previous' postag_regexp='yes' postag='SPS00|RG'/>
-                    <exception postag_regexp='yes' postag='VMIP3S0|VMM02S0'/></token>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <marker>
-                    <token regexp='yes'>que|e</token>
-                    <token regexp='yes'>t[eê]m</token>
-                </marker>
-                <token postag='NC.+|AQ.+|DA.+' postag_regexp='yes'><exception postag_regexp='yes' postag='SPS00:DA.+|CS|RG|NP.+|DI.+|PP3.+'/></token>
-                <token>
-                    <exception postag_regexp='yes' postag='SPS00:DA.+|RG'/>
-                    <exception regexp='yes'>com|porque</exception>
-                    <exception scope='previous' regexp='no'>sobre</exception></token>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion> com</suggestion>
-            <suggestion>, com</suggestion>
-            <example correction=" com|, com">São dicionários<marker> que têm</marker> milhões de palavras.</example>
-            <example>É um evento cognitivo que tem lugar na mente dos indivíduos.</example>
-            <example>A preocupação e dedicação que têm um com o outro.</example>
-            <example>No caso do Pasep, os servidores públicos que tem registro com número final dentre 0 e 4 também recebem este ano.</example>
-            <example>Você vai ver algumas postagens de lugares por onde andei, usualmente lugares que tem relação com filmes ou livros ou os dois.</example>
-            <example>"Está sabendo do Bill?" "Não, que tem ele?"</example>
-            <example>Há pessoas que têm filhos porque não podem manter um cachorro.</example>
-            <example>Antes de aplicar a atividade é preciso colher junto à criança as informações que tem sobre o assunto.</example>
-            <example>Como é formosa a humanidade! Ó admirável mundo novo, Que tem pessoas assim!</example>
-            <example>Meu marido está na legião, e tem chá pronto.</example>
-        </rule>
+                <example>Meu marido está na legião, e tem chá pronto.</example>
+                <example>É um hotel moderno e tem recebido muitos turistas.</example>
+                <example>É um hotel moderno e tem de fechar amanhã.</example>
+                <example>É um hotel moderno e tem uma excelente reputação.</example>
+            </rule>
+        </rulegroup>
 
 
         <!-- QUE CAUSAM causados -->
