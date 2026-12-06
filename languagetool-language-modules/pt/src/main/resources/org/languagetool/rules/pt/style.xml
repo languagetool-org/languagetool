@@ -12903,20 +12903,54 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='PAÍSES_DO_TERCEIRO_MUNDO' name="'aos/os países do terceiro mundo' → 'ao/o Terceiro Mundo'" tone_tags="objective">
-            <pattern>
-                <marker>
-                    <token regexp='yes'>aos|os</token>
-                    <token>países</token>
-                    <token>do</token>
-                    <token>terceiro</token>
-                    <token>mundo</token>
-                </marker>
-            </pattern>
-            <message>Para uma frase mais objetiva, considere omitir &quot;países&quot; e empregar <suggestion><match no='1' regexp_match='(.+)(s)' regexp_replace='$1'/> Terceiro Mundo</suggestion>.</message>
-            <example correction="o Terceiro Mundo">Ensine sobre <marker>os países do terceiro mundo</marker>.</example>
-            <example correction="ao Terceiro Mundo">Ele pertence <marker>aos países do terceiro mundo</marker>.</example>
-        </rule>
+        <rulegroup id='PAÍSES_DO_TERCEIRO_MUNDO' name="✂️ Países do terceiro mundo → Terceiro Mundo" type='style' tags='picky' tone_tags='objective'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- #1: os países do terceiro mundo → o Terceiro Mundo -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>aprender|debater|discutir|ensinar|escrever|falar</token>
+                    <token>sobre</token>
+                    <marker>
+                        <token>os</token>
+                        <token>países</token>
+                        <token>do</token>
+                        <token>terceiro</token>
+                        <token>mundo</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>Para tornar a frase mais concisa, caso se refira ao conjunto de países, considere utilizar <suggestion>o Terceiro Mundo</suggestion>.</message>
+                <example correction="o Terceiro Mundo">Ensine sobre <marker>os países do terceiro mundo</marker>.</example>
+                <example correction="o Terceiro Mundo">A professora falou sobre <marker>os países do terceiro mundo</marker>.</example>
+                <example correction="o Terceiro Mundo">Escreveu sobre <marker>os países do terceiro mundo</marker>.</example>
+                <example>Os países do terceiro mundo assinaram o acordo.</example>
+                <example>Falou sobre os países do terceiro mundo que exportam petróleo.</example>
+                <example>Visitámos os países do terceiro mundo.</example>
+            </rule>
+
+            <!-- #2: aos países do terceiro mundo → ao Terceiro Mundo -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>quanto|relativamente</token>
+                    <marker>
+                        <token>aos</token>
+                        <token>países</token>
+                        <token>do</token>
+                        <token>terceiro</token>
+                        <token>mundo</token>
+                    </marker>
+                    <token regexp='yes'>[,.!?]</token>
+                </pattern>
+                <message>Para tornar a frase mais concisa, caso se refira ao conjunto de países, considere utilizar <suggestion>ao Terceiro Mundo</suggestion>.</message>
+                <example correction="ao Terceiro Mundo">Quanto <marker>aos países do terceiro mundo</marker>, falaremos desse tema amanhã.</example>
+                <example correction="ao Terceiro Mundo">Relativamente <marker>aos países do terceiro mundo</marker>, esse tema será abordado posteriormente.</example>
+                <example>Enviámos ajuda aos países do terceiro mundo.</example>
+                <example>Concederam empréstimos aos países do terceiro mundo.</example>
+                <example>Quanto aos países do terceiro mundo que exportam petróleo, existem diferenças económicas.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='DE_N_EM_N-A_CADA_N' name="✂️ De N em N → a cada N" type='style' tags='picky' tone_tags='objective'>
