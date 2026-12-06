@@ -22335,15 +22335,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     <category id="GENERAL" name="🖌️ Regras gerais de estilo" type="style" tone_tags="general">
 
 
-        <rule id="GRAU_KELVIN" name="🖌️ Evitar 'grau' antes da unidade Kelvin">
+        <rule id="GRAU_KELVIN" name="🖌️ Grau kelvin → kelvin">
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
                 <token regexp='yes'>graus?</token>
-                <token>kelvin</token>
+                <token regexp='yes'>kelvins?</token>
             </pattern>
-            <message>Não se deve referir à unidade de temperatura Kelvin como um &quot;grau&quot;.</message>
-            <suggestion>\2<match no="1" regexp_match="(?i)grau(s)?" regexp_replace="$1"/></suggestion>
-            <url>https://pt.wikipedia.org/wiki/Kelvin</url>
-            <example correction="kelvins">O sol tem a temperatura de 15,7 milhões de <marker>graus kelvin</marker>.</example>
+            <message>Segundo o Sistema Internacional de Unidades (SI), a unidade de temperatura termodinâmica &quot;kelvin&quot; não deve ser precedida de &quot;grau&quot;.</message>
+            <suggestion><match no='1' regexp_match='(?i)^grau(s?)$' regexp_replace='kelvin$1' case_conversion='preserve'/></suggestion>
+            <url>https://www.ipq.pt/metrologia/sistema-internacional-de-unidades/</url>
+            <example correction="kelvins">O núcleo do Sol tem uma temperatura de cerca de 15,7 milhões de <marker>graus kelvin</marker>.</example>
+            <example correction="kelvin">A temperatura aumentou um <marker>grau Kelvin</marker>.</example>
+            <example correction="kelvins">A temperatura diminuiu dois <marker>graus Kelvin</marker>.</example>
+            <example correction="kelvins">A temperatura aumentou dez <marker>graus kelvins</marker>.</example>
+            <example correction="KELVINS">A TEMPERATURA AUMENTOU DEZ <marker>GRAUS KELVIN</marker>.</example>
+            <example>A temperatura aumentou um kelvin.</example>
+            <example>A temperatura aumentou dez kelvins.</example>
+            <example>A temperatura aumentou dez graus Celsius.</example>
+            <example>A temperatura aumentou dez graus Fahrenheit.</example>
+            <example>A temperatura absoluta é de 273,15 K.</example>
         </rule>
 
 
