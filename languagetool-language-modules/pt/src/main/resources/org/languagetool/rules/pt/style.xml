@@ -22338,11 +22338,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <rule id="GRAU_KELVIN" name="🖌️ Grau kelvin → kelvin">
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
+            <!-- Avoid ambiguous grammatical number -->
+            <antipattern>
+                <token>grau</token>
+                <token>kelvins</token>
+            </antipattern>
+
             <pattern>
                 <token regexp='yes'>graus?</token>
                 <token regexp='yes'>kelvins?</token>
             </pattern>
-            <message>Segundo o Sistema Internacional de Unidades (SI), a unidade de temperatura termodinâmica &quot;kelvin&quot; não deve ser precedida de &quot;grau&quot;.</message>
+            <message>Segundo o Sistema Internacional de Unidades (SI), a unidade de temperatura termodinâmica «kelvin» não deve ser precedida de «grau».</message>
             <suggestion><match no='1' regexp_match='(?i)^grau(s?)$' regexp_replace='kelvin$1' case_conversion='preserve'/></suggestion>
             <url>https://www.ipq.pt/metrologia/sistema-internacional-de-unidades/</url>
             <example correction="kelvins">O núcleo do Sol tem uma temperatura de cerca de 15,7 milhões de <marker>graus kelvin</marker>.</example>
@@ -22350,6 +22356,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="kelvins">A temperatura diminuiu dois <marker>graus Kelvin</marker>.</example>
             <example correction="kelvins">A temperatura aumentou dez <marker>graus kelvins</marker>.</example>
             <example correction="KELVINS">A TEMPERATURA AUMENTOU DEZ <marker>GRAUS KELVIN</marker>.</example>
+            <example>A temperatura aumentou dois grau kelvins.</example>
+            <example>A temperatura aumentou um grau kelvins.</example>
             <example>A temperatura aumentou um kelvin.</example>
             <example>A temperatura aumentou dez kelvins.</example>
             <example>A temperatura aumentou dez graus Celsius.</example>
@@ -22361,6 +22369,44 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <rule id="OK_EM_MINUSCULA" name="🖌️ Preferência por «OK» em vez de «ok»" tags='picky'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
+            <!-- Preserve explicit interface labels -->
+            <antipattern>
+                <token regexp='yes'>botão|botões|opção|separador|menu|comando</token>
+                <token regexp='yes' min='0' max='1'>["'«“‘]</token>
+                <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
+            </antipattern>
+
+            <antipattern>
+                <token regexp='yes'>botão|opção|separador|menu|comando</token>
+                <token regexp='yes'>chamad[ao]|denominad[ao]|intitulad[ao]|designad[ao]</token>
+                <token regexp='yes' min='0' max='1'>["'«“‘]</token>
+                <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
+            </antipattern>
+
+            <antipattern>
+                <token regexp='yes'>botão|opção|separador|menu|comando</token>
+                <token>com</token>
+                <token>o</token>
+                <token regexp='yes'>texto|nome|rótulo</token>
+                <token regexp='yes' min='0' max='1'>["'«“‘]</token>
+                <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
+            </antipattern>
+
+            <antipattern>
+                <token regexp='yes' inflected='yes'>clicar|carregar|premir|pressionar|selecionar|seleccionar|tocar</token>
+                <token regexp='yes' min='0' max='1'>em|no|na</token>
+                <token regexp='yes' min='0' max='1'>["'«“‘]</token>
+                <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
+            </antipattern>
+
+            <!-- Preserve interface labels after "prima" -->
+            <!-- The tagger may interpret "prima" as "primar" -->
+            <antipattern>
+                <token>prima</token>
+                <token regexp='yes' min='0' max='1'>["'«“‘]</token>
+                <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
+            </antipattern>
+
             <pattern>
                 <token regexp='yes' case_sensitive='yes'>ok|Ok|oK</token>
             </pattern>
@@ -22369,12 +22415,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="OK"><marker>Ok</marker>, podemos começar.</example>
             <example correction="OK">Está tudo <marker>oK</marker>.</example>
             <example correction="OK">Se estiver tudo <marker>ok</marker>, podemos avançar.</example>
-            <example correction="OK">Carregue no botão <marker>Ok</marker> para continuar.</example>
             <example correction="OK">Ele respondeu que estava <marker>ok</marker>.</example>
             <example>Está tudo OK com ela?</example>
             <example>OK, podemos começar.</example>
             <example>Carregue no botão OK para continuar.</example>
+            <example>Carregue no botão Ok para continuar.</example>
+            <example>Carregue no botão «Ok» para continuar.</example>
+            <example>Prima o botão "Ok".</example>
+            <example>Selecione a opção Ok.</example>
+            <example>Existe um botão denominado «Ok».</example>
+            <example>Existe um botão com o texto «Ok».</example>
+            <example>Clique em Ok para continuar.</example>
+            <example>Prima «Ok» para fechar a janela.</example>
             <example>Oklahoma é um estado norte-americano.</example>
+            <example>Prima «Ok» para fechar a janela.</example>
+            <example>Prima Ok para continuar.</example>
+            <example>Prima "Ok" para confirmar.</example>
+            <example>Prima «ok» para fechar a aplicação.</example>
+            <example>PRIMA «Ok» PARA CONTINUAR.</example>
         </rule>
 
 
