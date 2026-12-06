@@ -21783,6 +21783,48 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token regexp='yes'>com|sobre</token>
                 </antipattern>
 
+                <!-- Exclude coordinated finite predicates: no intermediate tokens -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: one intermediate token -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+|VMP00.+|RG|Z0.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: two intermediate tokens -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='SPS00|SPS00:DA.+|NC.+|AQ.+|RG|DA.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+|VMP00.+|RG|Z0.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Exclude coordinated finite predicates: three intermediate tokens -->
+                <antipattern>
+                    <token>que</token>
+                    <token regexp='yes'>t[eê]m</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='SPS00|SPS00:DA.+|NC.+|AQ.+|RG|DA.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='SPS00|SPS00:DA.+|NC.+|AQ.+|RG|DA.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+|VMP00.+|RG|Z0.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token postag='V.[ISM].+' postag_regexp='yes'/>
+                </antipattern>
+
                 <pattern>
                     <token postag='NC.+' postag_regexp='yes'/>
                     <token min='0' max='1' postag='AQ.+' postag_regexp='yes'/>
@@ -21793,7 +21835,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <!-- Expand this list with safe descriptive nouns -->
                     <token regexp='yes'>milhões|milhares|centenas|dezenas|palavras?|piscinas?|varandas?|jardim|jardins|garagem|garagens|elevador(?:es)?|quartos?|janelas?|portas?|árvores?|ingredientes?|funcionalidades?|características?</token>
                 </pattern>
-                <message>Para tornar a frase mais concisa, considere introduzir a característica com a preposição «com».</message>
+                <message>Para tornar a frase mais concisa, considere introduzir a característica com a preposição &quot;com&quot;.</message>
                 <suggestion>com</suggestion>
                 <example correction="com">São dicionários <marker>que têm</marker> milhões de palavras.</example>
                 <example correction="com">Comprámos uma casa <marker>que tem</marker> jardim.</example>
@@ -21826,6 +21868,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>São hotéis que têm piscinas exteriores porque os clientes assim o exigem.</example>
                 <example>São hotéis que têm piscinas de grandes dimensões porque os clientes assim o exigem.</example>
                 <example>São programas que têm funcionalidades com problemas.</example>
+                <example>Os hotéis que têm piscinas e oferecem pequeno-almoço são caros.</example>
+                <example>Escolhemos hotéis que têm piscinas e oferecem pequeno-almoço.</example>
+                <example>Escolhemos hotéis que têm piscinas exteriores e oferecem pequeno-almoço.</example>
+                <example>São dicionários que têm milhões de palavras e incluem termos científicos.</example>
+                <example>São programas que têm funcionalidades avançadas e permitem exportar dados.</example>
+                <example correction="com">Escolhemos um hotel <marker>que tem</marker> piscina.</example>
+                <example correction="com">Escolhemos hotéis <marker>que têm</marker> piscinas e jardins.</example>
+                <example correction="com">São programas <marker>que têm</marker> funcionalidades avançadas.</example>
+                <example>São dicionários que têm milhões de palavras inglesas e incluem termos científicos.</example>
             </rule>
 
             <!-- #2: Coordinated clauses in descriptive copular sentences -->
@@ -21844,7 +21895,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token regexp='yes'>piscinas?|varandas?|jardim|jardins|garagem|garagens|elevador(?:es)?|quartos?|janelas?|portas?|árvores?</token>
                     <token regexp='yes'>[.!?]</token>
                 </pattern>
-                <message>Para tornar a descrição mais concisa, considere utilizar a preposição «com».</message>
+                <message>Para tornar a descrição mais concisa, considere utilizar a preposição &quot;com&quot;.</message>
                 <suggestion>com</suggestion>
                 <example correction="com">É um hotel moderno <marker>e tem</marker> piscina.</example>
                 <example correction="com">É uma casa <marker>e tem</marker> jardim.</example>
