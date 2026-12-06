@@ -21922,27 +21922,32 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- QUE CAUSAM causados -->
-        <rule id='SIMPLIFICAR_QUE_VERBO_PARTICÍPIO_PASSADO' name="✂️ Que + V. → V. Part. Passado">
-            <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-02-27 (1-JAN-2022+)      -->
-            <!--
-            As balas de borracha reduzem os danos que causam nos manifestantes atingidos. → As balas de borracha reduzem os danos causados nos manifestantes atingidos.
-            -->
+        <rule id='SIMPLIFICAR_QUE_VERBO_PARTICÍPIO_PASSADO' name="✂️ Que + verbo → particípio passado" type='style' tags='picky' tone_tags='objective'>
+            <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
                 <token inflected='yes' regexp='yes'>acrescer|decrescer|aumentar|reduzir|incrementar|decrementar|maximizar|minimizar|ampliar|diminuir|intensificar</token>
-                <token/>
-                <token postag='NC[^C]+' postag_regexp='yes'/>
+                <token postag='DA0[MF][SP]0' postag_regexp='yes'/>
+                <token postag='NC[MF][SP].*' postag_regexp='yes'/>
                 <marker>
                     <token>que</token>
-                    <token postag='VMIP3.+' postag_regexp='yes'/>
+                    <token inflected='yes' regexp='yes' postag='VMIP3[SP]0' postag_regexp='yes'>causar|provocar|gerar|originar|criar</token>
                 </marker>
-                <token postag='SPS.+' postag_regexp='yes'/>
+                <token postag='SPS.*' postag_regexp='yes'/>
             </pattern>
-            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:5 lemmaSelect:V.* postagFrom:3 postagSelect:NC(.)(.).* postagReplace:VMP00[\b2N][\b1C]" />
-            <message>&simplify_msg;</message>
+            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:5 lemmaSelect:VMIP3[SP]0 postagFrom:3 postagSelect:NC([MF])([SP]).* postagReplace:VMP00[\b2N][\b1C]"/>
+            <message>Para tornar a frase mais concisa, considere substituir a oração relativa pelo particípio passado, caso se mantenha o sentido pretendido.</message>
             <suggestion>{suggestion}</suggestion>
             <example correction="causados">As balas de borracha reduzem os danos <marker>que causam</marker> nos manifestantes atingidos.</example>
+            <example correction="gerada">A empresa reduz a poluição <marker>que gera</marker> na cidade.</example>
+            <example correction="provocado">O novo motor reduz o ruído <marker>que provoca</marker> no interior do veículo.</example>
+            <example correction="geradas">As novas máquinas reduzem as vibrações <marker>que geram</marker> no pavimento.</example>
+            <example>Reduzimos os equipamentos que funcionam com eletricidade.</example>
+            <example>Reduzimos os custos que aumentam no inverno.</example>
+            <example>Aumentam os problemas que surgem durante o inverno.</example>
+            <example>Reduzimos os danos que causam problemas nos edifícios.</example>
+            <example>Minimizamos os riscos que dependem das condições meteorológicas.</example>
         </rule>
 
 
