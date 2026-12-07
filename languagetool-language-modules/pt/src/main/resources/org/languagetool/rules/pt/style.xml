@@ -5418,13 +5418,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <!-- Coordinated adjectives sharing the same copular verb -->
-            <!-- Protect long comparison complements and multiple adverbs -->
+            <!-- Do not cross punctuation or clause boundaries -->
             <antipattern>
                 <token inflected='yes'>ser</token>
                 <token regexp='yes'>diferentes?</token>
                 <token regexp='yes' skip='-1'>de|do|da|dos|das
-                    <exception scope='next' regexp='yes'>[;:.!?]</exception>
+                    <exception scope='next' regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
                 </token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives preceded by a comma -->
+            <!-- Match the comparison complement without skipping the comma -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='0' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
                 <token regexp='yes'>e|ou|mas</token>
                 <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
                 <token postag='AQ.+' postag_regexp='yes'/>
@@ -5455,6 +5470,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="DIFERE"><marker>É DIFERENTE</marker> DO QUE IMAGINAVA.</example>
             <example correction="Difere"><marker>É diferente</marker> do modelo que foi apresentado na reunião.</example>
             <example correction="Difere"><marker>É diferente</marker> de ti e tem outras capacidades.</example>
+            <example correction="Difere"><marker>É diferente</marker> do modelo que foi apresentado na reunião, pois este é antigo e complexo.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior porque este é antigo e complexo.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior; este é antigo e complexo.</example>
             <example>O resultado é diferente.</example>
             <example>Somos diferentes em muitos aspetos.</example>
             <example>O tratamento é diferente para cada pessoa.</example>
@@ -5467,6 +5485,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>É diferente de ti e muito mais inteligente.</example>
             <example>É diferente de ti e certamente muito mais inteligente.</example>
             <example>Os modelos são diferentes dos anteriores e consideravelmente mais eficientes.</example>
+            <example>É diferente de ti, mas mais inteligente.</example>
+            <example>É diferente de ti, mas certamente muito mais inteligente.</example>
+            <example>É diferente do modelo que foi apresentado na reunião, mas mais robusto.</example>
         </rule>
 
 
