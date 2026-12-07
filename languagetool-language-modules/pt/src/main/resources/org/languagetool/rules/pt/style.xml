@@ -5445,7 +5445,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token postag='AQ.+' postag_regexp='yes'/>
             </antipattern>
 
-            <!-- Coordinated adjectives separated by a parenthetical expression -->
+            <!-- Coordinated adjectives: parenthetical "por exemplo" -->
             <antipattern>
                 <token inflected='yes'>ser</token>
                 <token regexp='yes'>diferentes?</token>
@@ -5454,9 +5454,60 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
                 </token>
                 <token>,</token>
+                <token>por</token>
+                <token>exemplo</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "na minha opinião" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
                 <token min='1' max='-1'>
                     <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
                 </token>
+                <token>,</token>
+                <token>na</token>
+                <token regexp='yes'>minha|tua|sua|nossa|vossa</token>
+                <token>opinião</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "sem dúvida" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token>sem</token>
+                <token>dúvida</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "como sabes" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token>como</token>
+                <token regexp='yes'>sabes|sabe|sabemos|sabeis|sabem</token>
                 <token>,</token>
                 <token regexp='yes'>e|ou|mas</token>
                 <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
@@ -5513,6 +5564,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>É diferente do modelo anterior, por exemplo, e consideravelmente mais robusto.</example>
             <example correction="Difere"><marker>É diferente</marker> de ti, por exemplo, e tem outras capacidades.</example>
             <example correction="Difere"><marker>É diferente</marker> do anterior, pois este é antigo e complexo.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior, tem um motor antigo, mas mais robusto.</example>
         </rule>
 
 
