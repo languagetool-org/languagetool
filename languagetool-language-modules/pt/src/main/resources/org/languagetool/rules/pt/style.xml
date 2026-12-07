@@ -5504,7 +5504,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='QUASE_QUE_PRONOME' name="'quase que + pronome' → 'quase pronome'" type="style">
+        <rule id='QUASE_QUE_PRONOME' name="✂️ Quase que + pronome → quase + pronome" type='style' tags='picky' tone_tags='objective'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
                 <marker>
                     <token>quase</token>
@@ -5512,9 +5515,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token regexp='yes'>&pronomes_obliquos;</token>
                 </marker>
             </pattern>
-            <message>&informal_msg;</message>
+            <message>Para tornar a frase mais concisa, considere omitir &quot;que&quot;.</message>
             <suggestion>\1 \3</suggestion>
             <example correction="quase me">O cão <marker>quase que me</marker> arrancou a mão.</example>
+            <example correction="quase se">Ela <marker>quase que se</marker> esqueceu da reunião.</example>
+            <example correction="quase lhe">O Rui <marker>quase que lhe</marker> contou o segredo.</example>
+            <example correction="Quase nos"><marker>Quase que nos</marker> perdemos na floresta.</example>
+            <example correction="quase te">Eu <marker>quase que te</marker> telefonei ontem.</example>
+            <example>O cão quase me arrancou a mão.</example>
+            <example>Ela quase se esqueceu da reunião.</example>
+            <example>Quase que não consegui terminar o trabalho.</example>
+            <example>Quase que eu desisti.</example>
         </rule>
 
 
