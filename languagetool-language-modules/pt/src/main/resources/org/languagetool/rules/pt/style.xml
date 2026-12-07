@@ -5406,26 +5406,165 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='DIFERENTES' name="Ser diferente → Diferir" tags='picky'>
-            <pattern>
-                <token postag='NC.+|AQ.+|NP.+|[DP].+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT' postag_regexp='no'/>
-                <marker>
-                    <token inflected='yes'>ser</token>
-                    <token regexp="yes">diferentes?</token>
-                </marker>
-                <token min='0' max='1' postag='_PUNCT' postag_regexp='no'/>
-                <token postag='SPS00|SPS00:DA.+' postag_regexp='yes'/>
-                <token postag='NC.+|AQ.+' postag_regexp='yes'>
-                    <exception postag_regexp='yes' postag='[DP].+|NP.+'/>
+        <rule id='DIFERENTES' name="🤵 Ser diferente → Diferir" type='style' tags='picky' tone_tags='formal'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Adverbial expressions rather than comparisons -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token>de</token>
+                <token regexp='yes'>propósito|facto|fato|verdade|certeza|longe</token>
+            </antipattern>
+
+            <!-- Coordinated adjectives sharing the same copular verb -->
+            <!-- Do not cross punctuation or clause boundaries -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes' skip='-1'>de|do|da|dos|das
+                    <exception scope='next' regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
                 </token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives preceded by a comma -->
+            <!-- Match the comparison complement without skipping the comma -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='0' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "por exemplo" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token>por</token>
+                <token>exemplo</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "na minha opinião" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token>na</token>
+                <token regexp='yes'>minha|tua|sua|nossa|vossa</token>
+                <token>opinião</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "sem dúvida" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token>sem</token>
+                <token>dúvida</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Coordinated adjectives: parenthetical "como sabes" -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token>como</token>
+                <token regexp='yes'>sabes|sabe|sabemos|sabeis|sabem</token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <pattern>
+                <marker>
+                    <token inflected='yes' postag='VM[ISNG].+' postag_regexp='yes'>ser</token>
+                    <token regexp='yes'>diferentes?</token>
+                </marker>
+                <token regexp='yes'>de|do|da|dos|das</token>
             </pattern>
-            <message>&informal_msg;</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>diferir</match></suggestion>
+            <message>Para tornar a frase mais concisa e formal, considere utilizar o verbo &quot;diferir&quot;.</message>
+            <suggestion><match no='1' postag='VM[ISNG].+' postag_regexp='yes'>diferir</match></suggestion>
             <example correction="difere">O terrorista <marker>é diferente</marker> dos criminosos comuns.</example>
             <example correction="diferem">Os terroristas <marker>são diferentes</marker> dos criminosos comuns.</example>
             <example correction="difere">Ele <marker>é diferente</marker> dos criminosos comuns.</example>
             <example correction="diferem">Eles <marker>são diferentes</marker> dos criminosos comuns.</example>
+            <example correction="diferia">O resultado <marker>era diferente</marker> do esperado.</example>
+            <example correction="diferiam">As propostas <marker>eram diferentes</marker> das anteriores.</example>
+            <example correction="diferirá">A versão <marker>será diferente</marker> da atual.</example>
+            <example correction="diferirão">Os resultados <marker>serão diferentes</marker> dos anteriores.</example>
+            <example correction="diferir">O comportamento pode <marker>ser diferente</marker> do habitual.</example>
+            <example correction="difiro">Eu <marker>sou diferente</marker> de ti.</example>
+            <example correction="Difere"><marker>É diferente</marker> do que imaginava.</example>
+            <example correction="Diferem"><marker>São diferentes</marker> dos anteriores.</example>
+            <example correction="DIFERE">O RESULTADO <marker>É DIFERENTE</marker> DO ESPERADO.</example>
+            <example correction="DIFERE"><marker>É DIFERENTE</marker> DO QUE IMAGINAVA.</example>
+            <example correction="Difere"><marker>É diferente</marker> do modelo que foi apresentado na reunião.</example>
+            <example correction="Difere"><marker>É diferente</marker> de ti e tem outras capacidades.</example>
+            <example correction="Difere"><marker>É diferente</marker> do modelo que foi apresentado na reunião, pois este é antigo e complexo.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior porque este é antigo e complexo.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior; este é antigo e complexo.</example>
+            <example>O resultado é diferente.</example>
+            <example>Somos diferentes em muitos aspetos.</example>
+            <example>O tratamento é diferente para cada pessoa.</example>
+            <example>Ele é diferente de propósito.</example>
+            <example>Ela é diferente de facto.</example>
+            <example>O modelo é diferente dos anteriores e mais robusto.</example>
+            <example>O sistema é diferente do original e complexo.</example>
+            <example>O resultado tem sido diferente do esperado.</example>
+            <example>É diferente do modelo que foi apresentado na reunião e mais robusto.</example>
+            <example>É diferente de ti e muito mais inteligente.</example>
+            <example>É diferente de ti e certamente muito mais inteligente.</example>
+            <example>Os modelos são diferentes dos anteriores e consideravelmente mais eficientes.</example>
+            <example>É diferente de ti, mas mais inteligente.</example>
+            <example>É diferente de ti, mas certamente muito mais inteligente.</example>
+            <example>É diferente do modelo que foi apresentado na reunião, mas mais robusto.</example>
+            <example>É diferente de ti, por exemplo, e mais inteligente.</example>
+            <example>É diferente de ti, na minha opinião, e muito mais inteligente.</example>
+            <example>É diferente de ti, sem dúvida, mas mais inteligente.</example>
+            <example>É diferente de ti, como sabes, e mais inteligente.</example>
+            <example>É diferente do modelo anterior, por exemplo, e consideravelmente mais robusto.</example>
+            <example correction="Difere"><marker>É diferente</marker> de ti, por exemplo, e tem outras capacidades.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior, pois este é antigo e complexo.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior, tem um motor antigo, mas mais robusto.</example>
         </rule>
 
 
