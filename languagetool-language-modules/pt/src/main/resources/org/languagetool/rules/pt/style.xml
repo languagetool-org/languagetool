@@ -5406,26 +5406,58 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='DIFERENTES' name="Ser diferente → Diferir" tags='picky'>
+        <rule id='DIFERENTES' name="🤵 Ser diferente → Diferir" type='style' tags='picky' tone_tags='formal'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Adverbial expressions rather than comparisons -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token>de</token>
+                <token regexp='yes'>propósito|facto|fato|verdade|certeza|longe</token>
+            </antipattern>
+
+            <!-- Coordinated adjectives sharing the same copular verb -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes' skip='5'>de|do|da|dos|das</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='1' postag='RG' postag_regexp='no'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
             <pattern>
-                <token postag='NC.+|AQ.+|NP.+|[DP].+' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT' postag_regexp='no'/>
                 <marker>
-                    <token inflected='yes'>ser</token>
-                    <token regexp="yes">diferentes?</token>
+                    <token inflected='yes' postag='VM[ISNG].+' postag_regexp='yes'>ser</token>
+                    <token regexp='yes'>diferentes?</token>
                 </marker>
-                <token min='0' max='1' postag='_PUNCT' postag_regexp='no'/>
-                <token postag='SPS00|SPS00:DA.+' postag_regexp='yes'/>
-                <token postag='NC.+|AQ.+' postag_regexp='yes'>
-                    <exception postag_regexp='yes' postag='[DP].+|NP.+'/>
-                </token>
+                <token regexp='yes'>de|do|da|dos|das</token>
             </pattern>
-            <message>&informal_msg;</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>diferir</match></suggestion>
+            <message>Para tornar a frase mais concisa e formal, considere utilizar o verbo &quot;diferir&quot;.</message>
+            <suggestion><match no='1' postag='VM[ISNG].+' postag_regexp='yes'>diferir</match></suggestion>
             <example correction="difere">O terrorista <marker>é diferente</marker> dos criminosos comuns.</example>
             <example correction="diferem">Os terroristas <marker>são diferentes</marker> dos criminosos comuns.</example>
             <example correction="difere">Ele <marker>é diferente</marker> dos criminosos comuns.</example>
             <example correction="diferem">Eles <marker>são diferentes</marker> dos criminosos comuns.</example>
+            <example correction="diferia">O resultado <marker>era diferente</marker> do esperado.</example>
+            <example correction="diferiam">As propostas <marker>eram diferentes</marker> das anteriores.</example>
+            <example correction="diferirá">A versão <marker>será diferente</marker> da atual.</example>
+            <example correction="diferirão">Os resultados <marker>serão diferentes</marker> dos anteriores.</example>
+            <example correction="diferir">O comportamento pode <marker>ser diferente</marker> do habitual.</example>
+            <example correction="difiro">Eu <marker>sou diferente</marker> de ti.</example>
+            <example correction="Difere"><marker>É diferente</marker> do que imaginava.</example>
+            <example correction="Diferem"><marker>São diferentes</marker> dos anteriores.</example>
+            <example correction="DIFERE">O RESULTADO <marker>É DIFERENTE</marker> DO ESPERADO.</example>
+            <example correction="DIFERE"><marker>É DIFERENTE</marker> DO QUE IMAGINAVA.</example>
+            <example>O resultado é diferente.</example>
+            <example>Somos diferentes em muitos aspetos.</example>
+            <example>O tratamento é diferente para cada pessoa.</example>
+            <example>Ele é diferente de propósito.</example>
+            <example>Ela é diferente de facto.</example>
+            <example>O modelo é diferente dos anteriores e mais robusto.</example>
+            <example>O sistema é diferente do original e complexo.</example>
+            <example>O resultado tem sido diferente do esperado.</example>
         </rule>
 
 
