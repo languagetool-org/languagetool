@@ -5450,7 +5450,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- Avoid feminine predicative adjectives and past participles -->
+            <!-- Avoid feminine predicates, including complex verbal chains -->
             <antipattern>
                 <token regexp='yes'>alguma|uma</token>
                 <token>coisa</token>
@@ -5458,7 +5458,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token min='0'>não</token>
                 <token min='0' regexp='yes'>&pronomes_obliquos;</token>
                 <token postag='V.+' postag_regexp='yes'/>
-                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
+                <token min='0' max='5' postag='R.+|V.N.*|V.P..SM' postag_regexp='yes'/>
                 <token postag='AQ.FS.*|V.P..SF' postag_regexp='yes'/>
             </antipattern>
 
@@ -5482,10 +5482,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="algo">Foi <marker>uma coisa</marker> que se perdeu.</example>
             <example correction="algo">Falámos de <marker>uma coisa</marker> que não aconteceu.</example>
             <example correction="algo">Trata-se de <marker>alguma coisa</marker> que não se explica facilmente.</example>
+            <example correction="algo">Falámos de <marker>uma coisa</marker> que não pode acontecer.</example>
             <example>Falámos de uma coisa que estava estragada.</example>
             <example>Foi uma coisa que tinha sido comprada.</example>
             <example>Falámos de uma coisa que encontrei partida.</example>
             <example>Preciso de uma coisa para trabalhar.</example>
+            <example>Falámos de uma coisa que não pode ser ignorada.</example>
+            <example>Falámos de uma coisa que pode ter sido ignorada.</example>
+            <example>Falámos de uma coisa que pode estar escondida.</example>
+            <example>Falámos de uma coisa que não pode ser facilmente ignorada.</example>
+            <example>Falámos de uma coisa que pode tornar-se perigosa.</example>
         </rule>
 
 
