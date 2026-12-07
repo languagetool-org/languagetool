@@ -5445,6 +5445,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token postag='AQ.+' postag_regexp='yes'/>
             </antipattern>
 
+            <!-- Coordinated adjectives separated by a parenthetical expression -->
+            <antipattern>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>diferentes?</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token min='1' max='-1'>
+                    <exception regexp='yes'>[,;:.!?]|pois|porque|porquanto|embora|conquanto|contudo|todavia|portanto</exception>
+                </token>
+                <token>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0' max='-1' postag='RG|RM' postag_regexp='yes'/>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
             <pattern>
                 <marker>
                     <token inflected='yes' postag='VM[ISNG].+' postag_regexp='yes'>ser</token>
@@ -5488,6 +5506,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>É diferente de ti, mas mais inteligente.</example>
             <example>É diferente de ti, mas certamente muito mais inteligente.</example>
             <example>É diferente do modelo que foi apresentado na reunião, mas mais robusto.</example>
+            <example>É diferente de ti, por exemplo, e mais inteligente.</example>
+            <example>É diferente de ti, na minha opinião, e muito mais inteligente.</example>
+            <example>É diferente de ti, sem dúvida, mas mais inteligente.</example>
+            <example>É diferente de ti, como sabes, e mais inteligente.</example>
+            <example>É diferente do modelo anterior, por exemplo, e consideravelmente mais robusto.</example>
+            <example correction="Difere"><marker>É diferente</marker> de ti, por exemplo, e tem outras capacidades.</example>
+            <example correction="Difere"><marker>É diferente</marker> do anterior, pois este é antigo e complexo.</example>
         </rule>
 
 
