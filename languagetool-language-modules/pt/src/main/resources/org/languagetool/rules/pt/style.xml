@@ -5446,8 +5446,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='UMA_COISA_ALGO' name="Algo">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule - 2020-06-27    -->
+        <rule id='UMA_COISA_ALGO' name="✂️ Uma/alguma coisa → Algo" type='style'>
+            <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Avoid feminine predicative adjectives and past participles -->
+            <antipattern>
+                <token regexp='yes'>alguma|uma</token>
+                <token>coisa</token>
+                <token>que</token>
+                <token min='0'>não</token>
+                <token min='0' regexp='yes'>&pronomes_obliquos;</token>
+                <token postag='V.+' postag_regexp='yes'/>
+                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
+                <token postag='AQ.FS.*|V.P..SF' postag_regexp='yes'/>
+            </antipattern>
+
             <pattern>
                 <token regexp='yes'>para|por|de|foi</token>
                 <marker>
@@ -5455,11 +5469,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>coisa</token>
                 </marker>
                 <token>que</token>
-                <token min='0'>se</token>
-                <token postag_regexp='yes' postag="V.+"/>
+                <token min='0'>não</token>
+                <token min='0' regexp='yes'>&pronomes_obliquos;</token>
+                <token postag='V.[IS].+' postag_regexp='yes'>
+                    <exception regexp='yes' inflected='yes'>ser|estar|ficar|parecer|permanecer|continuar|andar|tornar|vir|acabar|ter|haver</exception>
+                </token>
             </pattern>
-            <message>Substitua por <suggestion>algo</suggestion>.</message>
+            <message>Para tornar a frase mais concisa, considere utilizar <suggestion>algo</suggestion>.</message>
             <example correction="algo">Tudo isto para <marker>uma coisa</marker> que aconteceu.</example>
+            <example correction="algo">Estou à espera de <marker>alguma coisa</marker> que me surpreenda.</example>
+            <example correction="algo">Lutámos por <marker>uma coisa</marker> que consideramos importante.</example>
+            <example correction="algo">Foi <marker>uma coisa</marker> que se perdeu.</example>
+            <example correction="algo">Falámos de <marker>uma coisa</marker> que não aconteceu.</example>
+            <example correction="algo">Trata-se de <marker>alguma coisa</marker> que não se explica facilmente.</example>
+            <example>Falámos de uma coisa que estava estragada.</example>
+            <example>Foi uma coisa que tinha sido comprada.</example>
+            <example>Falámos de uma coisa que encontrei partida.</example>
+            <example>Preciso de uma coisa para trabalhar.</example>
         </rule>
 
 
