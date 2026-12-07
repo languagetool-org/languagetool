@@ -5487,21 +5487,60 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='VIR_ESTAR_ESTRAGADO_AVARIADO_DANIFICADO' name="Vir/estar danificado/avariado" type="style" tags="picky">
-            <!-- Used ChatGPT 4o for enhancements and extra accuracy -->
-            <!-- Later ask GPT for "computer related words" to have a normal list and a specific one for hardware, add them as APs: N.+/AQ.+ -->
-            <pattern>
-                <token skip='1' regexp='yes' inflected='yes'>abajur|adaptador|adesivo|agenda|alarmes|alavanca|alicate|almofada|amortecedor|amplificador|ancinho|antena|aparelho|ar-condicionado|arame|argamassa|armário|arruelas|aspersor|aspirador|azulejo|bagagem|balanço|banco|banco-de-praça|barril|bastão|batedeira|bateria|bicicleta|bicicleta-estática|blu-ray|blusa|bóia|boiler|bola|bolsa|bomba|boné|borracha|brinquedo|broca|bule|buzina|cabide|cabine|cabine-de-som|cabo-hdmi|cabo|caçarola|cadeira|caderno|caixa|caixa-d'água|caixa-de-ferramentas|caixa-de-som|caixinha|caixote|calça|calha|câmera|câmera-de-segurança|camisa|canaleta|caneta|cano|capacete|capô|carregador|carretel|carrinho-de-mão|carro|cartão|carteira|cartucho|casaco|catraca|cd|celular|cerâmica|chaminé|chapéu|chave|chuteira|chuveirinho|chuveiro|cimento|cinto|cisterna|cobertor|cofre|colchão|colete|colete-salva-vidas|compasso|compensador|computador|conexão|consol[ae]|control[eo]-remoto|cooler|copos|corda|cortina|cotoveleira|dados|disco|documento|drone|duto|dvd|ecrã|écran|elevador|embalagem|embreagem|encanamento|engrenagem|envelope|equalizador|equipamento|escada|escorregador|espátula|espelho|estante|esteira|estilete|estojo|etiqueta|exaustor|farol|fechadura|ferradura|ferragem|ferramenta|ferro-de-passar|ferrolho|fiação|filtro|filtro-de-linha|fita|fogão|folha|fone|fonte-de-energia|forma|frasco|freio|frigideira|frigorífico|furadeira|gancho|gangorra|garrafa|gaveta|geladeira|grade|grampeador|guarda-chuva|guarda-pó|guarda-roupa|guincho|halter|hardware|HD|HDD|impressora|janela|jaqueta|jarra|joelheira|jornal|joystick|laje|lâmina|lâmpada|lanterna|lápis|lata|LCD|LED|lençol|liquidificador|livro|luva|mala|maleta|maleta-de-primeiros-socorros|mancal|mangueira|manivela|máquina|máquina-de-lavar|marcador|martelo|massa|material|megafone|meia|memória-ram|mesa-de-pingue-pongue|microfone|mochila|modem|molde|monitor|motor|mouse|móvel|notebook|pá|painel|painel-solar|panela|papel|parabrisa|parachoque|parafuso|parede|patins|peças|pedal|pen-drive|perfurador|pincel|piso|placa|placa-de-som|placa-de-vídeo|placa-mãe|plástico|pneu|podador|porcas|porta|porta-luvas|porta-malas|poste|pote|prancha|prancha-de-surfe|prateleira|pratos|pregos|processador|projec?tor|ralador|ralo|raquete|rato|rede|regador|régua|relógio|revista|roldana|rolo|roteador|roupa|saco|sacola|saia|sapato|scâner|scanner|secador|serra|serrote|sinaleira|skate|sofá|som|SSD|tablet|tabuleiro|talheres|tampa|tanque|tapete|teclado|tela|tela-touchscreen|telecomando|telefone|telemóvel|televisão|telhado|tesoura-de-poda|teto|tigela|tijolo|tinta|toalha|toldo|toner|torneira|trampolim|tranca|trava|trave|travessa|travesseiro|trilho|trinco|tripé|tubo|TV|UPS|utensílio|válvula|vaso|ventilador|ventoinha|vestido|vidraça|vidro|volante|webcam|xícara</token> <!-- ChatGPT 4o -->
-                <token skip='4' regexp='yes' inflected='yes'>vir|estar</token>
-                <marker>
-                    <token regexp="yes">estragad[ao]s?</token>
-                </marker>
-            </pattern>
-            <message>Se for equipamento eletrônico, prefira o verbo &quot;avariar&quot; ou &quot;danificar&quot;.</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>danificar</match></suggestion>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>avariar</match></suggestion>
-            <example correction="danificada|avariada">A minha UPS nova vinha <marker>estragada</marker>.</example>
-        </rule>
+        <rulegroup id='VIR_ESTAR_ESTRAGADO_AVARIADO_DANIFICADO' name="'Estragado' → 'avariado/danificado'" tags='picky'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- #1: Electronic and mechanical equipment -->
+            <rule type='style'>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>adaptador|alarme|amortecedor|amplificador|antena|aparelho|aspirador|batedeira|bateria|bicicleta|blu-ray|bomba|buzina|cabo|câmara|câmera|carregador|carro|celular|chaleira|chuveiro|computador|consol[ae]|cooler|descodificador|decodificador|disjuntor|drone|ecrã|écran|elevador|embraiagem|embreagem|engrenagem|equalizador|exaustor|farol|fechadura|fogão|frigorífico|furadeira|geladeira|gerador|guincho|hardware|HD|HDD|impressora|intercomunicador|joystick|lâmpada|lanterna|LCD|LED|liquidificador|máquina|megafone|microfone|modem|monitor|motor|motherboard|mouse|notebook|osciloscópio|portátil|processador|projec?tor|radiador|recetor|receptor|relógio|repetidor|router|roteador|scanner|scâner|secador|sensor|servidor|smartphone|SSD|tablet|teclado|telecomando|telefone|telemóvel|televisão|termostato|transformador|transmissor|TV|UPS|válvula|ventilador|ventoinha|videoporteiro|webcam</token>
+                    <token min='0' max='1' postag='AQ.+' postag_regexp='yes'/>
+                    <token regexp='yes' inflected='yes'>vir|estar</token>
+                    <token min='0' max='2' regexp='yes'>ainda|aparentemente|bastante|completamente|demasiado|inteiramente|já|ligeiramente|mesmo|muito|parcialmente|possivelmente|praticamente|provavelmente|realmente|totalmente|visivelmente</token>
+                    <marker>
+                        <token regexp='yes'>estragad[ao]s?</token>
+                    </marker>
+                </pattern>
+                <message>Em referência a equipamentos eletrónicos ou mecânicos, considere utilizar um termo tecnicamente mais preciso.</message>
+                <suggestion><match no='5' regexp_match='(?i)^estragad([ao]s?)$' regexp_replace='avariad$1' case_conversion='preserve'/></suggestion>
+                <suggestion><match no='5' regexp_match='(?i)^estragad([ao]s?)$' regexp_replace='danificad$1' case_conversion='preserve'/></suggestion>
+                <example correction="avariada|danificada">A minha UPS nova vinha <marker>estragada</marker>.</example>
+                <example correction="avariado|danificado">O computador está <marker>estragado</marker>.</example>
+                <example correction="avariadas|danificadas">As impressoras estão completamente <marker>estragadas</marker>.</example>
+                <example correction="avariados|danificados">Os servidores vieram <marker>estragados</marker>.</example>
+                <example correction="AVARIADO|DANIFICADO">O COMPUTADOR ESTÁ <marker>ESTRAGADO</marker>.</example>
+                <example>O computador e o pão estavam estragados.</example>
+                <example>O computador estava ligado, mas o pão estava estragado.</example>
+                <example>O computador está a ficar estragado.</example>
+                <example>O leite está estragado.</example>
+                <example>O ficheiro está estragado.</example>
+            </rule>
+
+            <!-- #2: Physical objects -->
+            <rule type='style'>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>abajur|agenda|alavanca|alicate|almofada|ancinho|arame|armário|arruela|azulejo|bagagem|barril|bastão|blusa|boia|bóia|bola|boné|brinquedo|broca|bule|cabide|caçarola|cadeira|caderno|caixote|calça|calha|camisa|camisola|caneta|cano|capacete|carretel|carteira|cartucho|casaco|cerâmica|chaminé|chapéu|chave|chuteira|cinto|cisterna|cobertor|cofre|colchão|colete|compasso|copo|corda|cortina|cotoveleira|embalagem|envelope|escada|escorregador|espátula|espelho|estante|estojo|etiqueta|ferradura|ferramenta|ferrolho|filtro|frasco|frigideira|garrafa|gaveta|grade|grampeador|guarda-chuva|guarda-roupa|halter|janela|jaqueta|jarra|joelheira|jornal|laje|lâmina|lápis|lata|lençol|livro|luva|mala|maleta|mangueira|manivela|martelo|meia|mochila|molde|móvel|pá|panela|parabrisa|para-brisas|parachoque|para-choques|parafuso|parede|patins|pedal|perfurador|pincel|piso|pneu|porta|poste|prancha|prateleira|prato|prego|ralador|ralo|raquete|regador|régua|revista|roldana|roupa|sacola|saia|sapato|serra|serrote|skate|sofá|tabuleiro|talher|tampa|tapete|telhado|tesoura|teto|tigela|tijolo|toalha|toldo|torneira|trampolim|tranca|travessa|travesseiro|trilho|trinco|tripé|tubo|utensílio|vestido|vidraça|vidro|volante|xícara</token>
+                    <token min='0' max='1' postag='AQ.+' postag_regexp='yes'/>
+                    <token regexp='yes' inflected='yes'>vir|estar</token>
+                    <token min='0' max='2' regexp='yes'>ainda|aparentemente|bastante|completamente|demasiado|inteiramente|já|ligeiramente|mesmo|muito|parcialmente|possivelmente|praticamente|provavelmente|realmente|totalmente|visivelmente</token>
+                    <marker>
+                        <token regexp='yes'>estragad[ao]s?</token>
+                    </marker>
+                </pattern>
+                <message>Em referência a danos físicos, considere utilizar um termo mais preciso.</message>
+                <suggestion><match no='5' regexp_match='(?i)^estragad([ao]s?)$' regexp_replace='danificad$1' case_conversion='preserve'/></suggestion>
+                <example correction="danificada">A camisa nova vinha <marker>estragada</marker>.</example>
+                <example correction="danificado">O livro está <marker>estragado</marker>.</example>
+                <example correction="danificadas">As cadeiras estão muito <marker>estragadas</marker>.</example>
+                <example correction="danificados">Os sapatos vieram <marker>estragados</marker>.</example>
+                <example correction="DANIFICADO">O LIVRO ESTÁ <marker>ESTRAGADO</marker>.</example>
+                <example>A comida está estragada.</example>
+                <example>O dia está estragado.</example>
+                <example>O ambiente está estragado.</example>
+                <example>O livro estava aberto e o leite estava estragado.</example>
+            </rule>
+
+        </rulegroup>
 
 
         <rule id='QUASE_QUE_PRONOME' name="✂️ Quase que + pronome → quase + pronome" type='style' tags='picky' tone_tags='objective'>
