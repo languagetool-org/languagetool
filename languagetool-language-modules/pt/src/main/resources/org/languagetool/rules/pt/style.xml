@@ -12543,28 +12543,46 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- PENSAR EM ponderar -->
-        <rule id='CIENTÍFICO_PENSAR_EM_PONDERAR' name="🎓🔬 Pensar em → ponderar" type="style" tags="picky" tone_tags="academic" is_goal_specific="true">
+        <rule id='CIENTÍFICO_PENSAR_EM_PONDERAR' name="🎓🔬 Pensar em → Ponderar/considerar" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <antipattern>
+                <token>nem</token>
+                <token min='0'>sequer</token>
+                <token inflected='yes'>pensar</token>
+                <token>em</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>só|apenas</token>
+                <token>de</token>
+                <token inflected='yes'>pensar</token>
+                <token>em</token>
+            </antipattern>
             <pattern>
-                <or>
-                    <token/>
-                    <token postag='SENT_START' postag_regexp='no'/>
-                </or>
                 <marker>
-                    <token inflected='yes'>pensar</token>
+                    <token inflected='yes' postag='VM.+' postag_regexp='yes'>pensar</token>
                     <token>em</token>
                 </marker>
-                <token postag='V.+' postag_regexp='yes'>
-                    <exception regexp='yes' inflected='yes'>conseguir|imaginar</exception> <!-- Add exception verbs here - 2023-02-08+ -->
+                <token postag='V[MAS]N0000' postag_regexp='yes'>
+                    <exception regexp='yes' inflected='yes'>conseguir|imaginar|pensar</exception>
                 </token>
             </pattern>
-            <message>Num contexto formal/científico, é preferível escrever &quot;ponderar&quot;.</message>
-            <suggestion><match no='2' postag='V.+' postag_regexp='yes'>ponderar</match></suggestion>
-            <suggestion><match no='2' postag='V.+' postag_regexp='yes'>considerar</match></suggestion>
-            <suggestion><match no='2' postag='V.+' postag_regexp='yes'>resolver</match></suggestion>
-            <example correction="ponderar|considerar|resolver">Estou a <marker>pensar em</marker> comprar o PC da televisão.</example>
+            <message>Num contexto académico ou científico, considere utilizar um verbo mais formal, caso pretenda transmitir a ideia de avaliar uma possibilidade.</message>
+            <suggestion><match no='1' postag='VM.+' postag_regexp='yes' case_conversion='preserve'>ponderar</match></suggestion>
+            <suggestion><match no='1' postag='VM.+' postag_regexp='yes' case_conversion='preserve'>considerar</match></suggestion>
+            <example correction="ponderar|considerar">Estamos a <marker>pensar em</marker> aplicar uma nova metodologia.</example>
+            <example correction="ponderamos|consideramos">Atualmente, <marker>pensamos em</marker> desenvolver um novo modelo matemático.</example>
+            <example correction="Pondero|Considero"><marker>Penso em</marker> publicar os resultados da investigação.</example>
+            <example correction="ponderava|considerava">O investigador <marker>pensava em</marker> repetir a experiência.</example>
+            <example>Pensávamos sobre as consequências da decisão.</example>
             <example>Eu estava pensando em conseguir um cachorro.</example>
             <example>Eu não posso nem pensar em imaginar pelo que o Tom passou.</example>
+            <example>Não quero nem pensar em perder os resultados.</example>
+            <example>Não consigo nem sequer pensar em regressar.</example>
+            <example>Só de pensar em perder os dados, fico preocupado.</example>
+            <example>Devemos pensar em soluções alternativas.</example>
+            <example>É importante pensar em voz alta.</example>
+            <example>Continuo a pensar em ti.</example>
         </rule>
 
 
