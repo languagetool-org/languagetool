@@ -549,106 +549,249 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="por">Este texto demorou uma década a redigir <marker>visto</marker> terem acontecido inúmeros contratempos.</example>
         </rule>
 
-        <!-- DOS MESMOS destes DAS MESMAS destas -->
-        <rulegroup id='DOS_MESMOS_DESTES_DAS_MESMAS_DESTAS' name="✂️ 'dos mesmos'/'das mesmas' → 'destes'/'destas'" tone_tags="clarity" type="style" tags="picky">
+
+        <rulegroup id='DOS_MESMOS_DESTES_DAS_MESMAS_DESTAS' name="✂️ Do mesmo/da mesma/dos mesmos/das mesmas → Deste/desta/destes/destas" tone_tags='clarity' type='style' tags='picky'>
             <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2023-05-05 (2-MAR-2023+) -->
-            <!--
-      O estudo dos conflitos permite perceber os motivos DOS MESMOS ocorrerem. → O estudo dos conflitos permite perceber os motivos DESTES ocorrerem.
-      O estudo das guerras permite perceber os motivos DAS MESMAS ocorrerem. → O estudo das guerras permite perceber os motivos DESTAS ocorrerem.
-      -->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Masculine singular -->
             <rule>
                 <pattern>
+                    <token postag='NC.+|NP.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='V.+' postag_regexp='yes'/>
+                        <exception regexp='yes'>mais|menos|pouco|tanto</exception>
+                    </token>
                     <marker>
-                        <token postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
-                        <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                        <token regexp='yes'>d[ao]s?</token>
-                        <token regexp='yes'>mesm[ao]s?</token>
+                        <token>do</token>
+                        <token>mesmo</token>
                     </marker>
-                    <or>
-                        <token postag='V.+' postag_regexp='yes'>
-                            <exception postag_regexp='yes' postag='NC.+|AQ.+'/>
-                            <exception>via</exception>
-                        </token>
-                        <token regexp='no'>ser</token>
-                    </or>
+                    <token postag='V.[IS].+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                        <exception>via</exception>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion suppress_misspelled="yes">\1 <match no='1' postag='DA.(..).' postag_replace='DP3$1S'>seu</match> \2</suggestion>
-                <suggestion suppress_misspelled="yes">\1 <match no='1' postag='SPS00:DA.(..).' postag_replace='DP3$1S'>seu</match> \2</suggestion>
-                <suggestion>\1 \2 <match no='4' postag='PI0(..)000' postag_replace='SPS00:DD0$10'>de:este</match></suggestion>
-                <suggestion>\1 \2 <match no='4' postag='PI0(..)000' postag_replace='SPS00:PP3$1N00'>de:ele</match></suggestion>
-                <example correction="o seu motivo|o motivo destes|o motivo deles">O estudo dos conflitos permite perceber <marker>o motivo dos mesmos</marker> ocorrerem.</example>
+                <suggestion>deste</suggestion>
+                <suggestion>dele</suggestion>
+                <example correction="deste|dele">O contacto com o inseto ou excrementos <marker>do mesmo</marker> é prejudicial.</example>
+                <example correction="deste|dele">Comprámos um aparelho e o preço <marker>do mesmo</marker> era elevado.</example>
+                <example>O preço do mesmo aparelho era elevado.</example>
+                <example>Mais do mesmo não resolve o problema.</example>
+                <example>O comportamento do mesmo ser humano mudou.</example>
             </rule>
+
+            <!-- Feminine singular -->
             <rule>
                 <pattern>
+                    <token postag='NC.+|NP.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='V.+' postag_regexp='yes'/>
+                    </token>
                     <marker>
-                        <token postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
-                        <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                        <token postag='AQ.+' postag_regexp='yes'/>
-                        <token regexp='yes'>d[ao]s?</token>
-                        <token regexp='yes'>mesm[ao]s?</token>
+                        <token>da</token>
+                        <token>mesma</token>
                     </marker>
-                    <or>
-                        <token postag='V.+' postag_regexp='yes'>
-                            <exception postag_regexp='yes' postag='NC.+|AQ.+'/>
-                            <exception>via</exception>
-                        </token>
-                        <token regexp='no'>ser</token>
-                    </or>
+                    <token postag='V.[IS].+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                        <exception>via</exception>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion suppress_misspelled="yes">\1 <match no='1' postag='DA.(..).' postag_replace='DP3$1S'>seu</match> \2 \3</suggestion>
-                <suggestion suppress_misspelled="yes">\1 <match no='1' postag='SPS00:DA.(..).' postag_replace='DP3$1S'>seu</match> \2 \3</suggestion>
-                <suggestion>\1 \2 \3 <match no='5' postag='PI0(..)000' postag_replace='SPS00:DD0$10'>de:este</match></suggestion>
-                <suggestion>\1 \2 \3 <match no='5' postag='PI0(..)000' postag_replace='SPS00:PP3$1N00'>de:ele</match></suggestion>
-                <example correction="o seu motivo justificável|o motivo justificável destes|o motivo justificável deles">O estudo dos conflitos permite perceber <marker>o motivo justificável dos mesmos</marker> ocorrerem.</example>
+                <suggestion>desta</suggestion>
+                <suggestion>dela</suggestion>
+                <example correction="desta|dela">Comprámos uma máquina e o funcionamento <marker>da mesma</marker> foi analisado.</example>
+                <example correction="desta|dela">A empresa cresceu e os lucros <marker>da mesma</marker> aumentaram.</example>
+                <example>Os lucros da mesma empresa aumentaram.</example>
+                <example>O funcionamento da mesma máquina foi analisado.</example>
             </rule>
+
+            <!-- Masculine plural -->
             <rule>
                 <pattern>
-                    <token negate_pos="yes" postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
-                    <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes' max="2"/>
+                    <token postag='NC.+|NP.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='V.+' postag_regexp='yes'/>
+                    </token>
                     <marker>
-                        <token regexp='yes'>d[ao]s?</token>
-                        <token regexp='yes'>mesm[ao]s?</token>
+                        <token>dos</token>
+                        <token>mesmos</token>
                     </marker>
-                    <or>
-                        <token postag='V.+' postag_regexp='yes'>
-                            <exception postag_regexp='yes' postag='NC.+|AQ.+'/>
-                            <exception>via</exception>
-                        </token>
-                        <token regexp='no'>ser</token>
-                    </or>
+                    <token postag='V.[IS].+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                        <exception>via</exception>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='PI0(..)000' postag_replace='SPS00:DD0$10'>de:este</match></suggestion>
-                <suggestion><match no='4' postag='PI0(..)000' postag_replace='SPS00:PP3$1N00'>de:ele</match></suggestion>
-                <example correction="destes|deles">sem perder a essência de homenagem <marker>dos mesmos</marker> ocorrerem.</example>
-                <example correction="destas|delas">sem perder a essência de homenagem <marker>das mesmas</marker> ocorrerem.</example>
+                <suggestion>destes</suggestion>
+                <suggestion>deles</suggestion>
+                <example correction="destes|deles">Foram adquiridos vários equipamentos e o preço <marker>dos mesmos</marker> era elevado.</example>
+                <example correction="destes|deles">Analisámos os conflitos e as consequências <marker>dos mesmos</marker> foram graves.</example>
+                <example>As consequências dos mesmos conflitos foram graves.</example>
+                <example>O preço dos mesmos equipamentos era elevado.</example>
             </rule>
+
+            <!-- Feminine plural -->
             <rule>
                 <pattern>
-                    <token regexp="yes">ou|e</token>
+                    <token postag='NC.+|NP.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='V.+' postag_regexp='yes'/>
+                    </token>
                     <marker>
-                        <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                        <token regexp='yes'>d[ao]s?</token>
-                        <token regexp='yes'>mesm[ao]s?</token>
+                        <token>das</token>
+                        <token>mesmas</token>
                     </marker>
-                    <or>
-                        <token postag='V.+' postag_regexp='yes'>
-                            <exception postag_regexp='yes' postag='NC.+|AQ.+'/>
-                            <exception>via</exception>
-                        </token>
-                        <token regexp='no'>ser</token>
-                    </or>
+                    <token postag='V.[IS].+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                        <exception>via</exception>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='2' postag='N.(..)...|A..(..).' postag_replace='DP3$1S'>seu</match> \2</suggestion>
-                <suggestion>\2 <match no='4' postag='PI0(..)000' postag_replace='SPS00:DD0$10'>de:este</match></suggestion>
-                <suggestion>\2 <match no='4' postag='PI0(..)000' postag_replace='SPS00:PP3$1N00'>de:ele</match></suggestion>
-                <example correction="seus excrementos|excrementos deste|excrementos dele">O contato com o inseto ou <marker>excrementos do mesmo</marker> é prejudicial.</example>
+                <suggestion>destas</suggestion>
+                <suggestion>delas</suggestion>
+                <example correction="destas|delas">Analisámos as guerras e as consequências <marker>das mesmas</marker> foram graves.</example>
+                <example correction="destas|delas">Foram adquiridas várias máquinas e o preço <marker>das mesmas</marker> era elevado.</example>
+                <example>As consequências das mesmas guerras foram graves.</example>
+                <example>O preço das mesmas máquinas era elevado.</example>
+            </rule>
+
+            <!-- Infinitival clauses: masculine singular -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>motivo|razão|possibilidade|hipótese|probabilidade|necessidade|risco|facto|fato|receio|medo|desejo|esperança|notícia</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>do</token>
+                        <token>mesmo</token>
+                    </marker>
+                    <token postag='V.N.+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                        <exception>ser</exception>
+                    </token>
+                </pattern>
+                <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
+                <suggestion>de ele</suggestion>
+                <example correction="de ele">O estudo do conflito permite perceber o motivo <marker>do mesmo</marker> ocorrer.</example>
+                <example>Existe a possibilidade do mesmo problema ocorrer.</example>
+                <example>Vi os filhos do mesmo correrem.</example>
+                <example>A notícia do mesmo candidato ser selecionado surpreendeu a equipa.</example>
+            </rule>
+
+            <!-- Infinitival clauses: feminine singular -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>motivo|razão|possibilidade|hipótese|probabilidade|necessidade|risco|facto|fato|receio|medo|desejo|esperança|notícia</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>da</token>
+                        <token>mesma</token>
+                    </marker>
+                    <token postag='V.N.+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                        <exception>ser</exception>
+                    </token>
+                </pattern>
+                <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
+                <suggestion>de ela</suggestion>
+                <example correction="de ela">O estudo da guerra permite perceber o motivo <marker>da mesma</marker> ocorrer.</example>
+                <example>Existe a possibilidade da mesma máquina falhar.</example>
+                <example>A notícia da mesma candidata ser selecionada surpreendeu a equipa.</example>
+            </rule>
+
+            <!-- Infinitival clauses: masculine plural -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>motivo|razão|possibilidade|hipótese|probabilidade|necessidade|risco|facto|fato|receio|medo|desejo|esperança|notícia</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>dos</token>
+                        <token>mesmos</token>
+                    </marker>
+                    <token postag='V.N.+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                    </token>
+                </pattern>
+                <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
+                <suggestion>de eles</suggestion>
+                <example correction="de eles">O estudo dos conflitos permite perceber o motivo <marker>dos mesmos</marker> ocorrerem.</example>
+                <example correction="de eles">O estudo dos conflitos permite perceber o motivo justificável <marker>dos mesmos</marker> ocorrerem.</example>
+                <example correction="de eles">Os candidatos fizeram os testes. A notícia <marker>dos mesmos</marker> serem selecionados surpreendeu a equipa.</example>
+                <example>Existe a possibilidade dos mesmos problemas ocorrerem.</example>
+                <example>A notícia dos mesmos candidatos serem selecionados surpreendeu a equipa.</example>
+            </rule>
+
+            <!-- Infinitival clauses: feminine plural -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>motivo|razão|possibilidade|hipótese|probabilidade|necessidade|risco|facto|fato|receio|medo|desejo|esperança|notícia</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>das</token>
+                        <token>mesmas</token>
+                    </marker>
+                    <token postag='V.N.+' postag_regexp='yes'>
+                        <exception postag='NC.+|NP.+|AQ.+' postag_regexp='yes'/>
+                    </token>
+                </pattern>
+                <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
+                <suggestion>de elas</suggestion>
+                <example correction="de elas">O estudo das guerras permite perceber os motivos <marker>das mesmas</marker> ocorrerem.</example>
+                <example correction="de elas">As candidatas fizeram os testes. A notícia <marker>das mesmas</marker> serem selecionadas surpreendeu a equipa.</example>
+                <example>Existe a possibilidade das mesmas máquinas falharem.</example>
+                <example>A notícia das mesmas candidatas serem selecionadas surpreendeu a equipa.</example>
+            </rule>
+
+            <!-- Infinitival clauses: masculine singular with passive or copular constructions -->
+            <!-- Handle "ser" even when the disambiguator classifies it as a noun -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>motivo|razão|possibilidade|hipótese|probabilidade|necessidade|risco|facto|fato|receio|medo|desejo|esperança|notícia</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>do</token>
+                        <token>mesmo</token>
+                    </marker>
+                    <token>ser</token>
+                    <or>
+                        <token postag='VMP00SM'/>
+                        <token regexp='yes'>o|a|os|as</token>
+                    </or>
+                </pattern>
+                <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
+                <suggestion>de ele</suggestion>
+                <example correction="de ele">O candidato fez os testes. A notícia <marker>do mesmo</marker> ser selecionado surpreendeu a equipa.</example>
+                <example correction="de ele">O candidato apresentou-se. Existe a possibilidade <marker>do mesmo</marker> ser o vencedor.</example>
+                <example correction="de ele">Existe a possibilidade <marker>do mesmo</marker> ser a vítima.</example>
+                <example>A notícia do mesmo candidato ser selecionado surpreendeu a equipa.</example>
+                <example>Estudámos a possibilidade do mesmo ser humano sobreviver.</example>
+                <example>Desconhecemos o motivo do mesmo ser vivo apresentar estas características.</example>
+            </rule>
+
+            <!-- Infinitival clauses: feminine singular with passive or copular constructions -->
+            <!-- Handle "ser" even when the disambiguator classifies it as a noun -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>motivo|razão|possibilidade|hipótese|probabilidade|necessidade|risco|facto|fato|receio|medo|desejo|esperança|notícia</token>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='1'/>
+                    <marker>
+                        <token>da</token>
+                        <token>mesma</token>
+                    </marker>
+                    <token>ser</token>
+                    <or>
+                        <token postag='VMP00SF'/>
+                        <token regexp='yes'>o|a|os|as</token>
+                    </or>
+                </pattern>
+                <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
+                <suggestion>de ela</suggestion>
+                <example correction="de ela">A candidata fez os testes. A notícia <marker>da mesma</marker> ser selecionada surpreendeu a equipa.</example>
+                <example correction="de ela">A candidata apresentou-se. Existe a possibilidade <marker>da mesma</marker> ser a vencedora.</example>
+                <example correction="de ela">Existe a possibilidade <marker>da mesma</marker> ser o alvo.</example>
+                <example>A notícia da mesma candidata ser selecionada surpreendeu a equipa.</example>
+                <example>Existe a possibilidade da mesma máquina ser reparada.</example>
+                <example>Existe a possibilidade da mesma pessoa ser a vencedora.</example>
             </rule>
         </rulegroup>
+
+
         <rulegroup id='GRAMMATICAL_DOUBLE_NEGATIVES' name="Duplas negativas" type='style' tags="picky">
             <!--      Created by Tiago F. Santos, 2017-07-07      -->
             <rule>
