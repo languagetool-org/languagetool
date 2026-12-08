@@ -102397,7 +102397,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <rule id="ENGENDRE" name="*engendre -> monstre">
             <pattern>
                 <token postag="D..MS.|PP3CSA00" postag_regexp="yes"/>
-                <token min="0" postag="PX.*" postag_regexp="yes"/>
+                <token min="0" postag="P[XI].*|A.*" postag_regexp="yes"/>
                 <marker>
                     <token>engendre</token>
                 </marker>
@@ -102406,6 +102406,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <suggestion>esguerro</suggestion>
             <example correction="monstre|esguerro">Quin <marker>engendre</marker> que has fet!</example>
             <example correction="monstre|esguerro">Això és un <marker>engendre</marker>.</example>
+            <example correction="monstre|esguerro">Això és un altre <marker>engendre</marker>.</example>
         </rule>
         <rule id="DE_PEL_MIG" name="*de pel mig">
             <pattern>
@@ -128456,6 +128457,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 </pattern>
                 <message>¿Volíeu dir <suggestion>fons</suggestion> (nom)? 'Fondo' sol ser adjectiu o adverbi. Pot ser correcte com a substantiu en geografia.</message>
                 <example correction="fons">el <marker>fondo</marker> de la crisi d’Europa</example>
+                <example correction="fons">Doble <marker>fondo</marker>.</example>
                 <example>el més fondo</example>
                 <example>un pou molt fondo</example>
                 <example>el pou fondo</example>
@@ -152824,9 +152826,15 @@ No t'ho explicaré, no cal que em burxis més-->
                 <example>distingeixen les societats avançades de les que van a remolc.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token>que</token>
+                    <token postag="&pronom_feble;|R." postag_regexp="yes" min="0" max="3"/>
+                    <token chunk="GV" min="0" max="3"><exception inflected="yes" regexp="yes">&verbs_dicendi;</exception></token>
+                    <token inflected="yes" regexp="yes">&verbs_dicendi;|ser|venir|dur|portar|representar|convenir|prendre</token>
+                </antipattern>
                 <pattern>
                     <token postag="NC[CM]S.*|_GN_MS" postag_regexp="yes"><exception postag="_GV_"/></token>
-                    <token postag="SPS00|LOC_PREP" postag_regexp="yes" skip="4"><exception postag="_no_relatiu"/><exception postag="RG|SPS00|LOC_PREP|DA.*|SENT_END|PARA_END" scope="next" postag_regexp="yes" negate_pos="yes"/></token>
+                    <token postag="SPS00|LOC_PREP" postag_regexp="yes" min="2" max="4"><exception postag="_no_relatiu"/></token>
                     <token regexp="yes">el|l</token>
                     <marker>
                         <token regexp="yes">que|què</token>
@@ -152836,8 +152844,22 @@ No t'ho explicaré, no cal que em burxis més-->
                 <suggestion>qual</suggestion>
                 <example correction="qual">un conductor a través del <marker>que</marker> passa el corrent</example>
                 <example correction="qual">el dipòsit a dins del <marker>que</marker> es trobava</example>
+                <example correction="qual">la cobertura d'un lloc de treball respecte del <marker>que</marker> s'hagi realitzat prèviament l'avaluació de riscs laborals</example>
                 <example>l'home amb el qual vaig parlar</example>
                 <example>estava de molt bon humor després del que li havia passat</example>
+                <example>La veu és un reflex del que som com a persones.</example>
+                <example>No és un argument vàlid en contra del que podria ésser dut a terme per mitjans de transport ocasionals.</example>
+                <example>Presenta un cas referent al que acabem de dir.</example>
+                <example>Seria un passi perfecte per al que ve a continuació?</example>
+                <example>Aqui es planteja un dubte a través del que diu historiador.</example>
+                <example>el respecte cap al que no és nostre</example>
+                <example>altres que haurien servit d’exemple per al que aquí es pretén exposar.</example>
+                <example>a l’altre costat de l’oceà respecte al que es pren de referència</example>
+                <example>Aquest es comporta com a malalt per al que li convé.</example>
+                <example>Cal un compromís per part de l’emissor respecte al que s’assevera.</example>
+                <example>s'adjunta al verb principal juntament amb el que representa el subjecte</example>
+                <example>No constitueix un obstacle per al que s’indica en l’apòdosi.</example>
+                <example>negació, acord o desacord respecte al que s’ha dit anteriorment</example>
             </rule>
             <rule>
                 <pattern>
@@ -158184,6 +158206,10 @@ No t'ho explicaré, no cal que em burxis més-->
             </rule>
         </rulegroup>
         <rule id="POSTULARSE" name="postular-se -> proposar-se">
+            <antipattern>
+                <token inflected="yes">postular</token>
+                <token>que</token>
+            </antipattern>
             <pattern>
                 <and>
                     <token inflected="yes">postular</token>
@@ -158193,6 +158219,7 @@ No t'ho explicaré, no cal que em burxis més-->
             <message>"Postular-se" no és en els diccionaris en el sentit de "proposar-se (per a un càrrec)".</message>
             <suggestion><match no="1" postag="(V.*)" postag_regexp="yes" postag_replace="$1">proposar</match></suggestion>
             <example correction="proposava">Es <marker>postulava</marker> com a secretari del partit.</example>
+            <example>Es postula que existeix una constant absoluta.</example>
         </rule>
         <rulegroup id="OBLIDARSE" name="*se m'ha oblidat -> m'he oblidat de">
             <!-- TODO: oferir altres alternatives a "oblidar": descuidar-se, no pensar-hi, no recordar, deixar, passar -->
