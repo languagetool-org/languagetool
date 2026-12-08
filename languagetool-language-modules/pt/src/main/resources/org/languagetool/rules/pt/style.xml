@@ -11916,9 +11916,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token min='0' postag='AQ.+' postag_regexp='yes'/>
                 <token postag='NC.+' postag_regexp='yes'/>
                 <token min='0' postag='AQ.+' postag_regexp='yes'/>
-                <token min='0' postag='RG'/>
+                <token min='0' max='2' postag='RG|RN' postag_regexp='yes'/>
                 <token postag='V.N.+|V.S.+' postag_regexp='yes'/>
                 <example>O erro fez a análise falhar.</example>
+                <example>O erro fez a análise não terminar.</example>
                 <example>O atraso fez o relatório ser entregue fora do prazo.</example>
                 <example>O incidente fez o carro ser recolhido.</example>
             </antipattern>
@@ -11933,9 +11934,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token min='0' postag='AQ.+' postag_regexp='yes'/>
                 <token postag='NC.+' postag_regexp='yes'/>
                 <token min='0' postag='AQ.+' postag_regexp='yes'/>
-                <token min='0' postag='RG'/>
+                <token min='0' max='2' postag='RG|RN' postag_regexp='yes'/>
                 <token postag='V.N.+|V.S.+' postag_regexp='yes'/>
                 <example>O erro fez a análise dos dados falhar.</example>
+                <example>O erro fez a análise dos dados não terminar.</example>
             </antipattern>
             <!-- Potential predicative adjective; prefer not to flag ambiguous cases. -->
             <antipattern>
@@ -11986,14 +11988,25 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>de|do|da|dos|das</token>
                 <token postag='NC.+' postag_regexp='yes'/>
                 <token inflected='yes'>ser</token>
-                <token inflected='yes' postag='VMP.+' postag_regexp='yes'>fazer</token>
+                <token regexp='yes'>feit[oa]s?</token>
                 <example>Os gráficos da análise foram feitos ontem.</example>
+            </antipattern>
+            <!-- Prenominal adjective in the prepositional complement: explicit sequence. -->
+            <antipattern>
+                <token regexp='yes'>de|do|da|dos|das</token>
+                <token postag='AQ.+' postag_regexp='yes'/>
+                <token postag='NC.+' postag_regexp='yes'/>
+                <token inflected='yes'>ser</token>
+                <token regexp='yes'>feit[oa]s?</token>
+                <example>O logótipo da nova pesquisa foi feito à mão.</example>
+                <example>O logótipo da nova pesquisa foi feito ontem.</example>
             </antipattern>
             <!-- Material or other potentially ambiguous de-complements. -->
             <antipattern>
                 <token inflected='yes' postag='VMP.+' postag_regexp='yes'>fazer</token>
-                <token>de</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
                 <example>O mapa feito de madeira estava na sala.</example>
+                <example>O mapa foi feito do mesmo material que a maquete.</example>
             </antipattern>
             <!-- Preserve the original negative regression example. -->
             <antipattern>
@@ -12019,9 +12032,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token min='0' max='2' postag='D.+' postag_regexp='yes'/>
                 <token min='0' postag='AQ.+' postag_regexp='yes'/>
                 <token regexp='yes'>entrevistas?</token>
+                <token min='0' postag='AQ.+' postag_regexp='yes'/>
                 <token>de</token>
                 <token>emprego</token>
                 <example>A candidata vai fazer uma entrevista de emprego.</example>
+                <example>A candidata fez uma entrevista técnica de emprego.</example>
+            </antipattern>
+            <!-- Educational studies, not research studies. -->
+            <antipattern>
+                <token inflected='yes' postag='VM.+' postag_regexp='yes'>fazer</token>
+                <token min='0' max='2' postag='D.+' postag_regexp='yes'/>
+                <token min='0' postag='AQ.+' postag_regexp='yes'/>
+                <token>estudos</token>
+                <token regexp='yes'>universitários|superiores|secundários|primários|básicos|liceais|escolares</token>
+                <example>Ela fez estudos universitários antes de começar a trabalhar.</example>
+                <example>Ele fez os estudos secundários em Lisboa.</example>
             </antipattern>
             <!-- Research — Direct object -->
             <rule>
@@ -12044,6 +12069,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>O que faz uma piada ser uma piada?</example>
                 <example>O investigador fez um estudo e uma pergunta.</example>
                 <example>A equipa fez o estudo falhar.</example>
+                <example>Ela fez estudos universitários antes de começar a trabalhar.</example>
+                <example>Ele fez os estudos secundários em Lisboa.</example>
             </rule>
             <!-- Research — Attributive participle -->
             <rule>
@@ -12073,6 +12100,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion><match no='3' postag='VMP.+' postag_regexp='yes' case_conversion='preserve'>efetuar</match></suggestion>
                 <suggestion><match no='3' postag='VMP.+' postag_regexp='yes' case_conversion='preserve'>conduzir</match></suggestion>
                 <example correction="realizados|efetuados|conduzidos">Os estudos foram <marker>feitos</marker> em 2025.</example>
+                <example correction="realizada|efetuada|conduzida">A nova pesquisa foi <marker>feita</marker> ontem.</example>
+                <example>O logótipo da nova pesquisa foi feito à mão.</example>
+                <example>O logótipo da nova pesquisa foi feito ontem.</example>
+                <example>O logótipo da pesquisa foi feito ontem.</example>
             </rule>
             <!-- Analytical procedures and transactions — Direct object -->
             <rule>
@@ -12095,6 +12126,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>O erro fez a análise falhar.</example>
                 <example>O erro fez a análise dos dados falhar.</example>
                 <example>A falha fez a análise impossível.</example>
+                <example>O erro fez a análise não terminar.</example>
+                <example>O erro fez a análise dos dados não terminar.</example>
                 <example>Ele me fez esperar mais de uma hora.</example>
                 <example>O relatório e a transferência foram feitos ontem.</example>
                 <example>Os gráficos da análise foram feitos ontem.</example>
@@ -12144,6 +12177,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="realizou|conduziu">A equipa <marker>fez</marker> uma investigação.</example>
                 <example correction="realizar|conduzir">O jornalista vai <marker>fazer</marker> uma entrevista ao ministro.</example>
                 <example>A candidata vai fazer uma entrevista de emprego.</example>
+                <example>A candidata fez uma entrevista técnica de emprego.</example>
                 <example>A notícia fez a investigação parar.</example>
             </rule>
             <!-- Investigations and interviews — Attributive participle -->
@@ -12217,6 +12251,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <message>Num contexto académico ou científico, considere utilizar um verbo mais específico, adequado ao contexto.</message>
                 <suggestion><match no='3' postag='VMP.+' postag_regexp='yes' case_conversion='preserve'>elaborar</match></suggestion>
                 <example correction="elaborados">Os documentos foram <marker>feitos</marker> pela equipa.</example>
+                <example correction="elaborado">O mapa foi <marker>feito</marker> pela equipa.</example>
+                <example>O mapa foi feito do mesmo material que a maquete.</example>
             </rule>
             <!-- Commercial operations — Direct object -->
             <rule>
