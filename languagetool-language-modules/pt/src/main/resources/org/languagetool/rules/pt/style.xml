@@ -520,33 +520,78 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
         </rulegroup>
-        <rule id='VISTO_POR_V3' name="✂️ Visto → Por" type="style" tone_tags="clarity">
+
+
+        <rule id='VISTO_POR_V3' name="✂️ Visto → Por" type='style' tone_tags='clarity'>
             <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Nominal use of "visto" (visa) -->
+            <antipattern>
+                <token postag='D.+' postag_regexp='yes'/>
+                <token min='0' max='2' postag='AQ.+' postag_regexp='yes'/>
+                <token>visto</token>
+            </antipattern>
+
+            <!-- Reduced relative clauses at the beginning of a sentence -->
+            <antipattern>
+                <token postag='SENT_START'/>
+                <token postag='DA.+|DI.+' postag_regexp='yes'/>
+                <token postag='NC.+' postag_regexp='yes'/>
+                <token min='0' max='2' postag='AQ.+' postag_regexp='yes'/>
+                <token>visto</token>
+            </antipattern>
+
+            <!-- Potential participial uses of "visto" -->
+            <antipattern>
+                <token regexp='yes'>homem|suspeito|indivíduo|sujeito|rapaz|jovem|arguido|acusado|réu|condutor|passageiro|cidadão|funcionário|trabalhador</token>
+                <token>visto</token>
+            </antipattern>
+
             <pattern>
-                <token postag='NC.+|AQ.+|NP.+|VMP00.+|VMN0000' postag_regexp='yes'>
+                <token postag='NC.+|AQ.+|NP.+|VMP00.+|VMN.+' postag_regexp='yes'>
                     <exception postag_regexp='yes' postag='(SPS00:)?[DP][ADIPRT].+'/>
-                    <exception regexp='yes' inflected='yes'>ser|ter</exception>
+                    <exception regexp='yes' inflected='yes'>ser|ter|haver</exception>
                 </token>
-                <token min="0" max="1" postag='_PUNCT' postag_regexp='no'/>
+                <token min='0' max='1'>,</token>
                 <marker>
                     <token>visto</token>
                 </marker>
-                <token min="0" max="3" postag='NC.+|AQ.+|RG|CC|RN|PP.+' postag_regexp='yes'>
-                    <exception regexp='yes' inflected='yes'>conseguir|englobar|estar|existir|haver|ir|ser|ter</exception> <!-- Add verbs here (equal below) 1/2 -->
-                    <exception postag_regexp='yes' postag='DD.+|RM'/> <!-- equals below 1/2 -->
-                </token>
-                <or>
-                    <token regexp='yes' inflected='yes'>conseguir|englobar|estar|existir|haver|ir|ser|ter</token> <!-- Add verbs here (equal above) 2/2 -->
-                    <token postag='DD.+|RM' postag_regexp='yes'/> <!-- equals above 2/2 -->
-                </or>
-                <token postag='NC.+|AQ.+|NP.+|DA.+|DI.+|V.+|RG|RN' postag_regexp='yes'/>
+                <!-- Adverbs, subject pronouns and object clitics -->
+                <token min='0' max='3' postag='RG|RM|RN|PP.+' postag_regexp='yes'/>
+                <!-- Explicit infinitive forms to overcome POS ambiguity -->
+                <token regexp='yes'>(conseguir|englobar|estar|existir|haver|ser|ter)(es|mos|des|em)?</token>
+                <!-- Require a continuation after the infinitive -->
+                <token postag='NC.+|AQ.+|NP.+|DA.+|DI.+|V.+|RG|RN|SPS.+' postag_regexp='yes'/>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>por</suggestion>
+            <message>Para tornar a frase mais concisa, considere introduzir a oração causal com a preposição <suggestion>por</suggestion>.</message>
             <example correction="por">Ele tomou essa decisão <marker>visto</marker> ser possível assim.</example>
             <example correction="por">Ele tomou essa decisão <marker>visto</marker> só ser possível assim.</example>
             <example correction="por">O valor é aproximado <marker>visto</marker> nem sempre se conseguir o mesmo valor.</example>
             <example correction="por">Este texto demorou uma década a redigir <marker>visto</marker> terem acontecido inúmeros contratempos.</example>
+            <example correction="por">O evento foi cancelado, <marker>visto</marker> não haver condições de segurança.</example>
+            <example correction="por">Os resultados são relevantes <marker>visto</marker> existirem diferenças significativas.</example>
+            <example correction="por">A proposta foi rejeitada <marker>visto</marker> não se conseguir garantir a sua viabilidade.</example>
+            <example correction="por">Os resultados são relevantes <marker>visto</marker> serdes responsáveis pelo projeto.</example>
+            <example correction="por">Ele tomou essa decisão <marker>visto</marker> eu estar doente.</example>
+            <example correction="por">A reunião foi adiada <marker>visto</marker> eles não estarem disponíveis.</example>
+            <example correction="por">O projeto foi suspenso <marker>visto</marker> nós não termos financiamento.</example>
+            <example correction="por">A decisão foi tomada <marker>visto</marker> vós serdes responsáveis pelo projeto.</example>
+            <example correction="por">A proposta foi rejeitada <marker>visto</marker> ele não se conseguir concentrar.</example>
+            <example correction="por">Ele tomou essa decisão <marker>visto</marker> provavelmente estar doente.</example>
+            <example correction="por">Ele tomou essa decisão <marker>visto</marker> o ter avisado.</example>
+            <example correction="por">Ele ficou em casa <marker>visto</marker> estar com febre.</example>
+            <example>Ele tomou essa decisão visto que era necessário.</example>
+            <example>O suspeito foi visto sair do edifício.</example>
+            <example>O homem visto ser agredido no vídeo foi identificado.</example>
+            <example>É necessário um novo visto ser emitido.</example>
+            <example>Ele poderia ter visto o acidente.</example>
+            <example>O documento foi visto por várias pessoas.</example>
+            <example>O projeto foi visto como uma oportunidade.</example>
+            <example>O suspeito visto ir embora foi identificado.</example>
+            <example>A polícia identificou o homem visto estar.</example>
+            <example>A polícia identificou o homem visto estar na janela.</example>
+            <example>A polícia identificou o suspeito visto estar junto à porta.</example>
         </rule>
 
 
