@@ -2022,6 +2022,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <token postag='VMN0000' postag_regexp='no'/>
         <token postag='SPS.*' postag_regexp='yes'/>
       </antipattern>
+      <antipattern> <!-- Ele tomou essa decisão visto ser possível assim. FIXES "SER" -->
+        <token postag='SPS00' postag_regexp='no'/>
+        <token postag='VMN03S0' postag_regexp='no'/>
+      </antipattern>
       <pattern>
         <token postag="SPS00" postag_regexp="no">
           <exception postag="SP.+" postag_regexp="yes" negate_pos='yes'/></token>
@@ -6498,6 +6502,29 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
              Que estrada você andou?
              Dúvida: Que madeira vc utilizaria para substituir o mogno?
              Que coroa você está vendo?
+      -->
+  </rule>
+
+  <rule id="SPS00_SER_NC_AQ_20261208_RARE" name="SER is verb, not noun/adjective">
+    <pattern>
+      <token postag='SPS00'><exception regexp='no'>de</exception></token> <!-- "de" adds ambiguity to "ser", so it is better to remove hit -->
+      <marker>
+        <and>
+          <token>ser</token>
+          <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+        </and>
+      </marker>
+      <token postag='N.+|AQ.+|RG|RM' postag_regexp='yes'/>
+    </pattern>
+    <disambig action="remove" postag="N.+|AQ.+"/>
+    <!--
+    Examples:
+             A central do workshop, a ser gravemente danificado por atentado em 1944, foi reconstruída.
+             A data foi escolhida pelo próprio Dom Helvécio por ser dia da Assunção de Maria.
+             A distância entre ser claro e ser simples &eacute; muito extenso.
+             A professora repreendeu a turma dela por ser muito barulhenta.
+             A ser assim, confesso meu engano.
+             Acho que não há motivo para se envergonhar por ser pobre.
       -->
   </rule>
 
