@@ -198,6 +198,25 @@ public class PatternRuleMatcherTest {
   }
 
   @Test
+  public void testMinOccurrenceAcrossCopies() throws Exception {
+    // Emulates XML <token min="2" max="4">b</token>, which is expanded into two copies, each max=4,
+    // with copiesAhead metadata (see XMLRuleHandler#finalizeTokens). The first copy must not greedily
+    // consume the repetitions that the second copy still needs, even if non-matching tokens follow.
+    PatternToken b1 = makeElement("b");
+    b1.setMaxOccurrence(4);
+    b1.setCopiesAhead(1);
+    PatternToken b2 = makeElement("b");
+    b2.setMaxOccurrence(4);
+    PatternRuleMatcher matcher = getMatcher(makeElement("a"), b1, b2, makeElement("el"), makeElement("que"));
+    assertCompleteMatch("a b b el que", matcher);
+    assertCompleteMatch("a b b b el que", matcher);
+    assertNoMatch("a b el que", matcher);
+    RuleMatch[] matches = getMatches("a b b b el que passa el corrent", matcher);
+    assertThat(matches.length, is(1));
+    assertPosition(matches[0], 0, 14);
+  }
+
+  @Test
   public void testZeroMinTwoMaxOccurrences() throws Exception {
     PatternToken patternTokenB = makeElement("b");
     patternTokenB.setMinOccurrence(0);

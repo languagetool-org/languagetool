@@ -629,8 +629,9 @@ public class XMLRuleHandler extends DefaultHandler {
     if (tokenReference != null) {
       patternToken.setMatch(tokenReference);
     }
+    int repetitions = 0;
     if (inAndGroup && andGroupCounter > 0) {
-      patternTokens.get(patternTokens.size() - 1).setAndGroupElement(patternToken);
+      setGroupElementOnLastRepetition(patternToken, true);
         if (minOccurrence !=1 || maxOccurrence !=1) {
             throw new SAXException("Please set min and max attributes on the " +
                     "first token in the AND group.\n You attempted to set these " +
@@ -639,14 +640,11 @@ public class XMLRuleHandler extends DefaultHandler {
                     + pLocator.getColumnNumber() + ".");
         }
     } else if (inOrGroup && orGroupCounter > 0) {
-      patternTokens.get(patternTokens.size() - 1).setOrGroupElement(patternToken);
+      setGroupElementOnLastRepetition(patternToken, false);
     } else {
-      if (minOccurrence < 1) {
-        patternTokens.add(patternToken);
-      }
-      for (int i = 1; i <= minOccurrence; i ++) {
-        patternTokens.add(patternToken);
-      }
+      // tokens with min="n">1 are added n times at the very end of this method, once all
+      // attributes have been set, so that the copies carry them (see addWithRepetitions)
+      repetitions = Math.max(1, minOccurrence);
       minOccurrence = 1;
     }
     if (inAndGroup) {
@@ -669,7 +667,43 @@ public class XMLRuleHandler extends DefaultHandler {
     if (tokenSpaceBeforeSet) {
       patternToken.setWhitespaceBefore(tokenSpaceBefore);
     }
+    if (repetitions > 0 && !inUnificationDef) {
+      addWithRepetitions(repetitions);
+    }
     resetToken();
+  }
+
+  private void addWithRepetitions(int repetitions) throws SAXException {
+    try {
+      for (int i = 0; i < repetitions; i++) {
+        PatternToken token = i == repetitions - 1 ? patternToken : (PatternToken) patternToken.clone();
+        token.setCopiesAhead(repetitions - i - 1);
+        patternTokens.add(token);
+      }
+    } catch (CloneNotSupportedException e) {
+      throw new SAXException(e);
+    }
+  }
+
+  /**
+   * Applies an AND/OR group element to the last pattern token and to all its repetition copies
+   * (a token with min="n">1 is added n times, see {@link #addWithRepetitions}). Without this, the
+   * group element would only be attached to the last copy.
+   */
+  private void setGroupElementOnLastRepetition(PatternToken element, boolean isAndGroup) {
+    int i = patternTokens.size() - 1;
+    while (true) {
+      PatternToken token = patternTokens.get(i);
+      if (isAndGroup) {
+        token.setAndGroupElement(element);
+      } else {
+        token.setOrGroupElement(element);
+      }
+      if (i == 0 || patternTokens.get(i - 1).getCopiesAhead() != token.getCopiesAhead() + 1) {
+        break;
+      }
+      i--;
+    }
   }
 
   private PatternToken.PosToken obtainPosToken(String posToken, boolean regExp, boolean negated) {

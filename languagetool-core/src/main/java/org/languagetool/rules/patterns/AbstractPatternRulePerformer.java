@@ -351,6 +351,13 @@ public abstract class AbstractPatternRulePerformer {
         break;
       }
     }
+    // A token with min="n">1 is added n times (see XMLRuleHandler#finalizeTokens). Since this element
+    // consumes its repetitions greedily, reserve at least one matching token for each of the following
+    // copies, otherwise they cannot match and the whole rule fails.
+    int copiesAhead = elem.getPatternToken().getCopiesAhead();
+    if (copiesAhead > 0) {
+      maxSkip = Math.max(0, maxSkip - copiesAhead);
+    }
     return maxSkip;
   }
 

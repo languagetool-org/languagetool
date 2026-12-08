@@ -76,6 +76,7 @@ public class PatternToken implements Cloneable {
 
   private byte skip;
   private byte maxOccurrence = 1;
+  private int copiesAhead;
 
   /**
    * Creates Element that is used to match tokens in the text.
@@ -429,6 +430,19 @@ public class PatternToken implements Cloneable {
       throw new IllegalArgumentException("maxOccurrences should be between -1 and " + Byte.MAX_VALUE + " but was: " + i);
     }
     maxOccurrence = (byte) i;
+  }
+
+  /**
+   * Number of following pattern tokens that are copies of this one, created for {@code min="n"} with
+   * {@code n > 1} (see XMLRuleHandler#finalizeTokens). Used by the matcher so that this token does not
+   * greedily consume repetitions that the following copies still need to match.
+   */
+  public int getCopiesAhead() {
+    return copiesAhead;
+  }
+
+  public void setCopiesAhead(int copiesAhead) {
+    this.copiesAhead = copiesAhead;
   }
 
   /**
