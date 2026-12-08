@@ -5568,21 +5568,66 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='MUITO_FRIO' name="Muito frio" tags='picky' tone_tags="formal" is_goal_specific="true">
-            <pattern>
-                <marker>
-                    <token>um</token>
-                    <token>frio</token>
-                    <token regexp='yes'>d[ao]s?|de</token>
-                    <token postag='NC.+|AQ.+|V.+' postag_regexp='yes'/>
-                </marker>
-                <token negate="yes" regexp='yes'>[ao]s?</token>
-            </pattern>
-            <message>&informal_msg;</message>
-            <suggestion>muito frio</suggestion>
-            <suggestion>\1 \2 intenso</suggestion>
-            <example correction="muito frio|um frio intenso">Está <marker>um frio de rachar</marker>.</example>
-        </rule>
+        <rulegroup id='MUITO_FRIO' name="🤵 Muito frio" type='style' tags='picky' tone_tags='formal' is_goal_specific='true'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>um</token>
+                        <token>frio</token>
+                        <token>de</token>
+                        <token regexp='yes'>rachar|morrer|gelar|arrepiar|lascar</token>
+                    </marker>
+                    <token regexp='yes'>[.!?,;:…]</token>
+                </pattern>
+                <message>&informal_msg;</message>
+                <suggestion>muito frio</suggestion>
+                <suggestion>um frio intenso</suggestion>
+                <example correction="muito frio|um frio intenso">Está <marker>um frio de rachar</marker>.</example>
+                <example correction="muito frio|um frio intenso">Estava <marker>um frio de morrer</marker>!</example>
+                <example correction="muito frio|um frio intenso">Fazia <marker>um frio de gelar</marker>.</example>
+                <example correction="muito frio|um frio intenso">Sentimos <marker>um frio de arrepiar</marker>.</example>
+                <example correction="muito frio|um frio intenso">Está <marker>um frio de lascar</marker>!</example>
+                <example>Está um frio de origem polar.</example>
+                <example>Sentimos um frio de rachar os lábios.</example>
+                <example>Está um frio de gelar a água.</example>
+                <example>Sentimos um frio da montanha.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>um</token>
+                        <token>frio</token>
+                        <token>dos</token>
+                        <token>diabos</token>
+                    </marker>
+                </pattern>
+                <message>&informal_msg;</message>
+                <suggestion>muito frio</suggestion>
+                <suggestion>um frio intenso</suggestion>
+                <example correction="muito frio|um frio intenso">Está <marker>um frio dos diabos</marker>!</example>
+                <example correction="muito frio|um frio intenso">Ontem estava <marker>um frio dos diabos</marker> naquela região.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>um</token>
+                        <token>frio</token>
+                        <token>do</token>
+                        <token regexp='yes'>caraças|caralho</token> <!-- No example below for the bad word -->
+                    </marker>
+                </pattern>
+                <message>&informal_msg;</message>
+                <suggestion>muito frio</suggestion>
+                <suggestion>um frio intenso</suggestion>
+                <example correction="muito frio|um frio intenso">Está <marker>um frio do caraças</marker>!</example>
+                <example correction="muito frio|um frio intenso">Ontem estava <marker>um frio do caraças</marker> na Guarda.</example>
+            </rule>
+
+        </rulegroup>
 
 
         <rule id='UMA_COISA_ALGO' name="✂️ Uma/alguma coisa → Algo" type='style'>
