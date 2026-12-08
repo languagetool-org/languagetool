@@ -738,7 +738,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>A notícia das mesmas candidatas serem selecionadas surpreendeu a equipa.</example>
             </rule>
 
-            <!-- Infinitival clauses: masculine singular with passive voice -->
+            <!-- Infinitival clauses: masculine singular with passive or copular constructions -->
             <!-- Handle "ser" even when the disambiguator classifies it as a noun -->
             <rule>
                 <pattern>
@@ -749,16 +749,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>mesmo</token>
                     </marker>
                     <token>ser</token>
-                    <token postag='VMP00SM' />
+                    <or>
+                        <token postag='VMP00SM'/>
+                        <token regexp='yes'>o|a|os|as</token>
+                    </or>
                 </pattern>
                 <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
                 <suggestion>de ele</suggestion>
                 <example correction="de ele">O candidato fez os testes. A notícia <marker>do mesmo</marker> ser selecionado surpreendeu a equipa.</example>
+                <example correction="de ele">O candidato apresentou-se. Existe a possibilidade <marker>do mesmo</marker> ser o vencedor.</example>
+                <example correction="de ele">Existe a possibilidade <marker>do mesmo</marker> ser a vítima.</example>
                 <example>A notícia do mesmo candidato ser selecionado surpreendeu a equipa.</example>
                 <example>Estudámos a possibilidade do mesmo ser humano sobreviver.</example>
+                <example>Desconhecemos o motivo do mesmo ser vivo apresentar estas características.</example>
             </rule>
 
-            <!-- Infinitival clauses: feminine singular with passive voice -->
+            <!-- Infinitival clauses: feminine singular with passive or copular constructions -->
             <!-- Handle "ser" even when the disambiguator classifies it as a noun -->
             <rule>
                 <pattern>
@@ -769,13 +775,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>mesma</token>
                     </marker>
                     <token>ser</token>
-                    <token postag='VMP00SF'/>
+                    <or>
+                        <token postag='VMP00SF'/>
+                        <token regexp='yes'>o|a|os|as</token>
+                    </or>
                 </pattern>
                 <message>Para tornar a frase mais clara, considere substituir a expressão por um pronome pessoal, mantendo a preposição separada do sujeito da oração infinitiva.</message>
                 <suggestion>de ela</suggestion>
                 <example correction="de ela">A candidata fez os testes. A notícia <marker>da mesma</marker> ser selecionada surpreendeu a equipa.</example>
+                <example correction="de ela">A candidata apresentou-se. Existe a possibilidade <marker>da mesma</marker> ser a vencedora.</example>
+                <example correction="de ela">Existe a possibilidade <marker>da mesma</marker> ser o alvo.</example>
                 <example>A notícia da mesma candidata ser selecionada surpreendeu a equipa.</example>
                 <example>Existe a possibilidade da mesma máquina ser reparada.</example>
+                <example>Existe a possibilidade da mesma pessoa ser a vencedora.</example>
             </rule>
         </rulegroup>
 
