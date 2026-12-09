@@ -12418,23 +12418,57 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- PRECISÃO CIENTÍFICA rigor científico -->
-        <rule id='CIENTÍFICO_PRECISAO_RIGOR_CIENTIFICO' name="🔬 Precisão/rigor científico" type="style" tags="picky">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-10-22 (25-JUN-2021+)      -->
-            <!--
-            Isto deve ser feito com precisão científica. → Isto deve ser feito com rigor científico.
-            -->
-            <pattern>
-                <token/>
-                <marker>
-                    <token regexp="yes">precisão|detalhe</token>
-                    <token regexp="yes">científic[ao]s?</token>
-                </marker>
-            </pattern>
-            <message>Num contexto formal, é preferível escrever &quot;rigor científico&quot;.</message>
-            <suggestion>rigor científico</suggestion>
-            <example correction="rigor científico">Isto deve ser feito com <marker>precisão científica</marker>.</example>
-        </rule>
+        <rulegroup id='CIENTÍFICO_PRECISAO_RIGOR_CIENTIFICO' name="🎓🔬 Precisão/detalhe científico → rigor científico" type='style' tags='picky'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <rule>
+                <!-- Precision in measurements is not necessarily scientific rigour. -->
+                <antipattern>
+                    <token regexp='yes' inflected='yes' skip='5'>medir|quantificar|calibrar|pesar|cronometrar|dosear</token>
+                    <token>com</token>
+                    <token>precisão</token>
+                    <token>científica</token>
+                </antipattern>
+
+                <pattern>
+                    <token>com</token>
+                    <marker>
+                        <token>precisão</token>
+                        <token>científica</token>
+                    </marker>
+                </pattern>
+                <message>Num contexto formal ou científico, caso se refira ao rigor metodológico e não à exatidão, considere utilizar &quot;rigor científico&quot;.</message>
+                <suggestion>rigor científico</suggestion>
+                <example correction="rigor científico">Isto deve ser feito com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">O estudo foi conduzido com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">Os resultados devem ser analisados com <marker>precisão científica</marker>.</example>
+                <example>O investigador mediu a temperatura com precisão científica.</example>
+                <example>O equipamento permite medir distâncias com precisão científica.</example>
+                <example>A precisão científica dos instrumentos é fundamental.</example>
+                <example>O artigo aborda diferentes níveis de precisão científica.</example>
+                <example>O estudo foi conduzido com rigor científico.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>abordar|analisar|examinar|estudar|investigar|tratar</token>
+                    <token>com</token>
+                    <marker>
+                        <token>detalhe</token>
+                        <token>científico</token>
+                    </marker>
+                </pattern>
+                <message>Num contexto formal ou científico, caso pretenda realçar o rigor metodológico e não o grau de pormenorização, considere utilizar &quot;rigor científico&quot;.</message>
+                <suggestion>rigor científico</suggestion>
+                <example correction="rigor científico">A questão foi abordada com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">O fenómeno foi estudado com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">O problema será analisado com <marker>detalhe científico</marker>.</example>
+                <example>O relatório inclui um detalhe científico relevante.</example>
+                <example>O documento contém vários detalhes científicos.</example>
+                <example>O investigador explicou cada detalhe científico da descoberta.</example>
+                <example>A questão foi abordada com rigor científico.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='CIENTÍFICO_TER_NOME_DESIGNAÇÃO' name="🔬 Ter 'nome' → 'designação'" type="style" tone_tags="formal">
