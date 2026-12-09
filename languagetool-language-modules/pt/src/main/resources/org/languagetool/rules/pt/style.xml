@@ -12866,62 +12866,84 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id="AJUDAR_AUXILIAR" name="🎓🔬 ajudar → auxiliar" type='style' tags='picky' tone_tags="academic">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2023-05-12/26/27 (2-MAR-2023+) -->
-            <!--
-            SUBRULE 1:
-            Agradecemos a todos pela ajuda dada/prestada. → Agradecemos a todos pelo auxílio prestado.
+        <rulegroup id="AJUDAR_AUXILIAR" name="🎓🔬 Ajudar/ajuda → auxiliar/auxílio" type='style' tags='picky' tone_tags='academic'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            SUBRULE 2:
-            Isto serve para ajudar na tomada de decisão. → Isto serve para auxiliar na tomada de decisão.
-
-            SUBRULE 3:
-            Eles querem ajuda na tomada de decisão. → Eles querem auxílio na tomada de decisão.
-            -->
-
+            <!-- SUBRULE 1: Nominal expression -->
             <rule>
                 <pattern>
                     <marker>
                         <token>pela</token>
-                        <token>ajuda</token>
+                        <token postag='NCCS000'>ajuda</token>
                         <token regexp='yes'>dada|prestada</token>
                     </marker>
                 </pattern>
-                <message>Se for um texto científico/universitário, pondere empregar o termo &quot;auxiliar&quot;.</message>
-                <suggestion>pelo auxílio prestado</suggestion>
+                <message>Num contexto científico ou académico, pondere empregar o termo &quot;auxílio&quot;.</message>
+                <suggestion><match no='1' regexp_match='(?i)^pela$' regexp_replace='pelo' case_conversion='preserve'/> <match no='2' regexp_match='(?i)^ajuda$' regexp_replace='auxílio' case_conversion='preserve'/> <match no='3' regexp_match='(?i)^(dada|prestada)$' regexp_replace='prestado' case_conversion='preserve'/></suggestion>
                 <example correction="pelo auxílio prestado">Agradecemos a todos <marker>pela ajuda dada</marker>.</example>
                 <example correction="pelo auxílio prestado">Agradecemos a todos <marker>pela ajuda prestada</marker>.</example>
+                <example correction="PELO AUXÍLIO PRESTADO">AGRADECEMOS <marker>PELA AJUDA PRESTADA</marker>.</example>
+                <example>Agradecemos a todos pela ajuda disponibilizada.</example>
+                <example>Agradecemos a todos pelo auxílio prestado.</example>
             </rule>
 
+            <!-- SUBRULE 2: Verbal forms -->
             <rule>
                 <pattern>
-                    <token postag='CC|SPS00|(SPS00:)?D[AI].+|(SPS00:)?PP.+|V.+|CS|NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                    <token min='0' max='1' postag='_PUNCT' postag_regexp='no'/>
                     <marker>
-                        <token inflected='yes'>ajudar
-                            <exception regexp='yes'>ajudas?</exception>
+                        <token inflected='yes' postag='VM.+' postag_regexp='yes'>ajudar
+                            <exception postag='NC.+' postag_regexp='yes'/>
                         </token>
                     </marker>
                     <token regexp='yes'>[ao]s?|n[ao]s?</token>
-                    <token><exception postag_regexp='no' postag='VMN0000'/></token>
+                    <token>
+                        <exception postag='VMN.+' postag_regexp='yes'/>
+                        <exception postag='_PUNCT'/>
+                        <exception postag='SENT_END'/>
+                    </token>
                 </pattern>
-                <message>Se for um texto científico/universitário, pondere empregar o termo &quot;auxiliar&quot;.</message>
-                <suggestion><match no='3' postag='V.+' postag_regexp='yes'>auxiliar</match></suggestion>
+                <message>Num contexto científico ou académico, pondere empregar o verbo &quot;auxiliar&quot;.</message>
+                <suggestion><match no='1' postag='VM.+' postag_regexp='yes' case_conversion='preserve'>auxiliar</match></suggestion>
                 <example correction="auxiliar">Isto serve para <marker>ajudar</marker> na tomada de decisão.</example>
+                <example correction="auxiliam">Estes instrumentos <marker>ajudam</marker> na análise dos resultados.</example>
+                <example correction="auxiliou">O investigador <marker>ajudou</marker> na recolha dos dados.</example>
+                <example correction="auxiliará">O programa <marker>ajudará</marker> no processamento dos dados.</example>
+                <example correction="auxiliaram">Os investigadores <marker>ajudaram</marker> os participantes.</example>
+                <example correction="Auxiliar"><marker>Ajudar</marker> os investigadores é essencial.</example>
+                <example correction="AUXILIAR">ISTO SERVE PARA <marker>AJUDAR</marker> NA TOMADA DE DECISÃO.</example>
+                <example>Este programa permite ajudar a compreender os resultados.</example>
+                <example>A ajuda na recolha dos dados foi importante.</example>
+                <example>As ajudas na investigação foram fundamentais.</example>
+                <example>Estamos aqui para ajudar.</example>
+                <example>O programa auxilia na análise dos dados.</example>
             </rule>
 
+            <!-- SUBRULE 3: Nominal forms -->
             <rule>
                 <pattern>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token inflected='yes' regexp='yes' postag='VM.+' postag_regexp='yes'>aceitar|conceder|dar|disponibilizar|encontrar|fornecer|obter|oferecer|pedir|prestar|procurar|proporcionar|querer|receber|requerer|solicitar|ter</token>
                     <marker>
-                        <token>ajuda</token>
+                        <token postag='NCCS000'>ajuda</token>
                     </marker>
-                    <token regexp='yes'>[ao]s?|n[ao]s?</token>
-                    <token><exception postag_regexp='no' postag='VMN0000'/></token>
+                    <token regexp='yes'>[ao]s?|n[ao]s?|aos?|às?</token>
+                    <token>
+                        <exception postag='VMN.+' postag_regexp='yes'/>
+                        <exception postag='_PUNCT'/>
+                        <exception postag='SENT_END'/>
+                    </token>
                 </pattern>
-                <message>Se for um texto científico/universitário, pondere empregar o termo &quot;auxiliar&quot;.</message>
-                <suggestion>auxílio</suggestion>
+                <message>Num contexto científico ou académico, pondere empregar o substantivo &quot;auxílio&quot;.</message>
+                <suggestion><match no='2' regexp_match='(?i)^ajuda$' regexp_replace='auxílio' case_conversion='preserve'/></suggestion>
                 <example correction="auxílio">Eles querem <marker>ajuda</marker> na tomada de decisão.</example>
+                <example correction="auxílio">Os investigadores solicitaram <marker>ajuda</marker> na análise dos resultados.</example>
+                <example correction="auxílio">Os participantes receberam <marker>ajuda</marker> no preenchimento do questionário.</example>
+                <example correction="auxílio">O laboratório presta <marker>ajuda</marker> aos investigadores.</example>
+                <example correction="AUXÍLIO">ELES QUEREM <marker>AJUDA</marker> NA TOMADA DE DECISÃO.</example>
+                <example>O investigador ajuda na recolha dos dados.</example>
+                <example>A ajuda na investigação foi fundamental.</example>
+                <example>Eles querem ajuda a resolver o problema.</example>
+                <example>Eles querem ajuda especializada.</example>
+                <example>Eles querem auxílio na tomada de decisão.</example>
             </rule>
 
         </rulegroup>
