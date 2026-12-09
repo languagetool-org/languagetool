@@ -12530,62 +12530,108 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id='CIENTÍFICO_TER_NOME_DESIGNAÇÃO' name="🔬 Ter 'nome' → 'designação'" type="style" tone_tags="formal">
-                        <rule>
+        <rulegroup id='CIENTÍFICO_TER_NOME_DESIGNAÇÃO' name="🤵 Ter o nome de → ser designado por" type='style' tone_tags='formal'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Singular -->
+            <rule>
                 <pattern>
-                    <token postag='NC[FM].+' postag_regexp='yes'/>
+                    <token postag='D[AD]0[FM]S0' postag_regexp='yes'/>
+                    <token postag='NC[FM]S000' postag_regexp='yes'>
+                        <exception regexp='yes' inflected='yes'>cartão|certificado|crachá|documento|etiqueta|ficha|formulário|lista|papel|recibo|registo</exception>
+                    </token>
                     <marker>
-                        <token regexp="yes">t[eê]m</token>
+                        <token>tem</token>
                         <token>o</token>
                         <token>nome</token>
-                        <token postag='CC|SPS00' postag_regexp='yes'/>
+                        <token>de</token>
                     </marker>
+                    <token>
+                        <exception regexp='yes'>um|uma|uns|umas|alguém|ninguém</exception>
+                        <exception postag='NP.*' postag_regexp='yes'/>
+                    </token>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;designar&quot;.</message>
-                <suggestion><match no='2' postag='VMIP3(.)0' postag_replace='VMIP3$10'>ser</match> <match no='1' postag='NC(.)(.)000' postag_replace='VMP00$2$1'>designar</match> por</suggestion>
+                <message>&scientific_intro; pondere empregar o verbo &quot;designar&quot;.</message>
+                <suggestion>é <match no='2' postag='NC(.)(.)000' postag_regexp='yes' postag_replace='VMP00$2$1'>designar</match> por</suggestion>
                 <example correction="é designada por">A equação <marker>tem o nome de</marker> técnica quantitativa.</example>
-                <example correction="são designadas por">As equações <marker>têm o nome de</marker> técnica quantitativa.</example>
                 <example correction="é designado por">O projeto <marker>tem o nome de</marker> técnica quantitativa.</example>
-                <example correction="são designados por">Os projetos <marker>têm o nome de</marker> técnica quantitativa.</example>
+                <example correction="é designado por">Este método <marker>tem o nome de</marker> análise comparativa.</example>
+                <example>O documento tem o nome de um investigador.</example>
+                <example>A teoria tem o nome de Einstein.</example>
+                <example>O projeto tem o nome de uma investigadora.</example>
+                <example>A ficha tem o nome do autor.</example>
+                <example>A autora do artigo tem o nome de Maria.</example>
             </rule>
 
+            <!-- Plural -->
             <rule>
-                <!--
-                O projeto tem este nome por ser impressionante. → O projeto tem esta designação por ser impressionante.
-                Os projetos têm este nome por ser impressionante. → Os projetos têm esta designação por ser impressionante.
-                -->
                 <pattern>
-                    <token regexp="yes">t[eê]m</token>
+                    <token postag='D[AD]0[FM]P0' postag_regexp='yes'/>
+                    <token postag='NC[FM]P000' postag_regexp='yes'>
+                        <exception regexp='yes' inflected='yes'>cartão|certificado|crachá|documento|etiqueta|ficha|formulário|lista|papel|recibo|registo</exception>
+                    </token>
+                    <marker>
+                        <token>têm</token>
+                        <token>o</token>
+                        <token>nome</token>
+                        <token>de</token>
+                    </marker>
+                    <token>
+                        <exception regexp='yes'>um|uma|uns|umas|alguém|ninguém</exception>
+                        <exception postag='NP.*' postag_regexp='yes'/>
+                    </token>
+                </pattern>
+                <message>&scientific_intro; pondere empregar o verbo &quot;designar&quot;.</message>
+                <suggestion>são <match no='2' postag='NC(.)(.)000' postag_regexp='yes' postag_replace='VMP00$2$1'>designar</match> por</suggestion>
+                <example correction="são designadas por">As equações <marker>têm o nome de</marker> técnica quantitativa.</example>
+                <example correction="são designados por">Os projetos <marker>têm o nome de</marker> técnica quantitativa.</example>
+                <example correction="são designados por">Estes métodos <marker>têm o nome de</marker> análise comparativa.</example>
+                <example>Os documentos têm o nome de um investigador.</example>
+                <example>As teorias têm o nome de Einstein.</example>
+                <example>Os cartões têm o nome de cada funcionário.</example>
+                <example>O diretor e a investigadora têm o nome de família em comum.</example>
+            </rule>
+
+            <!-- Ter este nome → ter esta designação -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>t[eê]m</token>
                     <marker>
                         <token>este</token>
                         <token>nome</token>
-                        <token postag='CC|SPS00' postag_regexp='yes'/>
                     </marker>
+                    <token regexp='yes'>por|porque</token>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;designar&quot;.</message>
-                <suggestion>esta designação por</suggestion>
-                <example correction="esta designação por">O projeto tem <marker>este nome por</marker> ser impressionante.</example>
+                <message>&scientific_intro; pondere empregar o termo &quot;designação&quot;.</message>
+                <suggestion>esta designação</suggestion>
+                <example correction="esta designação">O projeto tem <marker>este nome</marker> por ser impressionante.</example>
+                <example correction="esta designação">Os projetos têm <marker>este nome</marker> por serem impressionantes.</example>
+                <example correction="esta designação">A teoria tem <marker>este nome</marker> porque descreve um fenómeno específico.</example>
+                <example correction="esta designação">O método tem <marker>este nome</marker> por razões históricas.</example>
+                <example>O investigador escreveu este nome por engano.</example>
             </rule>
 
+            <!-- Ser assim chamado → ser assim designado -->
             <rule>
-                <!--
-                O projeto é assim chamado por ser impressionante. → O projeto é assim designado por ser impressionante.
-                Os projetos são assim chamados por serem impressionantes. → Os projetos são assim designados por serem impressionantes.
-                A equação é assim chamada por ser brilhante. → A equação é assim designada por ser brilhante.
-                As equações são assim chamadas por serem brilhantes. → As equações são assim designadas por serem brilhantes.
-                -->
                 <pattern>
-                    <token regexp="yes">é|são</token>
-                    <token postag='RG' postag_regexp='no'/>
+                    <token regexp='yes'>é|são</token>
+                    <token>assim</token>
                     <marker>
-                        <token regexp="yes">chamad[ao]s?</token>
-                        <token postag='CC|SPS00' postag_regexp='yes'/>
+                        <token regexp='yes'>chamad[ao]s?</token>
                     </marker>
+                    <token>por</token>
+                    <token postag='V.N.*' postag_regexp='yes'/>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;designar&quot;.</message>
-                <suggestion><match no='3' postag='V.+' postag_regexp='yes'>designar</match> por</suggestion>
-                <example correction="designado por">O projeto é assim <marker>chamado por</marker> ser impressionante.</example>
-                <example correction="designada por">A equação é assim <marker>chamada por</marker> ser brilhante.</example>
+                <message>&scientific_intro; pondere empregar o verbo &quot;designar&quot;.</message>
+                <suggestion><match no='3' regexp_match='(?i)chamad([ao]s?)' regexp_replace='designad$1' case_conversion='preserve'/></suggestion>
+                <example correction="designado">O projeto é assim <marker>chamado</marker> por ser impressionante.</example>
+                <example correction="designados">Os projetos são assim <marker>chamados</marker> por serem impressionantes.</example>
+                <example correction="designada">A equação é assim <marker>chamada</marker> por ser brilhante.</example>
+                <example correction="designadas">As equações são assim <marker>chamadas</marker> por serem brilhantes.</example>
+                <example>O médico é frequentemente chamado por outros profissionais.</example>
+                <example>O técnico é assim chamado por telefone.</example>
+                <example>Os investigadores são chamados por ordem alfabética.</example>
+                <example>O funcionário é imediatamente chamado por trabalhar naquele departamento.</example>
             </rule>
 
         </rulegroup>
