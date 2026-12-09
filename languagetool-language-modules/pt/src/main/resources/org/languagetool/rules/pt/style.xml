@@ -12921,7 +12921,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- SUBRULE 3: Nominal forms -->
             <rule>
                 <pattern>
-                    <token inflected='yes' regexp='yes' postag='VM.+' postag_regexp='yes'>aceitar|conceder|dar|disponibilizar|encontrar|fornecer|obter|oferecer|pedir|prestar|procurar|proporcionar|querer|receber|requerer|solicitar|ter</token>
+                    <token inflected='yes' regexp='yes' postag='VM.+' postag_regexp='yes'>aceitar|conceder|dar|disponibilizar|encontrar|fornecer|obter|oferecer|pedir|prestar|procurar|proporcionar|querer|receber|requerer|solicitar|ter
+                        <exception postag='VMP.+' postag_regexp='yes'/>
+                    </token>
                     <marker>
                         <token postag='NCCS000'>ajuda</token>
                     </marker>
@@ -12944,6 +12946,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Eles querem ajuda a resolver o problema.</example>
                 <example>Eles querem ajuda especializada.</example>
                 <example>Eles querem auxílio na tomada de decisão.</example>
+                <!-- Prevent participle agreement errors -->
+                <example>Foi prestada ajuda aos investigadores.</example>
+                <example>Foi concedida ajuda aos participantes.</example>
+                <example>Foi solicitada ajuda na análise dos dados.</example>
+                <example>Foi dada ajuda aos estudantes.</example>
             </rule>
 
         </rulegroup>
