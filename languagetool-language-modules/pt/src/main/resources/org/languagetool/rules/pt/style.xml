@@ -12301,52 +12301,76 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id='CIENTÍFICO_PARA_CONCLUIR_EM_SUMA' name="🎓🔬 Para concluir/resumidamente → em suma" type="style" tags='picky' tone_tags="academic" is_goal_specific="true">
+        <rulegroup id='CIENTÍFICO_PARA_CONCLUIR_EM_SUMA' name="🎓🔬 Para concluir/resumidamente/em conclusão → em suma" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <rule>
                 <pattern>
                     <or>
-                        <token postag='SENT_START|_PUNCT' postag_regexp='yes'/>
-                        <token regexp='yes'>e|ou</token>
+                        <token postag='SENT_START'/>
+                        <token regexp='yes'>[,;:.!?—–]</token>
                     </or>
+                    <token regexp='yes' min='0' max='1'>e|ou</token>
                     <marker>
                         <token>para</token>
-                        <token inflected='yes'>concluir</token>
+                        <token>concluir</token>
                     </marker>
                     <token regexp='yes'>[:,]</token>
                 </pattern>
-                <message>&scientific_intro; pondere melhorar a linguagem.</message>
+                <message>&scientific_intro; considere utilizar um conector discursivo mais conciso para introduzir uma síntese ou conclusão.</message>
                 <suggestion>em suma</suggestion>
-                <example correction="em suma">E, <marker>para concluir</marker>: os valores batem bem.</example>
+                <example correction="em suma">E, <marker>para concluir</marker>: os resultados confirmam a hipótese.</example>
+                <example correction="Em suma"><marker>Para concluir</marker>, os resultados são promissores.</example>
+                <example correction="em suma">E <marker>para concluir</marker>, importa salientar estes resultados.</example>
+                <example>Para concluir a investigação, são necessários mais dados.</example>
+                <example>Para concluirmos, devemos analisar os restantes dados.</example>
+                <example>O formulário serve para registar os dados e para concluir, se necessário, o processo.</example>
             </rule>
 
             <rule>
                 <pattern>
+                    <or>
+                        <token postag='SENT_START'/>
+                        <token regexp='yes'>[,;:.!?—–]</token>
+                    </or>
+                    <token regexp='yes' min='0' max='1'>e|ou</token>
                     <marker>
                         <token>resumidamente</token>
                     </marker>
                     <token regexp='yes'>[:,]</token>
                 </pattern>
-                <message>&scientific_intro; pondere melhorar a linguagem.</message>
+                <message>&scientific_intro; considere utilizar um conector discursivo alternativo para introduzir uma síntese das ideias apresentadas.</message>
                 <suggestion>em suma</suggestion>
-                <example correction="em suma">E, <marker>resumidamente</marker>: os valores batem bem.</example>
+                <example correction="em suma">E, <marker>resumidamente</marker>: os resultados confirmam a hipótese.</example>
+                <example correction="Em suma"><marker>Resumidamente</marker>, os dados sustentam esta interpretação.</example>
+                <example>O investigador apresentou resumidamente os resultados.</example>
+                <example>Explicou resumidamente, sem entrar em pormenores.</example>
             </rule>
 
             <rule>
                 <pattern>
+                    <or>
+                        <token postag='SENT_START'/>
+                        <token regexp='yes'>[,;:.!?—–]</token>
+                    </or>
+                    <token regexp='yes' min='0' max='1'>e|ou</token>
                     <marker>
                         <token regexp='yes'>em|como</token>
                         <token>conclusão</token>
                     </marker>
                     <token regexp='yes'>[:,]</token>
                 </pattern>
-                <message>&scientific_intro; pondere melhorar a linguagem.</message>
+                <message>&scientific_intro; considere utilizar um conector discursivo alternativo para sintetizar as ideias anteriormente apresentadas.</message>
                 <suggestion>em suma</suggestion>
-                <example correction="em suma">E, <marker>em conclusão</marker>: os valores batem bem.</example>
+                <example correction="em suma">E, <marker>em conclusão</marker>: os resultados confirmam a hipótese.</example>
+                <example correction="Em suma"><marker>Em conclusão</marker>, a metodologia revelou-se adequada.</example>
+                <example correction="Em suma"><marker>Como conclusão</marker>, podemos afirmar que a hipótese foi confirmada.</example>
+                <example>O projeto encontra-se em conclusão, segundo o relatório.</example>
+                <example>O investigador apresentou estes dados como conclusão do estudo.</example>
             </rule>
 
+
         </rulegroup>
-
-
         <rule id='CIENTÍFICO_PENSAR_EM_PONDERAR' name="🎓🔬 Pensar em → Ponderar/considerar" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
