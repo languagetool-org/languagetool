@@ -56,6 +56,8 @@ public class PortugueseClicheRuleTest {
     checkSimpleReplaceRule("Teste. A todo o vapor!", "O mais rápido possível");
     checkSimpleReplaceRule("A todo o vapor!", "O mais rápido possível");
     checkSimpleReplaceRule("Teste, a todo o vapor!", "o mais rápido possível");
+    // plural entries must agree in number ("perdas irreparáveis", not "perdas irreparável")
+    checkSimpleReplaceRule("Foram perdas irreparáveis para a cidade.", "perdas");
   }
 
   /**
