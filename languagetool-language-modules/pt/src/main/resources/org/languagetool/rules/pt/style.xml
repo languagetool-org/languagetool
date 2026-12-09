@@ -12637,124 +12637,230 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- OS TERMOS TÉCNICOS a terminologia -->
-        <rulegroup id='CIENTÍFICO_TERMOS_TÉCNICOS_TERMINOLOGIA' name="🔬 termos técnicos → terminologia" type='style'>
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2023-02-07 (25-JUL-2022+) -->
+        <rulegroup id='CIENTÍFICO_TERMOS_TÉCNICOS_TERMINOLOGIA' name="🎓🔬 Termos técnicos → terminologia" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <!--
-            #1
-            Os termos técnicos são importantes. → A terminologia é importante.
-            Parte dos termos técnicos são importantes. → Parte da terminologia é importante.
+                Convert masculine plural into feminine singular.
 
-            #2
-            Os termos técnicos usados são importantes. → A terminologia usada é importante.
-            Parte dos termos técnicos usados são importantes. → Parte da terminologia usada é importante.
+                Restrict matches to simple subjects and predicates to avoid
+                breaking agreement with coordinated subjects and predicates.
 
-            #3
-            Os termos técnicos no texto são importantes. → A terminologia no texto é importante.
-            Parte dos termos técnicos no texto são importantes. → Parte da terminologia no texto é importante.
-            Os termos técnicos do texto são importantes. → A terminologia do texto é importante.
-            Parte dos termos técnicos do texto são importantes. → Parte da terminologia do texto é importante.
+                Use a lexical whitelist to preserve the collective meaning
+                of "terminologia".
 
-            #4
-            Os termos técnicos usados no texto são importantes. → A terminologia usada no texto é importante.
-            Parte dos termos técnicos usados no texto são importantes. → Parte da terminologia usada no texto é importante.
-            Os termos técnicos tirados do texto são importantes. → A terminologia tirada do texto é importante.
-            Parte dos termos técnicos tirados do texto são importantes. → Parte da terminologia tirada do texto é importante.
-
-            NOTE (2023-02-07):
-            With the current knowledge of MARCOAGPINTO, this is the best that can be done.
-            This rule involves the changing of gender and number in the tokens, a high difficulty rule.
-            Notice the 'SPS00:D[ADI].+' in #3 and #4 making possible "desse texto", "nesse texto", etc.
+                #1 - Simple subject
+                #2 - Partitive subject
+                #3 - Simple subject + past participle
+                #4 - Partitive subject + past participle
+                #5 - Simple subject + prepositional complement
+                #6 - Partitive subject + prepositional complement
+                #7 - Simple subject + past participle + complement
+                #8 - Partitive subject + past participle + complement
             -->
 
-            <!-- #1 -->
-            <!-- Os termos técnicos são importantes. → A terminologia é importante. -->
-            <!-- Parte dos termos técnicos são importantes. → Parte da terminologia é importante. -->
+            <!-- #1: Os termos técnicos são importantes. -->
             <rule>
                 <pattern>
+                    <token postag='SENT_START'/>
                     <marker>
-                        <token postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
+                        <token>os</token>
                         <token>termos</token>
                         <token>técnicos</token>
-                        <token postag='VMIP3P.+' postag_regexp='yes'/>
-                        <token postag='NC.+' postag_regexp='yes'/>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
                     </marker>
+                    <token regexp='yes'>[.!?]</token>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;terminologia&quot;.</message>
-                <suggestion><match no='1' postag='(SPS00:)?DA.+' postag_regexp="yes" postag_replace='$1DA0FS0'/> terminologia <match no='4' postag='VMIP3P.+' postag_regexp="yes" postag_replace='VMIP3S0'/> <match no='5' postag='NC(.)(.)000' postag_regexp="yes" postag_replace='NC$1S000'/></suggestion>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>A terminologia é <match no='6' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
                 <example correction="A terminologia é importante"><marker>Os termos técnicos são importantes</marker>.</example>
+                <example correction="A terminologia é adequada"><marker>Os termos técnicos são adequados</marker>.</example>
+                <example correction="A terminologia é relevante"><marker>Os termos técnicos são relevantes</marker>.</example>
+                <example>Os termos técnicos são diferentes.</example>
+                <example>Os termos técnicos são três.</example>
+                <example>Os termos técnicos são importantes e devem ser explicados.</example>
+                <example>Os conceitos e os termos técnicos são importantes.</example>
+                <example>A terminologia é importante.</example>
+            </rule>
+
+            <!-- #2: Parte dos termos técnicos são importantes. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>parte</token>
+                    <marker>
+                        <token>dos</token>
+                        <token>termos</token>
+                        <token>técnicos</token>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>da terminologia é <match no='7' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
                 <example correction="da terminologia é importante">Parte <marker>dos termos técnicos são importantes</marker>.</example>
+                <example correction="da terminologia é adequada">Parte <marker>dos termos técnicos são adequados</marker>.</example>
+                <example>Os significados dos termos técnicos são importantes.</example>
+                <example>Parte dos termos técnicos são diferentes.</example>
+                <example>Parte dos termos técnicos são importantes e estão devidamente definidos.</example>
+                <example>Parte da terminologia é importante.</example>
             </rule>
 
-            <!-- #2 -->
-            <!-- Os termos técnicos usados são importantes. → A terminologia usada é importante. -->
-            <!-- Parte dos termos técnicos usados são importantes. → Parte da terminologia usada é importante. -->
+            <!-- #3: Os termos técnicos usados são importantes. -->
             <rule>
                 <pattern>
+                    <token postag='SENT_START'/>
                     <marker>
-                        <token postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
+                        <token>os</token>
                         <token>termos</token>
                         <token>técnicos</token>
-                        <token postag='VMP00PM' postag_regexp='no'/>
-                        <token postag='VMIP3P.+' postag_regexp='yes'/>
-                        <token postag='NC.+' postag_regexp='yes'/>
+                        <token postag='VMP00PM' regexp='yes' inflected='yes'>adotar|adoptar|apresentar|documentar|empregar|extrair|recolher|registar|registrar|retirar|selecionar|seleccionar|tirar|usar|utilizar</token>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
                     </marker>
+                    <token regexp='yes'>[.!?]</token>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;terminologia&quot;.</message>
-                <suggestion><match no='1' postag='(SPS00:)?DA.+' postag_regexp="yes" postag_replace='$1DA0FS0'/> terminologia <match no='4' postag='VMP00.+' postag_regexp="yes" postag_replace='VMP00SF'/> <match no='5' postag='VMIP3P.+' postag_regexp="yes" postag_replace='VMIP3S0'/> <match no='6' postag='NC(.)(.)000' postag_regexp="yes" postag_replace='NC$1S000'/></suggestion>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>A terminologia <match no='5' postag='VMP00PM' postag_regexp='yes' postag_replace='VMP00SF'/> é <match no='7' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
                 <example correction="A terminologia usada é importante"><marker>Os termos técnicos usados são importantes</marker>.</example>
+                <example correction="A terminologia utilizada é adequada"><marker>Os termos técnicos utilizados são adequados</marker>.</example>
+                <example>Os termos técnicos usados são importantes e devem ser mantidos.</example>
+                <example>Os termos técnicos usados são distintos.</example>
+                <example>A terminologia usada é importante.</example>
+            </rule>
+
+            <!-- #4: Parte dos termos técnicos usados são importantes. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>parte</token>
+                    <marker>
+                        <token>dos</token>
+                        <token>termos</token>
+                        <token>técnicos</token>
+                        <token postag='VMP00PM' regexp='yes' inflected='yes'>adotar|adoptar|apresentar|documentar|empregar|extrair|recolher|registar|registrar|retirar|selecionar|seleccionar|tirar|usar|utilizar</token>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>da terminologia <match no='6' postag='VMP00PM' postag_regexp='yes' postag_replace='VMP00SF'/> é <match no='8' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
                 <example correction="da terminologia usada é importante">Parte <marker>dos termos técnicos usados são importantes</marker>.</example>
+                <example correction="da terminologia utilizada é adequada">Parte <marker>dos termos técnicos utilizados são adequados</marker>.</example>
+                <example>Parte dos termos técnicos utilizados são adequados e estão bem definidos.</example>
+                <example>As definições dos termos técnicos usados são importantes.</example>
+                <example>Parte da terminologia usada é importante.</example>
             </rule>
 
-            <!-- #3 -->
-            <!-- Os termos técnicos no texto são importantes. → A terminologia no texto é importante. -->
-            <!-- Parte dos termos técnicos no texto são importantes. → Parte da terminologia no texto é importante. -->
-            <!-- Os termos técnicos do texto são importantes. → A terminologia do texto é importante. -->
-            <!-- Parte dos termos técnicos do texto são importantes. → Parte da terminologia do texto é importante. -->
+            <!-- #5: Os termos técnicos no/do texto são importantes. -->
             <rule>
                 <pattern>
+                    <token postag='SENT_START'/>
                     <marker>
-                        <token postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
+                        <token>os</token>
                         <token>termos</token>
                         <token>técnicos</token>
                         <token postag='SPS00:D[ADI].+' postag_regexp='yes'/>
                         <token postag='NC.+' postag_regexp='yes'/>
-                        <token postag='VMIP3P.+' postag_regexp='yes'/>
-                        <token postag='NC.+' postag_regexp='yes'/>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
                     </marker>
+                    <token regexp='yes'>[.!?]</token>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;terminologia&quot;.</message>
-                <suggestion><match no='1' postag='(SPS00:)?DA.+' postag_regexp="yes" postag_replace='$1DA0FS0'/> terminologia \4 \5 <match no='6' postag='VMIP3P.+' postag_regexp="yes" postag_replace='VMIP3S0'/> <match no='7' postag='NC(.)(.)000' postag_regexp="yes" postag_replace='NC$1S000'/></suggestion>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>A terminologia \5 \6 é <match no='8' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
                 <example correction="A terminologia no texto é importante"><marker>Os termos técnicos no texto são importantes</marker>.</example>
-                <example correction="da terminologia no texto é importante">Parte <marker>dos termos técnicos no texto são importantes</marker>.</example>
                 <example correction="A terminologia do texto é importante"><marker>Os termos técnicos do texto são importantes</marker>.</example>
-                <example correction="da terminologia do texto é importante">Parte <marker>dos termos técnicos do texto são importantes</marker>.</example>
+                <example correction="A terminologia desse artigo é adequada"><marker>Os termos técnicos desse artigo são adequados</marker>.</example>
+                <example correction="A terminologia nos documentos é relevante"><marker>Os termos técnicos nos documentos são relevantes</marker>.</example>
+                <example>Os termos técnicos do texto são diferentes.</example>
+                <example>Os termos técnicos no texto são importantes e devem ser explicados.</example>
+                <example>A terminologia do texto é importante.</example>
             </rule>
 
-            <!-- #4 -->
-            <!-- Os termos técnicos usados no texto são importantes. → A terminologia usada no texto é importante. -->
-            <!-- Parte dos termos técnicos usados no texto são importantes. → Parte da terminologia usada no texto é importante. -->
-            <!-- Os termos técnicos tirados do texto são importantes. → A terminologia tirada do texto é importante. -->
-            <!-- Parte dos termos técnicos tirados do texto são importantes. → Parte da terminologia tirada do texto é importante. -->
+            <!-- #6: Parte dos termos técnicos no/do texto são importantes. -->
             <rule>
                 <pattern>
+                    <token postag='SENT_START'/>
+                    <token>parte</token>
                     <marker>
-                        <token postag='DA.+|SPS00:DA.+' postag_regexp='yes'/>
+                        <token>dos</token>
                         <token>termos</token>
                         <token>técnicos</token>
-                        <token postag='VMP00PM' postag_regexp='no'/>
                         <token postag='SPS00:D[ADI].+' postag_regexp='yes'/>
                         <token postag='NC.+' postag_regexp='yes'/>
-                        <token postag='VMIP3P.+' postag_regexp='yes'/>
-                        <token postag='NC.+' postag_regexp='yes'/>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
                     </marker>
+                    <token regexp='yes'>[.!?]</token>
                 </pattern>
-                <message>&scientific_intro; pondere empregar o termo &quot;terminologia&quot;.</message>
-                <suggestion><match no='1' postag='(SPS00:)?DA.+' postag_regexp="yes" postag_replace='$1DA0FS0'/> terminologia <match no='4' postag='VMP00.+' postag_regexp="yes" postag_replace='VMP00SF'/> \5 \6 <match no='7' postag='VMIP3P.+' postag_regexp="yes" postag_replace='VMIP3S0'/> <match no='8' postag='NC(.)(.)000' postag_regexp="yes" postag_replace='NC$1S000'/></suggestion>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>da terminologia \6 \7 é <match no='9' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
+                <example correction="da terminologia no texto é importante">Parte <marker>dos termos técnicos no texto são importantes</marker>.</example>
+                <example correction="da terminologia do texto é importante">Parte <marker>dos termos técnicos do texto são importantes</marker>.</example>
+                <example correction="da terminologia nesse artigo é adequada">Parte <marker>dos termos técnicos nesse artigo são adequados</marker>.</example>
+                <example>Os significados dos termos técnicos no texto são importantes.</example>
+                <example>Parte dos termos técnicos do texto são diferentes.</example>
+                <example>Parte da terminologia do texto é importante.</example>
+            </rule>
+
+            <!-- #7: Os termos técnicos usados no texto são importantes. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <marker>
+                        <token>os</token>
+                        <token>termos</token>
+                        <token>técnicos</token>
+                        <token postag='VMP00PM' regexp='yes' inflected='yes'>adotar|adoptar|apresentar|documentar|empregar|extrair|recolher|registar|registrar|retirar|selecionar|seleccionar|tirar|usar|utilizar</token>
+                        <token postag='SPS00:D[ADI].+' postag_regexp='yes'/>
+                        <token postag='NC.+' postag_regexp='yes'/>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>A terminologia <match no='5' postag='VMP00PM' postag_regexp='yes' postag_replace='VMP00SF'/> \6 \7 é <match no='9' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
                 <example correction="A terminologia usada no texto é importante"><marker>Os termos técnicos usados no texto são importantes</marker>.</example>
-                <example correction="da terminologia usada no texto é importante">Parte <marker>dos termos técnicos usados no texto são importantes</marker>.</example>
                 <example correction="A terminologia tirada do texto é importante"><marker>Os termos técnicos tirados do texto são importantes</marker>.</example>
+                <example correction="A terminologia utilizada nesse artigo é adequada"><marker>Os termos técnicos utilizados nesse artigo são adequados</marker>.</example>
+                <example correction="A terminologia extraída dos documentos é relevante"><marker>Os termos técnicos extraídos dos documentos são relevantes</marker>.</example>
+                <example>Os termos técnicos usados no texto são diferentes.</example>
+                <example>Os termos técnicos usados no texto são importantes e estão bem definidos.</example>
+                <example>A terminologia usada no texto é importante.</example>
+            </rule>
+
+            <!-- #8: Parte dos termos técnicos usados no texto são importantes. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>parte</token>
+                    <marker>
+                        <token>dos</token>
+                        <token>termos</token>
+                        <token>técnicos</token>
+                        <token postag='VMP00PM' regexp='yes' inflected='yes'>adotar|adoptar|apresentar|documentar|empregar|extrair|recolher|registar|registrar|retirar|selecionar|seleccionar|tirar|usar|utilizar</token>
+                        <token postag='SPS00:D[ADI].+' postag_regexp='yes'/>
+                        <token postag='NC.+' postag_regexp='yes'/>
+                        <token>são</token>
+                        <token postag='AQ0[CM]P0' postag_regexp='yes' regexp='yes' inflected='yes'>adequado|apropriado|claro|complexo|consistente|essencial|fundamental|importante|necessário|pertinente|preciso|relevante|útil</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>&scientific_intro; considere empregar o termo &quot;terminologia&quot;, caso se refira ao conjunto de termos.</message>
+                <suggestion>da terminologia <match no='6' postag='VMP00PM' postag_regexp='yes' postag_replace='VMP00SF'/> \7 \8 é <match no='10' postag='AQ0[CM]P0' postag_regexp='yes' postag_replace='AQ0[CF]S0'/></suggestion>
+                <example correction="da terminologia usada no texto é importante">Parte <marker>dos termos técnicos usados no texto são importantes</marker>.</example>
                 <example correction="da terminologia tirada do texto é importante">Parte <marker>dos termos técnicos tirados do texto são importantes</marker>.</example>
+                <example correction="da terminologia utilizada nesse artigo é adequada">Parte <marker>dos termos técnicos utilizados nesse artigo são adequados</marker>.</example>
+                <example correction="da terminologia extraída dos documentos é relevante">Parte <marker>dos termos técnicos extraídos dos documentos são relevantes</marker>.</example>
+                <example>Parte dos termos técnicos usados no texto são diferentes.</example>
+                <example>Parte dos termos técnicos usados no texto são importantes e devem ser revistos.</example>
+                <example>Os significados dos termos técnicos usados no texto são importantes.</example>
+                <example>Parte da terminologia usada no texto é importante.</example>
             </rule>
 
         </rulegroup>
