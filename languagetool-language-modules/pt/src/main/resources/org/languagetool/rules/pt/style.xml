@@ -12418,23 +12418,116 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- PRECISÃO CIENTÍFICA rigor científico -->
-        <rule id='CIENTÍFICO_PRECISAO_RIGOR_CIENTIFICO' name="🔬 Precisão/rigor científico" type="style" tags="picky">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-10-22 (25-JUN-2021+)      -->
-            <!--
-            Isto deve ser feito com precisão científica. → Isto deve ser feito com rigor científico.
-            -->
-            <pattern>
-                <token/>
-                <marker>
-                    <token regexp="yes">precisão|detalhe</token>
-                    <token regexp="yes">científic[ao]s?</token>
-                </marker>
-            </pattern>
-            <message>Num contexto formal, é preferível escrever &quot;rigor científico&quot;.</message>
-            <suggestion>rigor científico</suggestion>
-            <example correction="rigor científico">Isto deve ser feito com <marker>precisão científica</marker>.</example>
-        </rule>
+        <rulegroup id='CIENTÍFICO_PRECISAO_RIGOR_CIENTIFICO' name="🎓🔬 Precisão/detalhe científico → rigor científico" type='style' tags='picky'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <rule>
+                <!-- Precision in measurements is not necessarily scientific rigour. -->
+                <!-- Measurement verbs without an intervening nominal complement. -->
+                <antipattern>
+                    <token regexp='yes' inflected='yes'>medir|quantificar|calibrar|pesar|cronometrar|dosear</token>
+                    <token>com</token>
+                    <token>precisão</token>
+                    <token>científica</token>
+                </antipattern>
+
+                <!-- Measurement verbs with a bounded nominal complement. -->
+                <antipattern>
+                    <token regexp='yes' inflected='yes'>medir|quantificar|calibrar|pesar|cronometrar|dosear</token>
+                    <token postag='D.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='2'/>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='2'/>
+                    <token>com</token>
+                    <token>precisão</token>
+                    <token>científica</token>
+                </antipattern>
+
+                <!-- Explicit adjective + noun + adjective structure. -->
+                <!-- Handle ambiguous adjectival and nominal POS readings. -->
+                <antipattern>
+                    <token regexp='yes' inflected='yes'>medir|quantificar|calibrar|pesar|cronometrar|dosear</token>
+                    <token postag='AQ.+' postag_regexp='yes'/>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='AQ.+' postag_regexp='yes'/>
+                    <token>com</token>
+                    <token>precisão</token>
+                    <token>científica</token>
+                </antipattern>
+
+                <pattern>
+                    <token>com</token>
+                    <marker>
+                        <token>precisão</token>
+                        <token>científica</token>
+                    </marker>
+                </pattern>
+                <message>Num contexto formal ou científico, caso se refira ao rigor metodológico e não à exatidão, considere utilizar &quot;rigor científico&quot;.</message>
+                <suggestion>rigor científico</suggestion>
+                <example correction="rigor científico">Isto deve ser feito com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">O estudo foi conduzido com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">Os resultados devem ser analisados com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">Ele mediu; o estudo foi conduzido com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">Ele mediu e o estudo foi conduzido com <marker>precisão científica</marker>.</example>
+                <example correction="rigor científico">Ele mediu a temperatura, mas analisou os resultados com <marker>precisão científica</marker>.</example>
+                <example>O investigador mediu a temperatura com precisão científica.</example>
+                <example>O equipamento permite medir distâncias com precisão científica.</example>
+                <example>O instrumento permite medir com precisão científica.</example>
+                <example>O investigador mediu a elevada temperatura com precisão científica.</example>
+                <example>O equipamento mede pequenas distâncias lineares com precisão científica.</example>
+                <example>A precisão científica dos instrumentos é fundamental.</example>
+                <example>O artigo aborda diferentes níveis de precisão científica.</example>
+                <example>O estudo foi conduzido com rigor científico.</example>
+            </rule>
+
+            <rule>
+                <!-- Selected verbs without an intervening nominal complement. -->
+                <pattern>
+                    <token regexp='yes' inflected='yes'>abordar|analisar|examinar|estudar|investigar|tratar</token>
+                    <token>com</token>
+                    <marker>
+                        <token>detalhe</token>
+                        <token>científico</token>
+                    </marker>
+                </pattern>
+                <message>Num contexto formal ou científico, caso pretenda realçar o rigor metodológico e não o grau de pormenorização, considere utilizar &quot;rigor científico&quot;.</message>
+                <suggestion>rigor científico</suggestion>
+                <example correction="rigor científico">A questão foi abordada com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">O fenómeno foi estudado com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">O problema será analisado com <marker>detalhe científico</marker>.</example>
+                <example>O relatório inclui um detalhe científico relevante.</example>
+                <example>O documento contém vários detalhes científicos.</example>
+                <example>O investigador explicou cada detalhe científico da descoberta.</example>
+                <example>A questão foi abordada com rigor científico.</example>
+            </rule>
+
+            <rule>
+                <!-- Selected verbs with a bounded nominal complement. -->
+                <!-- Avoid unrestricted skipping across clause boundaries. -->
+                <pattern>
+                    <token regexp='yes' inflected='yes'>abordar|analisar|examinar|estudar|investigar|tratar</token>
+                    <token postag='D.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='2'/>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='AQ.+' postag_regexp='yes' min='0' max='2'/>
+                    <token>com</token>
+                    <marker>
+                        <token>detalhe</token>
+                        <token>científico</token>
+                    </marker>
+                </pattern>
+                <message>Num contexto formal ou científico, caso pretenda realçar o rigor metodológico e não o grau de pormenorização, considere utilizar &quot;rigor científico&quot;.</message>
+                <suggestion>rigor científico</suggestion>
+                <example correction="rigor científico">O investigador vai analisar o problema com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">Os investigadores estudaram os fenómenos naturais com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">A equipa examinou uma nova hipótese com <marker>detalhe científico</marker>.</example>
+                <example correction="rigor científico">O autor aborda questões complexas com <marker>detalhe científico</marker>.</example>
+                <example>O investigador analisou o problema com rigor científico.</example>
+                <example>O investigador analisou o problema, mas apresentou os resultados com detalhe científico.</example>
+                <example>O investigador analisou o problema que foi descrito com detalhe científico.</example>
+                <example>O relatório inclui um detalhe científico relevante.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='CIENTÍFICO_TER_NOME_DESIGNAÇÃO' name="🔬 Ter 'nome' → 'designação'" type="style" tone_tags="formal">
