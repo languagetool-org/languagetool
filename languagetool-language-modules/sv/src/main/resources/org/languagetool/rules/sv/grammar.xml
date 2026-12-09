@@ -255,7 +255,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            skulle jag"), no supine in the clause (a left-out "har" makes
            the next verb the main verb: "När du gjort detta kommer du
            loggas ut"), and no subjunction, wh-word or "kanske" right
-           before the subject. -->
+           before the subject. The same supine rule holds before the
+           comma, and "om" + a time phrase ("Om en vecka") or a cleft
+           without "som" ("det är hit du ska") is left out. -->
       <antipattern>
         <token postag="SENT_START"/>
         <token skip="-1" regexp="yes">["”“»«:]</token>
@@ -278,15 +280,38 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>,</token>
         <token regexp="yes">det|den</token>
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|inte|ingen|alla</token>
+        <token min="0">inte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|ingen|alla</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with a name: "Om han kommer, det vet Lisa inte" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token postag="PM.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "om" + a time phrase, then an inverted main clause, is no
+             subordinate clause: "Om en vecka börjar det, vi stannar hemma" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token min="0" max="2" regexp="yes">en|ett|några|par|\d+|två|tre|fyra|fem|sex|sju|åtta|nio|tio|tjugo|trettio|hundra</token>
+        <token inflected="yes" regexp="yes">sekund|minut|kvart|timme|halvtimme|dag|vecka|månad|år|stund|tid|helg|natt|decennium|sekel</token>
+      </antipattern>
+      <antipattern>
+        <!-- a cleft without "som": "Om det är hit du ska kan vi ta sällskap" -->
+        <token regexp="yes">det|detta</token>
+        <token regexp="yes">är|var</token>
+        <token regexp="yes">hit|här|dit|där|hem|hemma|därför|härifrån|därifrån</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
       </antipattern>
       <rule>
         <pattern>
           <token postag="SENT_START"/>
           <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
-          <token regexp="yes" case_sensitive="yes">När|Om|om|Eftersom|Innan|Medan|Medans|Tills|Ifall|Fastän</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
           <token min="0" max="6">
-            <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+            <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
             <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
           </token>
           <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
@@ -314,6 +339,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Om man har tid kan inget gå fel, det är min åsikt.</example>
         <example>Om han kommer, det vet jag inte.</example>
         <example>När vi precis ätit fick jag ett sms, det kom från henne.</example>
+        <example>När vi precis ätit fick Lisa ett sms, det kom från henne.</example>
+        <example>Om han kommer, det vet Lisa inte.</example>
+        <example>Om en vecka börjar det, vi stannar hemma.</example>
+        <example correction="regnade det">När jag kom hem, <marker>det regnade</marker> inte.</example>
+        <example correction="åt jag">Även när jag kom hem, <marker>jag åt</marker> middag.</example>
         <example>Om anfallet kommer sent, det vill säga efter en vecka, ring.</example>
       </rule>
       <rule>
@@ -322,7 +352,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <pattern>
           <token postag="SENT_START"/>
           <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
-          <token regexp="yes" case_sensitive="yes">När|Om|om|Eftersom|Innan|Medan|Medans|Tills|Ifall|Fastän</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
           <token min="1" max="6">
             <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
             <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
@@ -353,7 +383,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <pattern>
           <token postag="SENT_START"/>
           <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
-          <token regexp="yes" case_sensitive="yes">När|Om|om|Eftersom|Innan|Medan|Medans|Tills|Ifall|Fastän</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
           <token min="1" max="6">
             <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
             <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
@@ -382,6 +412,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>När jag läser boken du gav mig blir jag glad.</example>
         <example>När det gäller vad jag tycker är det lagom.</example>
         <example>När babyn kommer kanske du märker att huden blir torr.</example>
+        <example>Om det är hit du ska kan vi ta sällskap.</example>
       </rule>
     </rulegroup>
   </category>
