@@ -12996,10 +12996,38 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <rulegroup id='SER_SIGNIFICATIVO' name="🎓🔬 Fazer toda a diferença → Ser determinante/ter um impacto significativo" type='style' tone_tags='academic' is_goal_specific='true' tags='picky'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
+            <!-- Ambiguous clitic: mas -->
+            <antipattern>
+                <token>
+                    <exception regexp='yes'>[,;:.!?…—–]</exception>
+                    <exception postag='SENT_START'/>
+                </token>
+                <token>mas</token>
+                <token regexp='yes'>faz(em)?</token>
+                <token>toda</token>
+                <token>a</token>
+                <token>diferença</token>
+            </antipattern>
+
+            <!-- Ambiguous clitic: se -->
+            <antipattern>
+                <token>
+                    <exception regexp='yes' inflected='yes'>saber|perguntar|verificar|averiguar|investigar|determinar|avaliar|ver|confirmar|questionar|testar|analisar|descobrir|ignorar|indagar</exception>
+                </token>
+                <token>se</token>
+                <token regexp='yes'>faz(em)?</token>
+                <token>toda</token>
+                <token>a</token>
+                <token>diferença</token>
+            </antipattern>
+
             <!-- #1: Singular -->
             <rule>
                 <pattern>
-                    <token postag='VMIP3S0'>faz</token>
+                    <token postag='VMIP3S0'>faz
+                        <exception scope='previous' regexp='yes'>me|te|lhe|lhes|vos|ma|mo|mos|ta|tas|to|tos|lha|lhas|lho|lhos</exception>
+                        <exception scope='previous' regexp='yes' postag='P[0P].+' postag_regexp='yes'>a|as|nos|o|os</exception>
+                    </token>
                     <token>toda</token>
                     <token>a</token>
                     <token>diferença
@@ -13017,15 +13045,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">A análise dos resultados <marker>faz toda a diferença</marker>.</example>
                 <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">A precisão <marker>faz toda a diferença</marker> para a qualidade dos resultados.</example>
                 <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">É um fator que <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">Isso <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">É um pequeno pormenor, mas <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">Não sei se <marker>faz toda a diferença</marker>.</example>
                 <example>Este fator faz toda a diferença entre os dois modelos.</example>
                 <example>Isso faz toda a diferença do mundo.</example>
                 <example>O investigador faz a diferença entre os dois valores.</example>
+                <example>Isso me faz toda a diferença.</example>
+                <example>Isso não me faz toda a diferença.</example>
+                <example>É um pormenor que lhe faz toda a diferença.</example>
+                <example>É algo que nos faz toda a diferença.</example>
+                <example>Não se faz toda a diferença apenas com uma alteração.</example>
             </rule>
 
             <!-- #2: Plural -->
             <rule>
                 <pattern>
-                    <token postag='VMIP3P0'>fazem</token>
+                    <token postag='VMIP3P0'>fazem
+                        <exception scope='previous' regexp='yes'>me|te|lhe|lhes|vos|ma|mo|mos|ta|tas|to|tos|lha|lhas|lho|lhos</exception>
+                        <exception scope='previous' regexp='yes' postag='P[0P].+' postag_regexp='yes'>a|as|nos|o|os</exception>
+                    </token>
                     <token>toda</token>
                     <token>a</token>
                     <token>diferença
@@ -13041,8 +13080,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Os resultados da experiência <marker>fazem toda a diferença</marker>.</example>
                 <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">A precisão e a fiabilidade <marker>fazem toda a diferença</marker>.</example>
                 <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Existem fatores que <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Eles <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">São pequenos pormenores, mas <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Não sei se <marker>fazem toda a diferença</marker>.</example>
                 <example>Estes fatores fazem toda a diferença entre os dois modelos.</example>
                 <example>Esses pequenos gestos fazem toda a diferença do mundo.</example>
+                <example>Eles me fazem toda a diferença.</example>
+                <example>Eles não me fazem toda a diferença.</example>
+                <example>São fatores que lhes fazem toda a diferença.</example>
+                <example>São pormenores que nos fazem toda a diferença.</example>
             </rule>
 
         </rulegroup>
