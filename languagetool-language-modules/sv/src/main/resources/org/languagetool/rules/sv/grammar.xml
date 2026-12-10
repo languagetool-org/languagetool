@@ -264,7 +264,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            In all four the adjective must be followed by a clause
            boundary or a word that starts a new phrase, so an attributive
            adjective before a noun ("det är stor skillnad") never
-           matches.
+           matches, nor does one in a coordinated or comma-separated
+           series before a noun ("det är frisk, ren luft").
 
            The adjective must carry only the reading the rule replaces.
            Adjectives without a separate neuter form are excluded by
@@ -287,6 +288,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              mycket viktig skillnad" -->
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller</token>
+        <token regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- comma-separated attributive adjectives before a noun: "Det är
+             frisk, ren luft på morgonen" -->
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- the same with a modifier: "Det är stor, mycket viktig skillnad" -->
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
         <token regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes"/>
@@ -320,6 +337,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Det är viktigt att läsa varje dag.</example>
         <example>Det är stor skillnad mellan dem.</example>
         <example>Det är stor och mycket viktig skillnad mellan dem.</example>
+        <example>Det är frisk, ren luft på morgonen.</example>
+        <example correction="friskt">Det är <marker>frisk</marker>, men kallt.</example>
         <example>Det är kul att ses.</example>
         <example>Det är täckt med snö.</example>
       </rule>
