@@ -13366,20 +13366,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='PHD_TESE_PARA_AJUDAR_A_VINFINITIVO_PARA_VINFINITIVO' name="🎓 Para Ajudar a + V.Inf. → Para V.Inf." type='style' tone_tags="academic">
+        <rule id='PHD_TESE_PARA_AJUDAR_A_VINFINITIVO_PARA_VINFINITIVO' name="🎓 'Para ajudar a + V.Inf.' → 'Para + V.Inf.'" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
             <pattern>
                 <marker>
                     <token>para</token>
-                    <token postag="V.N.*" postag_regexp="yes" inflected='yes'>ajudar</token>
+                    <token>ajudar</token>
                     <token>a</token>
                     <token postag='VMN0000'/>
                 </marker>
             </pattern>
-            <message>&thesis_msg;</message>
+            <message>&thesis_msg; Se não for necessário explicitar a ideia de auxílio, pondere simplificar a expressão.</message>
             <suggestion>\1 \4</suggestion>
             <example correction="para melhorar">Estas regras servem <marker>para ajudar a melhorar</marker> a gramática.</example>
-            <example correction="Para planejar"><marker>Para ajudá-la a planejar</marker> o orçamento.</example>
-            <example correction="para alcançar"><marker>para ajudar-nos a alcançar</marker> seus objetivos</example>
+            <example correction="Para compreender"><marker>Para ajudar a compreender</marker> os resultados, apresentamos um gráfico.</example>
+            <example correction="para identificar">O algoritmo foi desenvolvido <marker>para ajudar a identificar</marker> padrões.</example>
+            <example correction="para avaliar">Esta metodologia foi concebida <marker>para ajudar a avaliar</marker> os resultados experimentais.</example>
+            <example correction="para reduzir">Foram implementados vários mecanismos <marker>para ajudar a reduzir</marker> a margem de erro.</example>
+            <!-- Preserve explicit recipients of assistance. -->
+            <example>Para ajudá-la a planejar o orçamento.</example>
+            <example>Estas ferramentas servem para ajudar-nos a alcançar os nossos objetivos.</example>
+            <example>O investigador desenvolveu um programa para ajudar os alunos a compreender a matéria.</example>
+            <example>O professor disponibilizou documentos para ajudar a equipa a concluir o projeto.</example>
+            <!-- Other syntactic constructions. -->
+            <example>Estamos aqui para ajudar.</example>
+            <example>Foram disponibilizados recursos para ajudar na investigação.</example>
+            <example>O equipamento foi utilizado para ajudar com a recolha de dados.</example>
         </rule>
 
 
