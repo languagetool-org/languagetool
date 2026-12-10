@@ -286,6 +286,34 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|ingen|alla</token>
       </antipattern>
       <antipattern>
+        <!-- the same with a definite or possessed noun as subject: "Om
+             han kommer, det vet läraren inte". Not after a copula, where
+             "det" is the subject: "När jag kom hem, det var mamman" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token postag="NN:BF.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- the same for a definite noun the dictionary lacks -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token postag="UNKNOWN" regexp="yes">\p{Ll}+(en|et|na)</token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token regexp="yes">min|din|sin|vår|er|mitt|ditt|sitt|vårt|ert|mina|dina|sina|våra|era|hans|hennes|dess|deras|mamma|pappa|mor|far|mormor|morfar|farmor|farfar</token>
+      </antipattern>
+      <antipattern>
         <!-- the same with a name: "Om han kommer, det vet Lisa inte" -->
         <token>,</token>
         <token regexp="yes">det|den</token>
@@ -351,6 +379,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Om du vill, så kan jag hjälpa dig.</example>
         <example>Om man har tid kan inget gå fel, det är min åsikt.</example>
         <example>Om han kommer, det vet jag inte.</example>
+        <example>Om han kommer, det vet läraren inte.</example>
+        <example>Om du frågar, det tror mamma inte.</example>
         <example>När vi precis ätit fick jag ett sms, det kom från henne.</example>
         <example>När vi precis ätit fick Lisa ett sms, det kom från henne.</example>
         <example>Om han kommer, det vet Lisa inte.</example>
