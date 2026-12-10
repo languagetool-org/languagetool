@@ -281,7 +281,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- coordinated attributive adjectives before a noun: "Det är så
              frisk och skön luft" -->
         <token postag="JJ.*" postag_regexp="yes"/>
-        <token regexp="yes">och|eller</token>
+        <token regexp="yes">och|eller|men</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes"/>
       </antipattern>
@@ -289,7 +289,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the same with a modifier, so allow modifiers: "Det är stor och
              mycket viktig skillnad" -->
         <token postag="JJ.*" postag_regexp="yes"/>
-        <token regexp="yes">och|eller</token>
+        <token regexp="yes">och|eller|men</token>
         <token regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes"/>
@@ -299,6 +299,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              frisk, ren luft på morgonen" -->
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- three in a series: "Det är god, billig och nyttig mat" -->
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token regexp="yes">och|eller|men|,</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes"/>
       </antipattern>
@@ -318,14 +327,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              viktigt" -->
         <token postag="VB.*" postag_regexp="yes">
           <exception postag="(NN|JJ|PC).*" postag_regexp="yes"/>
-          <exception inflected="yes" regexp="yes">tro|tycka|tänka|veta|säga|hoppas|mena|anse|anta|känna|förstå|märka|se|höra|inse|påstå|lova|skriva|svara|visa|glömma|minnas|undra|gissa|misstänka|tvivla|förklara|nämna|erkänna|vara|bli|bliva|varda|ha|få|kunna|vilja|skola|måste|böra|lär|må|tycks|verka</exception>
+          <exception inflected="yes" regexp="yes">tro|tycka|tänka|veta|säga|hoppas|mena|anse|anta|känna|förstå|märka|se|höra|inse|påstå|lova|skriva|svara|visa|glömma|minnas|undra|gissa|misstänka|tvivla|förklara|nämna|erkänna|önska|upptäcka|fatta|ångra|drömma|frukta|befara|hävda|förutsätta|garantera|kolla|räkna|vänta|låtsas|inbilla|vara|bli|bliva|varda|kunna|vilja|skola|måste|böra|lär|må|tycks|verka</exception>
         </token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
       </antipattern>
       <antipattern>
         <!-- an infinitive clause is the real subject and takes the neuter:
-             "En miljard är svårt för mig att föreställa sig" -->
+             "En miljard är svårt för mig att föreställa sig". Only after a
+             number noun: "Min hund är farligt för barn att klappa" is an
+             error -->
+        <token regexp="yes">miljon|miljard|biljon|tusen|hundra|miljoner|miljarder|\d+</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
         <token postag="JJ:PN"/>
         <token>för</token>
         <token min="1" max="3" postag="(PN|PM|NN|DT|JJ).*" postag_regexp="yes"/>
@@ -342,7 +356,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception postag="JJ:(PN|BF|P)" postag_regexp="yes"/>
               <exception regexp="yes">.*(t|s|a|e|id|dd)|kul|lat|camp|vred|cyan|celest|tillfreds|slut|fel</exception>
               <exception postag="(NN|AB|VB).*" postag_regexp="yes"/>
-              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -352,9 +366,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Det är viktigt att läsa varje dag.</example>
         <example>Det är stor skillnad mellan dem.</example>
         <example correction="viktigt">Det är <marker>viktig</marker></example>
+        <example correction="roligt">Jag önskar det vore <marker>rolig</marker>.</example>
         <example>Det är stor skillnad</example>
         <example>Det är stor och mycket viktig skillnad mellan dem.</example>
         <example>Det är frisk, ren luft på morgonen.</example>
+        <example>Det är dyr men god mat.</example>
+        <example>Det är god, billig och nyttig mat.</example>
+        <example correction="tomt">Jag upptäckte det var <marker>tom</marker>.</example>
         <example correction="friskt">Det är <marker>frisk</marker>, men kallt.</example>
         <example>Det är kul att ses.</example>
         <example>Det är täckt med snö.</example>
@@ -375,7 +393,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception postag="JJ:(PN|BF|P)" postag_regexp="yes"/>
               <exception regexp="yes">.*(t|s|a|e|id|dd)|kul|lat|camp|vred|cyan|celest|tillfreds|slut|fel</exception>
               <exception postag="(NN|AB|VB).*" postag_regexp="yes"/>
-              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -399,7 +417,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception postag="JJ:(PN|BF|P)" postag_regexp="yes"/>
               <exception regexp="yes">.*(t|s|a|e|id|dd)|kul|lat|camp|vred|cyan|celest|tillfreds|slut|fel</exception>
               <exception postag="(NN|AB|VB).*" postag_regexp="yes"/>
-              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -412,7 +430,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <rule>
         <pattern>
           <token postag="SENT_START"/>
-          <token regexp="yes">en|min|din|sin|vår|er|hans|hennes|dess|deras|denna</token>
+          <token regexp="yes">min|din|sin|vår|er|hans|hennes|dess|deras|denna</token>
           <token postag="NN:.*:SIN:NOM:UTR" postag_regexp="yes">
             <exception postag="PN"/>
             <exception postag="NN:.*:(PLU|NEU).*" postag_regexp="yes"/>
@@ -424,13 +442,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
               <exception postag="JJ:(PU|BF|P)" postag_regexp="yes"/>
               <exception postag="(AB|NN|VB).*" postag_regexp="yes"/>
-              <exception regexp="yes">väldigt|otroligt|riktigt|helt|totalt|definitivt|fruktansvärt|extremt|oerhört|enormt|hemskt|sjukt|grymt|himla|ganska|ordentligt|verkligen|absolut|precis|exakt|direkt|tydligen|uppenbarligen|egentligen|förmodligen|troligen|antagligen|säkert</exception>
-              <exception scope="next" regexp="yes" negate="yes">och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception regexp="yes">väldigt|otroligt|riktigt|helt|totalt|definitivt|fruktansvärt|extremt|oerhört|enormt|hemskt|sjukt|grymt|himla|ganska|ordentligt|verkligen|absolut|precis|exakt|direkt|tydligen|uppenbarligen|egentligen|förmodligen|troligen|antagligen|säkert|tidigt|sent|tidigare|senare</exception>
+              <exception scope="next" regexp="yes" negate="yes">och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
         <message>Subjektet "\3" är ett en-ord, så adjektivet ska inte ha neutrumformen. Menade du: <suggestion><match no="6" postag="JJ:PU"/></suggestion>?</message>
         <example correction="röd">Min bil är <marker>rött</marker>.</example>
+        <example>Konserten är tidigt i morgon.</example>
+        <example>En paus är skönt.</example>
+        <example correction="farlig">Min hund är <marker>farligt</marker> för barn att klappa.</example>
         <example correction="röd">Min bil är <marker>rött</marker></example>
         <example>Bilen är röd.</example>
         <example>Mötet är snart.</example>
@@ -450,8 +471,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
               <exception postag="JJ:(PU|BF|P)" postag_regexp="yes"/>
               <exception postag="(AB|NN|VB).*" postag_regexp="yes"/>
-              <exception regexp="yes">väldigt|otroligt|riktigt|helt|totalt|definitivt|fruktansvärt|extremt|oerhört|enormt|hemskt|sjukt|grymt|himla|ganska|ordentligt|verkligen|absolut|precis|exakt|direkt|tydligen|uppenbarligen|egentligen|förmodligen|troligen|antagligen|säkert</exception>
-              <exception scope="next" regexp="yes" negate="yes">och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception regexp="yes">väldigt|otroligt|riktigt|helt|totalt|definitivt|fruktansvärt|extremt|oerhört|enormt|hemskt|sjukt|grymt|himla|ganska|ordentligt|verkligen|absolut|precis|exakt|direkt|tydligen|uppenbarligen|egentligen|förmodligen|troligen|antagligen|säkert|tidigt|sent|tidigare|senare</exception>
+              <exception scope="next" regexp="yes" negate="yes">och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -460,6 +481,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Bilen är röd.</example>
         <example>Mötet är snart.</example>
         <example>En uppsägning som inte innehåller detta är ogiltig.</example>
+        <example>Bilen som har detta är röd.</example>
         <example>Hon var riktigt på gång.</example>
         <example>En miljard är svårt att föreställa sig.</example>
         <example>En miljard är svårt för mig att föreställa mig.</example>
@@ -483,7 +505,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception postag="JJ:(BF|P)" postag_regexp="yes"/>
               <exception regexp="yes">.*(s|a|e)|kul|camp|cyan|celest|tillfreds|slut|fel</exception>
               <exception postag="(NN|AB|VB).*" postag_regexp="yes"/>
-              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -492,6 +514,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="stora">Husen är <marker>stor</marker>.</example>
         <example correction="rädda">Vi är <marker>rädd</marker>.</example>
         <example correction="glada">Vi är <marker>glad</marker></example>
+        <example correction="klara">Vi är <marker>klar</marker> nu.</example>
         <example>Vi är glada att se dig.</example>
         <example>Barn är glada.</example>
         <example>Ni är välkommen hit.</example>
@@ -508,7 +531,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception postag="JJ:(PN|BF|P)" postag_regexp="yes"/>
               <exception regexp="yes">.*(t|s|a|e|id|dd)|kul|lat|camp|vred|cyan|celest|tillfreds|slut|fel</exception>
               <exception postag="(NN|AB|VB).*" postag_regexp="yes"/>
-              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -532,7 +555,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception postag="JJ:(BF|P)" postag_regexp="yes"/>
               <exception regexp="yes">.*(s|a|e)|kul|camp|cyan|celest|tillfreds|slut|fel</exception>
               <exception postag="(NN|AB|VB).*" postag_regexp="yes"/>
-              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception scope="next" regexp="yes" negate="yes">att|och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
@@ -554,8 +577,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
               <exception postag="JJ:(PU|BF|P)" postag_regexp="yes"/>
               <exception postag="(AB|NN|VB).*" postag_regexp="yes"/>
-              <exception regexp="yes">väldigt|otroligt|riktigt|helt|totalt|definitivt|fruktansvärt|extremt|oerhört|enormt|hemskt|sjukt|grymt|himla|ganska|ordentligt|verkligen|absolut|precis|exakt|direkt|tydligen|uppenbarligen|egentligen|förmodligen|troligen|antagligen|säkert</exception>
-              <exception scope="next" regexp="yes" negate="yes">och|men|för|eftersom|när|om|med|i|på|\.|,|!|\?|;|:</exception>
+              <exception regexp="yes">väldigt|otroligt|riktigt|helt|totalt|definitivt|fruktansvärt|extremt|oerhört|enormt|hemskt|sjukt|grymt|himla|ganska|ordentligt|verkligen|absolut|precis|exakt|direkt|tydligen|uppenbarligen|egentligen|förmodligen|troligen|antagligen|säkert|tidigt|sent|tidigare|senare</exception>
+              <exception scope="next" regexp="yes" negate="yes">och|men|för|eftersom|när|om|med|i|på|nu|idag|igår|ibland|också|ju|alltid|redan|\.|,|!|\?|;|:</exception>
             </token>
           </marker>
         </pattern>
