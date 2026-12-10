@@ -12993,50 +12993,56 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='SER_SIGNIFICATIVO' name="🎓🔬 'fazer toda a diferença' → 'ser significativo/expressivo'" type="style" tone_tags="academic" is_goal_specific="true" tags="picky">
+        <rulegroup id='SER_SIGNIFICATIVO' name="🎓🔬 Fazer toda a diferença → Ser determinante/ter um impacto significativo" type='style' tone_tags='academic' is_goal_specific='true' tags='picky'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- #1: é significativo -->
+            <!-- #1: Singular -->
             <rule>
                 <pattern>
-                    <token postag='VMN0.S.+' postag_regexp='yes' skip='-1'/>
-                    <marker>
-                        <token regexp='yes'>faz(em)?</token>
-                        <token>toda</token>
-                        <token>a</token>
-                        <token>diferença</token>
-                    </marker>
+                    <token postag='VMIP3S0'>faz</token>
+                    <token>toda</token>
+                    <token>a</token>
+                    <token>diferença
+                        <exception scope='next' regexp='yes'>entre|de|do|da|dos|das|que</exception>
+                    </token>
                 </pattern>
-                <message>Se for um texto científico/universitário, pondere empregar o termo &quot;significativo&quot; ou &quot;expressivo&quot;.</message>
-                <suggestion>é significativo</suggestion>
-                <suggestion>é expressivo</suggestion>
-                <example correction="é significativo|é expressivo">Acrescentar mais uma palavra <marker>faz toda a diferença</marker>.</example>
-                <example correction="é significativo|é expressivo">Acrescentar mais umas palavras <marker>fazem toda a diferença</marker>.</example>
+                <message>Em contexto académico ou científico, pondere empregar uma expressão mais formal e precisa.</message>
+                <suggestion>é determinante</suggestion>
+                <suggestion>tem um impacto significativo</suggestion>
+                <suggestion>tem um impacto expressivo</suggestion>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">Acrescentar mais uma palavra <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">Acrescentar mais umas palavras <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">A nova equação <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">O novo método <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">A análise dos resultados <marker>faz toda a diferença</marker>.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">A precisão <marker>faz toda a diferença</marker> para a qualidade dos resultados.</example>
+                <example correction="é determinante|tem um impacto significativo|tem um impacto expressivo">É um fator que <marker>faz toda a diferença</marker>.</example>
+                <example>Este fator faz toda a diferença entre os dois modelos.</example>
+                <example>Isso faz toda a diferença do mundo.</example>
+                <example>O investigador faz a diferença entre os dois valores.</example>
             </rule>
 
-            <!-- #2: são significativos, é/são significativa(s) -->
+            <!-- #2: Plural -->
             <rule>
                 <pattern>
-                    <token postag='DA.+' postag_regexp='yes' skip='-1'>
-                        <exception postag_regexp='yes' postag='VMN0.S.+'/>
+                    <token postag='VMIP3P0'>fazem</token>
+                    <token>toda</token>
+                    <token>a</token>
+                    <token>diferença
+                        <exception scope='next' regexp='yes'>entre|de|do|da|dos|das|que</exception>
                     </token>
-                    <marker>
-                        <and>
-                            <token regexp='yes'>faz(em)?
-                                <exception scope='previous' postag_regexp='no' postag='CS'/> <!-- que -->
-                            </token>
-                            <token postag="VMIP3.+" postag_regexp='yes'/>
-                        </and>
-                        <token>toda</token>
-                        <token>a</token>
-                        <token>diferença</token>
-                    </marker>
                 </pattern>
-                <message>Se for um texto científico/universitário, pondere empregar o termo &quot;significativo&quot; ou &quot;expressivo&quot;.</message>
-                <suggestion><match no='1' postag='D.0.(.)0' postag_replace='VMIP3$10'>ser</match> <match no='1' postag='D.0(..)0' postag_replace='AQ0$10'>significativo</match></suggestion>
-                <suggestion><match no='1' postag='D.0.(.)0' postag_replace='VMIP3$10'>ser</match> <match no='1' postag='D.0(..)0' postag_replace='AQ0$10'>expressivo</match></suggestion>
-                <example correction="é significativa|é expressiva">A nova equação <marker>faz toda a diferença</marker>.</example>
-                <example correction="são significativas|são expressivas">As novas equações <marker>fazem toda a diferença</marker>.</example>
-                <example correction="são significativos|são expressivos">Os novos conceitos <marker>fazem toda a diferença</marker>.</example>
+                <message>Em contexto académico ou científico, pondere empregar uma expressão mais formal e precisa.</message>
+                <suggestion>são determinantes</suggestion>
+                <suggestion>têm um impacto significativo</suggestion>
+                <suggestion>têm um impacto expressivo</suggestion>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">As novas equações <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Os novos conceitos <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Os resultados da experiência <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">A precisão e a fiabilidade <marker>fazem toda a diferença</marker>.</example>
+                <example correction="são determinantes|têm um impacto significativo|têm um impacto expressivo">Existem fatores que <marker>fazem toda a diferença</marker>.</example>
+                <example>Estes fatores fazem toda a diferença entre os dois modelos.</example>
+                <example>Esses pequenos gestos fazem toda a diferença do mundo.</example>
             </rule>
 
         </rulegroup>
