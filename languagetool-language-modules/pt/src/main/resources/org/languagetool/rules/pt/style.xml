@@ -13199,27 +13199,52 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- NÃO SE PODE APAGAR é indelével -->
-        <rule id='NÃO_SE_PODE_APAGAR_É_INDELÉVEL' name="🎓🔬 'não se pode apagar' → 'é indelével'" type="style">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2023-05-29 (2-MAR-2023+) -->
-            <!--
-            Eu queria, mas não se pode apagar o passado. → Eu queria, mas o passado é indelével.
-            Eu queria, mas não se pode apagar os escritos. → Eu queria, mas os escritos são indeléveis.
-            -->
+        <rule id='NÃO_SE_PODE_APAGAR_É_INDELÉVEL' name="🎓🔬 'não se pode apagar' → 'é indelével'" type='style' tone_tags='academic' is_goal_specific='true' tags='picky'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Avoid temporary or circumstantial impossibility -->
+            <antipattern>
+                <token regexp='yes'>ainda|já|atualmente|presentemente|temporariamente</token>
+                <token>não</token>
+                <token>se</token>
+                <token>pode</token>
+                <token>apagar</token>
+            </antipattern>
+            <antipattern>
+                <token>por</token>
+                <token>enquanto</token>
+                <token>não</token>
+                <token>se</token>
+                <token>pode</token>
+                <token>apagar</token>
+            </antipattern>
             <pattern>
                 <marker>
                     <token>não</token>
                     <token>se</token>
                     <token>pode</token>
                     <token>apagar</token>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='DA0[MF][SP]0' postag_regexp='yes'/>
+                    <token regexp='yes' inflected='yes' postag='NC[MF][SP]000' postag_regexp='yes'>passado|escrito|recordação|lembrança|cicatriz</token>
                 </marker>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>Se for um texto científico/universitário, pondere empregar o termo &quot;indelével&quot;.</message>
+            <message>Em contexto académico ou científico, pondere empregar o adjetivo &quot;indelével&quot;, caso pretenda transmitir uma ideia de permanência.</message>
             <suggestion>\5 \6 <match no='6' postag='NC.(.)000' postag_replace='VMIP3$10'>ser</match> <match no='6' postag='NC.(.)000' postag_replace='AQ0C$10'>indelével</match></suggestion>
             <example correction="o passado é indelével">Eu queria, mas <marker>não se pode apagar o passado</marker>.</example>
             <example correction="os escritos são indeléveis">Eu queria, mas <marker>não se pode apagar os escritos</marker>.</example>
+            <example correction="a recordação é indelével">Infelizmente, <marker>não se pode apagar a recordação</marker>.</example>
+            <example correction="as lembranças são indeléveis">Contudo, <marker>não se pode apagar as lembranças</marker>.</example>
+            <example correction="as cicatrizes são indeléveis">Por vezes, <marker>não se pode apagar as cicatrizes</marker>.</example>
+            <example>Não se pode apagar o ficheiro.</example>
+            <example>Não se pode apagar a luz.</example>
+            <example>Não se pode apagar os dados.</example>
+            <example>Não se pode apagar a memória.</example>
+            <example>Ainda não se pode apagar os escritos.</example>
+            <example>Já não se pode apagar os escritos.</example>
+            <example>Por enquanto não se pode apagar os escritos.</example>
+            <example>Não se pode apagar os escritos sem autorização.</example>
+            <example>Não se pode apagar o passado dos registos históricos.</example>
         </rule>
 
 
