@@ -257,7 +257,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            loggas ut"), and no subjunction, wh-word or "kanske" right
            before the subject. The same supine rule holds before the
            comma, and "om" + a time phrase ("Om en vecka") or a cleft
-           without "som" ("det är hit du ska") is left out. -->
+           without "som" ("det är hit du ska") is left out, as is a
+           clause after "det är" + an adjective that takes one ("Om det
+           är bäst du får en klubba"). -->
       <antipattern>
         <token postag="SENT_START"/>
         <token skip="-1" regexp="yes">["”“»«:]</token>
@@ -304,6 +306,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">är|var</token>
         <token regexp="yes">hit|här|dit|där|hem|hemma|därför|härifrån|därifrån</token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+      </antipattern>
+      <antipattern>
+        <!-- formal "det" + copula + an adjective that takes a clause, with
+             the clause's "att" left out: "Om det är bäst du får en klubba
+             kan jag köpa en". Not all adjectives: "När det var kallt vi
+             gick in" is still an error. -->
+        <token>det</token>
+        <token regexp="yes">är|var|vore|blir|blev</token>
+        <token min="0" regexp="yes">ju|nog|väl|också|kanske|nästan|lika|mest|mycket|väldigt|jätte|så|ganska|helt|inte</token>
+        <token regexp="yes">bäst|bättre|bra|viktigt|viktigast|synd|tur|konstigt|roligt|skönt|självklart|troligt|troligast|klart|säkert|möjligt|omöjligt|nödvändigt|sant|märkligt|underligt|naturligt|vanligt|ovanligt|dumt|onödigt|tydligt|uppenbart|sannolikt|rimligt|meningen</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|de|dom|den</token>
       </antipattern>
       <rule>
         <pattern>
@@ -358,7 +371,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
           </token>
           <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
-            <exception regexp="yes" inflected="yes">vara|bli|tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna</exception>
+            <exception regexp="yes" inflected="yes">vara|bli|tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna|nämna|påpeka|förklara|erkänna|meddela|misstänka|antyda|föreslå</exception>
             <exception regexp="yes">när|för|innan|där|om|vad|som|att</exception>
           </token>
           <marker>
@@ -375,6 +388,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>När jag såg det blev jag glad.</example>
         <example>Om det var jag skulle jag spara pengarna.</example>
         <example>När du gjort detta kommer du loggas ut.</example>
+        <example>När hon nämnde jag var där blev jag förvånad.</example>
       </rule>
       <rule>
         <!-- no comma, one adverb or adjective (or preposition) between
@@ -389,7 +403,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
           </token>
           <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
-            <exception regexp="yes" inflected="yes">tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna</exception>
+            <exception regexp="yes" inflected="yes">tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna|nämna|påpeka|förklara|erkänna|meddela|misstänka|antyda|föreslå</exception>
             <exception regexp="yes">när|för|innan|där|om|vad|som|att</exception>
           </token>
           <token postag="(AB|JJ|PP|RG).*" postag_regexp="yes">
@@ -413,6 +427,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>När det gäller vad jag tycker är det lagom.</example>
         <example>När babyn kommer kanske du märker att huden blir torr.</example>
         <example>Om det är hit du ska kan vi ta sällskap.</example>
+        <example>Om det är bäst du får en klubba kan jag köpa en.</example>
+        <example correction="gick vi">När det var kallt <marker>vi gick</marker> in.</example>
       </rule>
     </rulegroup>
   </category>
