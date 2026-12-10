@@ -13273,25 +13273,97 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='PHD_TESE_FICOU_DEMONSTRADO_QUE_DEMONSTRÁMOS_QUE' name="🎓 Expressões do tipo 'ficou demonstrado que' → ‘demonstrámos que'" type='style' tags="picky" tone_tags="academic" is_goal_specific="true">
-            <pattern>
-                <marker>
-                    <and>
-                        <token inflected='yes'>ficar</token>
-                        <token postag='VMI[SP]3S0' postag_regexp='yes'/>
-                    </and>
-                    <token postag='VMP00S.+' postag_regexp='yes'/>
-                </marker>
-                <token>que</token>
-            </pattern>
-            <message>&thesis_msg;</message>
-            <suggestion><match no='2' postag='VMP00S.+' postag_regexp="yes" postag_replace='VMIP1P0'/></suggestion>
-            <suggestion><match no='2' postag='VMP00S.+' postag_regexp="yes" postag_replace='VMIS3S0'/>-se</suggestion>
-            <suggestion><match no='2' postag='VMP00S.+' postag_regexp="yes" postag_replace='VMIS1P0'/></suggestion>
-            <suggestion><match no='2' postag='VMP00S.+' postag_regexp="yes" postag_replace='VMIP1S0'/></suggestion>
-            <suggestion><match no='2' postag='VMP00S.+' postag_regexp="yes" postag_replace='VMIS1S0'/></suggestion>
-            <example correction="Demonstramos|Demonstrou-se|Demonstro|Demonstrei"><marker>Ficou demonstrado</marker> que alterações nas baixas em combate degradaram a capacidade ofensiva.</example>
-        </rule>
+        <rulegroup id='PHD_TESE_FICOU_DEMONSTRADO_QUE_DEMONSTRÁMOS_QUE' name="🎓🔬 'Ficou demonstrado que' → 'Demonstrámos que'" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
+            <!-- Enhanced with ChatGPT 6.2 (2026-12-10) -->
+            <!-- Preserve verb tense and avoid incorrect clitic placement. -->
+            <!-- Restrict the rule to verbs suitable for academic writing. -->
+
+            <!-- #1 — Past tense at the beginning of a sentence -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <marker>
+                        <token postag='VMIS3S0'>ficou</token>
+                        <token postag='VMP00SM' regexp='yes'>apurado|comprovado|concluído|confirmado|constatado|demonstrado|estabelecido|evidenciado|provado|verificado</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Em contexto académico ou científico, pondere empregar uma construção verbal mais direta. Utilize a primeira pessoa caso a ação tenha sido realizada pelo autor ou pelos autores do trabalho.</message>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIS1P0'/></suggestion>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIS3S0'/>-se</suggestion>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIS1S0'/></suggestion>
+                <example correction="Estabelecemos|Estabeleceu-se|Estabeleci"><marker>Ficou estabelecido</marker> que existe uma relação entre as variáveis.</example>
+                <example correction="Concluímos|Concluiu-se|Concluí"><marker>Ficou concluído</marker> que a hipótese era válida.</example>
+                <example>Não ficou demonstrado que a hipótese era válida.</example>
+                <example>O investigador ficou convencido de que os resultados estavam corretos.</example>
+                <example>Ficou demonstrado por outros investigadores que a hipótese era válida.</example>
+                <example>Ficou claro que existiam limitações metodológicas.</example>
+            </rule>
+
+            <!-- #2 — Present tense at the beginning of a sentence -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <marker>
+                        <token postag='VMIP3S0'>fica</token>
+                        <token postag='VMP00SM' regexp='yes'>apurado|comprovado|concluído|confirmado|constatado|demonstrado|estabelecido|evidenciado|provado|verificado</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Em contexto académico ou científico, pondere empregar uma construção verbal mais direta. Utilize a primeira pessoa caso a ação seja realizada pelo autor ou pelos autores do trabalho.</message>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIP1P0'/></suggestion>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIP3S0'/>-se</suggestion>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIP1S0'/></suggestion>
+                <example correction="Demonstramos|Demonstra-se|Demonstro"><marker>Fica demonstrado</marker> que a hipótese é válida.</example>
+                <example correction="Comprovamos|Comprova-se|Comprovo"><marker>Fica comprovado</marker> que os resultados são consistentes.</example>
+                <example>Não fica demonstrado que existe uma relação causal.</example>
+                <example>Fica satisfeito quando os resultados são positivos.</example>
+                <example>Fica claro que existem limitações metodológicas.</example>
+            </rule>
+
+            <!-- #3 — Past tense after a comma or selected adverbs -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>,|também|igualmente|assim|finalmente</token>
+                    <marker>
+                        <token postag='VMIS3S0'>ficou</token>
+                        <token postag='VMP00SM' regexp='yes'>apurado|comprovado|concluído|confirmado|constatado|demonstrado|estabelecido|evidenciado|provado|verificado</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Em contexto académico ou científico, pondere empregar uma construção verbal mais direta, caso a ação tenha sido realizada pelo autor ou pelos autores do trabalho.</message>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIS1P0'/></suggestion>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIS1S0'/></suggestion>
+                <example correction="estabelecemos|estabeleci">Neste estudo, <marker>ficou estabelecido</marker> que existe uma relação entre as variáveis.</example>
+                <example correction="concluímos|concluí">Também <marker>ficou concluído</marker> que a hipótese era válida.</example>
+                <example>Não ficou demonstrado que a hipótese era válida.</example>
+                <example>Também não ficou comprovado que o modelo era adequado.</example>
+                <example>Neste estudo, não ficou demonstrado que a hipótese era válida.</example>
+                <example>Neste estudo, ficou demonstrado por terceiros que a hipótese era válida.</example>
+            </rule>
+
+            <!-- #4 — Present tense after a comma or selected adverbs -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>,|também|igualmente|assim|finalmente</token>
+                    <marker>
+                        <token postag='VMIP3S0'>fica</token>
+                        <token postag='VMP00SM' regexp='yes'>apurado|comprovado|concluído|confirmado|constatado|demonstrado|estabelecido|evidenciado|provado|verificado</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Em contexto académico ou científico, pondere empregar uma construção verbal mais direta, caso a ação seja realizada pelo autor ou pelos autores do trabalho.</message>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIP1P0'/></suggestion>
+                <suggestion><match no='3' postag='VMP00SM' postag_regexp='yes' postag_replace='VMIP1S0'/></suggestion>
+                <example correction="demonstramos|demonstro">Deste modo, <marker>fica demonstrado</marker> que a hipótese é válida.</example>
+                <example correction="comprovamos|comprovo">Assim, <marker>fica comprovado</marker> que o modelo é adequado.</example>
+                <example correction="confirmamos|confirmo">Também <marker>fica confirmado</marker> que os resultados são consistentes.</example>
+                <example>Não fica demonstrado que existe uma relação causal.</example>
+                <example>Também não fica comprovado que o modelo é adequado.</example>
+                <example>Assim, não fica demonstrado que a hipótese é válida.</example>
+                <example>O equipamento fica danificado quando sujeito a temperaturas elevadas.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='PHD_TESE_PARA_AJUDAR_A_VINFINITIVO_PARA_VINFINITIVO' name="🎓 Para Ajudar a + V.Inf. → Para V.Inf." type='style' tone_tags="academic">
