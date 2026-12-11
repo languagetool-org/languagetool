@@ -13694,9 +13694,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>pesos?</token>
                 <token regexp='yes'>molecular(es)?</token>
                 <token regexp='yes' min='0'>relativos?</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
                 <token regexp='yes' inflected='yes'>ser|estar|parecer</token>
                 <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
                 <token postag='AQ.M[SP].*|VMP00[SP]M' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect plural predicative agreement after contracted prepositions -->
+            <antipattern>
+                <token postag='SPS00:D..MP.*' postag_regexp='yes'/>
+                <token postag='AQ.[MC]P.*' postag_regexp='yes' min='0'/>
+                <token>pesos</token>
+                <token>moleculares</token>
+                <token min='0'>relativos</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token regexp='yes' inflected='yes'>ser|estar|parecer</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token postag='AQ.MP.*|VMP00PM' postag_regexp='yes'/>
             </antipattern>
 
             <!-- Protect following masculine singular adjectives and participles -->
@@ -13769,6 +13783,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Analisámos o peso molecular muito elevado.</example>
                 <example>Analisámos os pesos moleculares muito elevados.</example>
                 <example>Analisámos os pesos moleculares recentemente determinados.</example>
+                <example>Apesar dos pesos moleculares serem elevados, prosseguimos.</example>
+                <example>Apesar dos pesos moleculares serem muito elevados, prosseguimos.</example>
+                <example>Apesar dos pesos moleculares não serem elevados, prosseguimos.</example>
+                <example>Os pesos moleculares não são elevados.</example>
+                <example>O peso molecular não é elevado.</example>
+                <example>Os pesos moleculares também são elevados.</example>
+                <example>Os pesos moleculares não são muito elevados.</example>
             </rule>
 
             <!-- #2: Common-gender preceding adjective -->
@@ -13826,6 +13847,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Os pesos moleculares relativos são muito elevados.</example>
                 <example>Os pesos moleculares relativos são geralmente muito elevados.</example>
                 <example>Os pesos moleculares relativos foram recentemente determinados.</example>
+                <example>Apesar dos pesos moleculares relativos serem elevados, prosseguimos.</example>
+                <example>Os pesos moleculares relativos não são elevados.</example>
+                <example>Os pesos moleculares relativos não são muito elevados.</example>
             </rule>
 
             <!-- #4: Relative molecular mass with common-gender preceding adjective -->
