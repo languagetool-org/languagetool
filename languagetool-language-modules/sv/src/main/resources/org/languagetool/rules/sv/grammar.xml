@@ -278,10 +278,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>vara</token>
       </antipattern>
       <antipattern>
-        <!-- resumptive object: "Om han kommer, det vet jag inte" -->
+        <!-- resumptive object: "Om han kommer, det vet jag inte". Not after
+             a copula, where "det" is the subject of a cleft: "När jag
+             kommer hem, det är hon som ringer" -->
         <token>,</token>
         <token regexp="yes">det|den</token>
-        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
         <token min="0" max="2" regexp="yes">inte|nog|väl|ju|aldrig|heller|säkert|kanske</token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|ingen|alla</token>
       </antipattern>
@@ -320,16 +324,75 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">min|din|sin|vår|er|mitt|ditt|sitt|vårt|ert|mina|dina|sina|våra|era|hans|hennes|dess|deras|mamma|pappa|mor|far|mormor|morfar|farmor|farfar</token>
       </antipattern>
       <antipattern>
+        <!-- "om ... eller inte" asks a question, which the pronoun resumes:
+             "Om du vill eller inte, det är ditt val" -->
+        <token>eller</token>
+        <token regexp="yes">inte|ej</token>
+        <token>,</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|de|dom|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- the same with two alternatives, resumed by "det": "Om det blir
+             strid eller taktik på lajvet, det är upp till er" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes" skip="10">om|huruvida<exception scope="next" regexp="yes">[.!?;:,]</exception></token>
+        <token skip="6">eller<exception scope="next" regexp="yes">[.!?;:]</exception></token>
+        <marker>
+          <token>,</token>
+          <token>det</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        </marker>
+      </antipattern>
+      <antipattern>
+        <!-- a fronted object with a stranded preposition after a copula:
+             "Om han kommer, det är jag säker på". A cleft has "som" there
+             and is still an error: "det är hon som ringer" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|alla</token>
+        <token min="0" max="2" regexp="yes">inte|nog|väl|ju|aldrig|alla|så|helt|ganska|också</token>
+        <token postag="(JJ|PC|VB:PPC).*" postag_regexp="yes"/>
+        <token regexp="yes">på|om|för|över|med|vid|till|av|åt|emot</token>
+        <token regexp="yes">[.!?,;]</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same at the end of unpunctuated text. A fronted object with a stranded preposition after a copula:
+             "Om han kommer, det är jag säker på". A cleft has "som" there
+             and is still an error: "det är hon som ringer" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|alla</token>
+        <token min="0" max="2" regexp="yes">inte|nog|väl|ju|aldrig|alla|så|helt|ganska|också</token>
+        <token postag="(JJ|PC|VB:PPC).*" postag_regexp="yes"/>
+        <and>
+          <token regexp="yes">på|om|för|över|med|vid|till|av|åt|emot</token>
+          <token postag="SENT_END"/>
+        </and>
+      </antipattern>
+      <antipattern>
+        <!-- "de" + a plural noun + a relative clause without "som": "När jag
+             kom hem, de renar jag brukar mata hade försvunnit" -->
+        <token>,</token>
+        <token regexp="yes">de|dom</token>
+        <token postag="NN.*PLU.*" postag_regexp="yes"/>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+      </antipattern>
+      <antipattern>
         <!-- a fronted whether-clause taken up by "det" in a cleft: "Om han
              får följa med, det är Lisa som avgör" -->
         <token postag="SENT_START"/>
         <token regexp="yes" skip="-1">om|huruvida</token>
-        <token>,</token>
-        <token>det</token>
-        <token regexp="yes">är|var</token>
-        <token postag="PM.*" postag_regexp="yes"/>
-        <token>som</token>
-        <token regexp="yes">avgör|avgjorde|bestämmer|bestämde|beslutar|beslutade|beslöt|vet|visste|bedömer|bedömde|frågar|frågade|undrar|undrade|säger|sa|sade</token>
+        <marker>
+          <token>,</token>
+          <token>det</token>
+          <token regexp="yes">är|var</token>
+          <token postag="PM.*" postag_regexp="yes"/>
+          <token>som</token>
+          <token regexp="yes">avgör|avgjorde|bestämmer|bestämde|beslutar|beslutade|beslöt|vet|visste|bedömer|bedömde|frågar|frågade|undrar|undrade|säger|sa|sade</token>
+        </marker>
       </antipattern>
       <antipattern>
         <!-- the same with a name: "Om han kommer, det vet Lisa inte" -->
@@ -345,9 +408,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              det återstår att se", "Om det hjälper, det är en annan fråga" -->
         <token postag="SENT_START"/>
         <token regexp="yes" skip="-1">om|huruvida|hur|vad|vem|vilken|vilket|vilka|varför</token>
-        <token>,</token>
-        <token>det</token>
-        <token regexp="yes">återstår|återstod|beror|berodde|avgörs|vet|visar|framgår</token>
+        <marker>
+          <token>,</token>
+          <token>det</token>
+          <token regexp="yes">återstår|återstod|beror|berodde|avgörs|vet|visar|framgår</token>
+        </marker>
       </antipattern>
       <antipattern>
         <token postag="SENT_START"/>
@@ -422,6 +487,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a prepositional phrase and an inverted main clause before the
              comma: "Innan konserten sjöng kören, vi stod utanför" -->
         <token postag="SENT_START"/>
+        <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
         <token regexp="yes">innan|förrän|tills|sedan</token>
         <token min="0" max="2" postag="(DT|JJ|PS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes">
@@ -444,6 +510,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a prepositional phrase and an inverted main clause before the
              comma: "Innan konserten sjöng kören, vi stod utanför" -->
         <token postag="SENT_START"/>
+        <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
         <token regexp="yes">innan|förrän|tills|sedan</token>
         <token min="0" max="2" postag="(DT|JJ|PS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes">
@@ -484,32 +551,140 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a parenthetical: "När jag var liten, jag menar riktigt liten, bodde vi" -->
         <token>,</token>
         <token>jag</token>
-        <token regexp="yes" skip="6">menar|alltså</token>
+        <token regexp="yes" skip="15">menar|alltså
+          <!-- the skip may not cross a finite verb: "jag menar allvar med allt jag skriver, tror jag" -->
+          <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        </token>
         <token>,</token>
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
-          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</exception>
+          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</exception>
         </token>
       </antipattern>
       <antipattern>
         <!-- those verbs resume the main clause too, unless they are a tag:
-             "..., vet jag att vi bodde", not "..., vet du." -->
+             "..., vet jag att vi bodde", not "..., vet du." or "..., tror jag." -->
         <token>,</token>
         <token>jag</token>
-        <token regexp="yes" skip="6">menar|alltså</token>
+        <token regexp="yes" skip="15">menar|alltså
+          <!-- the skip may not cross a finite verb: "jag menar allvar med allt jag skriver, tror jag" -->
+          <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        </token>
         <token>,</token>
-        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
         <token>
-          <exception regexp="yes">du|ni</exception>
+          <exception regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|[,.;:!?]</exception>
         </token>
       </antipattern>
       <antipattern>
         <token>,</token>
         <token>jag</token>
-        <token regexp="yes" skip="6">menar|alltså</token>
+        <token regexp="yes" skip="15">menar|alltså
+          <!-- the skip may not cross a finite verb: "jag menar allvar med allt jag skriver, tror jag" -->
+          <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        </token>
         <token>,</token>
-        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
-        <token regexp="yes">du|ni</token>
-        <token regexp="yes" negate="yes">[,.;:!?]</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token>
+          <exception regexp="yes">[,.;:!?]|nog|ju|väl|iaf|faktiskt|ändå</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes" skip="15">menar|alltså
+          <!-- the skip may not cross a finite verb: "jag menar allvar med allt jag skriver, tror jag" -->
+          <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token regexp="yes">nog|ju|väl|iaf|faktiskt|ändå</token>
+        <!-- a second particle may come first, but is not the continuation
+             itself: "tror jag nog ändå att", not "tror jag nog ändå." -->
+        <token min="0" max="1" regexp="yes">nog|ju|väl|iaf|faktiskt|ändå</token>
+        <token regexp="yes" negate="yes">[,.;:!?]|nog|ju|väl|iaf|faktiskt|ändå</token>
+      </antipattern>
+      <antipattern>
+        <!-- the parenthetical may hold a clause of its own, opened by a
+             subjunction: "När jag var liten, jag menar när jag gick i skolan,
+             bodde vi i Malmö" -->
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token min="0" max="1">typ</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes">
+          <!-- the subjunctions are tagged AB too -->
+          <exception regexp="yes">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där</exception>
+        </token>
+        <token regexp="yes" skip="12">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där
+          <exception scope="next" regexp="yes">[.!?;:]</exception>
+        </token>
+        <token>,</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same when a verb of knowing or thinking resumes the main
+             clause: "..., jag menar när jag gick i skolan, vet jag att vi
+             bodde i Malmö"; not a tag ("..., vet du.") -->
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token min="0" max="1">typ</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes">
+          <!-- the subjunctions are tagged AB too -->
+          <exception regexp="yes">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där</exception>
+        </token>
+        <token regexp="yes" skip="12">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där
+          <exception scope="next" regexp="yes">[.!?;:]</exception>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token>
+          <exception regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|[,.;:!?]</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token min="0" max="1">typ</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes">
+          <!-- the subjunctions are tagged AB too -->
+          <exception regexp="yes">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där</exception>
+        </token>
+        <token regexp="yes" skip="12">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där
+          <exception scope="next" regexp="yes">[.!?;:]</exception>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token>
+          <exception regexp="yes">[,.;:!?]|nog|ju|väl|iaf|faktiskt|ändå</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token min="0" max="1">typ</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes">
+          <!-- the subjunctions are tagged AB too -->
+          <exception regexp="yes">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där</exception>
+        </token>
+        <token regexp="yes" skip="12">när|då|innan|eftersom|medan|tills|sedan|om|ifall|där
+          <exception scope="next" regexp="yes">[.!?;:]</exception>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token regexp="yes">nog|ju|väl|iaf|faktiskt|ändå</token>
+        <!-- a second particle may come first, but is not the continuation
+             itself: "tror jag nog ändå att", not "tror jag nog ändå." -->
+        <token min="0" max="1" regexp="yes">nog|ju|väl|iaf|faktiskt|ändå</token>
+        <token regexp="yes" negate="yes">[,.;:!?]|nog|ju|väl|iaf|faktiskt|ändå</token>
       </antipattern>
       <antipattern>
         <!-- the same with a comma inside: "jag menar, riktigt liten, bodde vi" -->
@@ -522,7 +697,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token>,</token>
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
-          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</exception>
+          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</exception>
         </token>
       </antipattern>
       <antipattern>
@@ -534,9 +709,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception>,</exception>
         </token>
         <token>,</token>
-        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
         <token>
-          <exception regexp="yes">du|ni</exception>
+          <exception regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|[,.;:!?]</exception>
         </token>
       </antipattern>
       <antipattern>
@@ -548,9 +723,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception>,</exception>
         </token>
         <token>,</token>
-        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
-        <token regexp="yes">du|ni</token>
-        <token regexp="yes" negate="yes">[,.;:!?]</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token>
+          <exception regexp="yes">[,.;:!?]|nog|ju|väl|iaf|faktiskt|ändå</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token>,</token>
+        <token skip="5">
+          <exception>,</exception>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns|tror|trodde|tycker|tyckte|antar|antog|hoppas|hoppades|gissar|gissade|tänker|tänkte</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token regexp="yes">nog|ju|väl|iaf|faktiskt|ändå</token>
+        <!-- a second particle may come first, but is not the continuation
+             itself: "tror jag nog ändå att", not "tror jag nog ändå." -->
+        <token min="0" max="1" regexp="yes">nog|ju|väl|iaf|faktiskt|ändå</token>
+        <token regexp="yes" negate="yes">[,.;:!?]|nog|ju|väl|iaf|faktiskt|ändå</token>
       </antipattern>
       <antipattern>
         <!-- speech-act clauses that need no inversion: "Om jag ska vara
@@ -560,7 +754,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>om</token>
         <token regexp="yes">jag|man|vi</token>
         <token regexp="yes">ska|skall|får</token>
-        <token>säga<exception scope="next" regexp="yes">upp|till|av</exception></token>
+        <token>säga</token>
+        <!-- a preface, not an object: not "Om jag får säga lösenordet, jag gör det" -->
+        <token regexp="yes">,|så|som|sanningen|ärligt|rakt|rent|uppriktigt|vad|varför|hur|allt|lite|emot|ifrån|min|mitt|mina|sin|sitt|vår|vårt|något|någonting|någon|några|en|ett|det|dig|er|i</token>
+      </antipattern>
+      <antipattern>
+        <!-- speech-act clauses that need no inversion: "Om jag ska vara
+             ärlig, jag gillar inte honom", "Om du har frågor, det är bara
+             att ringa" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token regexp="yes">jag|man|vi</token>
+        <token regexp="yes">ska|skall|får</token>
+        <token>säga</token>
+        <!-- the same with a degree word: "Om jag får säga helt ärligt" -->
+        <token regexp="yes">helt|riktigt|fullt|brutalt|alldeles|totalt|mycket|väldigt</token>
+        <token regexp="yes">ärligt|rakt|rent|uppriktigt</token>
       </antipattern>
       <antipattern>
         <token postag="SENT_START"/>
@@ -570,6 +779,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>vara</token>
         <token min="0" max="2" regexp="yes">helt|riktigt|fullt|brutalt|lite|mycket|alldeles|totalt</token>
         <token regexp="yes">ärlig|ärliga|ärligt|uppriktig|uppriktiga|uppriktigt|krass|krassa|rak|raka|kort|korta|tydlig|tydliga|petig|petiga|noga|realistisk|realistiska|elak|elaka|snäll|snälla|ödmjuk|ödmjuka|objektiv|objektiva|kritisk|kritiska|självkritisk|självkritiska|allvarlig|allvarliga|rättvis|rättvisa|konkret|konkreta|exakt|exakta|precis|saklig|sakliga|kortfattad|kortfattade|öppen|öppna</token>
+        <!-- the clause ends there, or after a pronoun object or a time word ("ärlig
+             mot dig", "ärlig nu"): not "Om jag ska vara snäll mot barnen, jag måste
+             ha tålamod" -->
+        <token min="0" regexp="yes">mot|med|inför</token>
+        <token min="0" regexp="yes">dig|er|mig|oss|honom|henne|dem</token>
+        <token min="0" regexp="yes">här|nu|igen</token>
+        <token regexp="yes">,|så</token>
       </antipattern>
       <antipattern>
         <token postag="SENT_START"/>
@@ -622,11 +838,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a cleft without "som": "Om det är hit du ska kan vi ta sällskap" -->
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var</token>
-        <token regexp="yes">hit|här|dit|där|hem|hemma|ute|inne|uppe|nere|borta|därför|härifrån|därifrån|idag|imorgon|igår|nu|då|så</token>
+        <token regexp="yes">hit|här|dit|där|hem|hemma|ute|utomhus|inne|inomhus|uppe|nere|borta|därför|härifrån|därifrån|idag|imorgon|igår|nu|då|så</token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
       </antipattern>
       <antipattern>
-        <token>det</token>
+        <token>det<exception scope="previous" regexp="yes">när|medan|innan|tills|sedan|eftersom|fastän</exception></token>
         <token regexp="yes">är|var|vore</token>
         <token min="0" regexp="yes">ju|nog|väl|också|kanske|helt|inte</token>
         <token>lugnt</token>
@@ -643,7 +859,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
         <token min="0" regexp="yes">även|också|bara|aldrig|inte|alltid|ofta|ju|nog</token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
-        <token postag="NN.*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes">
+          <!-- not a verb with its own object: "Innan jullovet börjar vi renar vattnet" -->
+          <exception scope="next" postag="(NN|DT|PM|JJ|PS).*" postag_regexp="yes" regexp="yes" negate="yes">samma|förra|nästa|varje|hela|denna|detta|den|det|i|till</exception>
+        </token>
       </antipattern>
       <antipattern>
         <!-- formal "det" + copula + an adjective that takes a clause, with
@@ -666,11 +885,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
           </token>
           <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0">att</token>
+          <!-- the infinitive after a modal, also when it has a finite reading:
+               "När vi ska träffas, jag tar bussen" -->
+          <token min="0" postag="VB:INF.*" postag_regexp="yes">
+            <exception scope="previous" regexp="yes" negate="yes">ska|skall|skulle|vill|ville|kan|kunde|måste|får|fick|bör|borde|brukar|brukade|behöver|behövde|lär|tänker|tänkte|att</exception>
+          </token>
           <token min="0" max="8">
             <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|mot</exception>
             <!-- a subject pronoun after the finite verb means inversion,
                  i.e. a main clause before the comma -->
-            <exception regexp="yes">[,.;:!?"”“»«()&#x2013;-]|så|och|men|eller|att|som|jag|du|han|hon|vi|ni|man</exception>
+            <!-- not "som": a "som" clause stops at its own finite verb, and
+                 "som lärare" has none -->
+            <!-- not "och"/"eller" either: they may join two objects ("fisk och
+                 potatis"); a second clause still stops at its finite verb -->
+            <exception regexp="yes">[,.;:!?"”“»«()&#x2013;-]|så|men|att|jag|du|han|hon|vi|ni|man</exception>
           </token>
           <token>,</token>
           <marker>
@@ -680,8 +909,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </token>
           </marker>
         </pattern>
-        <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\9 \8</suggestion>?</message>
+        <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\11 \10</suggestion>?</message>
+        <example>När jag var liten, jag menar när jag gick i skolan, bodde vi i Malmö.</example>
+        <example>När jag var liten, jag menar egentligen innan vi flyttade, bodde vi i Malmö.</example>
         <example correction="åt jag">När jag kom hem, <marker>jag åt</marker> middag.</example>
+        <example correction="gick jag">När jag åt fisk och potatis, <marker>jag gick</marker> hem.</example>
+        <example>Om han kommer, det är jag säker på</example>
+        <example correction="gör jag">Om jag får säga lösenordet, <marker>jag gör</marker> det.</example>
+        <example>Om jag får säga emot dig, det stämmer inte riktigt.</example>
+        <example>Om jag får säga helt ärligt, jag gillar inte förslaget.</example>
+        <example>Om du vill eller inte, det är ditt val.</example>
+        <example>Om det blir mycket strid eller mestadels taktik på lajvet, det är upp till er att avgöra.</example>
+        <example>När jag var liten, jag menar riktigt liten, tror jag nog ändå att vi bodde i Malmö.</example>
         <example correction="stannade vi">Eftersom det regnade, <marker>vi stannade</marker> inne.</example>
         <example correction="kan du">Även om det är svårt, <marker>du kan</marker> klara det.</example>
         <example>När jag kom hem, åt jag middag.</example>
@@ -690,6 +929,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Om man har tid kan inget gå fel, det är min åsikt.</example>
         <example>Om han kommer, det vet jag inte.</example>
         <example>Om han kommer, det vet läraren inte.</example>
+        <example correction="är det">När jag kommer hem, <marker>det är</marker> hon som ringer.</example>
+        <example>Just innan konserten sjöng kören, vi stod utanför.</example>
+        <example correction="mådde jag">När jag började att arbeta, <marker>jag mådde</marker> bättre.</example>
+        <example>När jag kom hem, de renar jag brukar mata hade försvunnit.</example>
+        <example>Om han kommer, det är jag säker på.</example>
+        <example>Om han kommer, det är jag övertygad om.</example>
+        <example>När jag var liten, jag menar riktigt liten och ännu inte gammal nog att börja skolan, bodde vi i Malmö.</example>
         <example correction="regnade det">När jag kom hem, <marker>det regnade</marker> natten igenom.</example>
         <example>Om du frågar, det tror mamma inte.</example>
         <example>När vi precis ätit fick jag ett sms, det kom från henne.</example>
@@ -766,9 +1012,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>När hon nämnde jag var där blev jag förvånad.</example>
         <example>Om det betyder vi får mer tid är det bra.</example>
         <example>Innan jul ska vi träffas igen.</example>
-        <example>Innan jul måste även vi träffas igen.</example>
         <example>Innan jul sålde vi renar.</example>
-        <example>Innan jul sålde även vi renar.</example>
+        <example>Innan sommarlovet sålde vi renar samma vecka.</example>
+        <example correction="renar vi">Innan jullovet börjar <marker>vi renar</marker> vattnet.</example>
       </rule>
       <rule>
         <!-- no comma, one adverb or adjective (or preposition) between
@@ -801,6 +1047,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\8 \7</suggestion>?</message>
         <!-- "När jag kom hem jag åt" is caught too, but only with the
              SALDO dictionary, which gives "hem" its adverb reading -->
+        <example>Innan jul sålde även vi renar.</example>
+        <example>Innan jul måste även vi träffas igen.</example>
         <example correction="var jag">När jag var liten <marker>jag var</marker> rädd för hundar.</example>
         <example>När jag var liten var jag rädd för hundar.</example>
         <example>När jag läser boken du gav mig blir jag glad.</example>
@@ -812,6 +1060,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Om det är okej jag tar med en kompis.</example>
         <example>När jag kom på jag hade glömt nyckeln gick jag tillbaka.</example>
         <example correction="gick vi">När det var kallt <marker>vi gick</marker> in.</example>
+        <example correction="gick vi">När det var lugnt <marker>vi gick</marker> in.</example>
+        <example correction="gick vi">Fastän det var lugnt <marker>vi gick</marker> in.</example>
       </rule>
       <rule>
         <!-- the same with "man", after a word that can only be an adverb
@@ -845,6 +1095,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\8 \7</suggestion>?</message>
         <example correction="stannar man">När det regnar ute <marker>man stannar</marker> hemma.</example>
+        <example>Om det är utomhus man tränar behöver man varma kläder.</example>
+        <example correction="stannar man">Om det regnar ute <marker>man stannar</marker> hemma, det är Lisa som bestämmer.</example>
+        <example correction="stannar man">Om det regnar ute <marker>man stannar</marker> hemma eller går in, det är upp till dig.</example>
         <example>När han fick en god man blev allt lättare.</example>
         <!-- "När jag kom hem jag åt" is caught too, but only with the
              SALDO dictionary, which gives "hem" its adverb reading -->
