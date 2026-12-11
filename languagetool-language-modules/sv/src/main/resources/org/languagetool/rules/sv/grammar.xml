@@ -333,6 +333,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">är|var|blir|blev|vore</token>
       </antipattern>
       <antipattern>
+        <!-- the same inside a relative clause that belongs to the subject,
+             with any verb: "Den som upptäcker detta är glad". Only when
+             the sentence opens with the head, so that "Jag är en som tror
+             det är viktig" is still checked -->
+        <token postag="SENT_START"/>
+        <token min="1" max="4" postag="(PN|DT|NN|JJ|PM|RG).*|UNKNOWN" postag_regexp="yes">
+          <exception>som</exception>
+          <exception postag="VB.*" postag_regexp="yes"/>
+        </token>
+        <token>som</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token postag="VB.*" postag_regexp="yes">
+          <!-- a verb of saying or thinking opens a clause: "Den som tycker
+               det är svår" -->
+          <exception inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta|vara|bli|bliva</exception>
+        </token>
+        <token regexp="yes">det|detta</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+      </antipattern>
+      <antipattern>
         <!-- an infinitive clause is the real subject and takes the neuter:
              "En miljard är svårt för mig att föreställa sig". Only after a
              number noun: "Min hund är farligt för barn att klappa" is an
@@ -367,6 +387,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Det är stor skillnad mellan dem.</example>
         <example correction="viktigt">Det är <marker>viktig</marker></example>
         <example correction="roligt">Jag önskar det vore <marker>rolig</marker>.</example>
+        <example>Den som upptäcker detta är glad.</example>
+        <example>Den som önskar detta är glad.</example>
+        <example correction="viktigt">Den som tror det är <marker>viktig</marker>, har rätt.</example>
         <example>Det är stor skillnad</example>
         <example>Det är stor och mycket viktig skillnad mellan dem.</example>
         <example>Det är frisk, ren luft på morgonen.</example>
