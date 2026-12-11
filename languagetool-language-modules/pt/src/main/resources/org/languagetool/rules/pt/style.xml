@@ -13684,16 +13684,30 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
         </rulegroup>
 
-        <rule id="NUMERO_DE_AVOGADRO" name="🔬 Número de Avogadro → constante" tags="picky" is_goal_specific="true">
+
+        <rule id="NUMERO_DE_AVOGADRO" name="🔬 Distinguir o número da constante de Avogadro" type='style' tags='picky' tone_tags='scientific' is_goal_specific='true'>
+            <!-- ChatGPT 6.2 enhancements, 2026-12-11 -->
+            <!-- The Avogadro number is dimensionless, whereas
+                 the Avogadro constant is expressed in mol^-1. -->
+
             <pattern>
-                <token postag_regexp="yes" postag="(SP.+:)?D.+MS.*" min="0"/>
-                <token>número</token>
-                <token>de</token>
-                <token>Avogadro</token>
+                <token regexp='yes'>unidades?</token>
+                <marker>
+                    <token>do</token>
+                    <token>número</token>
+                    <token>de</token>
+                    <token>Avogadro</token>
+                </marker>
             </pattern>
-            <message>&scientific_intro; prefira &quot;constante de Avogadro&quot;.</message>
-            <suggestion><match no="1" postag_regexp="yes" postag="(.+)MS(.+)" postag_replace="$1FS$2"/> constante de Avogadro</suggestion>
-            <example correction="a constante de Avogadro">Calculamos com <marker>o número de Avogadro</marker>.</example>
+            <message>&scientific_intro; se se refere à grandeza física expressa em mol⁻¹, prefira &quot;constante de Avogadro&quot;. O número de Avogadro é adimensional.</message>
+            <suggestion>da constante de Avogadro</suggestion>
+            <url>https://goldbook.iupac.org/terms/view/A00543</url>
+            <example correction="da constante de Avogadro">A unidade <marker>do número de Avogadro</marker> é mol⁻¹.</example>
+            <example correction="da constante de Avogadro">O artigo descreve as unidades <marker>do número de Avogadro</marker>.</example>
+            <example>O número de Avogadro é adimensional.</example>
+            <example>O número de Avogadro é um número inteiro.</example>
+            <example>Calculamos com o número de Avogadro.</example>
+            <example>A unidade da constante de Avogadro é mol⁻¹.</example>
         </rule>
 
 
