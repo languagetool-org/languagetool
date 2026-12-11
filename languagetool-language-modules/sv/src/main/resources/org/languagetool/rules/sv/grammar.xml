@@ -235,6 +235,621 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rulegroup id="V2_INVERSION_BISATS" name="Huvudsatsordföljd: verbet på andra plats efter inledande bisats">
+      <!-- SweLL S-FinV: "När jag kom hem, jag åt middag" for "åt jag".
+           A fronted subordinate clause fills the first position, so the
+           finite verb comes next and the subject after it (SAG, V2).
+           Exactly one finite verb before the comma,
+           so the comma ends the subordinate clause and not a main clause
+           that already followed it ("Om man har tid kan inget gå fel,
+           det är ..." is a comma splice). "Då", "Sen", "Fast", "Efter"
+           and "Trots" are left out: they also start main clauses.
+
+           Without the comma (sub-rules 2 and 3) the clause boundary is
+           less certain, so these take only unambiguous subject pronouns
+           (not det/den/de, which can be objects: "När jag såg det blev
+           jag glad"), no verb of saying, thinking or wanting before them
+           (an object clause without "att": "Om du tror jag ljuger"), and
+           no noun right before them (a relative clause without "som":
+           "När jag läser boken du gav mig"), no copula ("Om det var jag
+           skulle jag"), no supine in the clause (a left-out "har" makes
+           the next verb the main verb: "När du gjort detta kommer du
+           loggas ut"), and no subjunction, wh-word or "kanske" right
+           before the subject. The same supine rule holds before the
+           comma, and "om" + a time phrase ("Om en vecka") or a cleft
+           without "som" ("det är hit du ska") is left out, as is a
+           clause after "det är" + an adjective that takes one ("Om det
+           är bäst du får en klubba"). -->
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token skip="-1" regexp="yes">["”“»«:]</token>
+        <token regexp="yes">["”“»«]</token>
+      </antipattern>
+      <antipattern>
+        <token>det</token>
+        <token>vill</token>
+        <token>säga</token>
+      </antipattern>
+      <antipattern>
+        <!-- explanation: "Om du har en fråga, det kan vara om ..." -->
+        <token>,</token>
+        <token>det</token>
+        <token>kan</token>
+        <token>vara</token>
+      </antipattern>
+      <antipattern>
+        <!-- resumptive object: "Om han kommer, det vet jag inte" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token min="0" max="2" regexp="yes">inte|nog|väl|ju|aldrig|heller|säkert|kanske</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|ingen|alla</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with a definite or possessed noun as subject: "Om
+             han kommer, det vet läraren inte". Not after a copula, where
+             "det" is the subject: "När jag kom hem, det var mamman" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+          <exception inflected="yes" regexp="yes">regna|snöa|blåsa|hagla|åska|dugga|storma|ösregna|spöregna|ljusna|mörkna|skymma|gry</exception>
+        </token>
+        <token postag="NN:BF.*" postag_regexp="yes">
+          <!-- a time phrase, no subject: "det regnade natten igenom" -->
+          <exception regexp="yes">natten|dagen|morgonen|kvällen|förmiddagen|eftermiddagen|veckan|helgen|månaden|året|sommaren|vintern|hösten|våren|timmen|stunden|resten|hela</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same for a definite noun the dictionary lacks -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+          <exception inflected="yes" regexp="yes">regna|snöa|blåsa|hagla|åska|dugga|storma|ösregna|spöregna|ljusna|mörkna|skymma|gry</exception>
+        </token>
+        <token postag="UNKNOWN" regexp="yes">\p{Ll}+(en|et|na)</token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+          <exception inflected="yes" regexp="yes">regna|snöa|blåsa|hagla|åska|dugga|storma|ösregna|spöregna|ljusna|mörkna|skymma|gry</exception>
+        </token>
+        <token regexp="yes">min|din|sin|vår|er|mitt|ditt|sitt|vårt|ert|mina|dina|sina|våra|era|hans|hennes|dess|deras|mamma|pappa|mor|far|mormor|morfar|farmor|farfar</token>
+      </antipattern>
+      <antipattern>
+        <!-- a fronted whether-clause taken up by "det" in a cleft: "Om han
+             får följa med, det är Lisa som avgör" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes" skip="-1">om|huruvida</token>
+        <token>,</token>
+        <token>det</token>
+        <token regexp="yes">är|var</token>
+        <token postag="PM.*" postag_regexp="yes"/>
+        <token>som</token>
+        <token regexp="yes">avgör|avgjorde|bestämmer|bestämde|beslutar|beslutade|beslöt|vet|visste|bedömer|bedömde|frågar|frågade|undrar|undrade|säger|sa|sade</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with a name: "Om han kommer, det vet Lisa inte" -->
+        <token>,</token>
+        <token regexp="yes">det|den</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token postag="PM.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- a fronted "whether" clause taken up by "det": "Om det fungerar,
+             det återstår att se", "Om det hjälper, det är en annan fråga" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes" skip="-1">om|huruvida|hur|vad|vem|vilken|vilket|vilka|varför</token>
+        <token>,</token>
+        <token>det</token>
+        <token regexp="yes">återstår|återstod|beror|berodde|avgörs|vet|visar|framgår</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token regexp="yes" skip="-1">om|huruvida|hur|vad|vem|vilken|vilket|vilka|varför</token>
+        <marker>
+          <token>,</token>
+          <token>det</token>
+          <token regexp="yes">är|var</token>
+          <token regexp="yes">en|ett</token>
+          <token regexp="yes">annan|annat|helt</token>
+        </marker>
+      </antipattern>
+      <antipattern>
+        <!-- "om" + a definite time noun is a time phrase, not a clause:
+             "Om vintern är det kallt, vi åker skidor", "Om lördagarna köper vi" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token regexp="yes">vintern|sommaren|hösten|våren|vintrarna|somrarna|höstarna|vårarna|morgonen|morgnarna|kvällen|kvällarna|natten|nätterna|dagen|dagarna|helgen|helgerna|eftermiddagen|förmiddagen|måndagarna|tisdagarna|onsdagarna|torsdagarna|fredagarna|lördagarna|söndagarna|veckorna|åren|jul|julen|påsk|påsken|midsommar|nyår|nyåret</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+          <exception regexp="yes">en|ett|någon|något|några</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- "om" + a definite time noun is a time phrase, not a clause:
+             "Om vintern är det kallt, vi åker skidor", "Om lördagarna köper vi" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token regexp="yes">vintern|sommaren|hösten|våren|vintrarna|somrarna|höstarna|vårarna|morgonen|morgnarna|kvällen|kvällarna|natten|nätterna|dagen|dagarna|helgen|helgerna|eftermiddagen|förmiddagen|måndagarna|tisdagarna|onsdagarna|torsdagarna|fredagarna|lördagarna|söndagarna|veckorna|åren|jul|julen|påsk|påsken|midsommar|nyår|nyåret</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- "innan", "tills" and "när" as adverbs or prepositions: "Innan
+             var det bättre", "Innan dess", "Innan jul ska vi", "Tills vidare
+             gäller", "När som helst kan det hända" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">innan|förrän</token>
+        <token regexp="yes">var|är|dess</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token regexp="yes">innan|förrän</token>
+        <token regexp="yes">jul|julen|påsk|påsken|midsommar|nyår|lunch|lunchen|middag|middagen|frukost|frukosten|maten|semestern|helgen|sommaren|vintern|hösten|våren|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|kvällen|morgonen|dagens</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+          <exception regexp="yes">en|ett|någon|något|några</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token regexp="yes">innan|förrän</token>
+        <token regexp="yes">jul|julen|påsk|påsken|midsommar|nyår|lunch|lunchen|middag|middagen|frukost|frukosten|maten|semestern|helgen|sommaren|vintern|hösten|våren|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|kvällen|morgonen|dagens</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- a prepositional phrase and an inverted main clause before the
+             comma: "Innan konserten sjöng kören, vi stod utanför" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">innan|förrän|tills|sedan</token>
+        <token min="0" max="2" postag="(DT|JJ|PS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes">
+          <!-- not a pronoun the dictionary also lists as a noun ("jag") -->
+          <exception postag="PN.*" postag_regexp="yes"/>
+        </token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+          <exception regexp="yes">en|ett|någon|något|några</exception>
+        </token>
+        <token min="0" max="6">
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <exception regexp="yes">[,.;:!?]</exception>
+        </token>
+        <token>,</token>
+      </antipattern>
+      <antipattern>
+        <!-- a prepositional phrase and an inverted main clause before the
+             comma: "Innan konserten sjöng kören, vi stod utanför" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">innan|förrän|tills|sedan</token>
+        <token min="0" max="2" postag="(DT|JJ|PS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes">
+          <!-- not a pronoun the dictionary also lists as a noun ("jag") -->
+          <exception postag="PN.*" postag_regexp="yes"/>
+        </token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+        </token>
+        <token min="0" max="6">
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <exception regexp="yes">[,.;:!?]</exception>
+        </token>
+        <token>,</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token>tills</token>
+        <token regexp="yes">vidare|dess|vidare,</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token>när</token>
+        <token>som</token>
+        <token>helst</token>
+      </antipattern>
+      <antipattern>
+        <!-- a direct question, not a clause: "När går bussen, jag måste hinna med den" -->
+        <token postag="SENT_START"/>
+        <token>när</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- a parenthetical: "När jag var liten, jag menar riktigt liten, bodde vi" -->
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes" skip="6">menar|alltså</token>
+        <token>,</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- those verbs resume the main clause too, unless they are a tag:
+             "..., vet jag att vi bodde", not "..., vet du." -->
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes" skip="6">menar|alltså</token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
+        <token>
+          <exception regexp="yes">du|ni</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes" skip="6">menar|alltså</token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
+        <token regexp="yes">du|ni</token>
+        <token regexp="yes" negate="yes">[,.;:!?]</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with a comma inside: "jag menar, riktigt liten, bodde vi" -->
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token>,</token>
+        <token skip="5">
+          <exception>,</exception>
+        </token>
+        <token>,</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token>,</token>
+        <token skip="5">
+          <exception>,</exception>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
+        <token>
+          <exception regexp="yes">du|ni</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <token>,</token>
+        <token>jag</token>
+        <token regexp="yes">menar|alltså</token>
+        <token>,</token>
+        <token skip="5">
+          <exception>,</exception>
+        </token>
+        <token>,</token>
+        <token regexp="yes">vet|förstår|fattar|begriper|hör|ser|märker|minns</token>
+        <token regexp="yes">du|ni</token>
+        <token regexp="yes" negate="yes">[,.;:!?]</token>
+      </antipattern>
+      <antipattern>
+        <!-- speech-act clauses that need no inversion: "Om jag ska vara
+             ärlig, jag gillar inte honom", "Om du har frågor, det är bara
+             att ringa" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token regexp="yes">jag|man|vi</token>
+        <token regexp="yes">ska|skall|får</token>
+        <token>säga<exception scope="next" regexp="yes">upp|till|av</exception></token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token regexp="yes">jag|man|vi</token>
+        <token regexp="yes">ska|skall|får</token>
+        <token>vara</token>
+        <token min="0" max="2" regexp="yes">helt|riktigt|fullt|brutalt|lite|mycket|alldeles|totalt</token>
+        <token regexp="yes">ärlig|ärliga|ärligt|uppriktig|uppriktiga|uppriktigt|krass|krassa|rak|raka|kort|korta|tydlig|tydliga|petig|petiga|noga|realistisk|realistiska|elak|elaka|snäll|snälla|ödmjuk|ödmjuka|objektiv|objektiva|kritisk|kritiska|självkritisk|självkritiska|allvarlig|allvarliga|rättvis|rättvisa|konkret|konkreta|exakt|exakta|precis|saklig|sakliga|kortfattad|kortfattade|öppen|öppna</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token skip="-1" regexp="yes">om|ifall</token>
+        <marker>
+          <token>,</token>
+          <token>det</token>
+          <token regexp="yes">är|var</token>
+          <token>bara</token>
+          <token>att</token>
+        </marker>
+      </antipattern>
+      <antipattern>
+        <!-- "kom på" (realised) takes a clause without "att": "När jag kom
+             på jag hade glömt nyckeln gick jag tillbaka" -->
+        <token inflected="yes">komma</token>
+        <token>på</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+      </antipattern>
+      <antipattern>
+        <!-- "om" + a time phrase, then an inverted main clause, is no
+             subordinate clause: "Om en vecka börjar det, vi stannar hemma" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token min="0" max="3" regexp="yes">ungefär|cirka|drygt|knappt|nästan|bara|en|ett|några|par|\d+|två|tre|fyra|fem|sex|sju|åtta|nio|tio|tjugo|trettio|hundra</token>
+        <token inflected="yes" regexp="yes">sekund|minut|kvart|timme|halvtimme|dag|vecka|månad|år|stund|tid|helg|natt|decennium|sekel</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+          <exception regexp="yes">en|ett|någon|något|några</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- "om" + a time phrase, then an inverted main clause, is no
+             subordinate clause: "Om en vecka börjar det, vi stannar hemma" -->
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token min="0" max="3" regexp="yes">ungefär|cirka|drygt|knappt|nästan|bara|en|ett|några|par|\d+|två|tre|fyra|fem|sex|sju|åtta|nio|tio|tjugo|trettio|hundra</token>
+        <token inflected="yes" regexp="yes">sekund|minut|kvart|timme|halvtimme|dag|vecka|månad|år|stund|tid|helg|natt|decennium|sekel</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception regexp="yes">är|var|blir|blev|vore</exception>
+        </token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- a cleft without "som": "Om det är hit du ska kan vi ta sällskap" -->
+        <token regexp="yes">det|detta</token>
+        <token regexp="yes">är|var</token>
+        <token regexp="yes">hit|här|dit|där|hem|hemma|ute|inne|uppe|nere|borta|därför|härifrån|därifrån|idag|imorgon|igår|nu|då|så</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+      </antipattern>
+      <antipattern>
+        <token>det</token>
+        <token regexp="yes">är|var|vore</token>
+        <token min="0" regexp="yes">ju|nog|väl|också|kanske|helt|inte</token>
+        <token>lugnt</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|de|dom|den</token>
+      </antipattern>
+      <antipattern>
+        <!-- "innan/tills/sedan" as a preposition before a time noun, then
+             the finite verb, the subject and a noun object: "Innan jul
+             sålde vi renar". Not any noun phrase: "Innan gästerna kommer
+             vi dukar bordet" is an error -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">innan|tills|sedan</token>
+        <token regexp="yes">jul|julen|påsk|påsken|midsommar|nyår|nyåret|lunch|lunchen|frukost|frukosten|middag|middagen|helgen|sommaren|vintern|hösten|våren|kvällen|morgonen|natten|semestern|jullovet|sommarlovet</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token min="0" regexp="yes">även|också|bara|aldrig|inte|alltid|ofta|ju|nog</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+        <token postag="NN.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- formal "det" + copula + an adjective that takes a clause, with
+             the clause's "att" left out: "Om det är bäst du får en klubba
+             kan jag köpa en". Not all adjectives: "När det var kallt vi
+             gick in" is still an error. -->
+        <token>det</token>
+        <token regexp="yes">är|var|vore|blir|blev</token>
+        <token min="0" regexp="yes">ju|nog|väl|också|kanske|nästan|lika|mest|mycket|väldigt|jätte|så|ganska|helt|inte</token>
+        <token regexp="yes">bäst|bättre|bra|viktigt|viktigast|synd|tur|konstigt|roligt|skönt|självklart|troligt|troligast|klart|säkert|möjligt|omöjligt|nödvändigt|sant|märkligt|underligt|naturligt|vanligt|ovanligt|dumt|onödigt|tydligt|uppenbart|sannolikt|rimligt|meningen|okej|ok|kul|fint|toppen</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|de|dom|den</token>
+      </antipattern>
+      <rule>
+        <pattern>
+          <token postag="SENT_START"/>
+          <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
+          <token min="0" max="6">
+            <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
+            <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
+          </token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          <token min="0" max="8">
+            <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|mot</exception>
+            <!-- a subject pronoun after the finite verb means inversion,
+                 i.e. a main clause before the comma -->
+            <exception regexp="yes">[,.;:!?"”“»«()&#x2013;-]|så|och|men|eller|att|som|jag|du|han|hon|vi|ni|man</exception>
+          </token>
+          <token>,</token>
+          <marker>
+            <token regexp="yes">jag|du|han|hon|vi|ni|man|det|de|dom|den</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(KN|SN|PN|VB:SUP|VB:PPC).*" postag_regexp="yes"/>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\9 \8</suggestion>?</message>
+        <example correction="åt jag">När jag kom hem, <marker>jag åt</marker> middag.</example>
+        <example correction="stannade vi">Eftersom det regnade, <marker>vi stannade</marker> inne.</example>
+        <example correction="kan du">Även om det är svårt, <marker>du kan</marker> klara det.</example>
+        <example>När jag kom hem, åt jag middag.</example>
+        <example>När jag kom hem åt jag middag.</example>
+        <example>Om du vill, så kan jag hjälpa dig.</example>
+        <example>Om man har tid kan inget gå fel, det är min åsikt.</example>
+        <example>Om han kommer, det vet jag inte.</example>
+        <example>Om han kommer, det vet läraren inte.</example>
+        <example correction="regnade det">När jag kom hem, <marker>det regnade</marker> natten igenom.</example>
+        <example>Om du frågar, det tror mamma inte.</example>
+        <example>När vi precis ätit fick jag ett sms, det kom från henne.</example>
+        <example>När vi precis ätit fick Lisa ett sms, det kom från henne.</example>
+        <example>Om han kommer, det vet Lisa inte.</example>
+        <example>Om en vecka börjar det, vi stannar hemma.</example>
+        <example>Om vintern är det kallt, vi åker skidor.</example>
+        <example>Tills vidare gäller de gamla reglerna, vi meddelar när de ändras.</example>
+        <example>Om han kommer, det vet nog ingen.</example>
+        <example>Om det fungerar, det återstår att se.</example>
+        <example>Om det hjälper, det är en annan fråga.</example>
+        <example correction="är det">Eftersom det regnade, <marker>det är</marker> en helt annan situation nu.</example>
+        <example correction="kan du">Om sommaren är varm, <marker>du kan</marker> bada.</example>
+        <example correction="menar jag">När jag skriver, <marker>jag menar</marker> allvar.</example>
+        <example>När jag var liten, jag menar riktigt liten, bodde vi i Malmö.</example>
+        <example correction="får jag">Om jag får vara hemma, <marker>jag får</marker> vila.</example>
+        <example>Om jag ska vara ärlig, jag tycker inte om det.</example>
+        <example>Om jag ska vara rättvis, jag tycker att båda har rätt.</example>
+        <example correction="måste vi">Om vi ska vara säkra, <marker>vi måste</marker> åka nu.</example>
+        <example>Om vintern fryser sjön, vi åker skridskor.</example>
+        <example correction="menar jag">När jag skriver, <marker>jag menar</marker> allvar, och det vet alla.</example>
+        <example>Om han kommer, det får tiden utvisa.</example>
+        <example correction="är det">När jag kommer hem, <marker>det är</marker> Lisa som ringer.</example>
+        <example correction="är det">Om du ringer i morgon, <marker>det är</marker> Lisa som svarar.</example>
+        <example correction="stannar vi">Om sommaren är en katastrof, <marker>vi stannar</marker> hemma.</example>
+        <example correction="måste vi">Innan maten kallnar, <marker>vi måste</marker> äta.</example>
+        <example correction="menar jag">När jag skriver, <marker>jag menar</marker> allvar, vet du.</example>
+        <example correction="kan vi">Om en vecka är för kort, <marker>vi kan</marker> vänta längre.</example>
+        <example>Innan konserten sjöng kören, vi stod utanför.</example>
+        <example>Om sommaren kommer en massa turister, vi flyr till landet.</example>
+        <example>Om han får följa med, det är Lisa som avgör.</example>
+        <example>När jag var liten, jag menar riktigt liten, vet jag att vi bodde i Malmö.</example>
+        <example>När jag var liten, jag menar riktigt liten, förstår ni nog att jag var rädd.</example>
+        <example>När jag var liten, jag menar, riktigt liten, bodde vi i Malmö.</example>
+        <example>När går bussen, jag måste hinna med den.</example>
+        <example correction="gick jag">När jag såg dom, <marker>jag gick</marker> in.</example>
+        <example correction="regnade det">När jag kom hem, <marker>det regnade</marker> inte.</example>
+        <example correction="åt jag">Även när jag kom hem, <marker>jag åt</marker> middag.</example>
+        <example>Om anfallet kommer sent, det vill säga efter en vecka, ring.</example>
+      </rule>
+      <rule>
+        <!-- no comma, the subject right after the clause's verb:
+             "Eftersom det regnade vi stannade inne" -->
+        <pattern>
+          <token postag="SENT_START"/>
+          <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
+          <token min="1" max="6">
+            <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
+            <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
+          </token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+            <exception regexp="yes" inflected="yes">vara|bli|tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|förmoda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna|nämna|påpeka|förklara|erkänna|meddela|misstänka|antyda|föreslå|betyda|innebära</exception>
+            <exception regexp="yes">när|för|innan|där|om|vad|som|att|hoppas|hoppades</exception>
+          </token>
+          <marker>
+            <token regexp="yes" case_sensitive="yes">jag|du|han|hon|vi|ni|man</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(KN|SN|VB:SUP|VB:PPC|VB:INF).*" postag_regexp="yes"/>
+              <exception>kläder</exception>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\7 \6</suggestion>?</message>
+        <example correction="stannade vi">Eftersom det regnade <marker>vi stannade</marker> inne.</example>
+        <example>Eftersom det regnade stannade vi inne.</example>
+        <example>Om du tror jag ljuger kan du fråga henne.</example>
+        <example>Om du förmodar jag skojar kan du fråga henne.</example>
+        <example>Om du hoppas jag stannar kan du fråga mig.</example>
+        <example>Innan maten måste vi tvätta händerna.</example>
+        <example>När jag såg det blev jag glad.</example>
+        <example>Om det var jag skulle jag spara pengarna.</example>
+        <example>När du gjort detta kommer du loggas ut.</example>
+        <example>När hon nämnde jag var där blev jag förvånad.</example>
+        <example>Om det betyder vi får mer tid är det bra.</example>
+        <example>Innan jul ska vi träffas igen.</example>
+        <example>Innan jul måste även vi träffas igen.</example>
+        <example>Innan jul sålde vi renar.</example>
+        <example>Innan jul sålde även vi renar.</example>
+      </rule>
+      <rule>
+        <!-- no comma, one adverb or adjective (or preposition) between
+             the clause's verb and the subject: "När jag kom hem jag åt
+             middag", "När jag var liten jag var rädd" -->
+        <pattern>
+          <token postag="SENT_START"/>
+          <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
+          <token min="1" max="6">
+            <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
+            <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
+          </token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+            <exception regexp="yes" inflected="yes">tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|förmoda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna|nämna|påpeka|förklara|erkänna|meddela|misstänka|antyda|föreslå|betyda|innebära</exception>
+            <exception regexp="yes">när|för|innan|där|om|vad|som|att|hoppas|hoppades</exception>
+          </token>
+          <token postag="(AB|JJ|PP|RG).*" postag_regexp="yes">
+            <exception regexp="yes">så|och|men|eller|att|som|då|sen|sedan|nu|inte|aldrig|när|vad|för|innan|där|dit|om|eftersom|medan|hur|varför|vilken|vilket|vilka|tills|var|kanske|nog|ju|väl|också|bara</exception>
+            <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          </token>
+          <marker>
+            <!-- not "man": after an adjective it is the noun ("god man") -->
+            <token regexp="yes" case_sensitive="yes">jag|du|han|hon|vi|ni</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(KN|SN|VB:SUP|VB:PPC|VB:INF).*" postag_regexp="yes"/>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\8 \7</suggestion>?</message>
+        <!-- "När jag kom hem jag åt" is caught too, but only with the
+             SALDO dictionary, which gives "hem" its adverb reading -->
+        <example correction="var jag">När jag var liten <marker>jag var</marker> rädd för hundar.</example>
+        <example>När jag var liten var jag rädd för hundar.</example>
+        <example>När jag läser boken du gav mig blir jag glad.</example>
+        <example>När det gäller vad jag tycker är det lagom.</example>
+        <example>När babyn kommer kanske du märker att huden blir torr.</example>
+        <example>Om det är hit du ska kan vi ta sällskap.</example>
+        <example>Om det är bäst du får en klubba kan jag köpa en.</example>
+        <example>Om det är idag du åker kan jag skjutsa dig.</example>
+        <example>Om det är okej jag tar med en kompis.</example>
+        <example>När jag kom på jag hade glömt nyckeln gick jag tillbaka.</example>
+        <example correction="gick vi">När det var kallt <marker>vi gick</marker> in.</example>
+      </rule>
+      <rule>
+        <!-- the same with "man", after a word that can only be an adverb
+             ("god man" is a noun): "När det regnar ute man stannar hemma".
+             No comma, one adverb or adjective (or preposition) between
+             the clause's verb and the subject: "När jag kom hem jag åt
+             middag", "När jag var liten jag var rädd" -->
+        <pattern>
+          <token postag="SENT_START"/>
+          <token min="0" regexp="yes" case_sensitive="yes">Även|Särskilt|Speciellt|Bara|Just</token>
+          <token regexp="yes">när|om|eftersom|innan|medan|medans|tills|ifall|fastän</token>
+          <token min="1" max="6">
+            <exception postag="VB:(PRS|PRT|SUP).*" postag_regexp="yes"/>
+            <exception regexp="yes">[,.;:!?"”“»«()]|så|och|men|eller</exception>
+          </token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+            <exception regexp="yes" inflected="yes">tro|tycka|säga|veta|tänka|hoppas|märka|se|höra|känna|förstå|anse|mena|lova|inse|glömma|minnas|undra|fråga|svara|berätta|skriva|visa|bestämma|påstå|hävda|förmoda|vilja|önska|anta|gissa|drömma|upptäcka|läsa|lära|kolla|räkna|nämna|påpeka|förklara|erkänna|meddela|misstänka|antyda|föreslå|betyda|innebära</exception>
+            <exception regexp="yes">när|för|innan|där|om|vad|som|att|hoppas|hoppades</exception>
+          </token>
+          <token postag="AB.*" postag_regexp="yes">
+            <exception postag="(JJ|NN|PP|RG).*" postag_regexp="yes"/>
+            <exception regexp="yes">så|och|men|eller|att|som|då|sen|sedan|nu|inte|aldrig|när|vad|för|innan|där|dit|om|eftersom|medan|hur|varför|vilken|vilket|vilka|tills|var|kanske|nog|ju|väl|också|bara</exception>
+            <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          </token>
+          <marker>
+            <token case_sensitive="yes">man</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(KN|SN|VB:SUP|VB:PPC|VB:INF).*" postag_regexp="yes"/>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter en inledande bisats kommer det finita verbet före subjektet. Menade du: <suggestion>\8 \7</suggestion>?</message>
+        <example correction="stannar man">När det regnar ute <marker>man stannar</marker> hemma.</example>
+        <example>När han fick en god man blev allt lättare.</example>
+        <!-- "När jag kom hem jag åt" is caught too, but only with the
+             SALDO dictionary, which gives "hem" its adverb reading -->
+      </rule>
+    </rulegroup>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
