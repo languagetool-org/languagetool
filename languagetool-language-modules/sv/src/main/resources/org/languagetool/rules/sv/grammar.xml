@@ -303,13 +303,70 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="NN.*" postag_regexp="yes"/>
       </antipattern>
       <antipattern>
+        <!-- four or more in a series: "Det är frisk, ren, skön och härlig luft" -->
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS).*|," postag_regexp="yes"/>
+        <token regexp="yes">och|eller|men</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes">
+          <exception regexp="yes">vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- four or more in a series, before a time noun: "Det är frisk, ren, skön och härlig luft" -->
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS).*|," postag_regexp="yes"/>
+        <token regexp="yes">och|eller|men</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes" regexp="yes">vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid<exception scope="next" regexp="yes">som|efter|till</exception><exception regexp="yes">(sommar|vinter|vår|höst|jul|påsk|natt|dag|semester)tid</exception></token>
+      </antipattern>
+      <antipattern>
+        <!-- commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"): "Det är frisk, ren, skön och härlig luft" -->
+        <token regexp="yes">det|detta|här|där</token>
+        <token regexp="yes">är|var|blir|blev</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS).*|," postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes">
+          <exception regexp="yes">vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"), before a time noun: "Det är frisk, ren, skön och härlig luft" -->
+        <token regexp="yes">det|detta|här|där</token>
+        <token regexp="yes">är|var|blir|blev</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS).*|," postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes" regexp="yes">vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid<exception scope="next" regexp="yes">som|efter|till</exception><exception regexp="yes">(sommar|vinter|vår|höst|jul|påsk|natt|dag|semester)tid</exception></token>
+      </antipattern>
+      <antipattern>
         <!-- three in a series: "Det är god, billig och nyttig mat" -->
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men|,</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
-        <token postag="NN.*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes">
+          <exception regexp="yes">vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- three in a series, before a time noun: "Det är god, billig och nyttig mat" -->
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token>,</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token regexp="yes">och|eller|men|,</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes" regexp="yes">vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid<exception scope="next" regexp="yes">som|efter|till</exception><exception regexp="yes">(sommar|vinter|vår|höst|jul|påsk|natt|dag|semester)tid</exception></token>
       </antipattern>
       <antipattern>
         <!-- the same with a modifier: "Det är stor, mycket viktig skillnad" -->
@@ -327,7 +384,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              viktigt" -->
         <token postag="VB.*" postag_regexp="yes">
           <exception postag="(NN|JJ|PC).*" postag_regexp="yes"/>
-          <exception inflected="yes" regexp="yes">tro|tycka|tänka|veta|säga|hoppas|mena|anse|anta|känna|förstå|märka|se|höra|inse|påstå|lova|skriva|svara|visa|glömma|minnas|undra|gissa|misstänka|tvivla|förklara|nämna|erkänna|önska|upptäcka|fatta|ångra|drömma|frukta|befara|hävda|förutsätta|garantera|kolla|räkna|vänta|låtsas|inbilla|vara|bli|bliva|varda|kunna|vilja|skola|måste|böra|lär|må|tycks|verka</exception>
+          <exception inflected="yes" regexp="yes">tro|tycka|tänka|veta|säga|hoppas|mena|anse|anta|förmoda|känna|förstå|märka|se|höra|inse|påstå|lova|skriva|svara|visa|glömma|minnas|undra|gissa|misstänka|tvivla|förklara|nämna|erkänna|önska|upptäcka|fatta|ångra|drömma|frukta|befara|hävda|förutsätta|garantera|kolla|räkna|vänta|låtsas|inbilla|vara|bli|bliva|varda|kunna|vilja|skola|måste|böra|lär|må|tycks|verka</exception>
         </token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
@@ -347,10 +404,55 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="VB.*" postag_regexp="yes">
           <!-- a verb of saying or thinking opens a clause: "Den som tycker
                det är svår" -->
-          <exception inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta|vara|bli|bliva</exception>
+          <exception inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta|vara|bli|bliva</exception>
         </token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same after a verb of thinking, when the adjective ends the
+             sentence: "Den som tror detta är glad." -->
+        <token postag="SENT_START"/>
+        <token min="1" max="4" postag="(PN|DT|NN|JJ|PM|RG).*|UNKNOWN" postag_regexp="yes">
+          <exception>som</exception>
+          <exception postag="VB.*" postag_regexp="yes"/>
+          <exception regexp="yes">alla|de|dom|många|vi|ni|flera|båda|bägge|några|få</exception>
+          <exception postag=".*PLU.*" postag_regexp="yes"/>
+          <exception postag="(NN|DT|JJ).*NEU.*" postag_regexp="yes"/>
+        </token>
+        <token>som</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
+        <token regexp="yes">det|detta</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="JJ.*" postag_regexp="yes">
+          <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same after a verb of thinking, with two adjectives ending the
+             sentence: "Den som tror detta är glad och nyfiken." -->
+        <token postag="SENT_START"/>
+        <token min="1" max="4" postag="(PN|DT|NN|JJ|PM|RG).*|UNKNOWN" postag_regexp="yes">
+          <exception>som</exception>
+          <exception postag="VB.*" postag_regexp="yes"/>
+          <exception regexp="yes">alla|de|dom|många|vi|ni|flera|båda|bägge|några|få</exception>
+          <exception postag=".*PLU.*" postag_regexp="yes"/>
+          <exception postag="(NN|DT|JJ).*NEU.*" postag_regexp="yes"/>
+        </token>
+        <token>som</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
+        <token regexp="yes">det|detta</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="JJ.*" postag_regexp="yes"/>
+        <token regexp="yes">och|eller</token>
+        <token min="0" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan</token>
+        <token postag="JJ.*" postag_regexp="yes">
+          <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
+        </token>
       </antipattern>
       <antipattern>
         <!-- an infinitive clause is the real subject and takes the neuter:
@@ -390,6 +492,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Den som upptäcker detta är glad.</example>
         <example>Den som önskar detta är glad.</example>
         <example correction="viktigt">Den som tror det är <marker>viktig</marker>, har rätt.</example>
+        <example correction="viktigt">Jag förmodar det är <marker>viktig</marker>.</example>
+        <example>Den som tror detta är glad.</example>
+        <example>Den som tror detta är glad och nyfiken.</example>
+        <example correction="glatt">Barnet som tror detta är <marker>glad</marker>.</example>
+        <example correction="svårt">De som tror det är <marker>svår</marker>.</example>
         <example>Det är stor skillnad</example>
         <example>Det är stor och mycket viktig skillnad mellan dem.</example>
         <example>Det är frisk, ren luft på morgonen.</example>
@@ -446,6 +553,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>Subjektet "\3" är ett ett-ord, så adjektivet står i neutrum. Menade du: <suggestion><match no="6" postag="JJ:PN"/></suggestion>?</message>
         <example correction="stort">Huset är <marker>stor</marker> och fint.</example>
+        <example correction="stort">Huset är <marker>stor</marker>, ljus, varm och mysig vinter som sommar.</example>
         <example>Huset är stort och fint.</example>
         <example>Dörren till huset är stor.</example>
         <example>Hans barn är glada.</example>
@@ -473,6 +581,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <message>Subjektet "\3" är ett en-ord, så adjektivet ska inte ha neutrumformen. Menade du: <suggestion><match no="6" postag="JJ:PU"/></suggestion>?</message>
         <example correction="röd">Min bil är <marker>rött</marker>.</example>
         <example>Konserten är tidigt i morgon.</example>
+        <example>Det är frisk, ren, skön och härlig luft.</example>
+        <example>Det är lång, mörk och kall natt.</example>
+        <example>Det är frisk, ren, skön, kylig, härlig, ljuv och behaglig luft.</example>
+        <example>Det är frisk, ren, skön, härlig luft.</example>
+        <example>Det är frisk, ren och ganska skön luft.</example>
+        <example>Det är god, billig och nyttig mat som serveras.</example>
         <example>En paus är skönt.</example>
         <example correction="farlig">Min hund är <marker>farligt</marker> för barn att klappa.</example>
         <example correction="röd">Min bil är <marker>rött</marker></example>
