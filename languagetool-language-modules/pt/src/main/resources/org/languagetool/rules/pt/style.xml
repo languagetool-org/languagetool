@@ -13657,30 +13657,219 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
         </rulegroup>
 
-        <rulegroup id="PESO_MOLECULAR" name="🔬 Peso molecular → massa molecular" tags="picky" is_goal_specific="true">
+
+        <rulegroup id="PESO_MOLECULAR" name="🔬 Peso molecular → massa molecular" type='style' tags='picky' tone_tags='scientific' is_goal_specific='true'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
+            <!-- Protect complex adjective sequences -->
+            <antipattern>
+                <token postag='AQ.[MC][SP].*' postag_regexp='yes'/>
+                <token postag='AQ.[MC][SP].*' postag_regexp='yes'/>
+                <token regexp='yes'>pesos?</token>
+                <token regexp='yes'>molecular(es)?</token>
+            </antipattern>
+
+            <!-- Protect adverbs between determiners and adjectives -->
+            <antipattern>
+                <token postag='(SP.+:)?D..M[SP].*' postag_regexp='yes'/>
+                <token postag='R.+' postag_regexp='yes'/>
+                <token postag='AQ.[MC][SP].*' postag_regexp='yes'/>
+                <token regexp='yes'>pesos?</token>
+                <token regexp='yes'>molecular(es)?</token>
+            </antipattern>
+
+            <!-- Protect coordinated adjective and participle agreement -->
+            <antipattern>
+                <token regexp='yes'>pesos?</token>
+                <token regexp='yes'>molecular(es)?</token>
+                <token regexp='yes' min='0'>relativos?</token>
+                <token regexp='yes'>e|ou</token>
+                <token postag='AQ.M[SP].*|VMP00[SP]M' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect predicative adjective and participle agreement -->
+            <antipattern>
+                <token postag='SPS00(:.*)?|AQ.[MC][SP].*' postag_regexp='yes' negate_pos='yes'/>
+                <token postag='AQ.[MC][SP].*' postag_regexp='yes' min='0'/>
+                <token regexp='yes'>pesos?</token>
+                <token regexp='yes'>molecular(es)?</token>
+                <token regexp='yes' min='0'>relativos?</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token regexp='yes' inflected='yes'>ser|estar|parecer</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token postag='AQ.M[SP].*|VMP00[SP]M' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect plural predicative agreement after contracted prepositions -->
+            <antipattern>
+                <token postag='SPS00:D..MP.*' postag_regexp='yes'/>
+                <token postag='AQ.[MC]P.*' postag_regexp='yes' min='0'/>
+                <token>pesos</token>
+                <token>moleculares</token>
+                <token min='0'>relativos</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token regexp='yes' inflected='yes'>ser|estar|parecer</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token postag='AQ.MP.*|VMP00PM' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect following masculine singular adjectives and participles -->
+            <antipattern>
+                <token>peso</token>
+                <token>molecular</token>
+                <token min='0'>relativo</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token postag='AQ.MS.*|VMP00SM' postag_regexp='yes'>
+                    <exception>relativo</exception>
+                </token>
+            </antipattern>
+
+            <!-- Protect following masculine plural adjectives and participles -->
+            <antipattern>
+                <token>pesos</token>
+                <token>moleculares</token>
+                <token min='0'>relativos</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
+                <token postag='AQ.MP.*|VMP00PM' postag_regexp='yes'>
+                    <exception>relativos</exception>
+                </token>
+            </antipattern>
+
+            <!-- #1: Masculine adjective or no preceding adjective -->
             <rule>
+                <antipattern>
+                    <token postag='AQ.C[SP].*' postag_regexp='yes'/>
+                    <token regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                </antipattern>
+                <antipattern>
+                    <token regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                    <token regexp='yes'>relativos?</token>
+                </antipattern>
                 <pattern>
-                    <token postag_regexp="yes" postag="(SP.+:)?D.+MS.*" min="0"/>
-                    <token postag_regexp="yes" postag="A.+MS.+" min="0"/>
-                    <token>peso</token>
-                    <token>molecular</token>
+                    <token postag='(SP.+:)?D..M[SP].*' postag_regexp='yes' min='0'/>
+                    <token postag='AQ.M[SP].*' postag_regexp='yes' min='0'/>
+                    <token regexp='yes' postag='NCM[SP]000' postag_regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
                 </pattern>
-                <message>&scientific_intro; prefira &quot;massa molecular&quot;.</message>
-                <suggestion><match no="1" postag_regexp="yes" postag="(.+)MS(.+)" postag_replace="$1FS$2"/> <match no="2" postag_regexp="yes" postag="(.+)MS(.+)" postag_replace="$1FS$2"/> massa molecular</suggestion>
+                <message>&scientific_intro; pondere empregar o termo &quot;massa molecular&quot; ou &quot;massa molecular relativa&quot;, consoante a grandeza em questão.</message>
+                <suggestion><match no='1' postag='(.+)M([SP].*)' postag_regexp='yes' postag_replace='$1F$2'/> <match no='2' postag='(.+)M([SP].*)' postag_regexp='yes' postag_replace='$1F$2'/> <match no='3' regexp_match='(?i)peso(s?)' regexp_replace='massa$1'/> \4</suggestion>
                 <example correction="da massa molecular">A compreensão <marker>do peso molecular</marker> do elemento.</example>
                 <example correction="baixa massa molecular">Componentes de <marker>baixo peso molecular</marker> encontrados em diversas espécies vegetais.</example>
+                <example correction="massa molecular">Calculámos o valor de <marker>peso molecular</marker>.</example>
+                <example correction="a baixa massa molecular">Determinámos <marker>o baixo peso molecular</marker> da substância.</example>
+                <example correction="as massas moleculares">Calculámos <marker>os pesos moleculares</marker> dos compostos.</example>
+                <example correction="das baixas massas moleculares">O estudo <marker>dos baixos pesos moleculares</marker> destas substâncias.</example>
+                <example correction="massas moleculares">São substâncias com diferentes valores de <marker>pesos moleculares</marker>.</example>
+                <example>Calculámos a massa molecular da substância.</example>
+                <example>O peso molecular é elevado.</example>
+                <example>Os pesos moleculares são elevados.</example>
+                <example>O peso molecular foi determinado.</example>
+                <example>Os pesos moleculares foram determinados.</example>
+                <example>O peso molecular é baixo.</example>
+                <example>Os pesos moleculares são baixos.</example>
+                <example>Determinámos o peso molecular e atómico.</example>
+                <example>O muito baixo peso molecular da substância.</example>
+                <example>Calculámos o peso molecular relativo.</example>
+                <example>Ignore esse insignificante peso molecular.</example>
+                <example>Analisámos o peso molecular elevado.</example>
+                <example>Analisámos os pesos moleculares elevados.</example>
+                <example>Analisámos os pesos moleculares determinados.</example>
+                <example correction="da massa molecular">O valor <marker>do peso molecular</marker> é muito elevado.</example>
+                <example correction="as massas moleculares">Analisámos <marker>os pesos moleculares</marker>.</example>
+                <example>O peso molecular é muito elevado.</example>
+                <example>O baixo peso molecular é muito elevado.</example>
+                <example>Analisámos o peso molecular muito elevado.</example>
+                <example>Analisámos os pesos moleculares muito elevados.</example>
+                <example>Analisámos os pesos moleculares recentemente determinados.</example>
+                <example>Apesar dos pesos moleculares serem elevados, prosseguimos.</example>
+                <example>Apesar dos pesos moleculares serem muito elevados, prosseguimos.</example>
+                <example>Apesar dos pesos moleculares não serem elevados, prosseguimos.</example>
+                <example>Os pesos moleculares não são elevados.</example>
+                <example>O peso molecular não é elevado.</example>
+                <example>Os pesos moleculares também são elevados.</example>
+                <example>Os pesos moleculares não são muito elevados.</example>
             </rule>
 
+            <!-- #2: Common-gender preceding adjective -->
+            <rule>
+                <antipattern>
+                    <token regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                    <token regexp='yes'>relativos?</token>
+                </antipattern>
+                <pattern>
+                    <token postag='(SP.+:)?D..M[SP].*' postag_regexp='yes' min='0'/>
+                    <token postag='AQ.C[SP].*' postag_regexp='yes'/>
+                    <token regexp='yes' postag='NCM[SP]000' postag_regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                </pattern>
+                <message>&scientific_intro; pondere empregar o termo &quot;massa molecular&quot; ou &quot;massa molecular relativa&quot;, consoante a grandeza em questão.</message>
+                <suggestion><match no='1' postag='(.+)M([SP].*)' postag_regexp='yes' postag_replace='$1F$2'/> \2 <match no='3' regexp_match='(?i)peso(s?)' regexp_replace='massa$1'/> \4</suggestion>
+                <example correction="essa insignificante massa molecular">Ignore <marker>esse insignificante peso molecular</marker>.</example>
+                <example correction="essas insignificantes massas moleculares">Ignore <marker>esses insignificantes pesos moleculares</marker>.</example>
+                <example correction="a grande massa molecular">Determinámos <marker>o grande peso molecular</marker> da substância.</example>
+                <example correction="as grandes massas moleculares">Analisámos <marker>os grandes pesos moleculares</marker>.</example>
+                <example>Determinámos a grande massa molecular da substância.</example>
+                <example>Ignore esse insignificante peso molecular relativo.</example>
+                <example>Analisámos o grande peso molecular estimado.</example>
+                <example>Analisámos os grandes pesos moleculares estimados.</example>
+            </rule>
+
+            <!-- #3: Relative molecular mass with masculine adjective or no preceding adjective -->
+            <rule>
+                <antipattern>
+                    <token postag='AQ.C[SP].*' postag_regexp='yes'/>
+                    <token regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                    <token regexp='yes'>relativos?</token>
+                </antipattern>
+                <pattern>
+                    <token postag='(SP.+:)?D..M[SP].*' postag_regexp='yes' min='0'/>
+                    <token postag='AQ.M[SP].*' postag_regexp='yes' min='0'/>
+                    <token regexp='yes' postag='NCM[SP]000' postag_regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                    <token regexp='yes'>relativos?</token>
+                </pattern>
+                <message>&scientific_intro; prefira &quot;massa molecular relativa&quot;.</message>
+                <suggestion><match no='1' postag='(.+)M([SP].*)' postag_regexp='yes' postag_replace='$1F$2'/> <match no='2' postag='(.+)M([SP].*)' postag_regexp='yes' postag_replace='$1F$2'/> <match no='3' regexp_match='(?i)peso(s?)' regexp_replace='massa$1'/> \4 <match no='5' regexp_match='(?i)relativo(s?)' regexp_replace='relativa$1'/></suggestion>
+                <example correction="a massa molecular relativa">Calculámos <marker>o peso molecular relativo</marker>.</example>
+                <example correction="as massas moleculares relativas">Comparámos <marker>os pesos moleculares relativos</marker>.</example>
+                <example correction="a baixa massa molecular relativa">Determinámos <marker>o baixo peso molecular relativo</marker>.</example>
+                <example correction="das baixas massas moleculares relativas">O estudo <marker>dos baixos pesos moleculares relativos</marker>.</example>
+                <example>Calculámos a massa molecular relativa.</example>
+                <example>O peso molecular relativo é elevado.</example>
+                <example>Os pesos moleculares relativos são elevados.</example>
+                <example>Analisámos os pesos moleculares relativos elevados.</example>
+                <example>Determinámos o peso molecular relativo e absoluto.</example>
+                <example>O peso molecular relativo é muito elevado.</example>
+                <example>Os pesos moleculares relativos são muito elevados.</example>
+                <example>Os pesos moleculares relativos são geralmente muito elevados.</example>
+                <example>Os pesos moleculares relativos foram recentemente determinados.</example>
+                <example>Apesar dos pesos moleculares relativos serem elevados, prosseguimos.</example>
+                <example>Os pesos moleculares relativos não são elevados.</example>
+                <example>Os pesos moleculares relativos não são muito elevados.</example>
+            </rule>
+
+            <!-- #4: Relative molecular mass with common-gender preceding adjective -->
             <rule>
                 <pattern>
-                    <token postag_regexp="yes" postag="(SP.+:)?D.+MS.*" min="0"/>
-                    <token postag_regexp="yes" postag="A.+CS.+" min="0"/>
-                    <token>peso</token>
-                    <token>molecular</token>
+                    <token postag='(SP.+:)?D..M[SP].*' postag_regexp='yes' min='0'/>
+                    <token postag='AQ.C[SP].*' postag_regexp='yes'/>
+                    <token regexp='yes' postag='NCM[SP]000' postag_regexp='yes'>pesos?</token>
+                    <token regexp='yes'>molecular(es)?</token>
+                    <token regexp='yes'>relativos?</token>
                 </pattern>
-                <message>&scientific_intro; prefira &quot;massa molecular&quot;.</message>
-                <suggestion><match no="1" postag_regexp="yes" postag="(.+)MS(.+)" postag_replace="$1FS$2"/> \2 massa molecular</suggestion>
-                <example correction="essa insignificante massa molecular">Ignore <marker>esse insignificante peso molecular</marker>.</example>
+                <message>&scientific_intro; prefira &quot;massa molecular relativa&quot;.</message>
+                <suggestion><match no='1' postag='(.+)M([SP].*)' postag_regexp='yes' postag_replace='$1F$2'/> \2 <match no='3' regexp_match='(?i)peso(s?)' regexp_replace='massa$1'/> \4 <match no='5' regexp_match='(?i)relativo(s?)' regexp_replace='relativa$1'/></suggestion>
+                <example correction="essa insignificante massa molecular relativa">Ignore <marker>esse insignificante peso molecular relativo</marker>.</example>
+                <example correction="essas insignificantes massas moleculares relativas">Ignore <marker>esses insignificantes pesos moleculares relativos</marker>.</example>
+                <example correction="a grande massa molecular relativa">Determinámos <marker>o grande peso molecular relativo</marker>.</example>
+                <example>Determinámos a grande massa molecular relativa.</example>
+                <example>O grande peso molecular relativo é elevado.</example>
+                <example>Os grandes pesos moleculares relativos são elevados.</example>
+                <example>Analisámos os grandes pesos moleculares relativos estimados.</example>
             </rule>
         </rulegroup>
 
