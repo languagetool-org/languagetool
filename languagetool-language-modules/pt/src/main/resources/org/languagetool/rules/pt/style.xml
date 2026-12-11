@@ -13689,6 +13689,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
             <!-- Protect predicative adjective and participle agreement -->
             <antipattern>
+                <token postag='SPS00(:.*)?|AQ.[MC][SP].*' postag_regexp='yes' negate_pos='yes'/>
+                <token postag='AQ.[MC][SP].*' postag_regexp='yes' min='0'/>
                 <token regexp='yes'>pesos?</token>
                 <token regexp='yes'>molecular(es)?</token>
                 <token regexp='yes' min='0'>relativos?</token>
@@ -13702,6 +13704,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token>peso</token>
                 <token>molecular</token>
                 <token min='0'>relativo</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
                 <token postag='AQ.MS.*|VMP00SM' postag_regexp='yes'>
                     <exception>relativo</exception>
                 </token>
@@ -13712,6 +13715,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token>pesos</token>
                 <token>moleculares</token>
                 <token min='0'>relativos</token>
+                <token postag='R.+' postag_regexp='yes' min='0' max='3'/>
                 <token postag='AQ.MP.*|VMP00PM' postag_regexp='yes'>
                     <exception>relativos</exception>
                 </token>
@@ -13758,6 +13762,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Analisámos o peso molecular elevado.</example>
                 <example>Analisámos os pesos moleculares elevados.</example>
                 <example>Analisámos os pesos moleculares determinados.</example>
+                <example correction="da massa molecular">O valor <marker>do peso molecular</marker> é muito elevado.</example>
+                <example correction="as massas moleculares">Analisámos <marker>os pesos moleculares</marker>.</example>
+                <example>O peso molecular é muito elevado.</example>
+                <example>O baixo peso molecular é muito elevado.</example>
+                <example>Analisámos o peso molecular muito elevado.</example>
+                <example>Analisámos os pesos moleculares muito elevados.</example>
+                <example>Analisámos os pesos moleculares recentemente determinados.</example>
             </rule>
 
             <!-- #2: Common-gender preceding adjective -->
