@@ -297,7 +297,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token postag="NN:BF.*" postag_regexp="yes">
           <!-- a time phrase, no subject: "det regnade natten igenom" -->
-          <exception regexp="yes">natten|dagen|morgonen|kvällen|förmiddagen|eftermiddagen|veckan|helgen|månaden|året|sommaren|vintern|hösten|våren|timmen|stunden|tiden|resten|hela</exception>
+          <exception regexp="yes">natten|dagen|morgonen|kvällen|förmiddagen|eftermiddagen|veckan|helgen|månaden|året|sommaren|vintern|hösten|våren|timmen|stunden|resten|hela</exception>
         </token>
       </antipattern>
       <antipattern>
@@ -329,11 +329,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <antipattern>
         <!-- a fronted "whether" clause taken up by "det": "Om det fungerar,
              det återstår att se", "Om det hjälper, det är en annan fråga" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes" skip="-1">om|huruvida|hur|vad|vem|vilken|vilket|vilka|varför</token>
         <token>,</token>
         <token>det</token>
         <token regexp="yes">återstår|återstod|beror|berodde|avgörs|vet|visar|framgår</token>
       </antipattern>
       <antipattern>
+        <token postag="SENT_START"/>
+        <token regexp="yes" skip="-1">om|huruvida|hur|vad|vem|vilken|vilket|vilka|varför</token>
         <token>,</token>
         <token>det</token>
         <token regexp="yes">är|var</token>
@@ -346,6 +350,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="SENT_START"/>
         <token>om</token>
         <token regexp="yes">vintern|sommaren|hösten|våren|vintrarna|somrarna|höstarna|vårarna|morgonen|morgnarna|kvällen|kvällarna|natten|nätterna|dagen|dagarna|helgen|helgerna|eftermiddagen|förmiddagen|måndagarna|tisdagarna|onsdagarna|torsdagarna|fredagarna|lördagarna|söndagarna|veckorna|åren</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|ofta|ibland|oftast|mest|bara|också|nog</token>
+        <token postag="(PN|NN|PM|DT).*|UNKNOWN" postag_regexp="yes">
+          <exception postag="AB.*" postag_regexp="yes"/>
+        </token>
       </antipattern>
       <antipattern>
         <!-- "innan", "tills" and "när" as adverbs or prepositions: "Innan
@@ -370,7 +379,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a parenthetical: "När jag var liten, jag menar riktigt liten, bodde vi" -->
         <token>,</token>
         <token>jag</token>
-        <token regexp="yes">menar|alltså</token>
+        <token regexp="yes" skip="6">menar|alltså</token>
+        <token>,</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
       </antipattern>
       <antipattern>
         <!-- speech-act clauses that need no inversion: "Om jag ska vara
@@ -380,7 +391,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>om</token>
         <token regexp="yes">jag|man|vi</token>
         <token regexp="yes">ska|skall|får</token>
-        <token regexp="yes">vara|säga</token>
+        <token>säga</token>
+      </antipattern>
+      <antipattern>
+        <token postag="SENT_START"/>
+        <token>om</token>
+        <token regexp="yes">jag|man|vi</token>
+        <token regexp="yes">ska|skall|får</token>
+        <token>vara</token>
+        <token min="0" max="2" regexp="yes">helt|riktigt|fullt|brutalt|lite|mycket|alldeles|totalt</token>
+        <token regexp="yes">ärlig|ärliga|ärligt|uppriktig|uppriktiga|uppriktigt|krass|krassa|rak|raka|kort|korta|tydlig|tydliga|petig|petiga|noga|realistisk|realistiska|elak|elaka|snäll|snälla|ödmjuk|ödmjuka|objektiv|objektiva|kritisk|kritiska|självkritisk|självkritiska|allvarlig|allvarliga|rättvis|rättvisa|konkret|konkreta|exakt|exakta|precis|saklig|sakliga|kortfattad|kortfattade|öppen|öppna</token>
       </antipattern>
       <antipattern>
         <token>,</token>
@@ -466,6 +486,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Tills vidare gäller de gamla reglerna, vi meddelar när de ändras.</example>
         <example>Om han kommer, det vet nog ingen.</example>
         <example>Om det fungerar, det återstår att se.</example>
+        <example>Om det hjälper, det är en annan fråga.</example>
+        <example correction="är det">Eftersom det regnade, <marker>det är</marker> en helt annan situation nu.</example>
+        <example correction="kan du">Om sommaren är varm, <marker>du kan</marker> bada.</example>
+        <example correction="menar jag">När jag skriver, <marker>jag menar</marker> allvar.</example>
+        <example>När jag var liten, jag menar riktigt liten, bodde vi i Malmö.</example>
+        <example correction="får jag">Om jag får vara hemma, <marker>jag får</marker> vila.</example>
+        <example>Om jag ska vara ärlig, jag tycker inte om det.</example>
+        <example>Om jag ska vara rättvis, jag tycker att båda har rätt.</example>
+        <example correction="måste vi">Om vi ska vara säkra, <marker>vi måste</marker> åka nu.</example>
+        <example>Om vintern fryser sjön, vi åker skridskor.</example>
+        <example correction="menar jag">När jag skriver, <marker>jag menar</marker> allvar, och det vet alla.</example>
+        <example>Om han kommer, det får tiden utvisa.</example>
         <example correction="regnade det">När jag kom hem, <marker>det regnade</marker> inte.</example>
         <example correction="åt jag">Även när jag kom hem, <marker>jag åt</marker> middag.</example>
         <example>Om anfallet kommer sent, det vill säga efter en vecka, ring.</example>
