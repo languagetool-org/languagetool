@@ -13396,43 +13396,55 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='PHD_TESE_POSSA_POSSAM_PÔR' name="🎓 Evitar expressões do tipo 'possa(m) pôr’ → 'ponha(m)'" type='style' tags="picky" tone_tags="academic">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima and Susana Boatto suggestions, Portuguese rule 2022-11-30 (25-JUL-2022+) -->
-            <!--
-            Para impedir que o radical possa pôr em perigo o ocidente. → Para impedir que o radical ponha em perigo o ocidente.
-            Para impedir que os radicais possam pôr em perigo o ocidente. → Para impedir que os radicais ponham em perigo o ocidente.
+        <rulegroup id='PHD_TESE_POSSA_POSSAM_PÔR' name="🎓🔬 Possa(m) pôr → Ponha(m)" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
+            <!-- Rewritten with ChatGPT 6.2: restrict the suggestion to preventive contexts. -->
 
-            In this rule, the verbs with "xxx" in the exceptions means that I tried them, but the results weren't wrong or were acceptable.
-            -->
-            <antipattern>
-                <token skip='-1'>se</token>
-                <token postag='VMS.+' postag_regexp='yes'/>
-                <token postag='VMN0000'/>
-                <example>Como se nós pudéssemos viajar no tempo.</example>
-            </antipattern>
-            <pattern>
-                <token postag='NP.+|NC.+|AQ.+|CS|CC' postag_regexp='yes'/>
-                <token min="0" max="1" postag='_PUNCT' postag_regexp='no'/>
-                <marker>
-                    <and>
-                        <token postag='VMS.+' postag_regexp='yes'> <!-- Replaced 'VMM03.+' to 'VMS.3.+' (subjunctive) suggested by SUSANA BOATTO -->
-                            <exception regexp='yes' inflected='yes'>buscarxxx|deixar|entrar|evitar|fazerxxx|procurarxxx|pretender|querer|ser|tentar|tenter</exception>
-                            <exception regexp='yes' inflected='yes'>podar|dever</exception> <!-- "I want to remove "podar" because that's the one which seems to be causing the problem." SUSANA BOATTO -->
-                            <exception postag_regexp='yes' postag='NC.+|AQ.+|RG|VMN.+'/></token>
-                        <token regexp='yes' inflected='yes'>&verbos_auxiliares_modais;|conseguir</token>
-                    </and>
-                    <token postag='VMN0000'>
-                        <exception postag_regexp='yes' postag='[DP][ADIPR].+|SPS00:[DP][ADIPR].+|SPS00|CC|CS|RG|I|RM|RN'/> <!-- no hits, but just in case... -->
-                    </token>
-                </marker>
-                <token regexp="yes">em|n[ao]s?|[ao]s?</token>
-            </pattern>
-            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:3 lemmaSelect:V.* postagFrom:2 postagSelect:V.*"/>
-            <message>&thesis_msg;</message>
-            <suggestion>{suggestion}</suggestion>
-            <example correction="ponha">Para impedir que o radical <marker>possa pôr</marker> em perigo o ocidente.</example>
-            <example correction="ponham">Para impedir que os radicais <marker>possam pôr</marker> em perigo o ocidente.</example>
-        </rule>
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>impedir|evitar</token>
+                    <token>que</token>
+                    <token min='0' max='5' postag='D.+|NC.+|NP.+|AQ.+|PP.+|PI.+|PD.+|SPS00.*' postag_regexp='yes'/>
+                    <marker>
+                        <token>possa</token>
+                        <token>pôr</token>
+                    </marker>
+                    <token>em</token>
+                    <token regexp='yes'>perigo|risco|causa</token>
+                </pattern>
+                <message>Em contexto académico ou científico, pondere simplificar esta expressão, caso não seja necessário realçar a ideia de possibilidade.</message>
+                <suggestion>ponha</suggestion>
+                <example correction="ponha">Para impedir que o radical <marker>possa pôr</marker> em perigo o ocidente.</example>
+                <example correction="ponha">Devemos evitar que esta decisão <marker>possa pôr</marker> em causa a investigação.</example>
+                <example correction="ponha">É necessário impedir que <marker>possa pôr</marker> em risco a operação.</example>
+                <example correction="ponha">Pretende-se evitar que o grupo de investigadores <marker>possa pôr</marker> em risco o projeto.</example>
+                <example>Espero que ele possa pôr em prática os seus conhecimentos.</example>
+                <example>É possível que esta decisão possa pôr em risco o projeto.</example>
+                <example>É importante evitar que ele possa pôr o equipamento na mesa.</example>
+                <example>Como se ele pudesse pôr em causa a investigação.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>impedir|evitar</token>
+                    <token>que</token>
+                    <token min='0' max='5' postag='D.+|NC.+|NP.+|AQ.+|PP.+|PI.+|PD.+|SPS00.*' postag_regexp='yes'/>
+                    <marker>
+                        <token>possam</token>
+                        <token>pôr</token>
+                    </marker>
+                    <token>em</token>
+                    <token regexp='yes'>perigo|risco|causa</token>
+                </pattern>
+                <message>Em contexto académico ou científico, pondere simplificar esta expressão, caso não seja necessário realçar a ideia de possibilidade.</message>
+                <suggestion>ponham</suggestion>
+                <example correction="ponham">Para impedir que os radicais <marker>possam pôr</marker> em perigo o ocidente.</example>
+                <example correction="ponham">Devemos evitar que estas decisões <marker>possam pôr</marker> em causa os resultados.</example>
+                <example correction="ponham">É necessário impedir que <marker>possam pôr</marker> em risco a operação.</example>
+                <example>Espero que os investigadores possam pôr em prática as suas teorias.</example>
+                <example>É possível que estes acontecimentos possam pôr em causa a investigação.</example>
+                <example>Como se eles pudessem pôr em perigo a população.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='PHD_TESE_PROCURAR_PROVAR_PROVARA' name="🎓 Evitar expressões do tipo 'procura provar'" type='style' tags='picky' tone_tags='academic' is_goal_specific='true'>
