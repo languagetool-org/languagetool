@@ -235,6 +235,451 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rulegroup id="BISATSORDFOLJD" name="Bisatsordföljd: satsadverbialet står före det finita verbet">
+      <!-- SweLL S-Adv in subordinate clauses: "eftersom jag vet inte"
+           for "eftersom jag inte vet". Subordinate clauses are af-satser
+           (SAG Bisatser § 4). "att" clauses are left out except before
+           "redan" + supine (reported speech may keep main-clause order). fastän,
+           därför att, för att and så att may take main-clause order in casual
+           language (SAG § 4 not. 2; Konjn, subjn, infm. § 8) and are left out, as are "då" and
+           "fast" (also adverbs) and "utan" and "trots" (a main clause
+           may follow). Only inte, aldrig and ej: frequency and time
+           adverbs may also end a clause ("för dig som reser ofta"), and
+           "redan" counts only before a supine ("redan 1978" modifies
+           the year). A finite verb right after the adverb means the
+           subordinate clause has ended and the adverb belongs to the
+           main clause ("som när han läser inte kan ..."). -->
+      <antipattern>
+        <!-- "inte" with a focus word: "eftersom han var inte bara snäll utan också klok" -->
+        <token regexp="yes">inte|aldrig</token>
+        <token regexp="yes">bara|minst|enbart|endast|förrän|heller|alls|helt|direkt|ens</token>
+      </antipattern>
+      <antipattern>
+        <!-- a comparison: "som kostar inte mer än hundra kronor" -->
+        <token regexp="yes">inte|aldrig</token>
+        <token regexp="yes">mindre|mer|fler|färre</token>
+        <token>än</token>
+      </antipattern>
+      <antipattern>
+        <!-- "inte" before an infinitive after a verb that is not an
+             auxiliary: the clause has ended or "inte" negates the
+             infinitive ("barn som bedöms inte kunna nå upp", "det antal
+             rättigheter som tilldelas inte överskrida"). After an
+             auxiliary it is an error: "skräp som kan inte gro" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception inflected="yes" regexp="yes">kunna|skola|ska|vilja|måste|få|böra|behöva|bruka|komma|tänka|våga|orka|hinna|låta|lära|verka|tyckas|förefalla|råka|sluta|börja|försöka|ha|vara|bli</exception>
+        </token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token postag="VB:INF.*" postag_regexp="yes">
+          <!-- "så" is also the infinitive of "så" (sow): "en sak som hände inte så långt efter" -->
+          <exception regexp="yes">så|för|mot|var</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- a contrast: "något som hjälper inte några utan alla". Not "utan
+             att" or "utan" + verb: "eftersom de kunde inte gå utan att bli
+             stoppade", "banker som tar ej uc utan tar ...". Not across a
+             sentence or "men": "eftersom jag vet inte svaret, men välj inte te
+             utan kaffe"; "och" may join the first part: "inte X och Y utan Z" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes" skip="12">inte|aldrig|ej<exception scope="next" regexp="yes">[.!?;:]|men</exception></token>
+        <token>utan</token>
+        <token>
+          <exception>att</exception>
+          <exception postag="VB.*" postag_regexp="yes"/>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same when the noun after "utan" also reads as a verb and ends
+             the contrast: "en butik som säljer inte kaffe utan te" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes" skip="12">inte|aldrig|ej<exception scope="next" regexp="yes">[.!?;:]|men</exception></token>
+        <token>utan</token>
+        <token postag="NN.*" postag_regexp="yes"/>
+        <token regexp="yes">[.!?,;:]|och|eller</token>
+      </antipattern>
+      <antipattern>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes" skip="12">inte|aldrig|ej<exception scope="next" regexp="yes">[.!?;:]|men</exception></token>
+        <token>utan</token>
+        <and>
+          <token postag="NN.*" postag_regexp="yes"/>
+          <token postag="SENT_END"/>
+        </and>
+      </antipattern>
+      <antipattern>
+        <!-- "om" as a particle or preposition, not "if": "hon som hade hand
+             om det hade inte kommit", "vi som har varit med om det kan inte" -->
+        <token regexp="yes">hand|med|talas|ansvar|koll|gånger|börja|började|pratar|pratade|pratat|talar|talade|handlar|handlade</token>
+        <token>om</token>
+        <token regexp="yes">det|den|de|dom</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with particle verbs, also with a reflexive: "Att bry sig
+             om det är inte en lösning", "De som tycker om det kan inte sluta".
+             Not "de", which is the subject of an "if" clause ("Ingen bryr sig
+             om de kommer inte"): as an object it would be "dem" -->
+        <token inflected="yes" regexp="yes">bry|tycka|be|drömma|ansöka|läsa|försäkra|förvissa|höra|enas|överens|tjata|bråka|gräla</token>
+        <token min="0" max="2" regexp="yes">mig|dig|sig|oss|er|av</token>
+        <token>om</token>
+        <token regexp="yes">det|den|dom</token>
+      </antipattern>
+      <antipattern>
+        <!-- "därför att", "för att" and "så att" are left out (see above),
+             also before "redan": "Han stannar hemma därför att han har redan
+             blivit sjuk". Not "det är så att", an ordinary "att" clause -->
+        <token>
+          <exception regexp="yes">är|var|vore|blir|blev|nog|ju|väl|alltså</exception>
+        </token>
+        <token regexp="yes">därför|för</token>
+        <token>att</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token>redan</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with a sentence adverb, not after a copula: "Han stannar nog
+             därför att han har redan blivit sjuk"; "Det är nog för att" is checked -->
+        <token>
+          <exception regexp="yes">är|var|vore|blir|blev</exception>
+        </token>
+        <token regexp="yes">nog|ju|väl|alltså</token>
+        <token regexp="yes">därför|för</token>
+        <token>att</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token>redan</token>
+      </antipattern>
+      <antipattern>
+        <token>
+          <exception regexp="yes">är|var|vore|blir|blev|nog|ju|väl|alltså</exception>
+        </token>
+        <token>så</token>
+        <token>att</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token>redan</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same after a subordinate clause that ends in a copula: "Vänta där du
+             är så att jag har redan bokat biljetten". Not "Anledningen är för att" -->
+        <token regexp="yes">där|som|när|om|eftersom|hur|var</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token regexp="yes">är|var|vore|blir|blev</token>
+        <token regexp="yes">därför|för|så</token>
+        <token>att</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token>redan</token>
+      </antipattern>
+      <antipattern>
+        <!-- "om" as a preposition after a sentence-initial "att" infinitive:
+             "Att prata om det hjälper inte". Only verbs that take "om" as a
+             preposition: "Att testa om det är inte kul är viktigt" is an error -->
+        <token postag="SENT_START"/>
+        <token>att</token>
+        <token postag="VB:INF.*" postag_regexp="yes" inflected="yes" regexp="yes">prata|tala|snacka|tjata|gnälla|klaga|tjafsa|bråka|diskutera|skriva|läsa|berätta|drömma|tänka|grubbla|fantisera|bry|sjunga|skämta|ljuga|be|handla|veta|fråga|oroa|påminna|ringa|mejla|maila|lära|förhandla|informera|undervisa|tävla|rösta|besluta|varna</token>
+        <token min="0" max="2" regexp="yes">mig|dig|sig|oss|er|honom|henne|dem|dom|mer</token>
+        <token>om</token>
+        <token regexp="yes">det|den|dom</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same after a noun for talk: "Allt prat om det hjälper inte" -->
+        <token regexp="yes">prat|pratet|tjat|tjatet|snack|snacket|gnäll|gnället|klagan|klagandet|diskussion|diskussionen|diskussioner|diskussionerna|debatt|debatten|bråk|bråket|oro|oron|frågor|frågorna</token>
+        <token>om</token>
+        <token regexp="yes">det|den|dom</token>
+      </antipattern>
+      <antipattern>
+        <!-- a missing full stop: "börja om Det är inte ovanligt" -->
+        <token>om</token>
+        <token regexp="yes" case_sensitive="yes">Det|Den|De|Dom|Han|Hon|Vi|Ni|Man</token>
+      </antipattern>
+      <antipattern>
+        <!-- the negation belongs to a later verb: "att de lösningar som väljs
+             inte redan är bokade" -->
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token regexp="yes">redan|alltid|längre|nödvändigtvis|riktigt|själv|själva</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- the same with fortfarande/ännu/egentligen, only in an "att" clause:
+             "Kontrollera att de böcker som lånas inte fortfarande är reserverade";
+             not "Den som jobbar inte fortfarande får lön" -->
+        <token skip="6" regexp="yes">att|om<exception scope="next" regexp="yes">[.!?;:,]</exception><exception scope="previous" postag="NN.*" postag_regexp="yes"/></token>
+        <token>som</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token regexp="yes">fortfarande|ännu|egentligen</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "oavsett vad" after the main verb ends at the modal: "Du kommer oavsett
+             vad du kan inte få jobb direkt"; not when it opens the sentence:
+             "Oavsett vem man kan inte lita på finns det alltid någon" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token>oavsett</token>
+        <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde|har|hade</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+      </antipattern>
+      <antipattern>
+        <!-- "ej" negating a participle: "när man jämför ej nybyggda lägenheter" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception inflected="yes" regexp="yes">vara|bli|ha</exception>
+        </token>
+        <token>ej</token>
+        <token postag="(JJ|VB:PPC).*" postag_regexp="yes"/>
+        <token postag="NN.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "inte långt från" (near): "ett hus som ligger inte långt från havet" -->
+        <token regexp="yes">inte|aldrig</token>
+        <token min="0">så</token>
+        <token>långt</token>
+        <token regexp="yes">från|ifrån|efter|innan|före|bort|borta</token>
+      </antipattern>
+      <antipattern>
+        <!-- a participle used as a noun, read as a past tense: "även om den
+             misstänkte inte kommenterat saken" -->
+        <token regexp="yes">den|det|de</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception inflected="yes" regexp="yes">ha|kunna|skola|ska|vilja|måste|böra|få</exception>
+        </token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token postag="VB:SUP.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "jag vet inte vad" as a filler: "tills jag vet inte vad" -->
+        <token>tills</token>
+        <token>jag</token>
+        <token>vet</token>
+        <token>inte</token>
+        <token regexp="yes">vad|vem|hur|när</token>
+        <token regexp="yes">[.!?,]|\.\.</token>
+      </antipattern>
+      <antipattern>
+        <!-- "vad jag vet", "vad jag förstår" as a parenthesis -->
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">vet|vetat|förstår|minns|tror|hört|såg|ser|verkar|låter</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <!-- a participle, adjective or determiner: "Den var vad jag vet inte
+             utsatt"; not a preposition: "avgöra vad jag vet inte om avtalet" -->
+        <token postag="(JJ|PC|VB:PPC|VB:SUP|DT|RG|AB|PN).*" postag_regexp="yes">
+          <exception postag="PP.*" postag_regexp="yes"/>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- right after the main verb it is a parenthesis whatever follows: "Han
+             har vad jag vet inte bil". Not after a verb that takes a question:
+             "Jag vet vad jag vet inte om honom" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception inflected="yes" regexp="yes">veta|säga|fråga|undra|förstå|berätta|visa|avgöra|minnas|glömma|förklara|bestämma|välja|tro|tycka|se|höra|göra</exception>
+        </token>
+        <!-- a sentence adverb may come first: "Han har nog vad jag vet inte bil" -->
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|faktiskt|alltså|dock|förstås|kanske|egentligen|tyvärr|numera|fortfarande</token>
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">vet|vetat|förstår|minns|tror|hört|såg|ser|verkar|låter</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <!-- then the rest of the main clause, not "om ..." after a verb that
+             takes a question: "Jag inser vad jag vet inte om henne"; other
+             prepositions are fine: "Han bor vad jag vet inte i Stockholm" -->
+        <token>
+          <exception regexp="yes">om|[.,!?;:]</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same before an infinitive: "kommer vad jag vet inte att släppas",
+             "Han sa vad jag vet inte att han skulle sluta" -->
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">vet|vetat</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token>att</token>
+      </antipattern>
+      <antipattern>
+        <!-- with another verb, "vad jag tror inte att";
+             not after a verb that takes a question: "Jag försöker avgöra vad
+             jag tror inte att hon förstår" -->
+        <token>vad<exception scope="previous" inflected="yes" regexp="yes">veta|säga|fråga|undra|förstå|berätta|visa|avgöra|minnas|glömma|förklara|bestämma|välja|tro|tycka|se|höra|inse|kolla|undersöka|ta reda|räkna</exception></token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">förstår|minns|tror|hört|såg|ser|verkar|låter</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token>att</token>
+      </antipattern>
+      <rule>
+        <pattern>
+          <token regexp="yes">när|eftersom|medan|innan|tills|ifall|om|varför|hur|huruvida|förrän</token>
+          <marker>
+            <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(NN|JJ|AB|PP|KN|SN|PN|VB:SUP|VB:PPC).*" postag_regexp="yes" regexp="yes" negate="yes">var|skulle|vill|får|måste|bor|såg|åt|vågar|stod|låg|satt</exception>
+            </token>
+            <token regexp="yes">inte|aldrig|ej</token>
+          </marker>
+          <token>
+            <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
+        <example correction="jag inte vet">Jag frågar eftersom <marker>jag vet inte</marker> svaret.</example>
+        <example correction="det aldrig är">Ring om <marker>det är aldrig</marker> öppet.</example>
+        <example correction="det inte är">Att testa om <marker>det är inte</marker> kul är viktigt.</example>
+        <example correction="han inte kom">Jag undrar varför <marker>han kom inte</marker> igår.</example>
+        <example>Jag frågar eftersom jag inte vet svaret.</example>
+        <example>Varför kom han inte igår?</example>
+        <example correction="vi inte var">Medan <marker>vi var inte</marker> hemma kom en tjuv in.</example>
+        <example correction="han inte orkade">Han gick hem eftersom <marker>han orkade inte</marker> mer.</example>
+        <example>Den som tog hand om det kan inte svara nu.</example>
+        <example>Att bry sig om det är inte en lösning.</example>
+        <example>De som tycker om det kan inte sluta.</example>
+        <example correction="de inte kommer">Ingen bryr sig om <marker>de kommer inte</marker>.</example>
+        <example>När man jämför ej nybyggda lägenheter blir skillnaden mindre.</example>
+        <example>Även om den misstänkte inte kommenterat saken har polisen fortsatt utreda.</example>
+        <example>Eftersom han var inte bara snäll utan också klok, valdes han.</example>
+        <example correction="jag inte vet">Jag frågar eftersom <marker>jag vet inte</marker> svaret, men välj inte te utan kaffe.</example>
+        <example>Hon säger som när hon läser inte kan släppa boken.</example>
+      </rule>
+      <rule>
+        <!-- vad/vem/vilken as object: the clause can end at the verb and
+             "inte" start the main clause ("oavsett vad du väljer inte
+             få jobb"), so no verb may follow. -->
+        <pattern>
+          <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
+          <marker>
+            <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(NN|JJ|AB|PP|KN|SN|PN|VB:SUP|VB:PPC).*" postag_regexp="yes" regexp="yes" negate="yes">var|skulle|vill|får|måste|bor|såg|åt|vågar|stod|låg|satt</exception>
+            </token>
+            <token regexp="yes">inte|aldrig|ej</token>
+          </marker>
+          <token>
+            <exception postag="VB.*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
+        <example correction="du inte gillar">Säg vad <marker>du gillar inte</marker> med den.</example>
+        <example>Du kommer oavsett vad du väljer inte få jobb direkt.</example>
+        <example>Den var vad jag vet inte utsatt för något.</example>
+        <example correction="jag inte vet">Jag försöker avgöra vad <marker>jag vet inte</marker> om avtalet.</example>
+        <example correction="jag inte tror">Jag försöker avgöra vad <marker>jag tror inte</marker> att hon förstår.</example>
+        <example>Han har vad jag vet inte bil.</example>
+        <example>Han har nog vad jag vet inte bil.</example>
+        <example>Det finns vad jag vet inte några planer.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
+          <marker>
+            <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+            <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde|har|hade</token>
+            <token regexp="yes">inte|aldrig|ej</token>
+          </marker>
+          <token postag="VB:(INF|SUP).*" postag_regexp="yes"/>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
+        <example correction="man inte kan">Jag vet inte vem <marker>man kan inte</marker> lita på.</example>
+        <example>Du kommer oavsett vad du kan inte få jobb direkt.</example>
+      </rule>
+      <rule>
+        <!-- "redan" before a supine: "om du har redan ätit". -->
+        <pattern>
+          <token regexp="yes">när|eftersom|medan|innan|tills|ifall|om|varför|hur|huruvida|att</token>
+          <marker>
+            <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+            <token inflected="yes">ha</token>
+            <token>redan</token>
+          </marker>
+          <token postag="VB:SUP.*" postag_regexp="yes"/>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
+        <example correction="du redan har">Även om <marker>du har redan</marker> ätit kan du följa med.</example>
+        <example>Även om du redan har ätit kan du följa med.</example>
+        <example>Jag har redan ätit.</example>
+        <example>Att bry sig om det har redan blivit en vana.</example>
+        <example>Han stannar hemma därför att han har redan blivit sjuk.</example>
+        <example>Han stannar nog därför att han har redan blivit sjuk.</example>
+        <example correction="han redan har">Det är nog för att <marker>han har redan</marker> ätit.</example>
+        <example correction="det redan har">Hon undrar om <marker>det har redan</marker> beslutats.</example>
+        <example>Han stannar hemma för att han har redan blivit sjuk.</example>
+        <example correction="jag redan har">Det är så att <marker>jag har redan</marker> bokat biljetten.</example>
+        <example>Vänta där du är så att jag har redan bokat biljetten när du ringer igen.</example>
+        <example correction="jag redan har">Anledningen är för att <marker>jag har redan</marker> bokat biljetten.</example>
+        <example correction="jag redan har">Det är nog så att <marker>jag har redan</marker> bokat biljetten.</example>
+      </rule>
+      <rule>
+        <!-- "som" as the subject of a relative clause: "en bok som finns
+             inte" for "som inte finns". -->
+        <pattern>
+          <token postag="NN.*|PN|PM.*" postag_regexp="yes"/>
+          <token>som</token>
+          <marker>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(NN|JJ|AB|PP|KN|SN|PN|VB:SUP|VB:PPC).*" postag_regexp="yes" regexp="yes" negate="yes">var|skulle|vill|får|måste|bor|såg|åt|vågar|stod|låg|satt</exception>
+            </token>
+            <token regexp="yes">inte|aldrig|ej</token>
+          </marker>
+          <token>
+            <exception postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+          </token>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\4 \3</suggestion>?</message>
+        <example correction="inte finns">Det är en bok som <marker>finns inte</marker> på biblioteket.</example>
+        <example>Det är en bok som inte finns på biblioteket.</example>
+        <example>Han är lika lång som jag.</example>
+        <example>Den budget som finns räcker inte.</example>
+        <example>Vi bor i ett hus som ligger inte långt från havet.</example>
+        <example>Kontrollera att de böcker som lånas inte redan är reserverade.</example>
+        <example>Kontrollera att de böcker som lånas inte fortfarande är reserverade.</example>
+        <example>Det är en bok som handlar inte om krig utan om kärlek.</example>
+        <example>Det är en bok som handlar inte om krig och död utan om kärlek.</example>
+        <example correction="inte jobbar">Den som <marker>jobbar inte</marker> fortfarande får lön.</example>
+        <example>Barn som bedöms inte kunna nå upp till kunskapskraven får stöd.</example>
+      </rule>
+      <rule>
+        <!-- the same at the end of unpunctuated text: "Jag undrar varför han kom inte" -->
+        <pattern>
+          <token regexp="yes">när|eftersom|medan|innan|tills|ifall|om|varför|hur|huruvida|förrän|vad|vem|vilken|vilket|vilka</token>
+          <marker>
+            <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(NN|JJ|AB|PP|KN|SN|PN|VB:SUP|VB:PPC).*" postag_regexp="yes" regexp="yes" negate="yes">var|skulle|vill|får|måste|bor|såg|åt|vågar|stod|låg|satt</exception>
+            </token>
+            <and>
+              <token regexp="yes">inte|aldrig|ej</token>
+              <token postag="SENT_END"/>
+            </and>
+          </marker>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
+        <example correction="han inte kom">Jag undrar varför <marker>han kom inte</marker></example>
+        <example>Jag undrar varför han inte kom</example>
+        <example>Att prata om det hjälper inte</example>
+        <example>Att fråga om det är inte farligt.</example>
+        <example>Att påminna honom om det hjälper inte.</example>
+      </rule>
+      <rule>
+        <!-- the same for "som" -->
+        <pattern>
+          <token postag="NN.*|PN|PM.*" postag_regexp="yes"/>
+          <token>som</token>
+          <marker>
+            <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+              <exception postag="(NN|JJ|AB|PP|KN|SN|PN|VB:SUP|VB:PPC).*" postag_regexp="yes" regexp="yes" negate="yes">var|skulle|vill|får|måste|bor|såg|åt|vågar|stod|låg|satt</exception>
+            </token>
+            <and>
+              <token regexp="yes">inte|aldrig|ej</token>
+              <token postag="SENT_END"/>
+            </and>
+          </marker>
+        </pattern>
+        <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\4 \3</suggestion>?</message>
+        <example correction="inte finns">Det är en bok som <marker>finns inte</marker></example>
+        <example>Det är en bok som inte finns</example>
+      </rule>
+    </rulegroup>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
