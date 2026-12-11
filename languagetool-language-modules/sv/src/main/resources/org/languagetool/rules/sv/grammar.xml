@@ -270,15 +270,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            samples; see the pull request. Not covered yet: a subject between modal and verb
            ("Kan du hjälper mig?"). -->
       <antipattern>
-        <!-- two modals: "De som vill och kan får söka" -->
-        <token>som</token>
-        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
-        <token regexp="yes">och|eller</token>
-        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
-      </antipattern>
-      <antipattern>
         <!-- relative clause ending in the modal, then inverted det -->
         <token>som</token>
         <token min="1" max="3" postag="(PN|NN|PM|DT|JJ).*|UNKNOWN" postag_regexp="yes">
@@ -307,7 +298,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
         <token regexp="yes">den|denna|dessa|de|dom
           <!-- not a time phrase: "som jag vill ser den här helgen" -->
@@ -316,7 +307,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
-        <!-- relative clause ending in the modal, then inverted pron -->
+        <!-- relative clause ending in the modal, then inverted den -->
         <token>som</token>
         <token min="1" max="3" postag="(PN|NN|PM|DT|JJ).*|UNKNOWN" postag_regexp="yes">
           <exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception>
@@ -326,9 +317,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token postag="VB:PRS.*" postag_regexp="yes">
+          <exception regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</exception>
+        </token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+        <token regexp="yes">den|denna|dessa|de|dom
+          <!-- not a time phrase: "som jag vill ser den här helgen" -->
+          <exception scope="next" regexp="yes">här|där</exception>
+          <exception scope="next" postag="NN.*" postag_regexp="yes"/>
+          <!-- nor a determiner before an adjective: "som jag vill ser dom nya
+               eleverna på"; after a copula it is the subject: "blir de glada" -->
+          <exception scope="next" postag="JJ.*" postag_regexp="yes"/>
+        </token>
       </antipattern>
       <antipattern>
         <!-- relative clause ending in the modal, then inverted ingen -->
@@ -398,7 +398,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
         <token regexp="yes">den|denna|dessa|de|dom
           <!-- not a time phrase: "som jag vill ser den här helgen" -->
@@ -407,7 +407,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
-        <!-- subordinate after a comma or conjunction clause ending in the modal, then inverted pron -->
+        <!-- subordinate after a comma or conjunction clause ending in the modal, then inverted den -->
         <token regexp="yes">[,;:]|att|och|men|eller</token>
         <token min="0" regexp="yes">även|bara|just|precis|så</token>
         <token regexp="yes">om|när|närhelst|eftersom|innan|medan|ifall|tills|fast|fastän|huruvida|hur|vad|vem|var|länge|fort|snart|dag|gång|än</token>
@@ -419,9 +419,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token postag="VB:PRS.*" postag_regexp="yes">
+          <exception regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</exception>
+        </token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+        <token regexp="yes">den|denna|dessa|de|dom
+          <!-- not a time phrase: "som jag vill ser den här helgen" -->
+          <exception scope="next" regexp="yes">här|där</exception>
+          <exception scope="next" postag="NN.*" postag_regexp="yes"/>
+          <!-- nor a determiner before an adjective: "som jag vill ser dom nya
+               eleverna på"; after a copula it is the subject: "blir de glada" -->
+          <exception scope="next" postag="JJ.*" postag_regexp="yes"/>
+        </token>
       </antipattern>
       <antipattern>
         <!-- subordinate after a comma or conjunction clause ending in the modal, then inverted ingen -->
@@ -493,7 +502,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
         <token regexp="yes">den|denna|dessa|de|dom
           <!-- not a time phrase: "som jag vill ser den här helgen" -->
@@ -502,7 +511,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
-        <!-- för att clause ending in the modal, then inverted pron -->
+        <!-- för att clause ending in the modal, then inverted den -->
         <token>för</token>
         <token>att</token>
         <token min="0" max="5" postag="(PN|NN|PM|DT|JJ|PP).*|UNKNOWN" postag_regexp="yes">
@@ -513,9 +522,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token postag="VB:PRS.*" postag_regexp="yes">
+          <exception regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</exception>
+        </token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+        <token regexp="yes">den|denna|dessa|de|dom
+          <!-- not a time phrase: "som jag vill ser den här helgen" -->
+          <exception scope="next" regexp="yes">här|där</exception>
+          <exception scope="next" postag="NN.*" postag_regexp="yes"/>
+          <!-- nor a determiner before an adjective: "som jag vill ser dom nya
+               eleverna på"; after a copula it is the subject: "blir de glada" -->
+          <exception scope="next" postag="JJ.*" postag_regexp="yes"/>
+        </token>
       </antipattern>
       <antipattern>
         <!-- för att clause ending in the modal, then inverted ingen -->
@@ -602,7 +620,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
         <token regexp="yes">den|denna|dessa|de|dom
           <!-- not a time phrase: "som jag vill ser den här helgen" -->
@@ -611,7 +629,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
-        <!-- "så länge/fort/snart" + a clause ending in the modal, then inverted pron, anywhere -->
+        <!-- "så länge/fort/snart" + a clause ending in the modal, then inverted den, anywhere -->
         <token>så</token>
         <token regexp="yes">länge|fort|snart</token>
         <token min="1" max="5" postag="(PN|NN|PM|DT|JJ).*|UNKNOWN" postag_regexp="yes">
@@ -622,9 +640,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token postag="VB:PRS.*" postag_regexp="yes">
+          <exception regexp="yes">är|var|vore|blir|blev|verkar|verkade|känns|kändes|låter|lät|förblir|förblev</exception>
+        </token>
         <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|längre|nog|ju|också|då|därför</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
+        <token regexp="yes">den|denna|dessa|de|dom
+          <!-- not a time phrase: "som jag vill ser den här helgen" -->
+          <exception scope="next" regexp="yes">här|där</exception>
+          <exception scope="next" postag="NN.*" postag_regexp="yes"/>
+          <!-- nor a determiner before an adjective: "som jag vill ser dom nya
+               eleverna på"; after a copula it is the subject: "blir de glada" -->
+          <exception scope="next" postag="JJ.*" postag_regexp="yes"/>
+        </token>
       </antipattern>
       <antipattern>
         <!-- "så länge/fort/snart" + a clause ending in the modal, then inverted ingen, anywhere -->
@@ -674,6 +701,60 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
+        <!-- two modals, and no other finite verb before the clause ends: "De som vill och kan får söka", not "Alla som vill eller kan hjälper oss får stanna" -->
+        <token>som</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token regexp="yes">och|eller</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token min="0" max="12">
+          <!-- no finite verb, except function words that also carry a verb
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+          <exception regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</exception>
+          <exception postag="SENT_END"/>
+        </token>
+        <token regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</token>
+      </antipattern>
+      <antipattern>
+        <!-- two modals, and no other finite verb before the text ends: "De som vill och kan får söka", not "Alla som vill eller kan hjälper oss får stanna" -->
+        <token>som</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token regexp="yes">och|eller</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token min="0" max="12">
+          <!-- no finite verb, except function words that also carry a verb
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+          <exception regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</exception>
+          <exception postag="SENT_END"/>
+        </token>
+        <token postag="SENT_END">
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- two modals, and no other finite verb before a new clause after a comma: "De som vill och kan får söka", not "Alla som vill eller kan hjälper oss får stanna" -->
+        <token>som</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token regexp="yes">och|eller</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token min="0" max="12">
+          <!-- no finite verb, except function words that also carry a verb
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+          <exception regexp="yes">[.!?;:,]|och|men|eller|som|där|när|eftersom</exception>
+          <exception postag="SENT_END"/>
+        </token>
+        <token>,</token>
+        <token regexp="yes">så|då|det|detta|vilket|sen|sedan|ja|nej|men|och|eller</token>
+      </antipattern>
+      <antipattern>
         <!-- an opening clause ending in the modal, and no other finite verb before the clause ends -->
         <token postag="SENT_START"/>
         <token min="0" max="2" regexp="yes">ja|tja|nej|nä|men|och|den|varje|första|sista|[-&#x2013;"“”»«]</token>
@@ -690,7 +771,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="VB:PRS.*" postag_regexp="yes"/>
         <token min="0" max="12">
           <!-- no finite verb, except function words that also carry a verb
-               reading: "för" (föra), "var" (vara) -->
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
           <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
           <exception regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</exception>
           <exception postag="SENT_END"/>
@@ -714,7 +795,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="VB:PRS.*" postag_regexp="yes"/>
         <token min="0" max="12">
           <!-- no finite verb, except function words that also carry a verb
-               reading: "för" (föra), "var" (vara) -->
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
           <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
           <exception regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</exception>
           <exception postag="SENT_END"/>
@@ -724,48 +805,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
-        <!-- an opening clause ending in the modal, then the main clause with an inverted pronoun: "Om ingen annan kan ställer jag upp" (short, so it fits where the longer check does not) -->
-        <token postag="SENT_START"/>
-        <token min="0" regexp="yes">även|bara|just|precis|så</token>
-        <token regexp="yes">om|när|närhelst|medan|eftersom|ifall|innan|tills|fast|fastän|snart|fort|länge</token>
-        <token min="1" max="4" postag="(PN|NN|PM|DT|JJ).*|UNKNOWN" postag_regexp="yes">
-          <exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception>
-        </token>
-        <token min="0" max="2" postag="AB.*" postag_regexp="yes">
-          <exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception>
-        </token>
-        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
-      </antipattern>
-      <antipattern>
-        <!-- a fronted object ending in the modal, then the main clause with a pronoun subject: "Det man kan lär man sig", "Allt min mamma kan har hon lärt mig", "Så gott jag kan hjälper jag till" -->
-        <token postag="SENT_START"/>
-        <token min="0" regexp="yes">så|det|allt</token>
-        <token regexp="yes">det|allt|vad|mycket|gott|mesta|lite|något|inget|ingenting|sånt|sådant|detta|den|dem|de|dom</token>
-        <token min="1" max="4" postag="(PN|NN|PM|DT|JJ).*|UNKNOWN" postag_regexp="yes">
-          <exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception>
-        </token>
-        <token min="0" max="2" postag="AB.*" postag_regexp="yes">
-          <exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception>
-        </token>
-        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:PRS.*" postag_regexp="yes"/>
-        <token min="0" max="2" regexp="yes">inte|aldrig|alltid|heller|nog|ju|också|då</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
-      </antipattern>
-      <antipattern>
-        <!-- a parenthetical "tror jag": "Det kan tror jag bli bra" -->
-        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token regexp="yes">tror|tycker|tänker|menar|antar|hoppas|vet|förstår|säger|sa</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token postag="VB:INF.*" postag_regexp="yes"/>
-      </antipattern>
-      <antipattern>
         <!-- a concessive "än" clause: "Hur gärna jag än vill går det inte", "Vart vi än ska följer hunden med" -->
         <token>än</token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
@@ -773,13 +812,58 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token postag="VB:PRS.*" postag_regexp="yes"/>
       </antipattern>
       <antipattern>
-        <!-- two coordinated verbs in a relative clause: "Den som vill men inte kan får hjälp" -->
+        <!-- two coordinated verbs in a relative clause, and no other finite verb before the clause ends: "Den som vill men inte kan får hjälp" -->
         <token>som</token>
         <token postag="VB:PRS.*" postag_regexp="yes"/>
         <token regexp="yes">och|men|eller</token>
         <token min="0">inte</token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token min="0" max="12">
+          <!-- no finite verb, except function words that also carry a verb
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+          <exception regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</exception>
+          <exception postag="SENT_END"/>
+        </token>
+        <token regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</token>
+      </antipattern>
+      <antipattern>
+        <!-- two coordinated verbs in a relative clause, and no other finite verb before the text ends: "Den som vill men inte kan får hjälp" -->
+        <token>som</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token regexp="yes">och|men|eller</token>
+        <token min="0">inte</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token min="0" max="12">
+          <!-- no finite verb, except function words that also carry a verb
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+          <exception regexp="yes">[.!?;:]|och|men|eller|som|där|när|eftersom</exception>
+          <exception postag="SENT_END"/>
+        </token>
+        <token postag="SENT_END">
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- two coordinated verbs in a relative clause, and no other finite verb before a new clause after a comma: "Den som vill men inte kan får hjälp" -->
+        <token>som</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token regexp="yes">och|men|eller</token>
+        <token min="0">inte</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token postag="VB:PRS.*" postag_regexp="yes"/>
+        <token min="0" max="12">
+          <!-- no finite verb, except function words that also carry a verb
+               reading: "för" (föra), "var" (vara): "tar med var sin stol" -->
+          <exception postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">för|var|mot|bara|sen|mer</exception>
+          <exception regexp="yes">[.!?;:,]|och|men|eller|som|där|när|eftersom</exception>
+          <exception postag="SENT_END"/>
+        </token>
+        <token>,</token>
+        <token regexp="yes">så|då|det|detta|vilket|sen|sedan|ja|nej|men|och|eller</token>
       </antipattern>
       <antipattern>
         <!-- "gå vill" (go astray): "Den som går vill hamnar fel" -->
@@ -810,7 +894,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token regexp="yes">är|var|vore</token>
       </antipattern>
       <antipattern>
         <!-- "för att" + a clause ending in the modal + copula: "bara för att man kan är inte vettigt" -->
@@ -824,7 +908,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|alltså|helst|ändå|egentligen|absolut|tyvärr|ofta|ibland|nu|först|heller|längre|hellre|själv|därför|sedan|sen|fortfarande|lätt</token>
-        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token regexp="yes">är|var|vore</token>
       </antipattern>
       <antipattern>
         <!-- a question with a noun subject: "Kan fiskar känna smärta?" -->
@@ -881,7 +965,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>som</token>
         <token min="1" max="2" regexp="yes">inte|längre|aldrig|själv|själva|ju|nu|också</token>
         <token regexp="yes">vill|ville</token>
-        <token regexp="yes">är|var|blir|blev|vore</token>
+        <token regexp="yes">är|var|vore</token>
       </antipattern>
       <antipattern>
         <!-- the idiom "som sig bör" -->
@@ -1016,6 +1100,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <!-- a passive in -as is also the infinitive, even where the dictionary
                    lacks that reading: "Här skall klagas" -->
               <exception regexp="yes">.*as</exception>
+              <!-- a subject pronoun after the verb: the modal ends a clause and the main
+                   clause inverts ("om du vill går vi") -->
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man</exception>
             </token>
           </marker>
         </pattern>
@@ -1065,6 +1152,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Om allt fungerar som det ska har vi tur.</example>
         <example>Enligt lagen kan endast makar adoptera tillsammans.</example>
         <example>Den som går vill hamnar fel.</example>
+        <example correction="hjälpa">Alla som vill eller kan <marker>hjälper</marker> oss får stanna.</example>
+        <example>De som vill och kan får söka.</example>
+        <example>Den som vill men inte kan får hjälp.</example>
+        <example>Den som vill men inte kan får hjälp, det är självklart.</example>
+        <example>De som vill och kan hjälper till, så blir det klart snabbt.</example>
+        <example correction="se">Det är skolan som jag vill <marker>ser</marker> dom nya eleverna på.</example>
+        <example>Om ni vill blir de glada.</example>
+        <example>De som vill och kan tar med var sin stol.</example>
         <example correction="komma">Jag kan tyvärr inte <marker>kommer</marker> i morgon.</example>
         <example correction="klara">Jag vet inte om jag kan <marker>klarar</marker> det.</example>
         <example correction="lära">Om man vill <marker>lär</marker> sig svenska, måste man prata.</example>
@@ -1074,8 +1169,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Får ärkebiskopen som han vill kommer två gäster.</example>
         <example>Om ni vill får de stanna.</example>
         <example>Om ni vill blir de glada.</example>
-        <example correction="säga">Jag vill <marker>säger</marker> jag är ledsen.</example>
-        <example>Om ingen annan kan ställer jag upp.</example>
         <example correction="ringa">Jag ska <marker>ringer</marker> de andra i morgon.</example>
         <example correction="spela">Jag har en kompis som också vill <marker>spelar</marker> fotboll.</example>
         <example correction="sitta">Jag vet inte var vi ska <marker>sitter</marker>.</example>
@@ -1153,6 +1246,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token postag="VB:PRS.*" postag_regexp="yes" regexp="yes">klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort)?ger
               <exception postag="(AB|KN|PP|SN).*" postag_regexp="yes"/>
+              <!-- a subject pronoun after the verb: the modal ends a clause and the main
+                   clause inverts ("om du vill går vi") -->
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man</exception>
             </token>
           </marker>
         </pattern>
@@ -1170,6 +1266,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="ha">Jag vill <marker>har</marker> de röda skorna.</example>
         <example correction="bli">Jag undrar om hon vill <marker>blir</marker> det nya lagets kapten.</example>
         <example correction="HA">Jag vill <marker>HAR</marker> en ny jacka.</example>
+        <example correction="bli">Jag vet inte var vi ska <marker>blir</marker> placerade.</example>
+        <example correction="bli">Jag studerade för att jag ville <marker>blir</marker> läkare.</example>
+        <example>Var vi ska är oklart.</example>
+        <example>Bara för att man kan är inte vettigt.</example>
       </rule>
       <rule>
         <pattern>
@@ -1194,6 +1294,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <!-- a passive in -as is also the infinitive, even where the dictionary
                    lacks that reading: "Här skall klagas" -->
               <exception regexp="yes">.*as</exception>
+              <!-- a subject pronoun after the verb: the modal ends a clause and the main
+                   clause inverts ("om du vill går vi") -->
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man</exception>
             </token>
           </marker>
           <token min="0" max="8">
@@ -1216,6 +1319,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>För de som vill erbjuds tatuering på händer och fötter.</example>
         <example>Alla som vill får vara med om de vill.</example>
         <example>Alla som vill får ta med egna kläder.</example>
+        <example>Alla som vill tror jag får komma.</example>
       </rule>
       <rule>
         <pattern>
@@ -1231,6 +1335,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <marker>
             <token postag="VB:PRS.*" postag_regexp="yes" regexp="yes">klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort)?ger
               <exception postag="(AB|KN|PP|SN).*" postag_regexp="yes"/>
+              <!-- a subject pronoun after the verb: the modal ends a clause and the main
+                   clause inverts ("om du vill går vi") -->
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man</exception>
             </token>
           </marker>
           <token min="0" max="8">
@@ -1246,6 +1353,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>Efter ett modalt hjälpverb som "\3" används infinitiv. Menade du: <suggestion><match no="5" regexp_match="(?i)r$" regexp_replace=""/></suggestion>?</message>
         <example correction="ha">De som vill <marker>har</marker> en bil kan parkera här.</example>
+        <example>Alla som vill har jag hört får komma.</example>
         <example>De som vill har en bil.</example>
       </rule>
     </rulegroup>
