@@ -13678,20 +13678,42 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>molecular(es)?</token>
             </antipattern>
 
-            <!-- Protect coordinated adjectives -->
+            <!-- Protect coordinated adjective and participle agreement -->
             <antipattern>
                 <token regexp='yes'>pesos?</token>
                 <token regexp='yes'>molecular(es)?</token>
+                <token regexp='yes' min='0'>relativos?</token>
                 <token regexp='yes'>e|ou</token>
-                <token postag='AQ.M[SP].*' postag_regexp='yes'/>
+                <token postag='AQ.M[SP].*|VMP00[SP]M' postag_regexp='yes'/>
             </antipattern>
 
             <!-- Protect predicative adjective and participle agreement -->
             <antipattern>
                 <token regexp='yes'>pesos?</token>
                 <token regexp='yes'>molecular(es)?</token>
+                <token regexp='yes' min='0'>relativos?</token>
                 <token regexp='yes' inflected='yes'>ser|estar|parecer</token>
                 <token postag='AQ.M[SP].*|VMP00[SP]M' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Protect following masculine singular adjectives and participles -->
+            <antipattern>
+                <token>peso</token>
+                <token>molecular</token>
+                <token min='0'>relativo</token>
+                <token postag='AQ.MS.*|VMP00SM' postag_regexp='yes'>
+                    <exception>relativo</exception>
+                </token>
+            </antipattern>
+
+            <!-- Protect following masculine plural adjectives and participles -->
+            <antipattern>
+                <token>pesos</token>
+                <token>moleculares</token>
+                <token min='0'>relativos</token>
+                <token postag='AQ.MP.*|VMP00PM' postag_regexp='yes'>
+                    <exception>relativos</exception>
+                </token>
             </antipattern>
 
             <!-- #1: Masculine adjective or no preceding adjective -->
@@ -13723,16 +13745,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="massas moleculares">São substâncias com diferentes valores de <marker>pesos moleculares</marker>.</example>
                 <example>Calculámos a massa molecular da substância.</example>
                 <example>O peso molecular é elevado.</example>
-                <example>Determinámos o peso molecular e atómico.</example>
-                <example>O muito baixo peso molecular da substância.</example>
-                <example>Calculámos o peso molecular relativo.</example>
-                <example>Ignore esse insignificante peso molecular.</example>
-                <example>O peso molecular é elevado.</example>
                 <example>Os pesos moleculares são elevados.</example>
                 <example>O peso molecular foi determinado.</example>
                 <example>Os pesos moleculares foram determinados.</example>
                 <example>O peso molecular é baixo.</example>
                 <example>Os pesos moleculares são baixos.</example>
+                <example>Determinámos o peso molecular e atómico.</example>
+                <example>O muito baixo peso molecular da substância.</example>
+                <example>Calculámos o peso molecular relativo.</example>
+                <example>Ignore esse insignificante peso molecular.</example>
+                <example>Analisámos o peso molecular elevado.</example>
+                <example>Analisámos os pesos moleculares elevados.</example>
+                <example>Analisámos os pesos moleculares determinados.</example>
             </rule>
 
             <!-- #2: Common-gender preceding adjective -->
@@ -13756,6 +13780,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="as grandes massas moleculares">Analisámos <marker>os grandes pesos moleculares</marker>.</example>
                 <example>Determinámos a grande massa molecular da substância.</example>
                 <example>Ignore esse insignificante peso molecular relativo.</example>
+                <example>Analisámos o grande peso molecular estimado.</example>
+                <example>Analisámos os grandes pesos moleculares estimados.</example>
             </rule>
 
             <!-- #3: Relative molecular mass with masculine adjective or no preceding adjective -->
@@ -13780,6 +13806,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="a baixa massa molecular relativa">Determinámos <marker>o baixo peso molecular relativo</marker>.</example>
                 <example correction="das baixas massas moleculares relativas">O estudo <marker>dos baixos pesos moleculares relativos</marker>.</example>
                 <example>Calculámos a massa molecular relativa.</example>
+                <example>O peso molecular relativo é elevado.</example>
+                <example>Os pesos moleculares relativos são elevados.</example>
+                <example>Analisámos os pesos moleculares relativos elevados.</example>
+                <example>Determinámos o peso molecular relativo e absoluto.</example>
             </rule>
 
             <!-- #4: Relative molecular mass with common-gender preceding adjective -->
@@ -13797,6 +13827,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="essas insignificantes massas moleculares relativas">Ignore <marker>esses insignificantes pesos moleculares relativos</marker>.</example>
                 <example correction="a grande massa molecular relativa">Determinámos <marker>o grande peso molecular relativo</marker>.</example>
                 <example>Determinámos a grande massa molecular relativa.</example>
+                <example>O grande peso molecular relativo é elevado.</example>
+                <example>Os grandes pesos moleculares relativos são elevados.</example>
+                <example>Analisámos os grandes pesos moleculares relativos estimados.</example>
             </rule>
         </rulegroup>
 
