@@ -15195,18 +15195,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token inflected='yes' postag='VMP00[SP][MF]' postag_regexp='yes'>denominar</token>
                     <token>como</token>
                     <token>sendo</token>
+                    <token min='0' max='1' regexp='yes' postag='DA.+' postag_regexp='yes'>[ao]s?</token>
                 </marker>
+                <or>
+                    <token postag='_QUOT'/>
+                    <token>
+                        <exception postag='_QUOT'/>
+                        <exception regexp='yes' postag='DA.+' postag_regexp='yes'>[ao]s?</exception>
+                    </token>
+                </or>
             </pattern>
-            <message>Para tornar a frase mais concisa, pondere eliminar a expressão redundante &quot;como sendo&quot;.</message>
+            <message>Para tornar a frase mais concisa, pondere simplificar esta expressão.</message>
             <suggestion>\1 \2</suggestion>
+            <example correction="é denominada">Por isso <marker>é denominada como sendo a</marker> resiliência.</example>
             <example correction="é denominada">Esta capacidade <marker>é denominada como sendo</marker> resiliência.</example>
-            <example correction="foi denominado">O fenómeno <marker>foi denominado como sendo</marker> efeito de halo.</example>
-            <example correction="são denominadas">Estas estruturas <marker>são denominadas como sendo</marker> células.</example>
-            <example correction="foram denominados">Os elementos <marker>foram denominados como sendo</marker> agentes.</example>
+            <example correction="foi denominado">O fenómeno <marker>foi denominado como sendo o</marker> efeito de halo.</example>
+            <example correction="são denominadas">Estas estruturas <marker>são denominadas como sendo as</marker> células.</example>
+            <example correction="foram denominados">Os elementos <marker>foram denominados como sendo os</marker> agentes.</example>
             <example correction="ser denominada">Esta técnica pode <marker>ser denominada como sendo</marker> regressão linear.</example>
             <example correction="é denominada">A cidade <marker>é denominada como sendo</marker> «a Cidade Invicta».</example>
+            <example correction="é denominada">A cidade <marker>é denominada como sendo</marker> “a Cidade Invicta”.</example>
+            <example correction="é denominada">A cidade <marker>é denominada como sendo</marker> "a Cidade Invicta".</example>
             <example>Esta capacidade é denominada resiliência.</example>
-            <example>O fenómeno foi denominado efeito de halo.</example>
             <example>Esta técnica é considerada como sendo inovadora.</example>
             <example>Os investigadores denominaram o fenómeno efeito de halo.</example>
         </rule>
