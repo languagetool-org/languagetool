@@ -15307,89 +15307,173 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- ESTAR + ADVÉRBIO + A + VERBO verbo + advérbio -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-05 (21-OCT-2020+)     -->
-        <rulegroup id='ESTAR_ADVÉRBIO_A_VERBO_VERBO_ADVÉRBIO' name="✂️ Estar + Adv + A + Verbo → Verbo + Adv" type="style" tone_tags="objective">
-            <!--IDEA shorten_it-->
+        <rulegroup id='ESTAR_ADVÉRBIO_A_VERBO_VERBO_ADVÉRBIO' name="✂️ Estar + Adv. + a + V.Inf. → Verbo + Adv." type='style' tone_tags='objective'>
+            <!-- IDEA shorten_it -->
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
+            <!-- The disambiguator may retain only VMSF1S0/VMSF3S0 readings -->
+
+            <!-- Preserve coordinated infinitives sharing the same auxiliary -->
+            <!-- Allow long complements without crossing explicit clause boundaries -->
+            <!-- Avoid blocking ambiguous adjectives with verbal POS readings -->
+            <antipattern>
+                <token regexp='yes'>estou|estás|está|estamos|estais|estão</token>
+                <token postag='RM'/>
+                <token>a</token>
+                <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' skip='-1'>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                    <exception scope='next' postag='CS'/>
+                    <exception scope='next' regexp='yes'>que|porque|quando|enquanto|embora|se|caso|conquanto|porquanto|pois|mas|porém|contudo|todavia</exception>
+                </token>
+                <token regexp='yes'>e|ou|nem|,</token>
+                <token min='0' max='1'>a</token>
+                <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes'/>
+                <example>Estou atualmente a estudar e a trabalhar.</example>
+                <example>Estou atualmente a estudar português e a trabalhar em Lisboa.</example>
+                <example>Estamos atualmente a analisar os dados e a preparar o relatório.</example>
+                <example>Estou atualmente a estudar os efeitos da alteração da temperatura da água nos oceanos tropicais e a trabalhar em Lisboa.</example>
+            </antipattern>
+
+            <!-- Preserve enclitic pronouns when the hyphen is a separate token -->
+            <antipattern>
+                <token regexp='yes'>estou|estás|está|estamos|estais|estão</token>
+                <token postag='RM'/>
+                <token>a</token>
+                <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes'/>
+                <token regexp='yes' spacebefore='no'>[-‐‑]</token>
+            </antipattern>
+
+            <!-- Preserve proclitic pronouns preceding the auxiliary -->
+            <antipattern>
+                <token regexp='yes' postag='PP.+' postag_regexp='yes'>me|te|se|nos|vos|o|a|os|as|lhe|lhes</token>
+                <token regexp='yes'>estou|estás|está|estamos|estais|estão</token>
+                <token postag='RM'/>
+                <token>a</token>
+                <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes'/>
+            </antipattern>
+
             <!-- ESTOU -->
             <rule>
                 <pattern>
                     <token>estou</token>
-                    <token postag='RM'/>
+                    <token postag='RM' regexp='yes'>atualmente|actualmente|presentemente|habitualmente|regularmente|frequentemente|diariamente|semanalmente|mensalmente|anualmente</token>
                     <token>a</token>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' regexp='yes'>\p{L}+r
+                        <exception postag='V.+:.+' postag_regexp='yes'/>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='V.+' postag_regexp="yes" postag_replace='VMIP1S0'/> \2</suggestion>
+                <suggestion><match no='4' postag='VMN0000|VMSF[13]S0' postag_regexp='yes' postag_replace='VMIP1S0'/> \2</suggestion>
                 <example correction="treino atualmente">Por isso <marker>estou atualmente a treinar</marker> para a guerra.</example>
+                <example correction="Trabalho regularmente"><marker>Estou regularmente a trabalhar</marker> neste projeto.</example>
+                <example correction="Estudo atualmente"><marker>Estou atualmente a estudar</marker> português porque quero aprender e trabalhar em Lisboa.</example>
+                <example correction="Estudo atualmente"><marker>Estou atualmente a estudar</marker> português, mas quero aprender e trabalhar em Lisboa.</example>
+                <example correction="Estudo atualmente"><marker>Estou atualmente a estudar</marker> documentos que permitem compreender e interpretar os resultados.</example>
+                <example>Estou ainda a treinar.</example>
+                <example>Estou já a terminar o trabalho.</example>
+                <example>Estou quase a terminar o relatório.</example>
+                <example>Estou apenas a observar.</example>
+                <example>Estou agora a estudar.</example>
+                <example>Estou atualmente a preparar-me para o exame.</example>
+                <example>Estou atualmente a estudar e a trabalhar.</example>
+                <example>Estou atualmente a estudar e trabalhar.</example>
+                <example>Estou atualmente a estudar os efeitos da alteração da temperatura da água nos oceanos tropicais e a trabalhar em Lisboa.</example>
             </rule>
 
             <!-- ESTÁS -->
             <rule>
                 <pattern>
                     <token>estás</token>
-                    <token postag='RM'/>
+                    <token postag='RM' regexp='yes'>atualmente|actualmente|presentemente|habitualmente|regularmente|frequentemente|diariamente|semanalmente|mensalmente|anualmente</token>
                     <token>a</token>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' regexp='yes'>\p{L}+r
+                        <exception postag='V.+:.+' postag_regexp='yes'/>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='V.+' postag_regexp="yes" postag_replace='VMIP2S0'/> \2</suggestion>
+                <suggestion><match no='4' postag='VMN0000|VMSF[13]S0' postag_regexp='yes' postag_replace='VMIP2S0'/> \2</suggestion>
                 <example correction="treinas atualmente">Por isso <marker>estás atualmente a treinar</marker> para a guerra.</example>
+                <example>Estás só a imaginar coisas.</example>
+                <example>Estás atualmente a dedicar-te ao projeto.</example>
             </rule>
 
             <!-- ESTÁ -->
             <rule>
                 <pattern>
                     <token>está</token>
-                    <token postag='RM'/>
+                    <token postag='RM' regexp='yes'>atualmente|actualmente|presentemente|habitualmente|regularmente|frequentemente|diariamente|semanalmente|mensalmente|anualmente</token>
                     <token>a</token>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' regexp='yes'>\p{L}+r
+                        <exception postag='V.+:.+' postag_regexp='yes'/>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='V.+' postag_regexp="yes" postag_replace='VMIP3S0|VMM02S0'/> \2</suggestion>
+                <suggestion><match no='4' postag='VMN0000|VMSF[13]S0' postag_regexp='yes' postag_replace='VMIP3S0'/> \2</suggestion>
                 <example correction="treina atualmente">Por isso <marker>está atualmente a treinar</marker> para a guerra.</example>
+                <example correction="desenvolve atualmente">O investigador <marker>está atualmente a desenvolver</marker> uma nova teoria.</example>
+                <example>Ele está mesmo a trabalhar.</example>
+                <example>Ele está atualmente a preparar-se.</example>
+                <example>Ele está atualmente a analisar os dados e a escrever o artigo.</example>
             </rule>
 
             <!-- ESTAMOS -->
             <rule>
                 <pattern>
                     <token>estamos</token>
-                    <token postag='RM'/>
+                    <token postag='RM' regexp='yes'>atualmente|actualmente|presentemente|habitualmente|regularmente|frequentemente|diariamente|semanalmente|mensalmente|anualmente</token>
                     <token>a</token>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' regexp='yes'>\p{L}+r
+                        <exception postag='V.+:.+' postag_regexp='yes'/>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='V.+' postag_regexp="yes" postag_replace='VMIP1P0'/> \2</suggestion>
+                <suggestion><match no='4' postag='VMN0000|VMSF[13]S0' postag_regexp='yes' postag_replace='VMIP1P0'/> \2</suggestion>
                 <example correction="treinamos atualmente">Por isso <marker>estamos atualmente a treinar</marker> para a guerra.</example>
+                <example correction="analisamos atualmente">Nós <marker>estamos atualmente a analisar</marker> os resultados.</example>
+                <example>Estamos ainda a investigar o fenómeno.</example>
+                <example>Estamos atualmente a preparar-nos.</example>
+                <example>Estamos atualmente a analisar os dados e a preparar o relatório.</example>
             </rule>
 
             <!-- ESTAIS -->
             <rule>
                 <pattern>
                     <token>estais</token>
-                    <token postag='RM'/>
+                    <token postag='RM' regexp='yes'>atualmente|actualmente|presentemente|habitualmente|regularmente|frequentemente|diariamente|semanalmente|mensalmente|anualmente</token>
                     <token>a</token>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' regexp='yes'>\p{L}+r
+                        <exception postag='V.+:.+' postag_regexp='yes'/>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='V.+' postag_regexp="yes" postag_replace='VMIP2P0'/> \2</suggestion>
+                <suggestion><match no='4' postag='VMN0000|VMSF[13]S0' postag_regexp='yes' postag_replace='VMIP2P0'/> \2</suggestion>
                 <example correction="treinais atualmente">Por isso <marker>estais atualmente a treinar</marker> para a guerra.</example>
+                <example>Estais quase a terminar.</example>
+                <example>Estais atualmente a preparar-vos.</example>
             </rule>
 
             <!-- ESTÃO -->
             <rule>
                 <pattern>
                     <token>estão</token>
-                    <token postag='RM'/>
+                    <token postag='RM' regexp='yes'>atualmente|actualmente|presentemente|habitualmente|regularmente|frequentemente|diariamente|semanalmente|mensalmente|anualmente</token>
                     <token>a</token>
-                    <token postag='V.+' postag_regexp='yes'/>
+                    <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' regexp='yes'>\p{L}+r
+                        <exception postag='V.+:.+' postag_regexp='yes'/>
+                    </token>
                 </pattern>
                 <message>&simplify_msg;</message>
-                <suggestion><match no='4' postag='V.+' postag_regexp="yes" postag_replace='VMIP3P0'/> \2</suggestion>
+                <suggestion><match no='4' postag='VMN0000|VMSF[13]S0' postag_regexp='yes' postag_replace='VMIP3P0'/> \2</suggestion>
                 <example correction="treinam atualmente">Por isso <marker>estão atualmente a treinar</marker> para a guerra.</example>
+                <example correction="publicam regularmente">Os investigadores <marker>estão regularmente a publicar</marker> artigos científicos.</example>
+                <example>Estão sempre a reclamar.</example>
+                <example>Estão atualmente a organizar-se.</example>
+                <example>Estão atualmente a estudar os resultados ou a desenvolver novas hipóteses.</example>
             </rule>
 
         </rulegroup>
+
+
         <rulegroup id='QUE_ADJ_NC_VERBO' name="Que + Adj/NC + Verbo" type="style" tags="picky" tone_tags="objective">
             <!--IDEA shorten_it-->
             <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-06-25 + 2022-04-26 + 2022-06-23 + 2022-10-01 (25-JUN-2021+)      -->
