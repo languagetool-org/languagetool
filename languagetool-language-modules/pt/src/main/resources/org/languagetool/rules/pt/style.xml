@@ -14297,31 +14297,64 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- QUE O NOSSO ALGORITMO SUPPORTA suportado pelo nosso algoritmo -->
-        <rule id='QUE_ARTDEF_PRONPOSS_NOMECOMUM_VERBO' name="✂️ Que + Art.Def.+ Pron.Poss. + NomeC. + Verbo → Verbo.Part.Pass. + pel[ao](s) + Pron.Poss. + NomeC." type="style">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-12-18 (25-JUL-2022+) -->
+        <rule id='QUE_ARTDEF_PRONPOSS_NOMECOMUM_VERBO' name="✂️ Simplificar oração relativa com particípio passado" type='style' tags='picky'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
             <!--
-            Alguns cenários que o nosso algoritmo suporta. → Alguns cenários suportados pelo nosso algoritmo.
+                Convert relative clauses into participial constructions.
+
+                The past participle agrees with the antecedent.
+                The agent introduced by "por" agrees with the original subject.
+
+                Use a conservative list of transitive verbs.
             -->
+
+            <antipattern>
+                <!-- Protect relative clauses with additional elements after the verb. -->
+                <token>que</token>
+                <token postag='DA0[MF][SP]0' postag_regexp='yes'/>
+                <token postag='DP...P' postag_regexp='yes'/>
+                <token postag='NC[MF][SP]000' postag_regexp='yes'/>
+                <token postag='VMIP3[SP]0' postag_regexp='yes'/>
+                <token regexp='yes' negate='yes'>[.!?;:…]</token>
+                <example>Os cenários que o nosso algoritmo suporta e analisa.</example>
+                <example>Os resultados que a nossa equipa apresenta aos investigadores.</example>
+                <example>Os dados que o nosso sistema processa diariamente.</example>
+                <example>Os documentos que a nossa equipa analisa, revê e publica.</example>
+                <example>Os problemas que o nosso sistema resolve em segundos.</example>
+            </antipattern>
+
             <pattern>
-                <token postag='NC.+' postag_regexp='yes'>
+                <token postag='NC[MF][SP]000' postag_regexp='yes'>
                     <exception postag='V.+' postag_regexp='yes'/>
                 </token>
                 <marker>
                     <token>que</token>
-                    <token postag='DA.+' postag_regexp='yes'/>
+                    <token postag='DA0[MF][SP]0' postag_regexp='yes'/>
                     <token postag='DP...P' postag_regexp='yes'/>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
-                    <token postag='VMIP3.+' postag_regexp='yes'>
-                        <exception regexp='yes' inflected='yes'>estar|ser|ter</exception>
-                    </token>
+                    <token postag='NC[MF][SP]000' postag_regexp='yes'/>
+                    <token regexp='yes' inflected='yes' postag='VMIP3[SP]0' postag_regexp='yes'>analisar|aplicar|apresentar|armazenar|avaliar|calcular|classificar|comparar|confirmar|construir|controlar|corrigir|criar|definir|demonstrar|descrever|desenvolver|detetar|detectar|documentar|elaborar|estudar|executar|gerar|identificar|implementar|interpretar|investigar|medir|modificar|monitorizar|monitorar|observar|organizar|produzir|programar|publicar|recolher|registar|registrar|representar|resolver|selecionar|simular|suportar|testar|utilizar|validar|verificar</token>
                 </marker>
             </pattern>
-            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:6 lemmaSelect:V.* postagFrom:1 postagSelect:NC(.)(.)000 postagReplace:VMP00\b2\b1" />
-            <message>Poderá tornar o texto mais fluido.</message>
-            <suggestion>{suggestion} <match no='3' postag='DA0(..)0' postag_replace='SPS00:DA0$10'>por:o</match> \4 \5</suggestion>
+            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:6 lemmaSelect:VMIP3[SP]0 postagFrom:1 postagSelect:NC([MF])([SP])000 postagReplace:VMP00\b2\b1"/>
+            <message>Para tornar o texto mais conciso, pondere substituir a oração relativa por uma construção com o particípio passado, se o sentido original se mantiver.</message>
+            <suggestion>{suggestion} <match no='3' postag='DA0([MF][SP])0' postag_replace='SPS00:DA0$10'>por:o</match> \4 \5</suggestion>
             <example correction="suportados pelo nosso algoritmo">Alguns cenários <marker>que o nosso algoritmo suporta</marker>.</example>
+            <example correction="analisado pelos nossos técnicos">O relatório <marker>que os nossos técnicos analisam</marker>.</example>
+            <example correction="desenvolvida pela nossa equipa">A aplicação <marker>que a nossa equipa desenvolve</marker>.</example>
+            <example correction="confirmadas pelas nossas investigadoras">As hipóteses <marker>que as nossas investigadoras confirmam</marker>.</example>
+            <example correction="gerados pelo nosso sistema">Os resultados <marker>que o nosso sistema gera</marker>.</example>
+            <example correction="utilizadas pela nossa empresa">As ferramentas <marker>que a nossa empresa utiliza</marker>.</example>
+            <example correction="resolvidos pelos nossos investigadores">Os problemas <marker>que os nossos investigadores resolvem</marker>.</example>
+            <example>Os locais que os nossos investigadores visitam frequentemente.</example>
+            <example>As condições que a nossa equipa considera essenciais.</example>
+            <example>Os problemas que os nossos investigadores conseguem resolver.</example>
+            <example>As ferramentas que os nossos técnicos têm.</example>
+            <example>As dificuldades que a nossa equipa enfrenta e procura ultrapassar.</example>
+            <example>As circunstâncias que o nosso diretor desconhece.</example>
         </rule>
+
+
         <!-- QUE É CONSIDERADA considerada -->
         <rulegroup id='QUE_É_PARTPASS_PARTPASS' name="✂️ que é + V.Part.Pass → V.Part.Pass" type='style' tone_tags="objective">
             <!--IDEA shorten_it-->
