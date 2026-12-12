@@ -251,7 +251,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            main clause ("som när han läser inte kan ..."). -->
       <antipattern>
         <!-- "inte" with a focus word: "eftersom han var inte bara snäll utan också klok" -->
-        <token regexp="yes">inte|aldrig</token>
+        <token regexp="yes">inte|aldrig|ej</token>
         <token regexp="yes">bara|minst|enbart|endast|förrän|heller|alls|helt|direkt|ens</token>
       </antipattern>
       <antipattern>
@@ -451,6 +451,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>att</token>
       </antipattern>
       <antipattern>
+        <!-- the same after a perfect auxiliary: "Du har oavsett vad du vill inte fått något svar" -->
+        <token regexp="yes">har|hade</token>
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|kanske|säkert|alltid|nu|då</token>
+        <token>oavsett</token>
+        <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token postag="VB:SUP.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- the same with an untagged supine: "Jag har oavsett vad jag gör inte lyckats"; "Du har oavsett vad du vill inte fått något svar" -->
+        <token regexp="yes">har|hade</token>
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|kanske|säkert|alltid|nu|då</token>
+        <token>oavsett</token>
+        <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token regexp="yes">.+ats</token>
+      </antipattern>
+      <antipattern>
         <!-- "vad jag vet" as a parenthesis after the verb and its inverted subject:
              "Det har han vad jag vet inte."; not a question: "Fattar du vad jag vet inte?" -->
         <token>
@@ -466,6 +488,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">inte|aldrig|ej</token>
       </antipattern>
       <antipattern>
+        <!-- the same with "vad jag förstår", "vad det verkar":
+             "Det har han vad jag vet inte."; not a question: "Fattar du vad jag vet inte?" -->
+        <token>
+          <exception postag="SENT_START"/>
+        </token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception inflected="yes" regexp="yes">veta|säga|fråga|undra|förstå|berätta|visa|avgöra|minnas|glömma|förklara|bestämma|välja|tro|tycka|se|höra|göra|fatta|begripa|inse|märka|kolla|undersöka|räkna|lära|gissa|ana</exception>
+        </token>
+        <!-- not the subject again: "Här skriver jag vad jag förstår inte i texten" -->
+        <token regexp="yes">du|han|hon|ni|den|de|dom</token>
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">förstår|minns|hört|verkar|låter</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+      </antipattern>
+      <antipattern>
         <!-- "ej" negating a participle: "när man jämför ej nybyggda lägenheter" -->
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
           <exception inflected="yes" regexp="yes">vara|bli|ha</exception>
@@ -476,7 +514,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </antipattern>
       <antipattern>
         <!-- "inte långt från" (near): "ett hus som ligger inte långt från havet" -->
-        <token regexp="yes">inte|aldrig</token>
+        <token regexp="yes">inte|aldrig|ej</token>
         <token min="0">så</token>
         <token>långt</token>
         <token regexp="yes">från|ifrån|efter|innan|före|bort|borta</token>
@@ -611,6 +649,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="jag inte tror">Jag försöker avgöra vad <marker>jag tror inte</marker> att hon förstår.</example>
         <example>Han har vad jag vet inte bil.</example>
         <example>Det har han vad jag vet inte.</example>
+        <example>Det har han vad jag förstår inte.</example>
+        <example correction="jag inte förstår">Här skriver jag vad <marker>jag förstår inte</marker> i texten.</example>
+        <example correction="jag inte såg">Nu har vi vad <marker>jag såg inte</marker> på kartan.</example>
+        <example>Jag har oavsett vad jag gör inte lyckats.</example>
+        <example>Du har oavsett vad du vill inte fått något svar.</example>
         <example correction="jag inte vet">Fattar du vad <marker>jag vet inte</marker>?</example>
         <example>Du kommer oavsett vad du väljer inte att få jobb direkt.</example>
         <example>Han har nog vad jag vet inte bil.</example>
@@ -679,6 +722,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Han är lika lång som jag.</example>
         <example>Den budget som finns räcker inte.</example>
         <example>Vi bor i ett hus som ligger inte långt från havet.</example>
+        <example>Jag känner en man som bor ej långt från Stockholm.</example>
+        <example>Det är en bok som handlar ej enbart om krig.</example>
         <example>Kontrollera att de böcker som lånas inte redan är reserverade.</example>
         <example>Kontrollera att de böcker som lånas inte fortfarande är reserverade.</example>
         <example>Det är en bok som handlar inte om krig utan om kärlek.</example>
