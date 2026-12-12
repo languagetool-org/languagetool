@@ -15184,25 +15184,41 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="eficiente">O processo foi resolvido <marker>eficientemente</marker>, permanentemente e consistentemente.</example>
             </rule>
         </rulegroup>
-        <!-- DENOMINADA(O)(S) COMO SENDO denominada(o)(s) -->
-        <rule id='DENOMINADA' name="Denominada(o)(s)" tone_tags="objective">
-            <!-- IDEA shorten_it -->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-02-10 (1-JAN-2021+)      -->
-            <!--
-            Por isso é denominada como sendo a resiliência.
-            -->
+
+
+        <rule id='DENOMINADA' name="✂️ Ser denominado como sendo → Ser denominado" type='style' tone_tags='objective'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
             <pattern>
                 <marker>
-                    <token inflected="yes">ser</token>
-                    <token inflected="yes">denominar</token>
+                    <token inflected='yes' postag='V.+' postag_regexp='yes'>ser</token>
+                    <token inflected='yes' postag='VMP00[SP][MF]' postag_regexp='yes'>denominar</token>
                     <token>como</token>
                     <token>sendo</token>
-                    <token min="0" max="1" regexp="yes">[ao]s?</token>
+                    <token min='0' max='1' regexp='yes' postag='DA.+' postag_regexp='yes'>[ao]s?</token>
                 </marker>
-                <token negate="yes" regexp="yes">[ao]s?</token>
+                <or>
+                    <token postag='_QUOT'/>
+                    <token>
+                        <exception postag='_QUOT'/>
+                        <exception regexp='yes' postag='DA.+' postag_regexp='yes'>[ao]s?</exception>
+                    </token>
+                </or>
             </pattern>
-            <message>Substitua por <suggestion>\1 \2</suggestion>.</message>
+            <message>Para tornar a frase mais concisa, pondere simplificar esta expressão.</message>
+            <suggestion>\1 \2</suggestion>
             <example correction="é denominada">Por isso <marker>é denominada como sendo a</marker> resiliência.</example>
+            <example correction="é denominada">Esta capacidade <marker>é denominada como sendo</marker> resiliência.</example>
+            <example correction="foi denominado">O fenómeno <marker>foi denominado como sendo o</marker> efeito de halo.</example>
+            <example correction="são denominadas">Estas estruturas <marker>são denominadas como sendo as</marker> células.</example>
+            <example correction="foram denominados">Os elementos <marker>foram denominados como sendo os</marker> agentes.</example>
+            <example correction="ser denominada">Esta técnica pode <marker>ser denominada como sendo</marker> regressão linear.</example>
+            <example correction="é denominada">A cidade <marker>é denominada como sendo</marker> «a Cidade Invicta».</example>
+            <example correction="é denominada">A cidade <marker>é denominada como sendo</marker> “a Cidade Invicta”.</example>
+            <example correction="é denominada">A cidade <marker>é denominada como sendo</marker> "a Cidade Invicta".</example>
+            <example>Esta capacidade é denominada resiliência.</example>
+            <example>Esta técnica é considerada como sendo inovadora.</example>
+            <example>Os investigadores denominaram o fenómeno efeito de halo.</example>
         </rule>
 
 
