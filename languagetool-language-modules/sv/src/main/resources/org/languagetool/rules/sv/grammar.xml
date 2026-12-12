@@ -612,8 +612,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a clause ending in the modal, then an existential verb with formal "det", anywhere, with an adverb before "om" that does not follow a question verb: "Hör av dig också om du kan är det bra"; "Om du vet vad du vill blir det lättare"; not a question after the main verb: "Jag undrar om hon kan är det också" -->
         <token>
           <exception inflected="yes" regexp="yes">undra|fråga|veta|kolla|testa|pröva|bry|tvivla|undersöka|se|avgöra|bestämma|minnas|glömma|förstå</exception>
+          <exception regexp="yes">fortfarande|också|alltid|ofta|verkligen|faktiskt|nog|ju|själv|ännu|redan</exception>
         </token>
-        <token regexp="yes">fortfarande|också|alltid|ofta|verkligen|faktiskt|nog|ju|själv|ännu|redan</token>
+        <token min="1" max="2" regexp="yes">fortfarande|också|alltid|ofta|verkligen|faktiskt|nog|ju|själv|ännu|redan</token>
         <token regexp="yes">om|huruvida</token>
         <token min="1" max="5" postag="(PN|NN|PM|DT|JJ).*|UNKNOWN" postag_regexp="yes">
           <exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception>
@@ -1678,6 +1679,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- a verb of thinking with "de" as the subject of the clause after it: "Alla som vill tror de får komma"; not "de" as a determiner: "Jag vill hjälper de nya eleverna"; only after a relative clause, not "Jag vill tror de får komma"; not a relative clause on an object: "Jag hjälper alla som gärna vill tror de kan vinna" -->
         <token>
           <exception scope="previous" postag="VB.*" postag_regexp="yes"/>
+          <!-- an adverb that comes after the main verb: "Jag hjälper gärna alla som ...";
+               not "Bara de som", "Nästan alla som", "Många av dem som" -->
+          <exception scope="previous" regexp="yes">gärna|alltid|ofta|aldrig|ibland|sällan|verkligen|faktiskt|nog|ju|väl|redan|helst|egentligen|oftast</exception>
         </token>
         <token>som</token>
         <token min="0" max="2" postag="AB.*" postag_regexp="yes">
@@ -2296,11 +2300,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           </marker>
         </pattern>
         <message>Efter ett modalt hjälpverb som "\1" används infinitiv. Menade du: <suggestion><match no="3" postag="VB:PRS(:PF)?" postag_regexp="yes" postag_replace="VB:INF$1"/></suggestion>?</message>
+        <example>Om du vill kommer min bror och sjunger</example>
         <example>Alla som vill får veta var de nya eleverna bor.</example>
         <example>Jag kommer om jag kan är det okej?</example>
         <example correction="vara">Jag undrar om hon kan <marker>är</marker> det också.</example>
         <example correction="vara">Jag undrar fortfarande om hon kan <marker>är</marker> det också.</example>
         <example correction="tro">Jag hjälper alla som gärna vill <marker>tror</marker> de kan vinna.</example>
+        <example correction="tro">Jag hjälper gärna alla som vill <marker>tror</marker> de kan vinna.</example>
+        <example correction="vara">Jag undrar verkligen fortfarande om hon kan <marker>är</marker> det också.</example>
         <example correction="uttaga">De kan <marker>uttar</marker> pengarna i morgon.</example>
         <example>De som vill och kan hjälper till om barnen behöver stöd.</example>
         <example correction="vara">Jag stannar för att jag vill <marker>är</marker> med.</example>
@@ -2516,7 +2523,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Bara för att man kan är inte vettigt.</example>
         <example>Att spendera pengar bara för att man kan är inte vettigt.</example>
         <example>Om du vill tror de att du kan.</example>
-        <example>Om du vill kommer min bror och sjunger</example>
       </rule>
       <rule>
         <antipattern>
@@ -3502,6 +3508,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Alla som vill får ta med egna kläder.</example>
         <example>Alla som vill tror jag får komma.</example>
         <example>Alla som vill tror de får komma.</example>
+        <example>Många av dem som vill tror de kan vinna.</example>
+        <example>Nästan alla som vill tror de kan vinna.</example>
         <example>Alla som vill får göra vad de vill.</example>
       </rule>
       <rule>
