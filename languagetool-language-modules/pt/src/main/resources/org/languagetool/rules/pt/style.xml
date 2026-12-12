@@ -14195,14 +14195,47 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Ele há muito tempo que tinha abandonado o projeto.</example>
             </antipattern>
 
-            <!-- Protect immediately coordinated verbs -->
+            <!-- Protect immediately coordinated verbs with single-word connectors -->
             <antipattern>
                 <token>que</token>
                 <token postag='V.I.*' postag_regexp='yes'/>
-                <token regexp='yes'>e|ou|nem|ou seja|bem como</token>
+                <token regexp='yes'>e|ou|nem</token>
                 <token postag='V.I.*' postag_regexp='yes'/>
                 <example>Ele há anos que estuda e trabalha.</example>
                 <example>Ele há muitos anos que estuda e trabalha.</example>
+            </antipattern>
+
+            <!-- Protect coordinated verbs with "bem como" -->
+            <antipattern>
+                <token>que</token>
+                <token postag='V.I.*' postag_regexp='yes'/>
+                <token>,</token>
+                <token>bem</token>
+                <token>como</token>
+                <token postag='V.I.*' postag_regexp='yes'/>
+                <example>Ele há três anos que trabalha, bem como estuda.</example>
+            </antipattern>
+
+            <antipattern>
+                <token>que</token>
+                <token postag='V.I.*' postag_regexp='yes'/>
+                <token>bem</token>
+                <token>como</token>
+                <token postag='V.I.*' postag_regexp='yes'/>
+                <example>Ele há três anos que trabalha bem como estuda.</example>
+            </antipattern>
+
+            <!-- Protect reformulations with "ou seja" -->
+            <antipattern>
+                <token>que</token>
+                <token postag='V.I.*' postag_regexp='yes'/>
+                <token min='0'>,</token>
+                <token>ou</token>
+                <token>seja</token>
+                <token min='0'>,</token>
+                <token postag='V.I.*' postag_regexp='yes'/>
+                <example>Ele há anos que leciona, ou seja, ensina.</example>
+                <example>Ele há anos que leciona ou seja ensina.</example>
             </antipattern>
 
             <!-- #1: Single-word temporal expressions -->
