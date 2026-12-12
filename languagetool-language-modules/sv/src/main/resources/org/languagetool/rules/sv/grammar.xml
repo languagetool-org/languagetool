@@ -256,7 +256,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </antipattern>
       <antipattern>
         <!-- a comparison: "som kostar inte mer än hundra kronor" -->
-        <token regexp="yes">inte|aldrig</token>
+        <token regexp="yes">inte|aldrig|ej</token>
         <token regexp="yes">mindre|mer|fler|färre</token>
         <token>än</token>
       </antipattern>
@@ -351,6 +351,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>redan</token>
       </antipattern>
       <antipattern>
+        <!-- "där du nu är så att ...": a copula that ends a subordinate clause -->
+        <token regexp="yes">där|när|som|om|eftersom|medan|var</token>
+        <!-- not "det": "Om det nu är så att du har redan betalat" is an error -->
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|den|de|dom</token>
+        <token min="0" max="2" regexp="yes">nu|då|ju|väl|redan|fortfarande|ändå|också|alltid|just</token>
+        <token regexp="yes">är|var|blir|blev</token>
+        <token>så</token>
+        <token>att</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token>redan</token>
+      </antipattern>
+      <antipattern>
         <token>
           <exception regexp="yes">är|var|vore|blir|blev|nog|ju|väl|alltså</exception>
         </token>
@@ -416,11 +429,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- "oavsett vad" after the main verb ends at the modal: "Du kommer oavsett
              vad du kan inte få jobb direkt"; not when it opens the sentence:
              "Oavsett vem man kan inte lita på finns det alltid någon" -->
-        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <!-- a verb that takes a bare infinitive: not "Hon ringer nog oavsett vad du kan inte göra" -->
+        <token regexp="yes">kommer|kom|ska|skall|skulle|kan|kunde|vill|ville|måste|får|fick|bör|borde|lär|brukar|brukade|tänker|tänkte|behöver|behövde</token>
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|kanske|säkert|alltid|nu|då</token>
         <token>oavsett</token>
         <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde|har|hade</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with any verb, when "inte att" + infinitive follows: "Du kommer
+             oavsett vad du väljer inte att få jobb direkt" -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|kanske|säkert|alltid|nu|då</token>
+        <token>oavsett</token>
+        <token regexp="yes">vad|vem|vilken|vilket|vilka</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|den|de|dom</token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token>att</token>
+      </antipattern>
+      <antipattern>
+        <!-- "vad jag vet" as a parenthesis after the verb and its inverted subject:
+             "Det har han vad jag vet inte."; not a question: "Fattar du vad jag vet inte?" -->
+        <token>
+          <exception postag="SENT_START"/>
+        </token>
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
+          <exception inflected="yes" regexp="yes">veta|säga|fråga|undra|förstå|berätta|visa|avgöra|minnas|glömma|förklara|bestämma|välja|tro|tycka|se|höra|göra|fatta|begripa|inse|märka|kolla|undersöka|räkna|lära|gissa|ana</exception>
+        </token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|den|det|de|dom</token>
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">vet|vetat</token>
         <token regexp="yes">inte|aldrig|ej</token>
       </antipattern>
       <antipattern>
@@ -526,6 +568,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
         <example correction="jag inte vet">Jag frågar eftersom <marker>jag vet inte</marker> svaret.</example>
         <example correction="det aldrig är">Ring om <marker>det är aldrig</marker> öppet.</example>
+        <example>Att fråga om det är inte farligt.</example>
+        <example>Att påminna honom om det hjälper inte.</example>
         <example correction="det inte är">Att testa om <marker>det är inte</marker> kul är viktigt.</example>
         <example correction="han inte kom">Jag undrar varför <marker>han kom inte</marker> igår.</example>
         <example>Jag frågar eftersom jag inte vet svaret.</example>
@@ -566,6 +610,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="jag inte vet">Jag försöker avgöra vad <marker>jag vet inte</marker> om avtalet.</example>
         <example correction="jag inte tror">Jag försöker avgöra vad <marker>jag tror inte</marker> att hon förstår.</example>
         <example>Han har vad jag vet inte bil.</example>
+        <example>Det har han vad jag vet inte.</example>
+        <example correction="jag inte vet">Fattar du vad <marker>jag vet inte</marker>?</example>
+        <example>Du kommer oavsett vad du väljer inte att få jobb direkt.</example>
         <example>Han har nog vad jag vet inte bil.</example>
         <example>Det finns vad jag vet inte några planer.</example>
       </rule>
@@ -581,6 +628,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>I en bisats står satsadverbialet "\4" före det finita verbet. Menade du: <suggestion>\2 \4 \3</suggestion>?</message>
         <example correction="man inte kan">Jag vet inte vem <marker>man kan inte</marker> lita på.</example>
+        <example>Du kommer nog oavsett vad du kan inte få jobb direkt.</example>
         <example>Du kommer oavsett vad du kan inte få jobb direkt.</example>
       </rule>
       <rule>
@@ -613,7 +661,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- "som" as the subject of a relative clause: "en bok som finns
              inte" for "som inte finns". -->
         <pattern>
-          <token postag="NN.*|PN|PM.*" postag_regexp="yes"/>
+          <token postag="NN.*|PN.*|PM.*" postag_regexp="yes"/>
           <token>som</token>
           <marker>
             <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
@@ -636,6 +684,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Det är en bok som handlar inte om krig utan om kärlek.</example>
         <example>Det är en bok som handlar inte om krig och död utan om kärlek.</example>
         <example correction="inte jobbar">Den som <marker>jobbar inte</marker> fortfarande får lön.</example>
+        <example correction="inte svarar">Jag letar efter henne som <marker>svarar inte</marker> här.</example>
         <example>Barn som bedöms inte kunna nå upp till kunskapskraven får stöd.</example>
       </rule>
       <rule>
@@ -657,13 +706,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example correction="han inte kom">Jag undrar varför <marker>han kom inte</marker></example>
         <example>Jag undrar varför han inte kom</example>
         <example>Att prata om det hjälper inte</example>
-        <example>Att fråga om det är inte farligt.</example>
-        <example>Att påminna honom om det hjälper inte.</example>
+        <example>Att fråga om det är inte farligt</example>
+        <example>Att påminna honom om det hjälper inte</example>
       </rule>
       <rule>
         <!-- the same for "som" -->
         <pattern>
-          <token postag="NN.*|PN|PM.*" postag_regexp="yes"/>
+          <token postag="NN.*|PN.*|PM.*" postag_regexp="yes"/>
           <token>som</token>
           <marker>
             <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
