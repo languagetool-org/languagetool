@@ -75106,6 +75106,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token skip="2">te</token>
                 <token>Camellia</token>
             </antipattern>
+            <antipattern>
+                <token postag="NP.*" postag_regexp="yes">Te</token>
+                <example>Kiri Te Kanawa</example>
+            </antipattern>
             <rule>
                 <antipattern>
                     <token regexp="yes">el|l|un</token>
@@ -77062,7 +77066,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                         <token postag="&pronom_feble;|RN" postag_regexp="yes"><exception>pas</exception></token>
                         <token regexp="yes">as|a|em|eu|an</token>
                     </marker>
-                    <token postag="V.P.*" postag_regexp="yes"><exception>després</exception></token>
+                    <token postag="V.P.*" postag_regexp="yes"><exception regexp="yes">després|molts|moltes|molta|molt</exception></token>
                 </pattern>
                 <filter class="org.languagetool.rules.AdaptSuggestionsFilter" args="none:none"/>
                 <message>Si és del verb 'haver', s'escriu amb 'h'.</message>
