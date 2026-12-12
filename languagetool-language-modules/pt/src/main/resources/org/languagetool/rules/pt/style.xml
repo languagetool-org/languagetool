@@ -15314,16 +15314,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- The disambiguator may retain only VMSF1S0/VMSF3S0 readings -->
 
             <!-- Preserve coordinated infinitives sharing the same auxiliary -->
-            <!-- Do not cross subordinate or independent clause boundaries -->
+            <!-- Allow long complements without crossing explicit clause boundaries -->
+            <!-- Avoid blocking ambiguous adjectives with verbal POS readings -->
             <antipattern>
                 <token regexp='yes'>estou|estás|está|estamos|estais|estão</token>
                 <token postag='RM'/>
                 <token>a</token>
-                <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' skip='10'>
+                <token postag='VMN0000|VMSF[13]S0' postag_regexp='yes' skip='-1'>
                     <exception scope='next' regexp='yes'>[.;:!?]</exception>
                     <exception scope='next' postag='CS'/>
                     <exception scope='next' regexp='yes'>que|porque|quando|enquanto|embora|se|caso|conquanto|porquanto|pois|mas|porém|contudo|todavia</exception>
-                    <exception scope='next' postag='V[AM](I|M).+|V[AM]S[PI].+' postag_regexp='yes'/>
                 </token>
                 <token regexp='yes'>e|ou|nem|,</token>
                 <token min='0' max='1'>a</token>
@@ -15331,6 +15331,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Estou atualmente a estudar e a trabalhar.</example>
                 <example>Estou atualmente a estudar português e a trabalhar em Lisboa.</example>
                 <example>Estamos atualmente a analisar os dados e a preparar o relatório.</example>
+                <example>Estou atualmente a estudar os efeitos da alteração da temperatura da água nos oceanos tropicais e a trabalhar em Lisboa.</example>
             </antipattern>
 
             <!-- Preserve enclitic pronouns when the hyphen is a separate token -->
@@ -15376,6 +15377,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Estou atualmente a preparar-me para o exame.</example>
                 <example>Estou atualmente a estudar e a trabalhar.</example>
                 <example>Estou atualmente a estudar e trabalhar.</example>
+                <example>Estou atualmente a estudar os efeitos da alteração da temperatura da água nos oceanos tropicais e a trabalhar em Lisboa.</example>
             </rule>
 
             <!-- ESTÁS -->
