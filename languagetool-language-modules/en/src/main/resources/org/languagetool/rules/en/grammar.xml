@@ -101803,6 +101803,16 @@ USA
                 <token skip="1">no</token>
                 <token>reason</token>
             </antipattern>
+            <antipattern><!-- duration: https://github.com/languagetool-org/languagetool/issues/12420 -->
+                <token>for</token>
+                <token regexp="yes">a|an|the|one</token>
+                <token min="0" regexp="yes">few|little|long|short|brief|good|couple</token>
+                <token regexp="yes">moments?|while|bit|instant</token>
+            </antipattern>
+            <antipattern>
+                <token>for</token>
+                <token>ages</token>
+            </antipattern>
             <antipattern>
                 <token postag="DT|JJ|PRP\$" postag_regexp="yes"/>
                 <token inflected="yes">worry</token>
@@ -101814,9 +101824,21 @@ USA
             <message>The verb 'worry' does not normally take the preposition 'for'. Did you mean <suggestion>\1 about</suggestion>?</message>
             <short>Possible typo</short>
             <example correction="worry about">Don't <marker>worry for</marker>.</example>
+            <example correction="worried about">I was <marker>worried for</marker> my friend.</example>
             <example>I am worried about her.</example>
             <example>Facebook has worried for a long time about falling share amongst teenagers.</example>
             <example>I would not worry for now.</example>
+            <example>I was worried for a moment.</example>
+            <example>I was worried for a while.</example>
+            <example>I was worried for a bit.</example>
+            <example>I was worried for an instant.</example>
+            <example>I was worried for a few moments.</example>
+            <example>I was worried for ages.</example>
+            <example>I was worried for the moment.</example>
+            <example>I was worried for a little while.</example>
+            <example correction="worry about">Don't <marker>worry for</marker> me.</example>
+            <example correction="worry about">Don't <marker>worry for</marker> me while I'm away.</example>
+            <example correction="worried about">I was <marker>worried for</marker> her the moment she left.</example>
         </rule>
         <rule id="SINKING_HIP" name="a sinking (s)hip">
             <pattern case_sensitive="yes">
