@@ -278,6 +278,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            taken from a scan of the tagger source: 540 of 23,844 utrum
            adjective lemmas have no neuter form. -->
       <antipattern>
+        <!-- "för" as the preposition of "varna": "Den som varnar för detta är orolig" -->
+        <token postag="PN|PM.*|NN:.*:UTR|NN:.*PLU.*" postag_regexp="yes">
+          <exception regexp="yes">det|allt|något|inget|detta|annat|vilket|sådant|mycket|lite</exception>
+        </token>
+        <token>som</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token inflected="yes">varna</token>
+        <token>för</token>
+        <token regexp="yes">det|detta</token>
+        <token regexp="yes">är|var|blir|blev|vore</token>
+      </antipattern>
+      <antipattern>
         <!-- "det" after a preposition is its object, not the subject of the copula:
              "Den som tror på det är glad"; "Den som tror det är viktig, har rätt" is checked;
              not after a neuter head: "Det som står på det är viktig" -->
@@ -399,7 +411,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              mycket viktig skillnad", "Det är frisk och lagom kall luft" -->
         <token postag="JJ:PU"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -417,7 +429,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              mycket viktig skillnad", "Det är frisk och lagom kall luft" -->
         <token postag="JJ:PU"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -436,7 +448,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="JJ:PU"/>
         </token>
         <token regexp="yes">och|eller|men</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -455,7 +467,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="JJ:PU"/>
         </token>
         <token regexp="yes">och|eller|men</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -487,7 +499,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="AB.*" postag_regexp="yes" regexp="yes" negate="yes">väldigt|mycket|jätte|ganska|lite|helt|verkligen|extremt|otroligt|riktigt|alldeles|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</exception>
         </token>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes">
           <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">tycker|tyckte|tror|trodde|säger|sa|sade|tänker|tänkte|menar|menade|anser|ansåg|vet|visste|lovar|lovade|kan|kunde|ska|skulle|får|fick|måste</exception>
@@ -504,7 +516,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="AB.*" postag_regexp="yes" regexp="yes" negate="yes">väldigt|mycket|jätte|ganska|lite|helt|verkligen|extremt|otroligt|riktigt|alldeles|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</exception>
         </token>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes">
           <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">tycker|tyckte|tror|trodde|säger|sa|sade|tänker|tänkte|menar|menade|anser|ansåg|vet|visste|lovar|lovade|kan|kunde|ska|skulle|får|fick|måste</exception>
@@ -520,7 +532,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="AB.*" postag_regexp="yes" regexp="yes" negate="yes">väldigt|mycket|jätte|ganska|lite|helt|verkligen|extremt|otroligt|riktigt|alldeles|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</exception>
         </token>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes" regexp="yes">
           <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">tycker|tyckte|tror|trodde|säger|sa|sade|tänker|tänkte|menar|menade|anser|ansåg|vet|visste|lovar|lovade|kan|kunde|ska|skulle|får|fick|måste</exception>vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid<exception scope="next" regexp="yes">som|efter|till</exception><exception regexp="yes">(sommar|vinter|vår|höst|jul|påsk|natt|dag|semester)tid</exception></token>
@@ -535,7 +547,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="AB.*" postag_regexp="yes" regexp="yes" negate="yes">väldigt|mycket|jätte|ganska|lite|helt|verkligen|extremt|otroligt|riktigt|alldeles|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</exception>
         </token>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes" regexp="yes">
           <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">tycker|tyckte|tror|trodde|säger|sa|sade|tänker|tänkte|menar|menade|anser|ansåg|vet|visste|lovar|lovade|kan|kunde|ska|skulle|får|fick|måste</exception>vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid<exception scope="next" regexp="yes">som|efter|till</exception><exception regexp="yes">(sommar|vinter|vår|höst|jul|påsk|natt|dag|semester)tid</exception><exception scope="next" regexp="yes">[.!?,;:]|och|eller|men|i</exception></token>
@@ -544,7 +556,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"): "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">det|detta|här|där</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -562,7 +574,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"): "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">det|detta|här|där</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -581,7 +593,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"), before a time noun: "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">det|detta|här|där</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -595,7 +607,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"), before a time noun: "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">det|detta|här|där</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -610,7 +622,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the copula first ("Är det frisk, ren, skön, härlig luft?"), commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"): "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">är|var|blir|blev|vore</token>
         <token regexp="yes">det|detta|här|där</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -628,7 +640,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the copula first ("Är det frisk, ren, skön, härlig luft?"), commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"): "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">är|var|blir|blev|vore</token>
         <token regexp="yes">det|detta|här|där</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -647,7 +659,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the copula first ("Är det frisk, ren, skön, härlig luft?"), commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"), before a time noun: "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">är|var|blir|blev|vore</token>
         <token regexp="yes">det|detta|här|där</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -661,7 +673,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the copula first ("Är det frisk, ren, skön, härlig luft?"), commas only, four or more, after a formal subject only (not "Huset är stor, ljus, varm, perfekt läge"), before a time noun: "Det är frisk, ren, skön och härlig luft" -->
         <token regexp="yes">är|var|blir|blev|vore</token>
         <token regexp="yes">det|detta|här|där</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token min="1" max="13" postag="(JJ|PC|VB:PPC|VB:PCPRS|AB).*|," postag_regexp="yes">
@@ -676,10 +688,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- three in a series: "Det är god, billig och nyttig mat" -->
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men|,</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes">
           <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">tycker|tyckte|tror|trodde|säger|sa|sade|tänker|tänkte|menar|menade|anser|ansåg|vet|visste|lovar|lovade|kan|kunde|ska|skulle|får|fick|måste</exception>
@@ -690,10 +702,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- three in a series, before a time noun: "Det är god, billig och nyttig mat" -->
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men|,</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes"/>
         <token postag="NN.*" postag_regexp="yes" regexp="yes">
           <exception scope="next" postag="VB:(PRS|PRT).*" postag_regexp="yes" regexp="yes" negate="yes">tycker|tyckte|tror|trodde|säger|sa|sade|tänker|tänkte|menar|menade|anser|ansåg|vet|visste|lovar|lovade|kan|kunde|ska|skulle|får|fick|måste</exception>vinter|sommar|höst|vår|morgon|kväll|dag|natt|vecka|månad|år|timme|minut|helg|säsong|termin|.*tid<exception scope="next" regexp="yes">som|efter|till</exception><exception regexp="yes">(sommar|vinter|vår|höst|jul|påsk|natt|dag|semester)tid</exception></token>
@@ -702,7 +714,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the same with a modifier: "Det är stor, mycket viktig skillnad" -->
         <token postag="JJ:PU"/>
         <token>,</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -720,7 +732,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- the same with a modifier: "Det är stor, mycket viktig skillnad" -->
         <token postag="JJ:PU"/>
         <token>,</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -739,7 +751,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="JJ:PU"/>
         </token>
         <token>,</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -758,7 +770,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <exception postag="JJ:PU"/>
         </token>
         <token>,</token>
-        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="1" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="(JJ|PC|VB:PPC|VB:PCPRS).*" postag_regexp="yes">
           <!-- not a quantifier: "Det var rolig och inte så mycket folk" -->
           <exception regexp="yes">mycket|lite|mer|mindre|många|få|fler|färre|flera</exception>
@@ -819,7 +831,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes">
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
         </token>
@@ -840,7 +852,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">idag|nu|igen|också|ändå|alltid|ofta|fortfarande|ibland
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
@@ -862,10 +874,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes">
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
         </token>
@@ -886,12 +898,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes">
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
         </token>
@@ -912,14 +924,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes">
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
         </token>
@@ -940,10 +952,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">idag|nu|igen|också|ändå|alltid|ofta|fortfarande|ibland
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
@@ -965,12 +977,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">idag|nu|igen|också|ändå|alltid|ofta|fortfarande|ibland
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
@@ -992,14 +1004,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token inflected="yes" regexp="yes">tro|tycka|tänka|säga|anse|mena|hoppas|påstå|hävda|skriva|veta|tvivla|anta|förmoda|gissa|förstå|inse|märka|känna|svara|lova|förklara|erkänna|misstänka|befara|frukta</token>
         <token regexp="yes">det|detta</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token>,</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">och|eller|men</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ.*" postag_regexp="yes"/>
         <token regexp="yes">idag|nu|igen|också|ändå|alltid|ofta|fortfarande|ibland
           <exception scope="next" regexp="yes" negate="yes">[.!?]</exception>
@@ -1012,7 +1024,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              error -->
         <token regexp="yes">miljon|miljard|biljon|tusen|hundra|miljoner|miljarder|\d+</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
-        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
         <token postag="JJ:PN"/>
         <token>för</token>
         <token min="1" max="3" postag="(PN|PM|NN|DT|JJ).*" postag_regexp="yes"/>
@@ -1022,7 +1034,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <pattern>
           <token regexp="yes">det|detta</token>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PU">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1065,6 +1077,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Processen att få tillbaka det är lång.</example>
         <example>Den som tror på det är glad.</example>
         <example>Den som bryr sig om det är snäll.</example>
+        <example>Den som varnar för detta är orolig.</example>
+        <example>Det är frisk och ovanligt kall luft.</example>
         <example>Den som tror detta är glad, lättad och nöjd.</example>
         <example>Den som tror detta är glad idag.</example>
         <example>Den som ser det är glad.</example>
@@ -1100,7 +1114,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception postag="NN:.*:UTR.*" postag_regexp="yes"/>
           </token>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PU">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1124,7 +1138,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception postag="NN:.*:(PLU|UTR).*" postag_regexp="yes"/>
           </token>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PU">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1152,7 +1166,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception postag="NN:.*:(PLU|NEU).*" postag_regexp="yes"/>
           </token>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PN">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1181,7 +1195,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception postag="NN:.*:(PLU|NEU).*" postag_regexp="yes"/>
           </token>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PN">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1213,7 +1227,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </token>
           </or>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PU">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1239,7 +1253,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <pattern>
           <token regexp="yes">är|var|blir|blev|vore</token>
           <token regexp="yes">det|detta</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PU">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1265,7 +1279,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <pattern>
           <token regexp="yes">är|var|blir|blev|vore</token>
           <token regexp="yes">vi|de|dom</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PU">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
@@ -1288,7 +1302,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
           <token postag="SENT_START"/>
           <token>den</token>
           <token regexp="yes">är|var|blir|blev|vore</token>
-          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt</token>
+          <token min="0" max="2" regexp="yes">inte|aldrig|väldigt|mycket|jätte|så|ganska|också|alltid|mer|lite|helt|verkligen|nog|ju|faktiskt|extremt|otroligt|riktigt|alldeles|fortfarande|redan|lagom|tämligen|relativt|rätt|hyfsat|oerhört|enormt|ovanligt|osedvanligt</token>
           <marker>
             <token postag="JJ:PN">
               <exception regexp="yes" case_sensitive="yes">\p{Lu}.*</exception>
