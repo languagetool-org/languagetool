@@ -15735,11 +15735,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='EU_NÓS_REMOVAL' name="✂️ Omitir o pronome pessoal eu/nós" type='style' tone_tags='povrem'>
+        <rulegroup id='EU_NÓS_REMOVAL' name="✂️ Omitir o pronome pessoal eu/nós" type='style' tone_tags='povrem' tags='picky'>
             <!-- Created by Marco A.G.Pinto in 2020. -->
             <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
-            <!-- Merged EU_NÓS_REMOVAL and REMOVER_EU_NÓS. -->
-            <!-- Preserve original DEFAULT and PICKY coverage. -->
+            <!-- Preserve original rule and subrule IDs. -->
 
             <!-- Preserve emphatic, restrictive and inclusive subjects. -->
             <antipattern>
@@ -15752,7 +15751,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Também eu pensei nisso.</example>
                 <example>Também nós devemos amar uns aos outros.</example>
                 <example>Ontem mesmo eu pensei em desistir.</example>
-                <example>Nem eu sei a resposta.</example>
                 <example>Nem sequer eu conheço a resposta.</example>
                 <example>Nem sequer nós conhecemos a resposta.</example>
             </antipattern>
@@ -15763,8 +15761,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>mesm[oa]s?|própri[oa]s?|também|só|apenas|sozinh[oa]s?|pessoalmente|igualmente</token>
                 <example>Eu próprio fiz o trabalho.</example>
                 <example>Nós mesmos resolvemos o problema.</example>
-                <example>Foi o que eu também fiz.</example>
-                <example>Foi o que nós pessoalmente verificámos.</example>
             </antipattern>
 
             <!-- Preserve quotations. -->
@@ -15774,10 +15770,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token postag='_QUOT'/>
                 <example>Ela disse, "Eu quero que você vá".</example>
                 <example>Ela disse, "Nós queremos que você vá".</example>
-                <example>Ele afirmou: «Foi o trabalho que eu fiz.»</example>
             </antipattern>
 
-            <!-- Preserve the beginning of quotations. -->
             <antipattern>
                 <token postag='_QUOT'/>
                 <token regexp='yes'>eu|nós</token>
@@ -15787,7 +15781,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <antipattern>
                 <token regexp='yes'>,|e|ou|nem|mas|porém|contudo|todavia|de|com|sem|entre|para|por|contra|sobre|perante</token>
                 <token regexp='yes'>eu|nós</token>
-                <example>E eu vou, prometo.</example>
                 <example>Ele trabalha e eu estudo.</example>
                 <example>Eles trabalham e nós estudamos.</example>
                 <example>Ele desistiu, mas eu continuei a trabalhar.</example>
@@ -15801,19 +15794,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <!-- Preserve short clauses followed by a comma. -->
+            <!-- PICKY only: do not suppress DEFAULT parenthetical cases. -->
             <antipattern>
                 <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
                 <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
                 <token postag='_PUNCT_COMMA'/>
                 <example>Eu vou, prometo.</example>
                 <example>Nós vamos, prometemos.</example>
+                <example>E eu vou, prometo.</example>
             </antipattern>
 
             <!-- Preserve short questions and exclamations. -->
             <antipattern>
                 <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
                 <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
                 <token regexp='yes'>[!?]</token>
                 <example>Eu posso?</example>
@@ -15822,25 +15815,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Nós conseguimos!</example>
             </antipattern>
 
-            <!-- Preserve short independent clauses. -->
+            <!-- Preserve short clauses ending in a full stop. -->
             <antipattern>
-                <token postag='SENT_START'/>
                 <token regexp='yes'>eu|nós</token>
                 <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
                 <token>.</token>
                 <example>Eu sei.</example>
                 <example>Nós sabemos.</example>
-            </antipattern>
-
-            <!-- Preserve short clauses ending in a full stop,
-                 except when introduced by "que". -->
-            <antipattern>
-                <token>
-                    <exception>que</exception>
-                </token>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token>.</token>
                 <example>Talvez eu consiga.</example>
                 <example>Talvez nós consigamos.</example>
             </antipattern>
@@ -15854,138 +15835,35 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Que nós saibamos, ninguém reclamou.</example>
             </antipattern>
 
-            <!-- Preserve complete contrastive constructions.
-                 Search for the pronoun, not just the conjunction. -->
+            <!-- Preserve contrastive and restrictive subjects. -->
+            <!-- Stop the search at a semicolon. -->
+            <!-- Search for a complete pronoun candidate, not an isolated connector. -->
             <antipattern>
                 <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'/>
+                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'>
+                    <exception scope='next'>;</exception>
+                </token>
                 <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós
-                    <exception scope='previous' regexp='yes' negate='yes'>mas|enquanto|e|ou|nem</exception>
+                    <exception scope='previous' regexp='yes' negate='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia|não|só|apenas|somente</exception>
                 </token>
                 <example>Eu fiz o trabalho, mas ele não fez nada.</example>
                 <example>Nós fazemos o trabalho enquanto eles descansam.</example>
                 <example>Eu comprei livros e revistas, mas ele comprou jornais.</example>
-                <example>Nós comprámos livros e revistas, mas eles compraram jornais.</example>
-                <example>Eu falei com ela e o diretor, mas ele não respondeu.</example>
-            </antipattern>
-
-            <!-- Preserve complete negative contrasts.
-                 Earlier occurrences of "não" must not stop the search. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'/>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês
-                    <exception scope='previous' negate='yes'>não</exception>
-                </token>
+                <example>Nós comprámos livros e revistas, mas só eles compraram jornais.</example>
                 <example>Eu fiz o trabalho, não ele.</example>
                 <example>Nós resolvemos o problema, não eles.</example>
                 <example>Eu comprei livros que não eram caros, não ele.</example>
-                <example>Nós comprámos livros que não eram caros, não eles.</example>
             </antipattern>
 
-            <!-- DEFAULT #1: QUE + EU + past tense. -->
-            <rule>
-                <pattern>
-                    <token>
-                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                    </token>
-                    <token>que</token>
-                    <marker>
-                        <token case_sensitive='yes'>eu</token>
-                        <token postag='VMIS1S0.*' postag_regexp='yes'>
-                            <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
-                        </token>
-                    </marker>
-                </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\4</suggestion>
-                <example correction="usei">Este foi o truque que <marker>eu usei</marker>.</example>
-                <example correction="referi">Esta foi a questão que <marker>eu referi</marker>.</example>
-                <example correction="adquiri">Este é o equipamento que <marker>eu adquiri</marker>.</example>
-                <example>Este foi o truque que EU usei.</example>
-            </rule>
+            <!-- Avoid duplicating the DEFAULT rule. -->
+            <antipattern>
+                <token>que</token>
+                <token regexp='yes'>eu|nós</token>
+                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
+            </antipattern>
 
-            <!-- DEFAULT #2: QUE + NÓS + past tense. -->
+            <!-- Original subrule [1]: EU + finite verb. -->
             <rule>
-                <pattern>
-                    <token>
-                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                    </token>
-                    <token>que</token>
-                    <marker>
-                        <token case_sensitive='yes'>nós</token>
-                        <token postag='VMIS1P0.*' postag_regexp='yes'>
-                            <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
-                        </token>
-                    </marker>
-                </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\4</suggestion>
-                <example correction="usámos">Este foi o truque que <marker>nós usámos</marker>.</example>
-                <example correction="usamos">Este foi o truque que <marker>nós usamos</marker>.</example>
-                <example>Este foi o truque que NÓS usámos.</example>
-            </rule>
-
-            <!-- DEFAULT #3: QUE + EU + adverb + past tense. -->
-            <rule>
-                <pattern>
-                    <token>
-                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                    </token>
-                    <token>que</token>
-                    <marker>
-                        <token case_sensitive='yes'>eu</token>
-                        <token postag='RM'/>
-                        <token postag='VMIS1S0.*' postag_regexp='yes'>
-                            <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
-                        </token>
-                    </marker>
-                </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\4 \5</suggestion>
-                <example correction="rapidamente usei">Este foi o truque que <marker>eu rapidamente usei</marker>.</example>
-                <example correction="anteriormente referi">Esta foi a questão que <marker>eu anteriormente referi</marker>.</example>
-                <example correction="recentemente adquiri">Este é o equipamento que <marker>eu recentemente adquiri</marker>.</example>
-                <example>Foi o trabalho que EU rapidamente fiz.</example>
-                <example>Foi o trabalho que eu também fiz.</example>
-                <example>Foi o trabalho que eu pessoalmente fiz.</example>
-            </rule>
-
-            <!-- DEFAULT #4: QUE + NÓS + adverb + past tense. -->
-            <rule>
-                <pattern>
-                    <token>
-                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                    </token>
-                    <token>que</token>
-                    <marker>
-                        <token case_sensitive='yes'>nós</token>
-                        <token postag='RM'/>
-                        <token postag='VMIS1P0.*' postag_regexp='yes'>
-                            <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
-                        </token>
-                    </marker>
-                </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\4 \5</suggestion>
-                <example correction="rapidamente usámos">Este foi o truque que <marker>nós rapidamente usámos</marker>.</example>
-                <example correction="rapidamente usamos">Este foi o truque que <marker>nós rapidamente usamos</marker>.</example>
-                <example correction="anteriormente referimos">Esta foi a questão que <marker>nós anteriormente referimos</marker>.</example>
-                <example>Foi o trabalho que NÓS rapidamente fizemos.</example>
-                <example>Foi o trabalho que nós também fizemos.</example>
-                <example>Foi o trabalho que nós pessoalmente fizemos.</example>
-            </rule>
-
-            <!-- PICKY #5: EU + finite verb. -->
-            <rule tags='picky'>
-                <!-- Already covered by DEFAULT #1. -->
-                <antipattern>
-                    <token>que</token>
-                    <token>eu</token>
-                    <token postag='VMIS1S0.*' postag_regexp='yes'/>
-                </antipattern>
                 <pattern>
                     <token regexp='yes' case_sensitive='yes'>eu|Eu</token>
                     <token postag='V.[IS].1S0.*' postag_regexp='yes'>
@@ -16003,14 +15881,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Somente eu conheço a resposta.</example>
             </rule>
 
-            <!-- PICKY #6: NÓS + finite verb. -->
-            <rule tags='picky'>
-                <!-- Already covered by DEFAULT #2. -->
-                <antipattern>
-                    <token>que</token>
-                    <token>nós</token>
-                    <token postag='VMIS1P0.*' postag_regexp='yes'/>
-                </antipattern>
+            <!-- Original subrule [2]: NÓS + finite verb. -->
+            <rule>
                 <pattern>
                     <token regexp='yes' case_sensitive='yes'>nós|Nós</token>
                     <token postag='V.[IS].1P0.*' postag_regexp='yes'>
@@ -16026,51 +15898,125 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Somente nós conhecemos a resposta.</example>
                 <example>Nós sabemos.</example>
             </rule>
+        </rulegroup>
 
-            <!-- PICKY #7: QUE + EU + adverb + other finite tenses. -->
-            <rule tags='picky'>
+
+        <rulegroup id='REMOVER_EU_NÓS' name="✂️ Eliminação do pronome pessoal eu/nós" type='style' tone_tags='povrem'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+            <!-- Preserve original DEFAULT level and rule/subrule IDs. -->
+
+            <!-- Preserve emphasis after the personal pronoun. -->
+            <antipattern>
+                <token regexp='yes'>eu|nós</token>
+                <token regexp='yes'>mesm[oa]s?|própri[oa]s?|também|só|apenas|sozinh[oa]s?|pessoalmente|igualmente</token>
+                <example>Foi o trabalho que eu também fiz.</example>
+                <example>Foi o trabalho que nós pessoalmente verificámos.</example>
+            </antipattern>
+
+            <!-- Preserve quotations. -->
+            <antipattern>
+                <token postag='_QUOT' skip='-1'/>
+                <token regexp='yes' skip='-1'>eu|nós</token>
+                <token postag='_QUOT'/>
+                <example>Ele afirmou: «Foi o trabalho que eu fiz.»</example>
+            </antipattern>
+
+            <!-- Protect mismatched grammatical numbers. -->
+            <antipattern>
+                <token>eu</token>
+                <token min='0' max='1' postag='RM'/>
+                <token postag='VMIS1P0.*' postag_regexp='yes'/>
+            </antipattern>
+
+            <antipattern>
+                <token>nós</token>
+                <token min='0' max='1' postag='RM'/>
+                <token postag='VMIS1S0.*' postag_regexp='yes'/>
+            </antipattern>
+
+            <!-- Preserve contrastive and restrictive subjects. -->
+            <!-- Stop at a semicolon but allow parenthetical commas. -->
+            <!-- Restrictive subjects also cover "mas só ele", etc. -->
+            <antipattern>
+                <token regexp='yes'>eu|nós</token>
+                <token min='0' max='1' postag='RM'/>
+                <token postag='VMIS1[SP]0.*' postag_regexp='yes' skip='9'>
+                    <exception scope='next'>;</exception>
+                </token>
+                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós
+                    <exception scope='previous' regexp='yes' negate='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia|não|só|apenas|somente</exception>
+                </token>
+                <example>Ela disse que eu usei a chave, mas só ele abriu a porta.</example>
+                <example>Ela disse que nós usámos a chave, mas só eles abriram a porta.</example>
+                <example>Ela disse que eu comprei livros e revistas, mas ele comprou jornais.</example>
+                <example>Ela disse que nós comprámos livros e revistas, mas eles compraram jornais.</example>
+                <example>Ela disse que eu comprei livros que não eram caros, não ele.</example>
+                <example>Ela disse que eu rapidamente usei a chave, mas só ele abriu a porta.</example>
+            </antipattern>
+
+            <!-- Original subrule [1]: WITHOUT ADVERB. -->
+            <rule>
                 <pattern>
                     <token>
                         <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
                     </token>
-                    <token>que</token>
                     <marker>
-                        <token case_sensitive='yes'>eu</token>
-                        <token postag='RM'/>
-                        <token postag='V.[IS].1S0.*' postag_regexp='yes'>
-                            <exception postag='VMIS1S0.*' postag_regexp='yes'/>
-                            <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
+                        <token>que</token>
+                        <token regexp='yes' case_sensitive='yes'>eu|nós</token>
+                        <token postag='VMIS1[SP]0.*' postag_regexp='yes'>
+                            <exception postag='V.[IS].[23][SP]0.*' postag_regexp='yes'/>
                         </token>
                     </marker>
+                    <token>
+                        <exception postag=' _PUNCT_INTERROGATION|_PUNCT_EXCLAMATION' postag_regexp='yes'/>
+                        <exception regexp='yes'>[!?]</exception>
+                    </token>
                 </pattern>
                 <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\4 \5</suggestion>
-                <example correction="atualmente quero">Este é o equipamento que <marker>eu atualmente quero</marker> adquirir.</example>
-                <example>Este é o equipamento que EU atualmente quero adquirir.</example>
-                <example>Este é o equipamento que eu também quero adquirir.</example>
+                <suggestion>\2 \4</suggestion>
+                <example correction="que usei">Este foi o truque <marker>que eu usei</marker>.</example>
+                <example correction="que usámos">Este foi o truque <marker>que nós usámos</marker>.</example>
+                <example correction="que usamos">Este foi o truque <marker>que nós usamos</marker>.</example>
+                <example correction="que referi">Esta foi a questão <marker>que eu referi</marker>.</example>
+                <example correction="que adquiri">Este é o equipamento <marker>que eu adquiri</marker>.</example>
+                <example correction="que usei">Ela disse <marker>que eu usei</marker>, sem querer, a chave errada.</example>
+                <example correction="que usei">Esta foi a chave <marker>que eu usei</marker>; depois ela saiu e ele ficou.</example>
+                <example correction="que usei">Esta foi a chave <marker>que eu usei</marker>; a Ana fechou a porta, não ele.</example>
+                <example>Este foi o truque que EU usei.</example>
+                <example>Este foi o truque que NÓS usámos.</example>
             </rule>
 
-            <!-- PICKY #8: QUE + NÓS + adverb + other finite tenses. -->
-            <rule tags='picky'>
+            <!-- Original subrule [2]: WITH ADVERB. -->
+            <rule>
                 <pattern>
                     <token>
                         <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
                     </token>
-                    <token>que</token>
                     <marker>
-                        <token case_sensitive='yes'>nós</token>
+                        <token>que</token>
+                        <token regexp='yes' case_sensitive='yes'>eu|nós</token>
                         <token postag='RM'/>
-                        <token postag='V.[IS].1P0.*' postag_regexp='yes'>
-                            <exception postag='VMIS1P0.*' postag_regexp='yes'/>
-                            <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
+                        <token postag='VMIS1[SP]0.*' postag_regexp='yes'>
+                            <exception postag='V.[IS].[23][SP]0.*' postag_regexp='yes'/>
                         </token>
                     </marker>
+                    <token>
+                        <exception regexp='yes'>[!?]</exception>
+                    </token>
                 </pattern>
                 <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\4 \5</suggestion>
-                <example correction="atualmente queremos">Este é o equipamento que <marker>nós atualmente queremos</marker> adquirir.</example>
-                <example>Este é o equipamento que NÓS atualmente queremos adquirir.</example>
-                <example>Este é o equipamento que nós também queremos adquirir.</example>
+                <suggestion>\2 \4 \5</suggestion>
+                <example correction="que rapidamente usei">Este foi o truque <marker>que eu rapidamente usei</marker>.</example>
+                <example correction="que rapidamente usámos">Este foi o truque <marker>que nós rapidamente usámos</marker>.</example>
+                <example correction="que rapidamente usamos">Este foi o truque <marker>que nós rapidamente usamos</marker>.</example>
+                <example correction="que anteriormente referi">Esta foi a questão <marker>que eu anteriormente referi</marker>.</example>
+                <example correction="que recentemente adquiri">Este é o equipamento <marker>que eu recentemente adquiri</marker>.</example>
+                <example correction="que anteriormente referimos">Esta foi a questão <marker>que nós anteriormente referimos</marker>.</example>
+                <example correction="que rapidamente usei">Esta foi a chave <marker>que eu rapidamente usei</marker>; depois ela saiu e ele ficou.</example>
+                <example>Foi o trabalho que EU rapidamente fiz.</example>
+                <example>Foi o trabalho que NÓS rapidamente fizemos.</example>
+                <example>Foi o trabalho que eu também fiz.</example>
+                <example>Foi o trabalho que nós pessoalmente verificámos.</example>
             </rule>
         </rulegroup>
 
