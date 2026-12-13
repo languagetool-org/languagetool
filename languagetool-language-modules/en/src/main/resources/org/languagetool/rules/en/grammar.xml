@@ -21064,6 +21064,12 @@ USA
                     <token>as</token>
                     <token>save</token>
                 </antipattern>
+                <antipattern><!-- The user's save file is broken. -->
+                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token regexp="yes">['’]s</token>
+                    <token>save</token>
+                    <token postag="NN.*" postag_regexp="yes"><exception postag="RB"/></token>
+                </antipattern>
                 <pattern>
                     <token regexp='yes' inflected="yes">be|feel|as<exception postag="PRP"/></token>
                     <token min='0' max='2' postag="RB"/>
@@ -21082,6 +21088,10 @@ USA
                 <example>This is totally safe.</example>
                 <example>Their jobs are as safe as houses.</example>
                 <example>Let's save the environment!</example>
+                <example>The user's save file is broken.</example>
+                <example>Unity's save operation failed.</example>
+                <example>The game's save system is great.</example>
+                <example correction='safe'>The car's <marker>save</marker> now.</example>
             </rule>
             <rule>
                 <pattern>
