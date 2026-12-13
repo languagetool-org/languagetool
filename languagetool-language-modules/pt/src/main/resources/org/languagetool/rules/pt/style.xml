@@ -15921,7 +15921,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token min='0' max='1'>,</token>
                 <token regexp='yes'>e|ou|nem|mas</token>
                 <token min='0' max='1'>não</token>
-                <token regexp='yes'>do|da|dos|das|meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
+                <token min='0' max='1' regexp='yes'>do|da|dos|das</token>
+                <token regexp='yes'>meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
+            </antipattern>
+
+            <!-- Protect negated possessive contrasts without a conjunction -->
+            <antipattern>
+                <token regexp='yes'>do|da|dos|das</token>
+                <token regexp='yes'>meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
+                <token postag='NC.+' postag_regexp='yes'/>
+                <token>,</token>
+                <token>não</token>
+                <token min='0' max='1' regexp='yes'>do|da|dos|das</token>
+                <token regexp='yes'>meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
             </antipattern>
 
             <!-- 1st person singular -->
@@ -15943,6 +15955,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="do dinheiro">Investirei uma parte <marker>do meu dinheiro</marker>.</example>
                 <example correction="das poupanças">Gastarei a totalidade <marker>das minhas poupanças</marker>.</example>
                 <example correction="dos recursos">Utilizarei a maioria <marker>dos meus recursos</marker>.</example>
+                <example correction="do dinheiro">Investirei uma parte <marker>do meu dinheiro</marker>, mas do projeto não falarei.</example>
+                <example correction="do dinheiro">Investirei uma parte <marker>do meu dinheiro</marker> mas do projeto não falarei.</example>
+                <example>Investirei uma parte do meu dinheiro, não do teu.</example>
+                <example>Investirei uma parte do meu dinheiro, não do teu dinheiro.</example>
+                <example>Gastarei uma parte do meu dinheiro, mas não do teu dinheiro.</example>
+                <example>Utilizarei uma parte dos meus recursos e não dos teus.</example>
+                <example>Investirei uma parte do meu dinheiro ou teu.</example>
                 <example>Conheço o dono da minha casa.</example>
                 <example>Investirei uma parte do teu dinheiro.</example>
                 <example>Investirei uma parte do meu próprio dinheiro.</example>
