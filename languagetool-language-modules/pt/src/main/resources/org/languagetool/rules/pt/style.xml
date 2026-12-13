@@ -15913,12 +15913,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <rulegroup id='VERBO_PRON_PESS_REM_PRON_PESS' name="✂️ Omitir determinante possessivo redundante" type='style' tags='picky' tone_tags='povrem'>
             <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
 
-            <!-- Protect coordinated possessive constructions -->
+            <!-- Protect coordinated and negated possessive contrasts -->
             <antipattern>
                 <token regexp='yes'>do|da|dos|das</token>
                 <token regexp='yes'>meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
                 <token postag='NC.+' postag_regexp='yes'/>
-                <token regexp='yes'>e|ou|nem</token>
+                <token regexp='yes'>e|ou|nem|mas</token>
+                <token min='0' max='1'>não</token>
                 <token regexp='yes'>do|da|dos|das|meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
             </antipattern>
 
@@ -15945,6 +15946,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Investirei uma parte do teu dinheiro.</example>
                 <example>Investirei uma parte do meu próprio dinheiro.</example>
                 <example>Gastarei uma parte do meu dinheiro e do teu.</example>
+                <example>Gastarei uma parte do meu dinheiro e não do teu.</example>
+                <example>Gastarei uma parte do meu dinheiro mas não do teu.</example>
+                <example>Gastarei uma parte do meu dinheiro ou do teu.</example>
             </rule>
 
             <!-- 1st person plural -->
