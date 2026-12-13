@@ -571,6 +571,34 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </token>
       </antipattern>
       <antipattern>
+        <!-- the same at the end of the sentence, only "vad jag vet": "Han kommer
+             vad jag vet inte."; only after a verb that cannot take a question,
+             "Jag kollar vad jag vet inte." is checked -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes" inflected="yes" regexp="yes">vara|komma|finnas|stämma|gälla|fungera|hända|ske|existera|leva|bo|jobba|arbeta|stanna|sova|må|röka|dricka|ljuga</token>
+        <!-- a sentence adverb may come first: "Han har nog vad jag vet inte bil" -->
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|faktiskt|alltså|dock|förstås|kanske|egentligen|tyvärr|numera|fortfarande</token>
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">vet|vetat</token>
+        <token regexp="yes">inte|aldrig|ej</token>
+        <token regexp="yes">[.!?]</token>
+      </antipattern>
+      <antipattern>
+        <!-- the same at the end of unpunctuated text, only "vad jag vet": "Han kommer
+             vad jag vet inte."; only after a verb that cannot take a question,
+             "Jag kollar vad jag vet inte." is checked -->
+        <token postag="VB:(PRS|PRT).*" postag_regexp="yes" inflected="yes" regexp="yes">vara|komma|finnas|stämma|gälla|fungera|hända|ske|existera|leva|bo|jobba|arbeta|stanna|sova|må|röka|dricka|ljuga</token>
+        <!-- a sentence adverb may come first: "Han har nog vad jag vet inte bil" -->
+        <token min="0" max="2" regexp="yes">nog|ju|väl|också|ändå|faktiskt|alltså|dock|förstås|kanske|egentligen|tyvärr|numera|fortfarande</token>
+        <token>vad</token>
+        <token regexp="yes">jag|vi|man|det</token>
+        <token regexp="yes">vet|vetat</token>
+        <and>
+          <token regexp="yes">inte|aldrig|ej</token>
+          <token postag="SENT_END"/>
+        </and>
+      </antipattern>
+      <antipattern>
         <!-- the same before an infinitive: "kommer vad jag vet inte att släppas",
              "Han sa vad jag vet inte att han skulle sluta" -->
         <token>vad</token>
@@ -650,6 +678,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Han har vad jag vet inte bil.</example>
         <example>Det har han vad jag vet inte.</example>
         <example>Det har han vad jag förstår inte.</example>
+        <example>Han kommer vad jag vet inte.</example>
         <example correction="jag inte förstår">Här skriver jag vad <marker>jag förstår inte</marker> i texten.</example>
         <example correction="jag inte såg">Nu har vi vad <marker>jag såg inte</marker> på kartan.</example>
         <example>Jag har oavsett vad jag gör inte lyckats.</example>
