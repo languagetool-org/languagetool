@@ -267,9 +267,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
       </antipattern>
       <antipattern>
-        <!-- "Det lilla hon kunde hjälpte mig" -->
+        <!-- "Det lilla hon kunde hjälpte mig", also after "Men" -->
         <token postag="SENT_START"/>
-        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">som|jag|du|han|hon|vi|ni|man|de|dom|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token min="0" max="1" regexp="yes">och|men|eller|utan|så</token>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">som|jag|du|han|hon|vi|ni|man|de|dom|och|men|eller|utan|för|så|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
         <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
@@ -285,10 +286,38 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
       </antipattern>
       <antipattern>
+        <!-- the same with an adverb before the modal, only when the main
+             clause subject follows the verb: "När pappa inte ville åkte hela
+             familjen"; "Eftersom han inte kunde kom hem i tid" is checked -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">om|när|då|eftersom|innan|medan|ifall|fast|fastän|tills|sedan|sen|som</token>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token min="1" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes">
+          <exception regexp="yes">hem|hit|dit|bort|ut|in|upp|ner|fram|tillbaka|iväg|härifrån|därifrån</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same after "så fort" and "så snart": "Så fort barnen ville
+             gick de hem" -->
+        <token postag="SENT_START"/>
+        <token>så</token>
+        <token regexp="yes">fort|snart</token>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
         <!-- a clause that ends in the modal, then the main verb with its
              subject after it: "så bra jag kunde gled det iväg", "vad de
              ville bjöds det på kaffe" -->
-        <token postag="SENT_START" negate_pos="yes"/>
+        <!-- not "Men jag kunde gjorde det": a conjunction starts the clause -->
+        <token postag="SENT_START" negate_pos="yes">
+          <exception regexp="yes">och|men|eller|utan|för|så|,</exception>
+        </token>
         <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</token>
         <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
         <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
@@ -353,11 +382,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <example correction="komma">Kunde han inte <marker>kom</marker>?</example>
       <example correction="komma">Han kunde inte heller <marker>kom</marker>.</example>
       <example correction="säga">Hon kunde inte <marker>sa</marker> något.</example>
+      <example correction="göra">Men jag kunde <marker>gjorde</marker> det.</example>
+      <example correction="komma">Eftersom han inte kunde <marker>kom</marker> hem i tid blev hon arg.</example>
       <example>Jag kan gå dit.</example>
       <example>De som kunde sprang därifrån.</example>
       <example>Allt som barnen ville gick att ordna.</example>
       <example>Det lilla hon kunde hjälpte mig mycket.</example>
       <example>Eftersom pappa ville åkte hela familjen.</example>
+      <example>När pappa inte ville åkte hela familjen.</example>
+      <example>Så fort barnen ville gick de hem.</example>
+      <example>Men det lilla hon kunde hjälpte mig.</example>
       <example>Jag höll så bra jag kunde gled det iväg ändå.</example>
       <example>Det är en sak som jag inte riktigt kan funkade inte.</example>
       <example>Dom som borde och kunde inte tog sitt ansvar.</example>
