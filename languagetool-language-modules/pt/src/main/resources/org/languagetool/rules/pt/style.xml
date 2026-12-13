@@ -15910,70 +15910,132 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id='VERBO_PRON_PESS_REM_PRON_PESS' name="✂️ Frase com Verbo + Pronome Pessoal → Omitir Pronome Pessoal" type='style' tags="picky" tone_tags="povrem">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-11-29 (25-JUL-2022+) -->
-            <!--
-      Se me reformar DEDICAREI o resto da MINHA vida a isso. → Se me reformar DEDICAREI o resto da vida a isso.
-      Se te reformares DEDICARÁS o resto da TUA vida a isso. → Se te reformares DEDICARÁS o resto da vida a isso.
-      Se se reformarem DEDICARÃO o resto das SUAS vidas a isso. → Se se reformarem DEDICARÃO o resto das vidas a isso.
-      -->
+        <rulegroup id='VERBO_PRON_PESS_REM_PRON_PESS' name="✂️ Omitir determinante possessivo redundante" type='style' tags='picky' tone_tags='povrem'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
 
-            <!-- 1st person -->
+            <!-- Protect coordinated possessive constructions -->
+            <antipattern>
+                <token regexp='yes'>do|da|dos|das</token>
+                <token regexp='yes'>meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
+                <token postag='NC.+' postag_regexp='yes'/>
+                <token regexp='yes'>e|ou|nem</token>
+                <token regexp='yes'>do|da|dos|das|meus?|minhas?|teus?|tuas?|seus?|suas?|nossos?|nossas?|vossos?|vossas?</token>
+            </antipattern>
+
+            <!-- 1st person singular -->
             <rule>
                 <pattern>
-                    <token postag='VMI.1.+' postag_regexp='yes'/>
-                    <token/>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='VMI.1S0' postag_regexp='yes'/>
+                    <token regexp='yes'>o|a|os|as|um|uma|uns|umas</token>
+                    <token regexp='yes'>resto|parte|metade|totalidade|maioria|porção|fração|fracção|terço|quarto|percentagem|porcentagem|início|fim|final</token>
                     <marker>
-                        <token postag='SPS00:DA.+' postag_regexp='yes'/>
-                        <token regexp='yes'>minhas?</token>
-                        <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                        <token regexp='yes'>do|da|dos|das</token>
+                        <token regexp='yes'>meus?|minhas?</token>
+                        <token postag='NC.+' postag_regexp='yes'/>
                     </marker>
-                    <token regexp='no'><exception postag_regexp='yes' postag='_PUNCT|SPS00:DA.+'/></token>
                 </pattern>
-                <message>Poderá omitir o pronome pessoal nesta perífrase.</message>
+                <message>Poderá omitir o determinante possessivo, caso seja redundante.</message>
                 <suggestion>\4 \6</suggestion>
                 <example correction="da vida">Se me reformar dedicarei o resto <marker>da minha vida</marker> a isso.</example>
+                <example correction="da carreira">Dedicarei o resto <marker>da minha carreira</marker> à ciência.</example>
+                <example correction="do dinheiro">Investirei uma parte <marker>do meu dinheiro</marker>.</example>
+                <example correction="das poupanças">Gastarei a totalidade <marker>das minhas poupanças</marker>.</example>
+                <example correction="dos recursos">Utilizarei a maioria <marker>dos meus recursos</marker>.</example>
+                <example>Conheço o dono da minha casa.</example>
+                <example>Investirei uma parte do teu dinheiro.</example>
+                <example>Investirei uma parte do meu próprio dinheiro.</example>
+                <example>Gastarei uma parte do meu dinheiro e do teu.</example>
             </rule>
 
-            <!-- 2nd person -->
+            <!-- 1st person plural -->
             <rule>
                 <pattern>
-                    <token postag='VMI.2.+' postag_regexp='yes'/>
-                    <token/>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='VMI.1P0' postag_regexp='yes'/>
+                    <token regexp='yes'>o|a|os|as|um|uma|uns|umas</token>
+                    <token regexp='yes'>resto|parte|metade|totalidade|maioria|porção|fração|fracção|terço|quarto|percentagem|porcentagem|início|fim|final</token>
                     <marker>
-                        <token postag='SPS00:DA.+' postag_regexp='yes'/>
-                        <token regexp='yes'>tuas?</token>
-                        <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                        <token regexp='yes'>do|da|dos|das</token>
+                        <token regexp='yes'>nossos?|nossas?</token>
+                        <token postag='NC.+' postag_regexp='yes'/>
                     </marker>
-                    <token regexp='no'><exception postag_regexp='yes' postag='_PUNCT|SPS00:DA.+'/></token>
                 </pattern>
-                <message>Poderá omitir o pronome pessoal nesta perífrase.</message>
+                <message>Poderá omitir o determinante possessivo, caso seja redundante.</message>
+                <suggestion>\4 \6</suggestion>
+                <example correction="das férias">Aproveitaremos o resto <marker>das nossas férias</marker>.</example>
+                <example correction="do tempo">Dedicaremos uma parte <marker>do nosso tempo</marker> à investigação.</example>
+                <example correction="dos recursos">Utilizaremos a totalidade <marker>dos nossos recursos</marker>.</example>
+                <example>Conhecemos o diretor da nossa empresa.</example>
+                <example>Utilizaremos a totalidade dos vossos recursos.</example>
+                <example>Utilizaremos a totalidade dos nossos recursos e dos vossos.</example>
+            </rule>
+
+            <!-- 2nd person singular -->
+            <rule>
+                <pattern>
+                    <token postag='VMI.2S0' postag_regexp='yes'/>
+                    <token regexp='yes'>o|a|os|as|um|uma|uns|umas</token>
+                    <token regexp='yes'>resto|parte|metade|totalidade|maioria|porção|fração|fracção|terço|quarto|percentagem|porcentagem|início|fim|final</token>
+                    <marker>
+                        <token regexp='yes'>do|da|dos|das</token>
+                        <token regexp='yes'>teus?|tuas?</token>
+                        <token postag='NC.+' postag_regexp='yes'/>
+                    </marker>
+                </pattern>
+                <message>Poderá omitir o determinante possessivo, caso seja redundante.</message>
                 <suggestion>\4 \6</suggestion>
                 <example correction="da vida">Se te reformares dedicarás o resto <marker>da tua vida</marker> a isso.</example>
+                <example correction="do tempo">Consagrarás uma parte <marker>do teu tempo</marker> à investigação.</example>
+                <example correction="das poupanças">Investirás a totalidade <marker>das tuas poupanças</marker>.</example>
+                <example>Conheces o dono da tua casa.</example>
+                <example>Investirás a totalidade das minhas poupanças.</example>
             </rule>
 
-            <!-- 3rd person -->
+            <!-- 2nd person plural -->
             <rule>
                 <pattern>
-                    <token postag='VMI.3.+' postag_regexp='yes'/>
-                    <token/>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='VMI.2P0' postag_regexp='yes'/>
+                    <token regexp='yes'>o|a|os|as|um|uma|uns|umas</token>
+                    <token regexp='yes'>resto|parte|metade|totalidade|maioria|porção|fração|fracção|terço|quarto|percentagem|porcentagem|início|fim|final</token>
                     <marker>
-                        <token postag='SPS00:DA.+' postag_regexp='yes'/>
-                        <token regexp='yes'>suas?</token>
-                        <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                        <token regexp='yes'>do|da|dos|das</token>
+                        <token regexp='yes'>vossos?|vossas?</token>
+                        <token postag='NC.+' postag_regexp='yes'/>
                     </marker>
-                    <token regexp='no'><exception postag_regexp='yes' postag='_PUNCT|SPS00:DA.+'/></token>
                 </pattern>
-                <message>Poderá omitir o pronome pessoal nesta perífrase.</message>
+                <message>Poderá omitir o determinante possessivo, caso seja redundante.</message>
+                <suggestion>\4 \6</suggestion>
+                <example correction="das vidas">Dedicareis o resto <marker>das vossas vidas</marker> à ciência.</example>
+                <example correction="do dinheiro">Gastareis uma parte <marker>do vosso dinheiro</marker>.</example>
+                <example correction="dos recursos">Utilizareis a maioria <marker>dos vossos recursos</marker>.</example>
+                <example>Conheceis o diretor da vossa empresa.</example>
+                <example>Gastareis uma parte do nosso dinheiro.</example>
+            </rule>
+
+            <!-- 3rd person singular and plural -->
+            <rule>
+                <pattern>
+                    <token postag='VMI.3[SP]0' postag_regexp='yes'/>
+                    <token regexp='yes'>o|a|os|as|um|uma|uns|umas</token>
+                    <token regexp='yes'>resto|parte|metade|totalidade|maioria|porção|fração|fracção|terço|quarto|percentagem|porcentagem|início|fim|final</token>
+                    <marker>
+                        <token regexp='yes'>do|da|dos|das</token>
+                        <token regexp='yes'>seus?|suas?</token>
+                        <token postag='NC.+' postag_regexp='yes'/>
+                    </marker>
+                </pattern>
+                <message>Se o possessivo se referir ao sujeito da oração e for redundante, poderá omiti-lo.</message>
                 <suggestion>\4 \6</suggestion>
                 <example correction="das vidas">Se se reformarem dedicarão o resto <marker>das suas vidas</marker> a isso.</example>
+                <example correction="da carreira">Dedicará o resto <marker>da sua carreira</marker> à ciência.</example>
+                <example correction="do dinheiro">Gastará uma parte <marker>do seu dinheiro</marker>.</example>
+                <example correction="dos recursos">Utilizarão a totalidade <marker>dos seus recursos</marker>.</example>
+                <example correction="das férias">Aproveitaram o resto <marker>das suas férias</marker>.</example>
+                <example>Conhece o dono da sua casa.</example>
+                <example>Conhecem o diretor da sua empresa.</example>
+                <example>Gastará uma parte do seu próprio dinheiro.</example>
+                <example>Gastará uma parte do seu dinheiro e do meu.</example>
             </rule>
         </rulegroup>
-
-
 
 
     </category>
