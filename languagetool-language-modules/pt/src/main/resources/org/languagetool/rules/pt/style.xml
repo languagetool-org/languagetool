@@ -15596,37 +15596,125 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </category>
 
 
+
     <category id='REMOVE_PRONOUN' name='Remoção de pronomes' type='style' tone_tags="povrem">
 
 
-        <rule id='SUBSTANTIVO_PRONOME_VERBINF_REM_PRON' name="✂️ Substantivo + Pronome + Verbo Infinitivo → Omitir Pronome" type='style' tone_tags="clarity">
+        <rulegroup id='SUBSTANTIVO_PRONOME_VERBINF_REM_PRON' name="✂️ Por + Pron.Pessoal + V.Inf. → Omitir Pronome" type='style' tone_tags='clarity'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
+            <!-- Preserve potentially contrastive or coordinated constructions. -->
             <antipattern>
-                <token postag='SENT_START|CC|CS' postag_regexp='yes'/>
-                <token min='0' max='1' postag='_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token postag='SPS00|(SPS00:)?[DP][ADIPRT].+|VMIP.+|_PUNCT' postag_regexp='yes'/>
-                <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
                 <token>por</token>
-                <token regexp='yes'>el[ae]s?|est[ae]s?</token>
-                <token postag='VMN03.+' postag_regexp='yes'/>
-                <example>Drymon disse que "Tivemos muita sorte por ela ter tido o contato, caso contrário não poderíamos usá-lo.</example>
-                <example>...linson, registrou o quanto Ellen lutou para evitar o adiamento da reforma, e expressou sua tristeza por ela ter morrido antes da data marcada.</example>
+                <token regexp='yes'>el[ae]s?</token>
+                <token postag='VMN.+' postag_regexp='yes'/>
+                <token min='0' max='1' postag='_PUNCT_COMMA'/>
+                <token regexp='yes'>e|ou|nem|mas</token>
             </antipattern>
-            <pattern>
-                <token postag='SPS00|(SPS00:)?[DP][ADIPRT].+|VMIP.+|_PUNCT' postag_regexp='yes'/>
-                <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <marker>
-                    <token>por</token>
-                    <token regexp='yes'>el[ae]s?|est[ae]s?</token>
-                    <token postag='VMN03.+' postag_regexp='yes'/>
-                </marker>
-                <token><exception postag_regexp='yes' postag='VMG0000|SENT_END'/></token>
-            </pattern>
-            <message>Para um texto mais sucinto, prefira omitir o pronome.</message>
-            <suggestion>\3 \5</suggestion>
-            <example correction="por saber">O rei envia o mensageiro com rapidez <marker>por ele saber</marker> que o tempo é curto.</example>
-            <example correction="por saberem">Os reis enviam o mensageiro com rapidez <marker>por eles saberem</marker> que o tempo é curto.</example>
-        </rule>
+
+            <!-- Masculine singular. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token postag='DA0MS0'/>
+                    <token postag='N[CP]MS000' postag_regexp='yes'/>
+                    <token postag='VMI.3S0' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='DA.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='NC.+' postag_regexp='yes'/>
+                    <token>com</token>
+                    <token regexp='yes'>rapidez|urgência|celeridade|prudência|cautela|cuidado|antecedência|discrição|determinação|firmeza|atenção</token>
+                    <marker>
+                        <token>por</token>
+                        <token>ele</token>
+                        <token postag='VMN(0000|03S0)' postag_regexp='yes'/>
+                    </marker>
+                </pattern>
+                <message>Se o sujeito das duas orações for o mesmo, pondere omitir o pronome para tornar o texto mais sucinto.</message>
+                <suggestion>\9 \11</suggestion>
+                <example correction="por saber">O rei envia o mensageiro com rapidez <marker>por ele saber</marker> que o tempo é curto.</example>
+                <example correction="por conhecer">O investigador agiu com cautela <marker>por ele conhecer</marker> os riscos.</example>
+                <example>A rainha envia o mensageiro com rapidez por ele conhecer o caminho.</example>
+                <example>O rei envia o mensageiro com rapidez por ele saber e não ela.</example>
+                <example>O investigador manifestou tristeza por ele ter falecido.</example>
+                <example>O investigador agiu com cautela por ele próprio conhecer os riscos.</example>
+            </rule>
+
+            <!-- Feminine singular. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token postag='DA0FS0'/>
+                    <token postag='N[CP]FS000' postag_regexp='yes'/>
+                    <token postag='VMI.3S0' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='DA.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='NC.+' postag_regexp='yes'/>
+                    <token>com</token>
+                    <token regexp='yes'>rapidez|urgência|celeridade|prudência|cautela|cuidado|antecedência|discrição|determinação|firmeza|atenção</token>
+                    <marker>
+                        <token>por</token>
+                        <token>ela</token>
+                        <token postag='VMN(0000|03S0)' postag_regexp='yes'/>
+                    </marker>
+                </pattern>
+                <message>Se o sujeito das duas orações for o mesmo, pondere omitir o pronome para tornar o texto mais sucinto.</message>
+                <suggestion>\9 \11</suggestion>
+                <example correction="por saber">A rainha envia o mensageiro com rapidez <marker>por ela saber</marker> que o tempo é curto.</example>
+                <example correction="por conhecer">A investigadora agiu com prudência <marker>por ela conhecer</marker> os riscos.</example>
+                <example>O rei envia a mensageira com rapidez por ela conhecer o caminho.</example>
+                <example>O investigador expressou a sua tristeza por ela ter morrido.</example>
+                <example>Tivemos muita sorte por ela ter tido o contacto.</example>
+            </rule>
+
+            <!-- Masculine plural. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token postag='DA0MP0'/>
+                    <token postag='N[CP]MP000' postag_regexp='yes'/>
+                    <token postag='VMI.3P0' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='DA.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='NC.+' postag_regexp='yes'/>
+                    <token>com</token>
+                    <token regexp='yes'>rapidez|urgência|celeridade|prudência|cautela|cuidado|antecedência|discrição|determinação|firmeza|atenção</token>
+                    <marker>
+                        <token>por</token>
+                        <token>eles</token>
+                        <token postag='VMN03P0'/>
+                    </marker>
+                </pattern>
+                <message>Se o sujeito das duas orações for o mesmo, pondere omitir o pronome para tornar o texto mais sucinto.</message>
+                <suggestion>\9 \11</suggestion>
+                <example correction="por saberem">Os reis enviam o mensageiro com rapidez <marker>por eles saberem</marker> que o tempo é curto.</example>
+                <example correction="por conhecerem">Os investigadores agiram com cautela <marker>por eles conhecerem</marker> os riscos.</example>
+                <example>As investigadoras alertaram os técnicos com urgência por eles conhecerem os riscos.</example>
+                <example>Os investigadores lamentaram a situação por eles terem falecido.</example>
+            </rule>
+
+            <!-- Feminine plural. -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token postag='DA0FP0'/>
+                    <token postag='N[CP]FP000' postag_regexp='yes'/>
+                    <token postag='VMI.3P0' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='DA.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='NC.+' postag_regexp='yes'/>
+                    <token>com</token>
+                    <token regexp='yes'>rapidez|urgência|celeridade|prudência|cautela|cuidado|antecedência|discrição|determinação|firmeza|atenção</token>
+                    <marker>
+                        <token>por</token>
+                        <token>elas</token>
+                        <token postag='VMN03P0'/>
+                    </marker>
+                </pattern>
+                <message>Se o sujeito das duas orações for o mesmo, pondere omitir o pronome para tornar o texto mais sucinto.</message>
+                <suggestion>\9 \11</suggestion>
+                <example correction="por saberem">As rainhas enviam o mensageiro com rapidez <marker>por elas saberem</marker> que o tempo é curto.</example>
+                <example correction="por conhecerem">As investigadoras agiram com prudência <marker>por elas conhecerem</marker> os riscos.</example>
+                <example>Os investigadores alertaram as técnicas com urgência por elas conhecerem os riscos.</example>
+                <example>As investigadoras agiram com rapidez por estas conhecerem os riscos.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='PRONOME_RETO_REPETIDO_APOS_O_QUE' name="✂️ Pronome reto repetido após 'o que' → omitir repetição" type='style'>
