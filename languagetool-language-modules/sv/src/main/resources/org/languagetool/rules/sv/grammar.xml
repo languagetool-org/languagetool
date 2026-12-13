@@ -235,6 +235,137 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rule id="MODAL_PRETERITUM" name="Infinitiv förväntas efter modalt hjälpverb, inte preteritum">
+      <!-- "kan gå", not "kan gick": SweLL M-Verb, the past-tense twin of
+           MODAL_PRESENS. Only past forms that are not also participles,
+           adjectives or nouns (strong verbs: gick, sov, åkte is weak but
+           has no participle homograph in -te), and never before a subject
+           pronoun ("Om du ville gick vi"). The subject may come between
+           ("Kunde han inte kom?"). -->
+      <antipattern>
+        <!-- an imperative after "som du vill": "Gör som du vill sov gott" -->
+        <token>som</token>
+        <token postag="PN.*" postag_regexp="yes"/>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:IMP"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- "De som kunde sprang därifrån": a relative on the fronted subject. -->
+        <token postag="SENT_START"/>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token>som</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- "Allt som barnen ville gick att ordna" -->
+        <token postag="SENT_START"/>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token>som</token>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">som|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- "Det lilla hon kunde hjälpte mig" -->
+        <token postag="SENT_START"/>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">som|jag|du|han|hon|vi|ni|man|de|dom|kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- "Eftersom pappa ville åkte hela familjen": a fronted subordinate
+             clause. Only at the start: "Jag stannade, eftersom pappa ville
+             åkte hem" is checked. -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">om|när|då|eftersom|innan|medan|ifall|fast|fastän|tills|sedan|sen|som</token>
+        <token postag="(DT|PN|JJ|NN|PM).*" postag_regexp="yes" min="1" max="3"><exception regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</exception></token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- a clause that ends in the modal, then the main verb with its
+             subject after it: "så bra jag kunde gled det iväg", "vad de
+             ville bjöds det på kaffe" -->
+        <token postag="SENT_START" negate_pos="yes"/>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</token>
+      </antipattern>
+      <antipattern>
+        <!-- a relative clause that ends in the modal: "en sak som jag inte
+             riktigt kan funkade inte", "som det ska insåg Bankerydssonen" -->
+        <token>som</token>
+        <token regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</token>
+        <!-- "riktigt" is tagged JJ -->
+        <token min="0" max="2" postag="(AB|JJ).*" postag_regexp="yes"/>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- coordinated modals: "de som borde och kunde inte tog sitt ansvar" -->
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token regexp="yes">och|eller</token>
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token min="0" max="2" postag="AB.*" postag_regexp="yes"/>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <antipattern>
+        <!-- "sa" for "så" right after the modal: "det kan sa klart", "skulle
+             vi sa klart"; "Hon kunde inte sa något" is checked -->
+        <token regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde</token>
+        <token min="0" regexp="yes">jag|du|han|hon|vi|ni|man|de</token>
+        <marker><token>sa</token></marker>
+      </antipattern>
+      <antipattern>
+        <!-- "för en gångs skull(e)": "när jag för en gångs skulle gjorde det" -->
+        <token regexp="yes">gång|gångs</token>
+        <token>skulle</token>
+        <marker><token postag="VB:PRT.*" postag_regexp="yes"/></marker>
+      </antipattern>
+      <pattern>
+        <token postag="VB:(PRS|PRT)" postag_regexp="yes" regexp="yes">kan|kunde|ska|skall|skulle|vill|ville|måste|bör|borde
+          <!-- the name: "Jag och Ville körde" -->
+          <exception case_sensitive="yes">Ville</exception>
+        </token>
+        <token min="0" regexp="yes">jag|du|han|hon|vi|ni|man|de</token>
+        <token min="0" max="2" regexp="yes">inte|aldrig|också|alltid|bara|gärna|nog|ju|säkert|kanske|verkligen|faktiskt|även|redan|snart|då|heller|egentligen|absolut|väl|nu|ändå|sedan|sen|längre|precis|alls|helst|definitivt</token>
+        <marker>
+          <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+
+            <exception postag="(VB:INF|VB:PRS|VB:SUP|VB:PPC|NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+            <exception regexp="yes">kunde|skulle|ville|borde|måste|hade|var|blev|fick|lät|torde|brukade</exception>
+            <!-- Danish and Norwegian ("kan dog", "kan for", "kan slet",
+                 "skyldes") and spoken "ska la" -->
+            <exception regexp="yes">dog|for|slet|skyldes|redde|la</exception>
+            <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man</exception>
+          </token>
+        </marker>
+      </pattern>
+      <message>Efter ett modalt hjälpverb som "\1" används infinitiv. Menade du: <suggestion><match no="4" postag="VB:PRT(:PF)?" postag_regexp="yes" postag_replace="VB:INF$1"/></suggestion>?</message>
+      <example correction="gå">Jag kan <marker>gick</marker> dit.</example>
+      <example correction="åka">Han ville inte <marker>åkte</marker> hem.</example>
+      <example correction="komma">De kan <marker>kom</marker> imorgon.</example>
+      <example correction="åka">Jag undrar om han kan <marker>åkte</marker> dit.</example>
+      <example correction="göra">Jag kunde inte <marker>gjorde</marker> det.</example>
+      <example correction="komma">Kunde han inte <marker>kom</marker>?</example>
+      <example correction="komma">Han kunde inte heller <marker>kom</marker>.</example>
+      <example correction="säga">Hon kunde inte <marker>sa</marker> något.</example>
+      <example>Jag kan gå dit.</example>
+      <example>De som kunde sprang därifrån.</example>
+      <example>Allt som barnen ville gick att ordna.</example>
+      <example>Det lilla hon kunde hjälpte mig mycket.</example>
+      <example>Eftersom pappa ville åkte hela familjen.</example>
+      <example>Jag höll så bra jag kunde gled det iväg ändå.</example>
+      <example>Det är en sak som jag inte riktigt kan funkade inte.</example>
+      <example>Dom som borde och kunde inte tog sitt ansvar.</example>
+      <example>Jag och Ville körde hem.</example>
+      <example>När jag för en gångs skulle gjorde det funkade det inte.</example>
+      <example>Om du ville gick vi dit.</example>
+      <example>När det inte gick som det ska insåg han felet.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
