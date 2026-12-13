@@ -329,8 +329,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token>eller</token>
         <token regexp="yes">inte|ej</token>
         <token>,</token>
-        <token regexp="yes">jag|du|han|hon|vi|ni|man|det|de|dom|den</token>
+        <!-- not a new subject: "Om du vill eller inte, jag går ändå" -->
+        <token regexp="yes">det|den|detta</token>
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- an inserted comment after "eller inte": "Om du vill eller inte, jag menar, det är ditt val" -->
+        <token>eller</token>
+        <token regexp="yes">inte|ej</token>
+        <token>,</token>
+        <token regexp="yes">jag|vi|du</token>
+        <token regexp="yes">menar|tror|vet|antar|hoppas|säger</token>
+        <token>,</token>
       </antipattern>
       <antipattern>
         <!-- the same with two alternatives, resumed by "det": "Om det blir
@@ -457,11 +467,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
              var det bättre", "Innan dess", "Innan jul ska vi", "Tills vidare
              gäller", "När som helst kan det hända" -->
         <token postag="SENT_START"/>
+        <token min="0" max="1" regexp="yes">just|strax|precis|redan|alldeles|kort|långt</token>
         <token regexp="yes">innan|förrän</token>
         <token regexp="yes">var|är|dess</token>
       </antipattern>
       <antipattern>
         <token postag="SENT_START"/>
+        <token min="0" max="1" regexp="yes">just|strax|precis|redan|alldeles|kort|långt</token>
         <token regexp="yes">innan|förrän</token>
         <token regexp="yes">jul|julen|påsk|påsken|midsommar|nyår|lunch|lunchen|middag|middagen|frukost|frukosten|maten|semestern|helgen|sommaren|vintern|hösten|våren|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|kvällen|morgonen|dagens</token>
         <token regexp="yes">är|var|blir|blev|vore</token>
@@ -473,6 +485,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       </antipattern>
       <antipattern>
         <token postag="SENT_START"/>
+        <token min="0" max="1" regexp="yes">just|strax|precis|redan|alldeles|kort|långt</token>
         <token regexp="yes">innan|förrän</token>
         <token regexp="yes">jul|julen|påsk|påsken|midsommar|nyår|lunch|lunchen|middag|middagen|frukost|frukosten|maten|semestern|helgen|sommaren|vintern|hösten|våren|måndag|tisdag|onsdag|torsdag|fredag|lördag|söndag|kvällen|morgonen|dagens</token>
         <token postag="VB:(PRS|PRT).*" postag_regexp="yes">
@@ -842,7 +855,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <token regexp="yes">jag|du|han|hon|vi|ni|man</token>
       </antipattern>
       <antipattern>
-        <token>det<exception scope="previous" regexp="yes">när|medan|innan|tills|sedan|eftersom|fastän</exception></token>
+        <token>det<exception scope="previous" regexp="yes">när|medan|medans|innan|tills|sedan|eftersom|fastän</exception></token>
         <token regexp="yes">är|var|vore</token>
         <token min="0" regexp="yes">ju|nog|väl|också|kanske|helt|inte</token>
         <token>lugnt</token>
@@ -919,6 +932,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Om jag får säga emot dig, det stämmer inte riktigt.</example>
         <example>Om jag får säga helt ärligt, jag gillar inte förslaget.</example>
         <example>Om du vill eller inte, det är ditt val.</example>
+        <example>Just innan jul sålde vi renar.</example>
+        <example>Om du vill eller inte, jag menar, det är ditt val.</example>
         <example>Om det blir mycket strid eller mestadels taktik på lajvet, det är upp till er att avgöra.</example>
         <example>När jag var liten, jag menar riktigt liten, tror jag nog ändå att vi bodde i Malmö.</example>
         <example correction="stannade vi">Eftersom det regnade, <marker>vi stannade</marker> inne.</example>
