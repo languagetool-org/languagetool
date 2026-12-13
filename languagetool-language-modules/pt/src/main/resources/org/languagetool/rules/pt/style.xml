@@ -15474,116 +15474,96 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id='QUE_ADJ_NC_VERBO' name="Que + Adj/NC + Verbo" type="style" tags="picky" tone_tags="objective">
-            <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-06-25 + 2022-04-26 + 2022-06-23 + 2022-10-01 (25-JUN-2021+)      -->
+        <rulegroup id='QUE_ADJ_NC_VERBO' name="✂️ Art.Def. + NomeC. + que → que + NomeC." type='style' tags='picky' tone_tags='objective'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
             <!--
-            Isto serve para vermos o resultado que traria. → Isto serve para vermos que resultado traria.
+            #1: Without an explicit subject
+            Isto serve para vermos o resultado que traria.
+            → Isto serve para vermos que resultado traria.
+
+            #2: With an explicit pronominal subject
+            Isto serve para vermos o resultado que isso traria.
+            → Isto serve para vermos que resultado isso traria.
             -->
+
             <rule>
-                <!--
-                E não ficará menos ansioso para aplicar o dinheiro que ganhará com a venda.
-                -->
-                <antipattern>
-                    <token>para</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='V.+|AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token postag='SPS.+' postag_regexp='yes'/>
-                    <token postag='SPS.+|DA.+|PD.+|PP.+|AQ0.+|NC.+|DI.+|V.+|CS' postag_regexp='yes'/>
-                </antipattern>
+                <!-- Without an explicit subject -->
                 <pattern>
                     <token>para</token>
-                    <token postag='V.+' postag_regexp='yes'>
-                        <exception postag='VMN0000' postag_regexp='no'/>
-                    </token>
+                    <token regexp='yes' inflected='yes' postag='VMN.+' postag_regexp='yes'>ver|saber|descobrir|perceber|compreender|entender|verificar|determinar|apurar|identificar|averiguar|investigar|analisar|avaliar|observar</token>
                     <marker>
-                        <token postag='DA.+' postag_regexp='yes'/>
-                        <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
+                        <token regexp='yes' postag='DA.+|SPS00' postag_regexp='yes'>o|a|os|as</token>
+                        <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>resultado|efeito|impacto|consequência|repercussão|custo|benefício|risco|vantagem|desvantagem|diferença|alteração|mudança|reação|resposta|valor|preço|problema|dificuldade|solução</token>
                         <token>que</token>
-                        <token postag='V.+|AQ0.+|NC.+' postag_regexp='yes'/>
+                        <token postag='VMI[CF].+' postag_regexp='yes'/>
                     </marker>
-                    <token postag='SPS.+|_PUNCT' postag_regexp='yes'/>
+                    <token postag='SPS.+|_PUNCT' postag_regexp='yes'>
+                        <exception>,</exception>
+                    </token>
                 </pattern>
-                <message>Esta perífrase pode ser melhorada.</message>
+                <message>Para uma formulação mais concisa, pondere empregar uma interrogativa indireta.</message>
                 <suggestion>\5 \4 \6</suggestion>
+
+                <!-- Positive examples -->
                 <example correction="que resultado traria">Isto serve para vermos <marker>o resultado que traria</marker>.</example>
+                <example correction="que impacto terá">Precisamos de estudar os dados para sabermos <marker>o impacto que terá</marker> no orçamento.</example>
+                <example correction="que consequências teria">Fizemos uma simulação para compreendermos <marker>as consequências que teria</marker>.</example>
+                <example correction="que benefícios trará">É necessário investigar para saber <marker>os benefícios que trará</marker>.</example>
+
+                <!-- Negative examples -->
                 <example>Os filósofos da física colaboram juntamente com os físicos para entenderem que conceitos empregam em suas pesquisas.</example>
                 <example>E não ficará menos ansioso para aplicar o dinheiro que ganhará com a venda.</example>
                 <example>Tom tem dinheiro suficiente para comprar o carro que quer.</example>
+                <example>O Tom arriscou a sua vida para salvar o garoto que estava afogando.</example>
+                <example>Tom e Mary têm até segunda-feira para terminar o relatório que estão escrevendo.</example>
+                <example>Podem-se usar curingas para substituir as cartas que estiverem faltando, mas apenas um por sequência ou canastra.</example>
+                <example>Precisamos de reunir para analisar o documento que enviará.</example>
+                <example>Reunimo-nos para vermos o resultado que traria e que depois divulgaríamos.</example>
+                <example>Reunimo-nos para vermos o resultado que traria, e que depois divulgaríamos.</example>
+                <example>Estamos aqui para verificar o resultado que obtivemos.</example>
             </rule>
-            <!--
-            Isto serve para vermos o resultado que isso traria. → Isto serve para vermos que resultado isso traria.
-            -->
+
             <rule>
-                <antipattern>
-                    <token>para</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token/>
-                    <token postag='V.+|AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token postag='SPS.+' postag_regexp='yes'/>
-                    <token postag='SPS.+|DA.+|PD.+|PP.+|AQ0.+|NC.+|DI.+|V.+|CS' postag_regexp='yes'/>
-                </antipattern>
-
-                <!-- 2022-10-01 - MARCOAGPINTO -->
-                <antipattern>
-                    <token>para</token>
-                    <token postag='VMN0000' postag_regexp='no'/>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                    <token postag='VMG0000' postag_regexp='no'/>
-                    <example>O Tom arriscou a sua vida para salvar o garoto que estava afogando.</example>
-                    <example>Tom e Mary têm até segunda-feira para terminar o relatório que estão escrevendo.</example>
-                    <example>[3] Podem-se usar curingas para substituir as cartas que estiverem faltando, mas apenas um por sequência ou canastra.</example>
-                </antipattern>
-
-                <!-- 2022-10-13 - MARCOAGPINTO -->
-                <antipattern>
-                    <token>para</token>
-                    <token postag='VMN0000' postag_regexp='no'/>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token postag='RG' postag_regexp='no'/>
-                    <token postag='V.+' postag_regexp='yes'/>
-                    <example>Isto para travar as batalhas que nunca pudemos.</example>
-                </antipattern>
-                <antipattern>
-                    <token postag='DA.+' postag_regexp='yes'/>
-                    <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token regexp="yes">&pronomes_obliquos;</token>
-                    <token postag='V.+|AQ0.+|NC.+' postag_regexp='yes'/>
-                </antipattern>
+                <!-- With an explicit pronominal subject -->
                 <pattern>
                     <token>para</token>
-                    <token postag='VMN.+' postag_regexp='yes'/>
+                    <token regexp='yes' inflected='yes' postag='VMN.+' postag_regexp='yes'>ver|saber|descobrir|perceber|compreender|entender|verificar|determinar|apurar|identificar|averiguar|investigar|analisar|avaliar|observar</token>
                     <marker>
-                        <token postag='DA.+' postag_regexp='yes'/>
-                        <token postag='AQ0.+|NC.+' postag_regexp='yes'/>
+                        <token regexp='yes' postag='DA.+|SPS00' postag_regexp='yes'>o|a|os|as</token>
+                        <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>resultado|efeito|impacto|consequência|repercussão|custo|benefício|risco|vantagem|desvantagem|diferença|alteração|mudança|reação|resposta|valor|preço|problema|dificuldade|solução</token>
                         <token>que</token>
-                        <token negate_pos="yes" postag='PP.+|SPS00:PP.+|RG|V.+' postag_regexp='yes'/> <!-- It used to be <token/> now it is a negate to remove false positives, but zero hits in 600 000 sentences - 2022-04-26 --> <!-- Added some new POS code from Jaume's update of the morphological dictionary - 2022-06-23 -->
-                        <token postag='VMIC.+' postag_regexp='yes'/>
+                        <token regexp='yes'>eu|tu|ele|ela|nós|vós|eles|elas|isto|isso|aquilo</token>
+                        <token postag='VMI[CF].+' postag_regexp='yes'/>
                     </marker>
-                    <token postag='SPS.+|_PUNCT' postag_regexp='yes'/>
+                    <token postag='SPS.+|_PUNCT' postag_regexp='yes'>
+                        <exception>,</exception>
+                    </token>
                 </pattern>
-                <message>Esta perífrase pode ser melhorada.</message>
+                <message>Para uma formulação mais concisa, pondere empregar uma interrogativa indireta.</message>
                 <suggestion>\5 \4 \6 \7</suggestion>
+
+                <!-- Positive examples -->
                 <example correction="que resultado isso traria">Isto serve para vermos <marker>o resultado que isso traria</marker>.</example>
-                <example>...o convenceu-se que devia fazer toda a campanha como se perfilhasse ideais de esquerda para mendigar os votos que lhe faltam.</example>
+                <example correction="que impacto isto terá">Fizemos uma análise para percebermos <marker>o impacto que isto terá</marker>.</example>
+                <example correction="que consequências isso teria">Executámos uma simulação para determinar <marker>as consequências que isso teria</marker>.</example>
+                <example correction="que solução ele apresentará">Estamos aqui para saber <marker>a solução que ele apresentará</marker>.</example>
+                <example correction="que custos isso implicará">Efetuámos os cálculos para sabermos <marker>os custos que isso implicará</marker> no futuro.</example>
+
+                <!-- Negative examples -->
+                <example>Convenceu-se de que devia fazer toda a campanha como se perfilhasse ideais de esquerda para mendigar os votos que lhe faltam.</example>
                 <example>Tom ainda não tem bastante dinheiro para comprar o carro que ele quer.</example>
                 <example>Eu acho que tenho quase o dinheiro suficiente para comprar o computador que eu quero.</example>
                 <example>Ele disse para entregar o documento que me deram.</example>
-                <!--   <example>Você ainda não sabe usar o acusativo em Esperanto? Você deve se esforçar mais para assimilar as regras que o governam.</example> -->
+                <example>Isto para travar as batalhas que nunca pudemos.</example>
+                <example>Você deve se esforçar mais para assimilar as regras que o governam.</example>
+                <example>Reunimo-nos para sabermos o resultado que nos comunicará.</example>
+                <example>Estamos aqui para compreender o problema que ele identificou.</example>
+                <example>Reunimo-nos para vermos o resultado que isso traria e que depois divulgaríamos.</example>
             </rule>
         </rulegroup>
+
+
     </category>
 
 
