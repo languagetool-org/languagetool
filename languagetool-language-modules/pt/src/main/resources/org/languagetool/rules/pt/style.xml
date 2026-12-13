@@ -15735,628 +15735,178 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='EU_NÓS_REMOVAL' name="✂️ Omitir o pronome pessoal eu/nós" type='style' tone_tags='povrem' tags='picky'>
-            <!-- Created by Marco A.G.Pinto in 2020. -->
-            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
-            <!-- Preserve original group and subrule IDs. -->
-            <!-- Do not suppress matches merely because another rule could match. -->
-            <antipattern>
-                <token regexp='yes'>até|somente|só|apenas|mesmo|também|inclusive|principalmente|especialmente|sobretudo|nem|sequer</token>
+        <rulegroup id='EU_NÓS_REMOVAL' name="Omitir pronome pessoal eu/nós" type='style' tone_tags='povrem'>
+            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
+
+            <antipattern> <!-- "até/somente/só/apenas/mesmo/também eu/nós" é enfático/inclusivo; o pronome não deve ser removido. -->
+                <token regexp='yes'>até|somente|só|apenas|mesmo|também</token>
                 <token regexp='yes'>eu|nós</token>
+                <token postag='V.+' postag_regexp='yes'/>
                 <example>Somente eu sei como é duro.</example>
                 <example>Somente nós sabemos como é duro.</example>
-                <example>Até eu posso estar enganado.</example>
+                <example>Até eu posso ser um "idiota útil" sem saber. </example>
+                <example>Mesmo eu posso estar enganado.</example>
                 <example>Mesmo nós podemos cometer erros.</example>
                 <example>Também eu pensei nisso.</example>
-                <example>Também nós devemos amar uns aos outros.</example>
+                <example>1 João 4:11 Amados, se Deus assim nos amou, também nós devemos amar uns aos outros.</example>
+                <example>Até eu entendo esta frase. É muito fácil de entender.</example>
+                <example>Até eu sei isto.</example>
+                <example>Lembro uma frase dele: “Também eu fui algum tempo integralista.</example>
                 <example>Ontem mesmo eu pensei em desistir.</example>
-                <example>Nem sequer eu conheço a resposta.</example>
-                <example>Nem sequer nós conhecemos a resposta.</example>
             </antipattern>
 
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token regexp='yes'>mesm[oa]s?|própri[oa]s?|também|só|apenas|sozinh[oa]s?|pessoalmente|igualmente</token>
-                <example>Eu próprio fiz o trabalho.</example>
-                <example>Nós mesmos resolvemos o problema.</example>
-            </antipattern>
-
-            <!-- Match a quotation within its own delimiters, never across two separate quotations. -->
-            <antipattern>
-                <token skip='-1'>«<exception scope='next'>»</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>»</token>
-            </antipattern>
-
-            <antipattern>
-                <token skip='-1'>“<exception scope='next'>”</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>”</token>
-            </antipattern>
-
-            <antipattern>
-                <token skip='-1'>‘<exception scope='next'>’</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>’</token>
-            </antipattern>
-
-            <!-- Straight quotes: an opening quote is normally preceded by whitespace,
-                 is sentence-initial, or follows opening punctuation. -->
-            <antipattern>
-                <token spacebefore='yes' skip='-1'>"<exception scope='next'>"</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>"</token>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START'/>
-                <token skip='-1'>"<exception scope='next'>"</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>"</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>:|\(|\[|\{</token>
-                <token spacebefore='no' skip='-1'>"<exception scope='next'>"</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>"</token>
-            </antipattern>
-
-            <antipattern>
-                <token spacebefore='yes' skip='-1'>'<exception scope='next'>'</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>'</token>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START'/>
-                <token skip='-1'>'<exception scope='next'>'</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>'</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>:|\(|\[|\{</token>
-                <token spacebefore='no' skip='-1'>'<exception scope='next'>'</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>'</token>
-            </antipattern>
-
-            <!-- Preserve a subject immediately after an unclosed opening quotation. -->
-            <antipattern>
-                <token regexp='yes'>[«“‘]</token>
-                <token regexp='yes'>eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes' spacebefore='yes'>["']</token>
-                <token regexp='yes'>eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START'/>
-                <token regexp='yes'>["']</token>
-                <token regexp='yes'>eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>,|e|ou|nem|mas|porém|contudo|todavia|de|com|sem|entre|para|por|contra|sobre|perante</token>
-                <token regexp='yes'>eu|nós</token>
-                <example>Ele trabalha e eu estudo.</example>
-                <example>Eles trabalham e nós estudamos.</example>
-                <example>Ele desistiu, mas eu continuei a trabalhar.</example>
-                <example>Os outros desistiram, mas nós continuámos a trabalhar.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='D.+' postag_regexp='yes'/>
-                <token>nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token postag='_PUNCT_COMMA'/>
-                <example>Eu vou, prometo.</example>
-                <example>Nós vamos, prometemos.</example>
-                <example>E eu vou, prometo.</example>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token regexp='yes'>[!?]</token>
-                <example>Eu posso?</example>
-                <example>Nós podemos?</example>
-                <example>Eu consegui!</example>
-                <example>Nós conseguimos!</example>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token>.</token>
-                <example>Eu sei.</example>
-                <example>Nós sabemos.</example>
-                <example>Talvez eu consiga.</example>
-                <example>Talvez nós consigamos.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                <token>que</token>
-                <token regexp='yes'>eu|nós</token>
-                <example>Que eu saiba, ninguém reclamou.</example>
-                <example>Que nós saibamos, ninguém reclamou.</example>
-            </antipattern>
-
-            <!-- Bare contrast: search for a complete connector + pronoun pair.
-                 A semicolon ends the search, but a comma does not. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'><exception scope='next'>;</exception></token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós<exception scope='previous' regexp='yes' negate='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</exception></token>
-                <example>Eu comprei livros e revistas, mas ele comprou jornais.</example>
-                <example>Nós fazemos o trabalho enquanto eles descansam.</example>
-            </antipattern>
-
-            <!-- Independent negative contrast: não + pronoun. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'><exception scope='next'>;</exception></token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês<exception scope='previous' negate='yes'>não</exception></token>
-                <example>Eu fiz o trabalho, não ele.</example>
-                <example>Nós resolvemos o problema, não eles.</example>
-            </antipattern>
-
-            <!-- Restricted contrast: connector + só/apenas/somente + optional mesmo + pronoun.
-                 Fixed distances avoid committing to an incomplete earlier candidate.
-                 Each gap token excludes semicolons. Keep the same bounded search window. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <!-- Original subrule [1]: EU + finite verb. -->
-            <rule>
+            <rule tags="picky">
+                <!-- MARCOAGPINTO 2020-06-07 + 2020-06-09 *START* -->
+                <!-- ! or ? or . at the end -->
+                <antipattern case_sensitive='yes'>
+                    <token regexp='yes' min='0'>\p{Ll}+</token>
+                    <token>EU</token>
+                    <token regexp='yes'>\p{Ll}+</token>
+                    <example>Isso se EU estiver consolidado.</example>
+                </antipattern>
+                <antipattern>
+                    <token regexp='yes' skip='-1'>[«»“”"'‘’]</token>
+                    <token skip='-1'>eu</token>
+                    <token regexp='yes'>[«»“”"'‘’]</token>
+                    <example>Ela disse, "Eu quero que você vá".</example>
+                </antipattern>
+                <antipattern>
+                    <token postag='SENT_START'/>
+                    <token min='0' postag='_PUNCT'/>
+                    <token>Eu</token>
+                    <token postag='V.+' postag_regexp='yes'/>
+                    <token>,</token>
+                    <example>Eu vou, prometo.</example>
+                </antipattern>
+                <antipattern>
+                    <token>e</token>
+                    <token>eu</token>
+                    <token postag='V.+' postag_regexp='yes'/>
+                    <token>,</token>
+                    <example>E eu vou, prometo.</example>
+                </antipattern>
+                <antipattern>
+                    <token>eu</token>
+                    <token postag_regexp="yes" postag="V...1S.+"/>
+                    <token regexp='yes'>\.|!|\?</token>
+                </antipattern>
+                <!-- after a "," or "e" + "de", "com" --> <!-- Improved on 2020-07-06 -->
+                <antipattern>
+                    <token regexp='yes'>,|e|de|com</token>
+                    <token spacebefore='yes'>eu</token>
+                    <token postag_regexp="yes" postag="V...1S.+"/>
+                </antipattern>
+                <!-- MARCOAGPINTO 2020-06-07 + 2020-06-09 *END* -->
                 <pattern>
-                    <token regexp='yes' case_sensitive='yes'>eu|Eu</token>
-                    <token postag='V.[IS].1S0.*' postag_regexp='yes'>
-                        <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
-                    </token>
+                    <token>eu</token>
+                    <token postag_regexp="yes" postag="V...1S.+">
+                        <exception negate_pos='yes' postag_regexp="yes" postag="V...1S.+"/></token>
                 </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\2</suggestion>
+                <message>Para melhorar o estilo de escrita, pode omitir o pronome pessoal: <suggestion>\2</suggestion>.</message>
                 <example correction="quero">O que <marker>eu quero</marker> é casar.</example>
-                <example correction="Conheço"><marker>Eu conheço</marker> os resultados da investigação.</example>
-                <example correction="Adquiri"><marker>Eu adquiri</marker> um equipamento novo.</example>
-                <example correction="Referi"><marker>Eu referi</marker> essa questão anteriormente.</example>
-                <example correction="usei">Ela disse que <marker>eu usei</marker> a chave.</example>
-                <example correction="Usei"><marker>Eu usei</marker> a chave porque só ele sabia o código.</example>
-                <example correction="usei">A chave «especial» foi a que <marker>eu usei</marker> ontem, «claro».</example>
-                <example correction="usei">A chave "especial" foi a que <marker>eu usei</marker> ontem, "claro".</example>
-                <example correction="usei">Esta foi a chave que <marker>eu usei</marker>; depois ela saiu e ele ficou.</example>
-                <example>Eu usei a chave, mas ele abriu a porta.</example>
-                <example>Eu usei a chave, mas só ele abriu a porta.</example>
-                <example>Eu usei a chave, mas só mesmo ele abriu a porta.</example>
-                <example>Eu comprei livros e revistas, mas só mesmo ele comprou jornais.</example>
-                <example>Eu pedi chá e só café, mas só mesmo ele bebeu.</example>
-                <example>Ela disse, "Eu quero que você vá".</example>
-                <example>Ele afirmou: «Foi o trabalho que eu fiz.»</example>
-                <example>Isso se EU estiver consolidado.</example>
-                <example>Para eu fazer o trabalho, preciso de tempo.</example>
-                <example>Somente eu conheço a resposta.</example>
             </rule>
-
-            <!-- Original subrule [2]: NÓS + finite verb. -->
-            <rule>
+            <rule tags="picky">
+                <!-- MARCOAGPINTO 2020-06-07 + 2020-06-09 *START* -->
+                <!-- ! or ? or . at the end -->
+                <antipattern case_sensitive='yes'>
+                    <token regexp='yes' min='0'>\p{Ll}+</token>
+                    <token case_sensitive='yes'>NÓS</token>
+                    <token regexp='yes'>\p{Ll}+</token>
+                    <example>Isso se NÓS estivermos consolidados.</example>
+                </antipattern>
+                <antipattern>
+                    <token regexp='yes' skip='-1'>[«»“”"'‘’]</token>
+                    <token skip='-1'>nós</token>
+                    <token regexp='yes'>[«»“”"'‘’]</token>
+                    <example>Ela disse, "Nós queremos que você vá".</example>
+                </antipattern>
+                <antipattern>
+                    <token postag='SENT_START'/>
+                    <token min='0' postag='_PUNCT'/>
+                    <token>Nós</token>
+                    <token postag='V.+' postag_regexp='yes'/>
+                    <token>,</token>
+                    <example>Nós vamos, prometo.</example>
+                </antipattern>
+                <antipattern>
+                    <token>nós</token>
+                    <token postag_regexp="yes" postag="V...1P.+"/>
+                    <token regexp='yes'>\.|!|\?</token>
+                </antipattern>
+                <!-- after a "," or "e" + "de", "com" --> <!-- Improved on 2020-07-06 -->
+                <antipattern>
+                    <token regexp='yes'>,|e|de|com</token>
+                    <token spacebefore='yes'>nós</token>
+                    <token postag_regexp="yes" postag="V...1P.+"/>
+                </antipattern>
+                <!-- MARCOAGPINTO 2020-06-07 + 2020-06-09 *END* -->
                 <pattern>
-                    <token regexp='yes' case_sensitive='yes'>nós|Nós</token>
-                    <token postag='V.[IS].1P0.*' postag_regexp='yes'>
-                        <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
-                    </token>
+                    <token>nós</token>
+                    <token postag_regexp="yes" postag="V...1P.+">
+                        <exception negate_pos='yes' postag_regexp="yes" postag="V...1P.+"/></token>
                 </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\2</suggestion>
+                <message>Para melhorar o estilo de escrita, pode omitir o pronome pessoal: <suggestion>\2</suggestion>.</message>
                 <example correction="queremos">O que <marker>nós queremos</marker> é casar.</example>
-                <example correction="Conhecemos"><marker>Nós conhecemos</marker> os resultados da investigação.</example>
-                <example correction="usámos">Ela disse que <marker>nós usámos</marker> a chave.</example>
-                <example correction="Usámos"><marker>Nós usámos</marker> a chave porque só eles sabiam o código.</example>
-                <example>Nós usámos a chave, mas só mesmo eles abriram a porta.</example>
-                <example>Ela disse, "Nós queremos que você vá".</example>
-                <example>Isso se NÓS estivermos consolidados.</example>
-                <example>Para nós fazermos o trabalho, precisamos de tempo.</example>
-                <example>Somente nós conhecemos a resposta.</example>
-                <example>Nós sabemos.</example>
             </rule>
         </rulegroup>
 
 
-        <rulegroup id='REMOVER_EU_NÓS' name="✂️ Eliminação do pronome pessoal eu/nós" type='style' tone_tags='povrem'>
-            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
-            <!-- Preserve original DEFAULT level and rule/subrule IDs. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token regexp='yes'>mesm[oa]s?|própri[oa]s?|também|só|apenas|sozinh[oa]s?|pessoalmente|igualmente</token>
-                <example>Foi o trabalho que eu também fiz.</example>
-                <example>Foi o trabalho que nós pessoalmente verificámos.</example>
-            </antipattern>
+        <!-- QUE EU RAPIDAMENTE USEI que rapidamente usei -->
+        <rulegroup id='REMOVER_EU_NÓS' name="Eliminação do pronome pessoal eu/nós" type='style' tone_tags='povrem'>
+            <!--IDEA shorten_it for all povrem-->
+            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-12-02 (25-JUL-2022+) -->
+            <!--
+      Este foi o truque que eu usei. → Este foi o truque que usei.
+      Este foi o truque que eu rapidamente usei. → Este foi o truque que rapidamente usei.
 
-            <!-- Match a quotation within its own delimiters, never across two separate quotations. -->
-            <antipattern>
-                <token skip='-1'>«<exception scope='next'>»</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>»</token>
-            </antipattern>
+      Este foi o truque que nós usámos. → Este foi o truque que nós usámos.
+      Este foi o truque que nós rapidamente usámos. → Este foi o truque que nós rapidamente usámos.
 
-            <antipattern>
-                <token skip='-1'>“<exception scope='next'>”</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>”</token>
-            </antipattern>
+      Este foi o truque que nós usamos. → Este foi o truque que nós usamos.
+      Este foi o truque que nós rapidamente usamos. → Este foi o truque que nós rapidamente usamos.
+      -->
 
-            <antipattern>
-                <token skip='-1'>‘<exception scope='next'>’</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>’</token>
-            </antipattern>
-
-            <!-- Straight quotes: an opening quote is normally preceded by whitespace,
-                 is sentence-initial, or follows opening punctuation. -->
-            <antipattern>
-                <token spacebefore='yes' skip='-1'>"<exception scope='next'>"</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>"</token>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START'/>
-                <token skip='-1'>"<exception scope='next'>"</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>"</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>:|\(|\[|\{</token>
-                <token spacebefore='no' skip='-1'>"<exception scope='next'>"</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>"</token>
-            </antipattern>
-
-            <antipattern>
-                <token spacebefore='yes' skip='-1'>'<exception scope='next'>'</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>'</token>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START'/>
-                <token skip='-1'>'<exception scope='next'>'</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>'</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>:|\(|\[|\{</token>
-                <token spacebefore='no' skip='-1'>'<exception scope='next'>'</exception></token>
-                <token regexp='yes' skip='-1'>eu|nós</token>
-                <token>'</token>
-            </antipattern>
-
-            <!-- Preserve a subject immediately after an unclosed opening quotation. -->
-            <antipattern>
-                <token regexp='yes'>[«“‘]</token>
-                <token regexp='yes'>eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes' spacebefore='yes'>["']</token>
-                <token regexp='yes'>eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SENT_START'/>
-                <token regexp='yes'>["']</token>
-                <token regexp='yes'>eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token>eu</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1P0.*' postag_regexp='yes'/>
-            </antipattern>
-
-            <antipattern>
-                <token>nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1S0.*' postag_regexp='yes'/>
-            </antipattern>
-
-            <!-- Bare contrast: search for a complete connector + pronoun pair.
-                 A semicolon ends the search, but a comma does not. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes' skip='9'><exception scope='next'>;</exception></token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós<exception scope='previous' regexp='yes' negate='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</exception></token>
-                <example>Ela disse que eu comprei livros e revistas, mas ele comprou jornais.</example>
-            </antipattern>
-
-            <!-- Independent negative contrast: não + pronoun. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes' skip='9'><exception scope='next'>;</exception></token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês<exception scope='previous' negate='yes'>não</exception></token>
-                <example>Ela disse que eu comprei livros que não eram caros, não ele.</example>
-            </antipattern>
-
-            <!-- Restricted contrast: connector + só/apenas/somente + optional mesmo + pronoun.
-                 Fixed distances avoid committing to an incomplete earlier candidate.
-                 Each gap token excludes semicolons. Keep the same bounded search window. -->
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>eu|nós</token>
-                <token min='0' max='1' postag='RM'/>
-                <token postag='VMIS1[SP]0.*' postag_regexp='yes'/>
-                <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token> <token negate='yes'>;</token>
-                <token regexp='yes'>mas|enquanto|e|ou|nem|porém|contudo|todavia</token>
-                <token regexp='yes'>só|apenas|somente</token>
-                <token min='0' max='1'>mesmo</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
-            </antipattern>
-
-            <!-- Original subrule [1]: WITHOUT ADVERB. -->
+            <!-- WITHOUT ADVERB -->
             <rule>
                 <pattern>
-                    <token>
-                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                    </token>
+                    <token><exception postag_regexp='yes' postag='_PUNCT|_QUOT'/></token>
                     <marker>
                         <token>que</token>
-                        <token regexp='yes' case_sensitive='yes'>eu|nós</token>
-                        <token postag='VMIS1[SP]0.*' postag_regexp='yes'>
-                            <exception postag='V.[IS].[23][SP]0.*' postag_regexp='yes'/>
+                        <token regexp='yes'>eu|nós</token>
+                        <token postag='VMIS1.+' postag_regexp='yes'>
+                            <exception postag_regexp='yes' postag='VMI[CIS]3S0'/>
                         </token>
                     </marker>
-                    <token>
-                        <exception postag='_PUNCT_INTERROGATION|_PUNCT_EXCLAMATION' postag_regexp='yes'/>
-                        <exception regexp='yes'>[!?]</exception>
-                    </token>
+                    <token><exception postag_regexp='yes' postag='_PUNCT_INTERROGATION|_PUNCT_EXCLAMATION'/></token>
                 </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <message>Poderá omitir o pronome pessoal nesta perífrase.</message>
                 <suggestion>\2 \4</suggestion>
                 <example correction="que usei">Este foi o truque <marker>que eu usei</marker>.</example>
                 <example correction="que usámos">Este foi o truque <marker>que nós usámos</marker>.</example>
                 <example correction="que usamos">Este foi o truque <marker>que nós usamos</marker>.</example>
-                <example correction="que referi">Esta foi a questão <marker>que eu referi</marker>.</example>
-                <example correction="que adquiri">Este é o equipamento <marker>que eu adquiri</marker>.</example>
-                <example correction="que usei">Ela disse <marker>que eu usei</marker>, sem querer, a chave errada.</example>
-                <example correction="que usei">Esta foi a chave <marker>que eu usei</marker>; depois ela saiu e ele ficou.</example>
-                <example correction="que usei">Esta foi a chave <marker>que eu usei</marker>; a Ana fechou a porta, não ele.</example>
-                <example correction="que usei">A chave «especial» foi a <marker>que eu usei</marker>, «claro».</example>
-                <example correction="que usei">A chave "especial" foi a <marker>que eu usei</marker>, "claro".</example>
-                <example correction="que usei">Ela disse <marker>que eu usei</marker> a chave porque só ele sabia o código.</example>
-                <example correction="que usámos">Ela disse <marker>que nós usámos</marker> a chave porque só eles sabiam o código.</example>
-                <example>Ela disse que eu usei a chave, mas ele abriu a porta.</example>
-                <example>Ela disse que eu usei a chave, mas só ele abriu a porta.</example>
-                <example>Ela disse que eu usei a chave, mas só mesmo ele abriu a porta.</example>
-                <example>Ela disse que eu comprei livros e revistas, mas só mesmo ele comprou jornais.</example>
-                <example>Ela disse que eu pedi chá e só café, mas só mesmo ele bebeu.</example>
-                <example>Ela disse que nós usámos a chave, mas só mesmo eles abriram a porta.</example>
-                <example>Ele afirmou: «Foi o trabalho que eu fiz.»</example>
-                <example>Ele afirmou: "Foi o trabalho que eu fiz."</example>
-                <example>Este foi o truque que EU usei.</example>
-                <example>Este foi o truque que NÓS usámos.</example>
             </rule>
-            <!-- Original subrule [2]: WITH ADVERB. -->
+
+            <!-- WITH ADVERB -->
             <rule>
                 <pattern>
-                    <token>
-                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
-                    </token>
+                    <token><exception postag_regexp='yes' postag='_PUNCT|_QUOT'/></token>
                     <marker>
                         <token>que</token>
-                        <token regexp='yes' case_sensitive='yes'>eu|nós</token>
-                        <token postag='RM'/>
-                        <token postag='VMIS1[SP]0.*' postag_regexp='yes'>
-                            <exception postag='V.[IS].[23][SP]0.*' postag_regexp='yes'/>
+                        <token regexp='yes'>eu|nós</token>
+                        <token postag='RM' postag_regexp='no'/>
+                        <token postag='VMIS1.+' postag_regexp='yes'>
+                            <exception postag_regexp='yes' postag='VMI[CIS]3S0'/>
                         </token>
                     </marker>
-                    <token>
-                        <exception postag='_PUNCT_INTERROGATION|_PUNCT_EXCLAMATION' postag_regexp='yes'/>
-                        <exception regexp='yes'>[!?]</exception>
-                    </token>
+                    <token><exception postag_regexp='yes' postag='_PUNCT_INTERROGATION|_PUNCT_EXCLAMATION'/></token>
                 </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <message>Poderá omitir o pronome pessoal nesta perífrase.</message>
                 <suggestion>\2 \4 \5</suggestion>
                 <example correction="que rapidamente usei">Este foi o truque <marker>que eu rapidamente usei</marker>.</example>
                 <example correction="que rapidamente usámos">Este foi o truque <marker>que nós rapidamente usámos</marker>.</example>
                 <example correction="que rapidamente usamos">Este foi o truque <marker>que nós rapidamente usamos</marker>.</example>
-                <example correction="que anteriormente referi">Esta foi a questão <marker>que eu anteriormente referi</marker>.</example>
-                <example correction="que recentemente adquiri">Este é o equipamento <marker>que eu recentemente adquiri</marker>.</example>
-                <example correction="que anteriormente referimos">Esta foi a questão <marker>que nós anteriormente referimos</marker>.</example>
-                <example correction="que rapidamente usei">Esta foi a chave <marker>que eu rapidamente usei</marker>; depois ela saiu e ele ficou.</example>
-                <example correction="que rapidamente usei">A chave «especial» foi a <marker>que eu rapidamente usei</marker>, «claro».</example>
-                <example correction="que rapidamente usei">Ela disse <marker>que eu rapidamente usei</marker> a chave porque só ele sabia o código.</example>
-                <example>Ela disse que eu rapidamente usei a chave, mas só mesmo ele abriu a porta.</example>
-                <example>Ela disse que nós rapidamente usámos a chave, mas só mesmo eles abriram a porta.</example>
-                <example>Ele afirmou: «Foi o trabalho que eu rapidamente fiz.»</example>
-                <example>Foi o trabalho que EU rapidamente fiz.</example>
-                <example>Foi o trabalho que NÓS rapidamente fizemos.</example>
-                <example>Foi o trabalho que eu também fiz.</example>
-                <example>Foi o trabalho que nós pessoalmente verificámos.</example>
             </rule>
+
         </rulegroup>
 
 
