@@ -235,6 +235,55 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rule id="V2_INVERSION_ADVERB" name="Huvudsatsordföljd: verbet på andra plats efter inledande adverbial">
+      <!-- SweLL S-FinV: "Idag jag går" for "Idag går jag". A fronted
+           adverbial in a main clause is followed by the finite verb, then
+           the subject. An earlier version keyed on the AB tag matched only
+           "Om/När du ...", subjunctions tagged as adverbs. This one takes
+           a closed list of words that cannot open a subordinate clause:
+           no då, sedan, nu, så, när, om. "Alltså jag vet inte" is
+           left out too: there "alltså" is a spoken discourse marker, and so
+           is "därför", which informal text uses for "därför att" ("Därför jag
+           kom sent fick jag skäll"). -->
+      <antipattern>
+        <!-- "de" as a determiner: "Idag de unga lever längre" -->
+        <token postag="SENT_START"/>
+        <token regexp="yes">idag|igår|imorgon|ibland|dessutom|tyvärr|egentligen|plötsligt|senare|tidigare|förut|ändå|lyckligtvis|oftast|förmodligen|troligen|antagligen|efteråt</token>
+        <token regexp="yes">de|dom</token>
+        <token postag="NN:.*PLU.*|JJ.*|VB:PPC.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "Ibland vi var och en tar ansvar" -->
+        <token postag="SENT_START"/>
+        <token/>
+        <token regexp="yes">vi|ni|de|dom</token>
+        <token>var</token>
+        <token>och</token>
+        <token>en</token>
+      </antipattern>
+      <pattern>
+        <token postag="SENT_START"/>
+        <token regexp="yes">idag|igår|imorgon|ibland|dessutom|tyvärr|egentligen|plötsligt|senare|tidigare|förut|ändå|lyckligtvis|oftast|förmodligen|troligen|antagligen|efteråt
+          <exception scope="next" regexp="yes">att|som|när|då|,</exception>
+        </token>
+        <marker>
+          <token regexp="yes">jag|du|han|hon|vi|ni|de|dom|man</token>
+          <token postag="VB:(PRS|PRT).*" postag_regexp="yes"/>
+        </marker>
+      </pattern>
+      <message>Efter ett inledande adverbial står det finita verbet före subjektet. Menade du: <suggestion>\4 \3</suggestion>?</message>
+      <example correction="går jag">Idag <marker>jag går</marker> till skolan.</example>
+      <example correction="bodde vi">Tidigare <marker>vi bodde</marker> i Malmö.</example>
+      <example correction="ska jag">Idag <marker>jag ska</marker> åka hem.</example>
+      <example correction="var han">Tidigare <marker>han var</marker> lärare.</example>
+      <example>Idag går jag till skolan.</example>
+      <example>Därför att jag var sjuk stannade jag hemma.</example>
+      <example>Sedan jag flyttade hit har jag trivts.</example>
+      <example>Alltså jag vet inte.</example>
+      <example>Därför jag kom sent fick jag skäll.</example>
+      <example>Idag de unga lever längre.</example>
+      <example>Ibland vi var och en tar ansvar.</example>
+    </rule>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
