@@ -38,6 +38,9 @@ public class UkrainianSRXSentenceTokenizerTest {
     testSplit("4,8 млрд. дол. США. ", "Але наступного року...");
     testSplit("Київ, вул. Сагайдачного, буд. 43, кв. 4.");
     testSplit("на вул.\n  Сагайдачного.");
+    
+    testSplit("Докладніше тут. ", "Свобода руху товарів та послуг");
+    testSplit("Докладніше тут . ", "Свобода руху товарів та послуг");
 
     testSplit("Є.Бакуліна");
     testSplit("Є.В.Бакуліна");
@@ -139,6 +142,9 @@ public class UkrainianSRXSentenceTokenizerTest {
 
     testSplit("поч. 1945 - кін. 1946 р.");
     testSplit("кін. ХІ — поч. ХІІІ ст.");
+    
+    testSplit("Мт. 8.3 і Лк.5,2.");
+    testSplit("Мт. 8.3. ", "Далі йде інше речення.");
   }
   
   @Test

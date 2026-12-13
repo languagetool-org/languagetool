@@ -6240,9 +6240,9 @@
 <beforebreak>[\h\v.]([А-ЯІЇЄҐACEIHOPX]\.-)?(?&lt;!°)[А-ЯІЇЄҐABCEIHOPX](?&lt;!(Куан[\h]+Ю|(Петр|Олександр)([аоу]|ові|ом)?[\h]+[IІ]+))\.[\h\v]*</beforebreak>
 <afterbreak>[А-ЯІЇЄҐ][а-яіїєґА-ЯІЇЄҐ'’ʼ]{3}</afterbreak>
 </rule>
-<!-- Ів. Франко (але Ів Бутільє) -->
+<!-- Ів. Франко (але Ів Бутільє), Зах. Європи, Зах. Копистенського, Мал. В. Гливенка -->
 <rule break="no">
-<beforebreak>(^|[\h\v])(Ів|Дж|Ол)\.[\h\v]+</beforebreak>
+<beforebreak>(^|[\h\v])(Ів|Дж|Ол|Мих|Зах|Півд|Півн|Мал)\.[\h\v]+</beforebreak>
 <afterbreak>[А-ЯІЇЄҐA-Z]</afterbreak>
 </rule>
 <!-- Year: 2000 р.:
@@ -6285,7 +6285,7 @@
 <afterbreak></afterbreak>
 </rule>
 <rule break="no">
-<beforebreak>\b(абз|арк|ауд|бл|буд|бульв|[вВ]ул|держ|дод|зав|[Зз]б|зв|зовн|екон|іл|к|кв|канд|кн|напр|нпр|нац|обл|оп|пл|пол|пом|поч|пп|пор|просп|розд|стор|табл|[Тт]ел|ч|част)\.[\h\v]*</beforebreak>
+<beforebreak>\b(абз|арк|ауд|бл|буд|бульв|[вВ]ул|держ|дод|зав|[Зз]б|зв|зовн|екон|іл|к|кв|канд|кн|напр|нпр|[Нн]ац|обл|оп|пл|пол|пом|поч|пп|пор|[Пп]орівн|просп|розд|стор|табл|[Тт]ел|ч|част)\.[\h\v]*</beforebreak>
 <afterbreak></afterbreak>
 </rule>
 <rule break="no">
@@ -6331,9 +6331,14 @@
 <beforebreak>(\([^)]*|\[[^\]]*|,[\h\v]*)\b(див)\.[\h\v]*</beforebreak>
 <afterbreak></afterbreak>
 </rule>
+<!-- кол. Уфимської губ., але не: збоку військових кол. Цікаво -->
+<rule break="no">
+<beforebreak>[^х] кол\.[\h\v]*</beforebreak>
+<afterbreak>[\h\v]*[А-ЯІЇЄҐ]</afterbreak>
+</rule>
 <!-- abbreviation with proper noun: проф. Грицько, о. Лісове -->
 <rule break="no">
-<beforebreak>\b(ап|[Аа]кад|[Пп]роф|[Дд]оц|[Аа]сист|[Рр]еж|[Аа]рх|[Сс]вв?|о|оз|ім|інж|дир|тов|упоряд|тт|чл\.-кор|[Пп]реп|[сС]вт|Авг)\.[\h\v]*</beforebreak>
+<beforebreak>\b(ап|[Аа]кад|[Пп]роф|[Дд]оц|[Аа]сист|[Рр]еж|[Аа]рх|[Сс]вв?|о|оз|ім|інж|дир|тов|[Уу]поряд|[Пп]ідполк|тт|чл\.-кор|[Пп]реп|[сС]вт|Авг|[Кк]н)\.[\h\v]*</beforebreak>
 <afterbreak>[\h\v]*[А-ЯІЇЄҐA-Z]</afterbreak>
 </rule>
 <rule break="no">
@@ -6351,7 +6356,7 @@
 </rule>
 <!-- TODO: арт. - артист -->
 <rule break="no">
-<beforebreak>\b([Аа]рт|[Мм]ал|[Рр]ис|[Сс]пр)\.[\h\v]*</beforebreak>
+<beforebreak>\b([Аа]рт|[Мм]ал|[Рр]ис|[Сс]пр|[Кк]н)\.[\h\v]*</beforebreak>
 <afterbreak>[\h\v]*(№[\h\v]*)?[0-9]</afterbreak>
 </rule>
 <!-- ХІІ р., 3-6 арт., 2-3 тт. -->
@@ -6387,7 +6392,7 @@
 <!-- статус правових держав. — Авт.). -->
 <rule break="no">
 <beforebreak></beforebreak>
-<afterbreak>[\h\v]*[‐-―-][\h\v]*([Рр]ед|[Аа]вт)\.[\h\v]*[\)\]]</afterbreak>
+<afterbreak>[\h\v]*[‐-―-][\h\v]*([Рр]ед|[Аа]вт|[Уу]поряд)\.[\h\v]*[\)\]]</afterbreak>
 </rule>
 <rule break="no">
 <beforebreak>\b([Рр]ед)\.[\h\v]*</beforebreak>
@@ -6397,6 +6402,11 @@
 <rule break="no">
 <beforebreak>[а-яіїєґ]\.</beforebreak>
 <afterbreak>НЕТ|Інфо|Info|City|Life|UA|Ру</afterbreak>
+</rule>
+<!-- Biblical references: Мт. 8.3, Лк.5,2 -->
+<rule break="no">
+<beforebreak>\b(Мт|Мр|Мк|Лк|Ів|Іс|Йов)\.[\h]*</beforebreak>
+<afterbreak>[\dXVI]+</afterbreak>
 </rule>
 <!-- але лишаємо ініціали: С.\u202F Шелухин -->
 <rule break="yes">
