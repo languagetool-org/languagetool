@@ -15488,6 +15488,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             -->
 
             <rule>
+
+                <!-- Protect coordinated relative clauses after prepositional complements -->
+                <antipattern>
+                    <token regexp='yes' postag='DA.+|SPS00' postag_regexp='yes'>o|a|os|as</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token>que</token>
+                    <token postag='VMI[CF].+' postag_regexp='yes'/>
+                    <token postag='SPS.+' postag_regexp='yes' skip='-1'>
+                        <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                    </token>
+                    <token regexp='yes'>e|ou|nem|mas</token>
+                    <token>que</token>
+                </antipattern>
+
                 <!-- Without an explicit subject -->
                 <pattern>
                     <token>para</token>
@@ -15504,14 +15518,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 </pattern>
                 <message>Para uma formulação mais concisa, pondere empregar uma interrogativa indireta.</message>
                 <suggestion>\5 \4 \6</suggestion>
-
-                <!-- Positive examples -->
                 <example correction="que resultado traria">Isto serve para vermos <marker>o resultado que traria</marker>.</example>
                 <example correction="que impacto terá">Precisamos de estudar os dados para sabermos <marker>o impacto que terá</marker> no orçamento.</example>
                 <example correction="que consequências teria">Fizemos uma simulação para compreendermos <marker>as consequências que teria</marker>.</example>
                 <example correction="que benefícios trará">É necessário investigar para saber <marker>os benefícios que trará</marker>.</example>
-
-                <!-- Negative examples -->
+                <example correction="que resultado traria">Reunimo-nos para saber <marker>o resultado que traria</marker> para a empresa.</example>
+                <example>Reunimo-nos para saber o resultado que traria para a empresa e que depois divulgaríamos.</example>
+                <example>Reunimo-nos para saber o resultado que traria para a empresa, e que depois divulgaríamos.</example>
+                <example>Reunimo-nos para saber o resultado que traria para a empresa a longo prazo e que depois divulgaríamos.</example>
                 <example>Os filósofos da física colaboram juntamente com os físicos para entenderem que conceitos empregam em suas pesquisas.</example>
                 <example>E não ficará menos ansioso para aplicar o dinheiro que ganhará com a venda.</example>
                 <example>Tom tem dinheiro suficiente para comprar o carro que quer.</example>
@@ -15525,6 +15539,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
             <rule>
+
+                <!-- Protect coordinated relative clauses after prepositional complements -->
+                <antipattern>
+                    <token regexp='yes' postag='DA.+|SPS00' postag_regexp='yes'>o|a|os|as</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token>que</token>
+                    <token regexp='yes'>eu|tu|ele|ela|nós|vós|eles|elas|isto|isso|aquilo</token>
+                    <token postag='VMI[CF].+' postag_regexp='yes'/>
+                    <token postag='SPS.+' postag_regexp='yes' skip='-1'>
+                        <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                    </token>
+                    <token regexp='yes'>e|ou|nem|mas</token>
+                    <token>que</token>
+                </antipattern>
+
                 <!-- With an explicit pronominal subject -->
                 <pattern>
                     <token>para</token>
@@ -15542,15 +15571,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 </pattern>
                 <message>Para uma formulação mais concisa, pondere empregar uma interrogativa indireta.</message>
                 <suggestion>\5 \4 \6 \7</suggestion>
-
-                <!-- Positive examples -->
                 <example correction="que resultado isso traria">Isto serve para vermos <marker>o resultado que isso traria</marker>.</example>
                 <example correction="que impacto isto terá">Fizemos uma análise para percebermos <marker>o impacto que isto terá</marker>.</example>
                 <example correction="que consequências isso teria">Executámos uma simulação para determinar <marker>as consequências que isso teria</marker>.</example>
                 <example correction="que solução ele apresentará">Estamos aqui para saber <marker>a solução que ele apresentará</marker>.</example>
                 <example correction="que custos isso implicará">Efetuámos os cálculos para sabermos <marker>os custos que isso implicará</marker> no futuro.</example>
-
-                <!-- Negative examples -->
+                <example correction="que resultado isso traria">Reunimo-nos para saber <marker>o resultado que isso traria</marker> para a empresa.</example>
+                <example>Reunimo-nos para saber o resultado que isso traria para a empresa e que depois divulgaríamos.</example>
+                <example>Reunimo-nos para saber o resultado que isso traria para a empresa, e que depois divulgaríamos.</example>
+                <example>Reunimo-nos para saber o resultado que isso traria para a empresa a longo prazo e que depois divulgaríamos.</example>
                 <example>Convenceu-se de que devia fazer toda a campanha como se perfilhasse ideais de esquerda para mendigar os votos que lhe faltam.</example>
                 <example>Tom ainda não tem bastante dinheiro para comprar o carro que ele quer.</example>
                 <example>Eu acho que tenho quase o dinheiro suficiente para comprar o computador que eu quero.</example>
