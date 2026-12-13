@@ -15735,10 +15735,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='EU_NÓS_REMOVAL' name="✂️ Omitir o pronome pessoal eu/nós" type='style' tone_tags='povrem' tags='picky'>
+        <rulegroup id='EU_NÓS_REMOVAL' name="✂️ Omitir o pronome pessoal eu/nós" type='style' tone_tags='povrem'>
             <!-- Created by Marco A.G.Pinto in 2020. -->
             <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
             <!-- Merged EU_NÓS_REMOVAL and REMOVER_EU_NÓS. -->
+            <!-- Preserve original DEFAULT and PICKY coverage. -->
 
             <!-- Preserve emphatic, restrictive and inclusive subjects. -->
             <antipattern>
@@ -15853,69 +15854,38 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Que nós saibamos, ninguém reclamou.</example>
             </antipattern>
 
-            <!-- Preserve explicitly contrastive subjects in subsequent clauses. -->
+            <!-- Preserve complete contrastive constructions.
+                 Search for the pronoun, not just the conjunction. -->
             <antipattern>
                 <token regexp='yes'>eu|nós</token>
                 <token min='0' max='1' postag='RM'/>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='8'/>
-                <token regexp='yes'>mas|enquanto|e|ou|nem</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós</token>
+                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'/>
+                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês|eu|nós
+                    <exception scope='previous' regexp='yes' negate='yes'>mas|enquanto|e|ou|nem</exception>
+                </token>
                 <example>Eu fiz o trabalho, mas ele não fez nada.</example>
                 <example>Nós fazemos o trabalho enquanto eles descansam.</example>
+                <example>Eu comprei livros e revistas, mas ele comprou jornais.</example>
+                <example>Nós comprámos livros e revistas, mas eles compraram jornais.</example>
+                <example>Eu falei com ela e o diretor, mas ele não respondeu.</example>
             </antipattern>
 
-            <!-- Preserve explicit negative contrasts. -->
+            <!-- Preserve complete negative contrasts.
+                 Earlier occurrences of "não" must not stop the search. -->
             <antipattern>
                 <token regexp='yes'>eu|nós</token>
                 <token min='0' max='1' postag='RM'/>
-                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='8'/>
-                <token>não</token>
-                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês</token>
+                <token postag='V.[IS].1[SP]0.*' postag_regexp='yes' skip='9'/>
+                <token regexp='yes'>tu|vós|ele|ela|eles|elas|você|vocês
+                    <exception scope='previous' negate='yes'>não</exception>
+                </token>
                 <example>Eu fiz o trabalho, não ele.</example>
                 <example>Nós resolvemos o problema, não eles.</example>
+                <example>Eu comprei livros que não eram caros, não ele.</example>
+                <example>Nós comprámos livros que não eram caros, não eles.</example>
             </antipattern>
 
-            <!-- #1: EU + finite verb in the first person singular. -->
-            <rule>
-                <pattern>
-                    <token regexp='yes' case_sensitive='yes'>eu|Eu</token>
-                    <token postag='V.[IS].1S0.*' postag_regexp='yes'>
-                        <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
-                    </token>
-                </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\2</suggestion>
-                <example correction="quero">O que <marker>eu quero</marker> é casar.</example>
-                <example correction="usei">Este foi o truque que <marker>eu usei</marker>.</example>
-                <example correction="Conheço"><marker>Eu conheço</marker> os resultados da investigação.</example>
-                <example correction="referi">Esta foi a questão que <marker>eu referi</marker>.</example>
-                <example correction="adquiri">Este é o equipamento que <marker>eu adquiri</marker>.</example>
-                <example>Isso se EU estiver consolidado.</example>
-                <example>Para eu fazer o trabalho, preciso de tempo.</example>
-                <example>Somente eu conheço a resposta.</example>
-            </rule>
-
-            <!-- #2: NÓS + finite verb in the first person plural. -->
-            <rule>
-                <pattern>
-                    <token regexp='yes' case_sensitive='yes'>nós|Nós</token>
-                    <token postag='V.[IS].1P0.*' postag_regexp='yes'>
-                        <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
-                    </token>
-                </pattern>
-                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
-                <suggestion>\2</suggestion>
-                <example correction="queremos">O que <marker>nós queremos</marker> é casar.</example>
-                <example correction="usámos">Este foi o truque que <marker>nós usámos</marker>.</example>
-                <example correction="usamos">Este foi o truque que <marker>nós usamos</marker>.</example>
-                <example correction="Conhecemos"><marker>Nós conhecemos</marker> os resultados da investigação.</example>
-                <example>Isso se NÓS estivermos consolidados.</example>
-                <example>Para nós fazermos o trabalho, precisamos de tempo.</example>
-                <example>Somente nós conhecemos a resposta.</example>
-                <example>Nós sabemos.</example>
-            </rule>
-
-            <!-- #3: QUE + EU + adverb + finite verb. -->
+            <!-- DEFAULT #1: QUE + EU + past tense. -->
             <rule>
                 <pattern>
                     <token>
@@ -15923,9 +15893,52 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     </token>
                     <token>que</token>
                     <marker>
-                        <token regexp='yes' case_sensitive='yes'>eu|Eu</token>
+                        <token case_sensitive='yes'>eu</token>
+                        <token postag='VMIS1S0.*' postag_regexp='yes'>
+                            <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
+                        </token>
+                    </marker>
+                </pattern>
+                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <suggestion>\4</suggestion>
+                <example correction="usei">Este foi o truque que <marker>eu usei</marker>.</example>
+                <example correction="referi">Esta foi a questão que <marker>eu referi</marker>.</example>
+                <example correction="adquiri">Este é o equipamento que <marker>eu adquiri</marker>.</example>
+                <example>Este foi o truque que EU usei.</example>
+            </rule>
+
+            <!-- DEFAULT #2: QUE + NÓS + past tense. -->
+            <rule>
+                <pattern>
+                    <token>
+                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
+                    </token>
+                    <token>que</token>
+                    <marker>
+                        <token case_sensitive='yes'>nós</token>
+                        <token postag='VMIS1P0.*' postag_regexp='yes'>
+                            <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
+                        </token>
+                    </marker>
+                </pattern>
+                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <suggestion>\4</suggestion>
+                <example correction="usámos">Este foi o truque que <marker>nós usámos</marker>.</example>
+                <example correction="usamos">Este foi o truque que <marker>nós usamos</marker>.</example>
+                <example>Este foi o truque que NÓS usámos.</example>
+            </rule>
+
+            <!-- DEFAULT #3: QUE + EU + adverb + past tense. -->
+            <rule>
+                <pattern>
+                    <token>
+                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
+                    </token>
+                    <token>que</token>
+                    <marker>
+                        <token case_sensitive='yes'>eu</token>
                         <token postag='RM'/>
-                        <token postag='V.[IS].1S0.*' postag_regexp='yes'>
+                        <token postag='VMIS1S0.*' postag_regexp='yes'>
                             <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
                         </token>
                     </marker>
@@ -15940,7 +15953,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Foi o trabalho que eu pessoalmente fiz.</example>
             </rule>
 
-            <!-- #4: QUE + NÓS + adverb + finite verb. -->
+            <!-- DEFAULT #4: QUE + NÓS + adverb + past tense. -->
             <rule>
                 <pattern>
                     <token>
@@ -15948,9 +15961,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     </token>
                     <token>que</token>
                     <marker>
-                        <token regexp='yes' case_sensitive='yes'>nós|Nós</token>
+                        <token case_sensitive='yes'>nós</token>
                         <token postag='RM'/>
-                        <token postag='V.[IS].1P0.*' postag_regexp='yes'>
+                        <token postag='VMIS1P0.*' postag_regexp='yes'>
                             <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
                         </token>
                     </marker>
@@ -15963,6 +15976,101 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Foi o trabalho que NÓS rapidamente fizemos.</example>
                 <example>Foi o trabalho que nós também fizemos.</example>
                 <example>Foi o trabalho que nós pessoalmente fizemos.</example>
+            </rule>
+
+            <!-- PICKY #5: EU + finite verb. -->
+            <rule tags='picky'>
+                <!-- Already covered by DEFAULT #1. -->
+                <antipattern>
+                    <token>que</token>
+                    <token>eu</token>
+                    <token postag='VMIS1S0.*' postag_regexp='yes'/>
+                </antipattern>
+                <pattern>
+                    <token regexp='yes' case_sensitive='yes'>eu|Eu</token>
+                    <token postag='V.[IS].1S0.*' postag_regexp='yes'>
+                        <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
+                    </token>
+                </pattern>
+                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <suggestion>\2</suggestion>
+                <example correction="quero">O que <marker>eu quero</marker> é casar.</example>
+                <example correction="Conheço"><marker>Eu conheço</marker> os resultados da investigação.</example>
+                <example correction="Adquiri"><marker>Eu adquiri</marker> um equipamento novo.</example>
+                <example correction="Referi"><marker>Eu referi</marker> essa questão anteriormente.</example>
+                <example>Isso se EU estiver consolidado.</example>
+                <example>Para eu fazer o trabalho, preciso de tempo.</example>
+                <example>Somente eu conheço a resposta.</example>
+            </rule>
+
+            <!-- PICKY #6: NÓS + finite verb. -->
+            <rule tags='picky'>
+                <!-- Already covered by DEFAULT #2. -->
+                <antipattern>
+                    <token>que</token>
+                    <token>nós</token>
+                    <token postag='VMIS1P0.*' postag_regexp='yes'/>
+                </antipattern>
+                <pattern>
+                    <token regexp='yes' case_sensitive='yes'>nós|Nós</token>
+                    <token postag='V.[IS].1P0.*' postag_regexp='yes'>
+                        <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
+                    </token>
+                </pattern>
+                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <suggestion>\2</suggestion>
+                <example correction="queremos">O que <marker>nós queremos</marker> é casar.</example>
+                <example correction="Conhecemos"><marker>Nós conhecemos</marker> os resultados da investigação.</example>
+                <example>Isso se NÓS estivermos consolidados.</example>
+                <example>Para nós fazermos o trabalho, precisamos de tempo.</example>
+                <example>Somente nós conhecemos a resposta.</example>
+                <example>Nós sabemos.</example>
+            </rule>
+
+            <!-- PICKY #7: QUE + EU + adverb + other finite tenses. -->
+            <rule tags='picky'>
+                <pattern>
+                    <token>
+                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
+                    </token>
+                    <token>que</token>
+                    <marker>
+                        <token case_sensitive='yes'>eu</token>
+                        <token postag='RM'/>
+                        <token postag='V.[IS].1S0.*' postag_regexp='yes'>
+                            <exception postag='VMIS1S0.*' postag_regexp='yes'/>
+                            <exception postag='V.[IS].(1P|[23][SP])0.*' postag_regexp='yes'/>
+                        </token>
+                    </marker>
+                </pattern>
+                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <suggestion>\4 \5</suggestion>
+                <example correction="atualmente quero">Este é o equipamento que <marker>eu atualmente quero</marker> adquirir.</example>
+                <example>Este é o equipamento que EU atualmente quero adquirir.</example>
+                <example>Este é o equipamento que eu também quero adquirir.</example>
+            </rule>
+
+            <!-- PICKY #8: QUE + NÓS + adverb + other finite tenses. -->
+            <rule tags='picky'>
+                <pattern>
+                    <token>
+                        <exception postag='SENT_START|_PUNCT|_QUOT' postag_regexp='yes'/>
+                    </token>
+                    <token>que</token>
+                    <marker>
+                        <token case_sensitive='yes'>nós</token>
+                        <token postag='RM'/>
+                        <token postag='V.[IS].1P0.*' postag_regexp='yes'>
+                            <exception postag='VMIS1P0.*' postag_regexp='yes'/>
+                            <exception postag='V.[IS].(1S|[23][SP])0.*' postag_regexp='yes'/>
+                        </token>
+                    </marker>
+                </pattern>
+                <message>Para um texto mais sucinto, pondere omitir o pronome pessoal, caso não seja necessário para dar ênfase ao sujeito.</message>
+                <suggestion>\4 \5</suggestion>
+                <example correction="atualmente queremos">Este é o equipamento que <marker>nós atualmente queremos</marker> adquirir.</example>
+                <example>Este é o equipamento que NÓS atualmente queremos adquirir.</example>
+                <example>Este é o equipamento que nós também queremos adquirir.</example>
             </rule>
         </rulegroup>
 
