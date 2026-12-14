@@ -973,98 +973,200 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <suggestion><match no='1' postag='V.+' postag_regexp='yes'>trilhar</match></suggestion>
             <example correction="percorrer|trilhar">Deve <marker>caminhar</marker> caminhos descobertos por tentativa e erro.</example>
         </rule>
-        <!-- 	DENTRO DE/DA(S)/DO(S) em/na(s)/no(s) -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-11-19 (21-OCT-2020+)     -->
-        <rulegroup id='DENTRO_DE_DA_DAS_DO_DOS_EM_NA_NAS_NO_NOS' name="Dentro de/da(s)/do(s) > em/na(s)/no(s)" tags='picky'>
+
+
+        <rulegroup id='DENTRO_DE_DA_DAS_DO_DOS_EM_NA_NAS_NO_NOS' name="✂️ Dentro de/da(s)/do(s) → em/na(s)/no(s)" type='style' tags='picky'>
             <!--IDEA shorten_it-->
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
+            <!-- Preserve emphasis, direction and coordinated expressions -->
+            <antipattern>
+                <token regexp='yes'>de|e|ou|nem|para|por|sempre|só|somente|apenas|mesmo|até|não|nunca|exclusivamente|precisamente|exa[ct]tamente|exatamente</token>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <example>O aparelho funciona por dentro da caixa.</example>
+                <example>Os investigadores trabalham apenas dentro do laboratório.</example>
+                <example>O animal permaneceu sempre dentro da propriedade.</example>
+            </antipattern>
+
+            <!-- Preserve pronominal references and emphasis -->
             <antipattern>
                 <token>dentro</token>
                 <token regexp='yes'>d[ao]s?</token>
-                <token regexp='yes'>mesm[ao]s?</token>
-                <token postag='_PUNCT'/>
+                <token regexp='yes'>mesm[ao]s?|própri[ao]s?</token>
                 <example>É uma cidade grande com muitos bairros dentro da mesma.</example>
+                <example>O problema surgiu dentro da própria instituição.</example>
             </antipattern>
+
+            <!-- PT-PT and PT-BR -->
             <antipattern>
-                <token regexp='yes'>bebês?</token>
+                <token regexp='yes'>beb[éê]s?</token>
                 <token>dentro</token>
-                <token regexp='yes'>d[eao]s?</token>
+                <token regexp='yes'>de|d[ao]s?</token>
                 <example>Tenho um bebê dentro de mim.</example>
+                <example>Sinto o bebé dentro de mim.</example>
             </antipattern>
+
+            <!-- Idiomatic expressions, conformity and boundaries -->
             <antipattern>
                 <token>dentro</token>
-                <token regexp='yes'>d[oa]s?</token>
-                <token regexp='yes'>assuntos?|programas?|campos?|perfi[ls]|prisão|prisões|médias?|possível|normalidade|esperado</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token regexp='yes'>assuntos?|programas?|campos?|perfi[ls]|prisão|prisões|médias?|possível|impossível|normalidade|esperado|previsto|estabelecido|permitido|aceitável|razoável|limites?|normas?|parâmetros?|padrões?|margens?|orçamentos?|legalidade|âmbito|conformidade|competências?|atribuições?|regras?|tolerâncias?</token>
                 <example>O tema está dentro do assunto.</example>
+                <example>Faremos o trabalho dentro do possível.</example>
+                <example>Os resultados estão dentro da normalidade.</example>
+                <example>O projeto permanece dentro do orçamento.</example>
+                <example>Os valores encontram-se dentro dos limites estabelecidos.</example>
+                <example>O equipamento funciona dentro dos parâmetros definidos.</example>
             </antipattern>
-            <!-- DE/EM -->
+
+            <!-- Temporal expressions and deadlines -->
+            <antipattern>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token regexp='yes' min='0' max='2'>um|uma|uns|umas|alguns?|algumas?|pouc[ao]s?|muit[ao]s?|breves?|próxim[ao]s?|long[ao]s?|curt[ao]s?|[0-9]+</token>
+                <token regexp='yes'>tempo|prazos?|períodos?|instantes?|momentos?|segundos?|minutos?|horas?|dias?|semanas?|mês|meses|trimestres?|semestres?|anos?|décadas?|séculos?</token>
+                <example>O trabalho será concluído dentro do prazo.</example>
+                <example>Regressaremos dentro de pouco tempo.</example>
+                <example>O resultado será divulgado dentro de alguns dias.</example>
+                <example>O pagamento será efetuado dentro dos próximos meses.</example>
+                <example>O aparelho será reiniciado dentro de cinco minutos.</example>
+            </antipattern>
+
+            <!-- Preserve the explicit physical meaning of "inside" -->
+            <antipattern>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token regexp='yes'>casas?|caixas?|carros?|automóveis?|veículos?|malas?|bolsas?|sacos?|mochilas?|armários?|gavetas?|garrafas?|copos?|recipientes?|contentores?|envelopes?|cofres?|bolsos?|corpos?|útero|água</token>
+                <example>As chaves estão dentro da gaveta.</example>
+                <example>O dinheiro estava dentro do envelope.</example>
+                <example>O gato dorme dentro de casa.</example>
+                <example>Os documentos estão dentro das caixas.</example>
+                <example>O telemóvel estava dentro da mochila.</example>
+            </antipattern>
+
+            <!-- Preserve explicit insertion and movement -->
+            <antipattern>
+                <token regexp='yes' inflected='yes'>meter|introduzir|enfiar|inserir|mergulhar|penetrar|colocar|pôr|guardar|esconder</token>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <example>O investigador introduziu dentro do dispositivo uma pequena sonda.</example>
+                <example>O gato escondeu-se dentro do túnel.</example>
+            </antipattern>
+
+            <!-- Inside ... and/or/but outside -->
+            <antipattern>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token skip='-1'/>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0'>não</token>
+                <token>fora</token>
+                <example>Os conflitos ocorrem dentro da cidade e fora dela.</example>
+                <example>As atividades decorrem dentro do edifício ou fora dele.</example>
+                <example>O aparelho funciona dentro do laboratório, mas não fora dele.</example>
+            </antipattern>
+
+            <!-- Outside ... and/or/but inside -->
+            <antipattern>
+                <token>fora</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token skip='-1'/>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0'>não</token>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <example>O aparelho funciona fora do laboratório, mas não dentro dele.</example>
+                <example>Existem diferenças entre trabalhar fora da instituição e dentro da instituição.</example>
+            </antipattern>
+
+            <!-- DE → EM -->
             <rule>
                 <pattern>
-                    <token negate="yes" regexp='yes'>de|e|para|por|sempre</token>
                     <marker>
                         <token>dentro</token>
                         <token>de</token>
                     </marker>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'><exception postag="Z.*" postag_regexp="yes"/><exception>mim</exception></token>
+                    <token postag='NC.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='Z.*' postag_regexp='yes'/>
+                        <exception>mim</exception>
+                    </token>
                 </pattern>
-                <message>Substitua por <suggestion>em</suggestion>.</message>
+                <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>em</suggestion>.</message>
                 <example correction="em">Estes conflitos ocorrem <marker>dentro de</marker> cidades.</example>
+                <example correction="em">Foram identificadas irregularidades <marker>dentro de</marker> instituições públicas.</example>
+                <example>O trabalho será concluído dentro de três dias.</example>
             </rule>
 
-            <!-- DA/NA -->
+            <!-- DA → NA -->
             <rule>
                 <pattern>
-                    <token negate="yes" regexp='yes'>de|e|para|por|sempre</token>
                     <marker>
                         <token>dentro</token>
                         <token>da</token>
                     </marker>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='Z.*' postag_regexp='yes'/>
+                    </token>
                 </pattern>
-                <message>Substitua por <suggestion>na</suggestion>.</message>
+                <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>na</suggestion>.</message>
                 <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade.</example>
+                <example correction="na">Foram identificados problemas <marker>dentro da</marker> organização.</example>
+                <example>O resultado está dentro da normalidade.</example>
             </rule>
 
-            <!-- DAS/NAS -->
+            <!-- DAS → NAS -->
             <rule>
                 <pattern>
-                    <token negate="yes" regexp='yes'>de|e|para|por|sempre</token>
                     <marker>
                         <token>dentro</token>
                         <token>das</token>
                     </marker>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='Z.*' postag_regexp='yes'/>
+                    </token>
                 </pattern>
-                <message>Substitua por <suggestion>nas</suggestion>.</message>
+                <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>nas</suggestion>.</message>
                 <example correction="nas">Estes conflitos ocorrem <marker>dentro das</marker> cidades.</example>
+                <example correction="nas">Existem divergências <marker>dentro das</marker> organizações.</example>
+                <example>Os documentos estão dentro das malas.</example>
             </rule>
 
-            <!-- DO/NO -->
+            <!-- DO → NO -->
             <rule>
                 <pattern>
-                    <token negate="yes" regexp='yes'>de|e|para|por|sempre</token>
                     <marker>
                         <token>dentro</token>
                         <token>do</token>
                     </marker>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='Z.*' postag_regexp='yes'/>
+                    </token>
                 </pattern>
-                <message>Substitua por <suggestion>no</suggestion>.</message>
+                <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>no</suggestion>.</message>
                 <example correction="no">Estes conflitos ocorrem <marker>dentro do</marker> território.</example>
+                <example correction="no">Existem divergências <marker>dentro do</marker> departamento.</example>
+                <example>O projeto está dentro do orçamento.</example>
             </rule>
 
-            <!-- DOS/NOS -->
+            <!-- DOS → NOS -->
             <rule>
                 <pattern>
-                    <token negate="yes" regexp='yes'>de|e|para|por|sempre</token>
                     <marker>
                         <token>dentro</token>
                         <token>dos</token>
                     </marker>
-                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <token postag='NC.+|AQ.+' postag_regexp='yes'>
+                        <exception postag='Z.*' postag_regexp='yes'/>
+                    </token>
                 </pattern>
-                <message>Substitua por <suggestion>nos</suggestion>.</message>
+                <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>nos</suggestion>.</message>
                 <example correction="nos">Estes conflitos ocorrem <marker>dentro dos</marker> territórios.</example>
+                <example correction="nos">Existem divergências <marker>dentro dos</marker> departamentos.</example>
+                <example>Os resultados estão dentro dos limites aceitáveis.</example>
             </rule>
+        </rulegroup>
+
 
             <rule id='REPEATED_WORDS' name="Palavras repetidas (2x)" default="off" tags="picky">
                 <antipattern>
@@ -1170,7 +1272,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Trabalho é trabalho, conhaque é conhaque.</example>
                 <example>Vamos analisar, facto por facto.</example>
             </rule>
-        </rulegroup>
+
 
         <rulegroup type='style' id='ELES_ELAS' name="Redundâncias não sexistas" default="off">
             <!--IDEA shorten_it-->
