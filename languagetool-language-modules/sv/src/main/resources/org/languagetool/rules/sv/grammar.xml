@@ -247,7 +247,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
            the verbs where it would also offer an archaic form (ha/hava,
            bli/bliva, ge/giva); sub-rule 3 takes verbs that also read as a noun
            ("får", "kör", "träffar") when the next word shows a verb ("att får
-           vara", "att träffar dig"); sub-rule 4 the past tense. -->
+           vara", "att träffar dig"); sub-rule 4 the past tense, and
+           sub-rules 5 and 6 "tog" and "gav", where it would offer "taga", "giva". -->
       <antipattern>
         <!-- "att folierade bilar", "att upphandlade myndigheter": a participle
              before an indefinite noun is attributive -->
@@ -295,7 +296,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <token postag="VB:PRS(:PF)?" postag_regexp="yes">
               <exception postag="VB:INF.*" postag_regexp="yes"/>
               <exception postag="(NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
-              <exception regexp="yes">är|var|måste|kläder|klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort)?ger</exception>
+              <exception regexp="yes">är|var|måste|kläder|klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort|del)?ger</exception>
               <exception regexp="yes" case_sensitive="yes">[A-ZÅÄÖ].*</exception>
               <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</exception>
             </token>
@@ -318,7 +319,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <exception scope="previous" inflected="yes" regexp="yes">tro|tycka|anse|anta|hävda|påstå|veta|säga|mena|uppleva|märka|inse|upptäcka|se|höra|känna|visa|skriva|svara|göra|meddela|uppge|ange|konstatera</exception>
           </token>
           <marker>
-            <token postag="VB:PRS" regexp="yes">klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort)?ger
+            <token postag="VB:PRS" regexp="yes">klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort|del)?ger
               <exception postag="(NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
               <exception regexp="yes" case_sensitive="yes">[A-ZÅÄÖ].*</exception>
               <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</exception>
@@ -327,6 +328,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </pattern>
         <message>Efter infinitivmärket "att" används infinitiv. Menade du: <suggestion><match no="2" regexp_match="(?i)r$" regexp_replace=""/></suggestion>?</message>
         <example correction="bli">Det kommer att <marker>blir</marker> bra.</example>
+        <example correction="delge">Myndigheten måste se till att <marker>delger</marker> beslutet i tid.</example>
         <example correction="ha">Efter att <marker>har</marker> legat och svettats somnade jag.</example>
         <example>Jag tror att har ingen betydelse.</example>
       </rule>
@@ -342,7 +344,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
               <token postag="VB:PRS(:PF)?" postag_regexp="yes">
                 <exception postag="VB:INF.*" postag_regexp="yes"/>
                 <exception postag="(AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
-                <exception regexp="yes">är|var|måste|ska|skall|kläder|klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort)?ger</exception>
+                <exception regexp="yes">är|var|måste|ska|skall|kläder|klär|.*(har|ber|tar|drar|blir)|(upp|av|med|be|in|an|ut|åter|efter|till|om|över|fram|bort|del)?ger</exception>
                 <exception regexp="yes" case_sensitive="yes">[A-ZÅÄÖ].*</exception>
               </token>
               <token postag="(NN|JJ).*" postag_regexp="yes"/>
@@ -377,6 +379,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+
               <exception postag="(VB:INF|VB:PRS|VB:SUP|NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
               <exception regexp="yes">var|hade|blev|fick|kunde|skulle|ville|borde|måste|lät</exception>
+              <!-- the synthesizer would also give "taga", "giva": sub-rules 5 and 6 -->
+              <exception regexp="yes">.*(tog|gav)</exception>
               <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</exception>
             </token>
           </marker>
@@ -394,6 +398,63 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <example>Polisen uppger att skadade har förts till sjukhus.</example>
         <example>De protesterar mot att fängslade inte längre får ta emot pengar.</example>
         <example>Som jämförelse kan nämnas att upphandlade hörapparater köps in.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token>att
+            <exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom|ordet</exception>
+            <exception scope="previous" regexp="yes">hoppas|hoppades|hoppats|minns|mindes</exception>
+            <exception scope="previous" inflected="yes" regexp="yes">tro|tycka|anse|anta|hävda|påstå|veta|säga|mena|uppleva|märka|inse|upptäcka|se|höra|känna|visa|skriva|svara|göra|meddela|uppge|ange|konstatera</exception>
+          </token>
+          <marker>
+            <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]*tog
+              <exception postag="(VB:INF|VB:PRS|VB:SUP|NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</exception>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter infinitivmärket "att" används infinitiv. Menade du: <suggestion><match no="2" regexp_match="(?i)og$" regexp_replace="a"/></suggestion>?</message>
+        <example correction="ta">Hon har inte ångrat en dag att <marker>tog</marker> med sig hunden hem.</example>
+        <example correction="överta">Han lovade att <marker>övertog</marker> ansvaret.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token>att
+            <exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom|ordet</exception>
+            <exception scope="previous" regexp="yes">hoppas|hoppades|hoppats|minns|mindes</exception>
+            <exception scope="previous" inflected="yes" regexp="yes">tro|tycka|anse|anta|hävda|påstå|veta|säga|mena|uppleva|märka|inse|upptäcka|se|höra|känna|visa|skriva|svara|göra|meddela|uppge|ange|konstatera</exception>
+          </token>
+          <marker>
+            <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]*gav
+              <exception postag="(VB:INF|VB:PRS|VB:SUP|NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom|det|den</exception>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter infinitivmärket "att" används infinitiv. Menade du: <suggestion><match no="2" regexp_match="(?i)av$" regexp_replace="e"/></suggestion>?</message>
+        <example correction="ge">Hon glömde att <marker>gav</marker> hunden mat.</example>
+        <example correction="uppge">Han vägrade att <marker>uppgav</marker> sitt namn.</example>
+      </rule>
+      <rule>
+        <!-- "det" or "den" after the verb is usually the subject of an
+             inverted clause ("att hade det varit", "att blir det ett nej"),
+             so sub-rules 1, 2 and 4 skip it; after "gör" it is the object:
+             "för att gör det bästa köpet" -->
+        <pattern>
+          <token>att
+            <exception scope="previous" regexp="yes">,|så|trots|fast|fastän|förutsatt|därför|eftersom|bara|utom|ordet</exception>
+            <exception scope="previous" regexp="yes">hoppas|hoppades|hoppats|minns|mindes</exception>
+            <exception scope="previous" inflected="yes" regexp="yes">tro|tycka|anse|anta|hävda|påstå|veta|säga|mena|uppleva|märka|inse|upptäcka|se|höra|känna|visa|skriva|svara|göra|meddela|uppge|ange|konstatera</exception>
+          </token>
+          <marker>
+            <token case_sensitive="yes">gör</token>
+          </marker>
+          <token regexp="yes">det|den</token>
+        </pattern>
+        <message>Efter infinitivmärket "att" används infinitiv. Menade du: <suggestion>göra</suggestion>?</message>
+        <example correction="göra">Det är betydligt svårare att <marker>gör</marker> det omvända.</example>
+        <example correction="göra">Jag försöker att <marker>gör</marker> det.</example>
+        <example>Jag tror att gör det ont så går du till doktorn.</example>
       </rule>
     </rulegroup>
   </category>
