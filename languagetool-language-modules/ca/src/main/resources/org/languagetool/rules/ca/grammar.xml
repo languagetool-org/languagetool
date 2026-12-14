@@ -25059,6 +25059,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>Per més informació que aportis, no ho voldran entendre.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token>avui</token>
+                    <token>per</token>
+                    <token>demà</token>
+                </antipattern>
                 <pattern>
                     <marker>
                         <token regexp="yes">per|pera</token>
@@ -122870,8 +122875,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <marker>
                         <token inflected="yes">escoltar</token>
                     </marker>
-                    <token min="0" max="12" postag="[ANDSRU].*|P[0PX].*|LOC_ADV|_PUNCT_CONT|CC" postag_regexp="yes"><exception regexp="yes">atentament|atenció</exception></token>
-                    <token postag="V.[GN].*" postag_regexp="yes" inflected="yes" regexp="yes">queixar|dir|parlar|cantar|cridar<exception scope="previous" inflected="yes" regexp="yes">anar|sense|per|a|en|el|no|com|de</exception><exception scope="previous" postag_regexp="yes" postag="SPS00|LOC_PREP|_PUNCT_CONT|CC"/></token>
+                    <token min="0" max="12" postag="[ANDSRU].*|P0.*|PP.*|PX.*|LOC_ADV|_PUNCT|_PUNCT_CONT|CC" postag_regexp="yes"><exception regexp="yes">atentament|atenció</exception></token>
+                    <token postag="V.[GN].*" postag_regexp="yes" inflected="yes" regexp="yes">queixar|dir|parlar|cantar|cridar|usar|abusar<exception scope="previous" inflected="yes" regexp="yes">anar|sense|per|a|en|el|no|com|de</exception><exception scope="previous" postag_regexp="yes" postag="SPS00|LOC_PREP|_PUNCT_CONT|CC"/></token>
                     <!--<exception postag="C.*|_PUNCT.*" postag_regexp="yes"/> -->
                 </pattern>
                 <filter class="org.languagetool.rules.ca.AdjustVerbSuggestionsFilter" args="actions:None"/>
@@ -132536,7 +132541,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <!-- <suggestion>per si mateix</suggestion> -->
             <example correction="caminant|a peu">Se'n va anar <marker>pel seu propi peu</marker>.</example>
         </rule>
-        <rule id="ABANDERAR_ENCAPCALAR" name="abanderar -> en capçalar" default="temp_off">
+        <rule id="ABANDERAR_ENCAPCALAR" name="abanderar -> en capçalar" default="off">
             <pattern>
                 <marker>
                     <token inflected="yes" postag="V.*" postag_regexp="yes">abanderar</token>
@@ -143018,7 +143023,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
         <rule id="TORNAR_A_REFER" name="*tornar a refer/tornar a fer/refer">
             <pattern>
-                <token inflected="yes">tornar</token>
+                <token postag="V.*" postag_regexp="yes" inflected="yes">tornar</token>
                 <token>a</token>
                 <token postag="V.N.*" postag_regexp="yes" regexp="yes">re(llançar|afegir|caure|dimensionar|fer|aparèixer|prendre|emprendre|poblar|unificar|viure|construir|dissenyar|stablir|editar|visitar)</token>
             </pattern>
