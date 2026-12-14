@@ -30,6 +30,7 @@ import org.languagetool.rules.ngrams.Probability;
 import org.languagetool.rules.patterns.PatternToken;
 import org.languagetool.rules.patterns.PatternTokenBuilder;
 import org.languagetool.rules.spelling.CachingWordListLoader;
+import org.languagetool.rules.spelling.SpellingCheckRule;
 import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
 import org.languagetool.tools.StringTools;
 
@@ -51,7 +52,7 @@ public class UpperCaseNgramRule extends Rule {
 
   public static final int THRESHOLD = 50;
 
-  private static MorfologikAmericanSpellerRule spellerRule = null;
+  private static SpellingCheckRule spellerRule = null;
   private static LinguServices linguServices = null;
 
   private static final Pattern PUNCT_PATTERN = Pattern.compile("[.!?:]");
@@ -536,11 +537,7 @@ public class UpperCaseNgramRule extends Rule {
     if (spellerRule == null) {
       synchronized (UpperCaseNgramRule.class) {
         if (spellerRule == null) {
-          try {
-            spellerRule = new MorfologikAmericanSpellerRule(messages, lang);
-          } catch (IOException e) {
-            throw new RuntimeException(e);
-          }
+          spellerRule = lang.getDefaultSpellingRule();
         }
       }
     }
