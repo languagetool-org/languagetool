@@ -1054,30 +1054,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>O gato escondeu-se dentro do túnel.</example>
             </antipattern>
 
-            <!-- Inside ... and/or/but outside -->
+            <!-- Inside ... and/or/but outside: same clause only -->
             <antipattern>
                 <token>dentro</token>
                 <token regexp='yes'>de|d[ao]s?</token>
-                <token skip='-1'/>
+                <token min='1' max='8' regexp='yes'>\p{L}+
+                    <exception postag='V.[ISM].*|C.*|_PUNCT.*' postag_regexp='yes'/>
+                    <exception regexp='yes'>que|quem|onde|quando|como|embora|porque|pois|enquanto|caso|se|conforme|contudo|todavia|porém|e|ou|mas|nem</exception>
+                </token>
+                <token min='0'>,</token>
                 <token regexp='yes'>e|ou|mas</token>
                 <token min='0'>não</token>
                 <token>fora</token>
                 <example>Os conflitos ocorrem dentro da cidade e fora dela.</example>
                 <example>As atividades decorrem dentro do edifício ou fora dele.</example>
                 <example>O aparelho funciona dentro do laboratório, mas não fora dele.</example>
+                <example>As atividades decorrem dentro da zona urbana da cidade e fora dela.</example>
             </antipattern>
 
-            <!-- Outside ... and/or/but inside -->
+            <!-- Outside ... and/or/but inside: same clause only -->
             <antipattern>
                 <token>fora</token>
                 <token regexp='yes'>de|d[ao]s?</token>
-                <token skip='-1'/>
+                <token min='1' max='8' regexp='yes'>\p{L}+
+                    <exception postag='V.[ISM].*|C.*|_PUNCT.*' postag_regexp='yes'/>
+                    <exception regexp='yes'>que|quem|onde|quando|como|embora|porque|pois|enquanto|caso|se|conforme|contudo|todavia|porém|e|ou|mas|nem</exception>
+                </token>
+                <token min='0'>,</token>
                 <token regexp='yes'>e|ou|mas</token>
                 <token min='0'>não</token>
                 <token>dentro</token>
                 <token regexp='yes'>de|d[ao]s?</token>
                 <example>O aparelho funciona fora do laboratório, mas não dentro dele.</example>
                 <example>Existem diferenças entre trabalhar fora da instituição e dentro da instituição.</example>
+                <example>As atividades decorrem fora da zona urbana da cidade e dentro dela.</example>
             </antipattern>
 
             <!-- DE → EM -->
@@ -1112,6 +1122,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>na</suggestion>.</message>
                 <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade.</example>
                 <example correction="na">Foram identificados problemas <marker>dentro da</marker> organização.</example>
+                <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade, embora o aparelho funcione no laboratório e fora dele.</example>
+                <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade porque o aparelho funciona no laboratório e fora dele.</example>
                 <example>O resultado está dentro da normalidade.</example>
             </rule>
 
@@ -1146,6 +1158,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <message>Para tornar o texto mais conciso, pondere substituir esta expressão por <suggestion>no</suggestion>.</message>
                 <example correction="no">Estes conflitos ocorrem <marker>dentro do</marker> território.</example>
                 <example correction="no">Existem divergências <marker>dentro do</marker> departamento.</example>
+                <example correction="no">Os trabalhadores permanecem fora da cidade, embora existam instalações <marker>dentro do</marker> território.</example>
+                <example correction="no">Os trabalhadores permanecem fora da cidade porque existem instalações <marker>dentro do</marker> território.</example>
                 <example>O projeto está dentro do orçamento.</example>
             </rule>
 
