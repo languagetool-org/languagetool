@@ -25,24 +25,22 @@ import java.io.IOException;
 import java.util.List;
 
 public class EnglishNumberInWordFilter extends AbstractNumberInWordFilter {
-
-  private static MorfologikAmericanSpellerRule englishSpellerRule;
-
   public EnglishNumberInWordFilter() {
     super(AmericanEnglish.getInstance());
-    if (englishSpellerRule == null) {
-      englishSpellerRule = (MorfologikAmericanSpellerRule) language.getDefaultSpellingRule();
-    }
   }
   
   @Override
   public boolean isMisspelled(String word) throws IOException {
     //return !EnglishTagger.INSTANCE.tag(Arrays.asList(word)).get(0).isTagged();
-    return englishSpellerRule.isMisspelled(word);
+    return spellerRule().isMisspelled(word);
   }
 
   @Override
   protected List<String> getSuggestions(String word) throws IOException {
-    return englishSpellerRule.getSpellingSuggestions(word);
+    return spellerRule().getSpellingSuggestions(word);
+  }
+
+  private MorfologikAmericanSpellerRule spellerRule() {
+    return (MorfologikAmericanSpellerRule) language.getDefaultSpellingRule();
   }
 }
