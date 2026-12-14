@@ -109,7 +109,7 @@ public abstract class RuleSet {
         if (firstHint != null) {
           classified = true;
           Map<String, BitSet> map = firstHint.inflected ? byLemma : byToken;
-          for (String hint : firstHint.lowerCaseValues) {
+          for (String hint : firstHint) {
             map.computeIfAbsent(hint, __ -> new BitSet()).set(i);
           }
         }
