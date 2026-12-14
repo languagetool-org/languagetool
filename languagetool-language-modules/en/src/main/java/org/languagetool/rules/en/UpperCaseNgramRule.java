@@ -52,7 +52,6 @@ public class UpperCaseNgramRule extends Rule {
 
   public static final int THRESHOLD = 50;
 
-  private static SpellingCheckRule spellerRule = null;
   private static LinguServices linguServices = null;
 
   private static final Pattern PUNCT_PATTERN = Pattern.compile("[.!?:]");
@@ -527,19 +526,8 @@ public class UpperCaseNgramRule extends Rule {
     antiPatterns = cacheAntiPatterns(lang, ANTI_PATTERNS);
 
     initTrie();
-    initSpeller();
     if (userConfig != null && linguServices == null) {
       linguServices = userConfig.getLinguServices();
-    }
-  }
-
-  private void initSpeller() {
-    if (spellerRule == null) {
-      synchronized (UpperCaseNgramRule.class) {
-        if (spellerRule == null) {
-          spellerRule = lang.getDefaultSpellingRule();
-        }
-      }
     }
   }
 
@@ -634,9 +622,9 @@ public class UpperCaseNgramRule extends Rule {
   }
   
   boolean isMisspelled(String word) throws IOException {
-    synchronized (spellerRule) {
-      return linguServices == null ? spellerRule.isMisspelled(word) : !linguServices.isCorrectSpell(word, lang);
-    }
+    return linguServices == null
+      ? Objects.requireNonNull(lang.getDefaultSpellingRule()).isMisspelled(word)
+      : !linguServices.isCorrectSpell(word, lang);
   }
 
   // a very rough guess whether the word at the given position might be part of a title
