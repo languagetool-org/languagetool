@@ -1090,6 +1090,51 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>As atividades decorrem fora da zona urbana da cidade e dentro dela.</example>
             </antipattern>
 
+            <!-- Preserve coordinated nominal complements sharing "dentro" -->
+            <antipattern>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token min='1' max='8' regexp='yes'>\p{L}+
+                    <exception postag='V.[ISM].*|C.*|_PUNCT.*' postag_regexp='yes'/>
+                    <exception regexp='yes'>que|quem|onde|quando|como|embora|porque|pois|enquanto|caso|se|conforme|contudo|todavia|porém|e|ou|mas|nem</exception>
+                </token>
+                <token regexp='yes'>e|ou|nem</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token min='0' max='3' postag='D.+|AQ.+' postag_regexp='yes'>
+                    <exception postag='V.[ISM].*|C.*' postag_regexp='yes'/>
+                </token>
+                <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                <example>Os conflitos ocorrem dentro da cidade e dos subúrbios, mas não fora deles.</example>
+                <example>Os conflitos ocorrem dentro da cidade e dos subúrbios.</example>
+                <example>Existem problemas dentro das instituições e dos departamentos.</example>
+                <example>Os conflitos ocorrem dentro de cidades e de vilas.</example>
+                <example>Existem problemas dentro da organização e dos seus departamentos.</example>
+                <example>O fenómeno ocorre dentro do território ou das regiões vizinhas.</example>
+            </antipattern>
+
+            <!-- Outside coordinated nominal complements ... inside -->
+            <antipattern>
+                <token>fora</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token min='1' max='8' regexp='yes'>\p{L}+
+                    <exception postag='V.[ISM].*|C.*|_PUNCT.*' postag_regexp='yes'/>
+                    <exception regexp='yes'>que|quem|onde|quando|como|embora|porque|pois|enquanto|caso|se|conforme|contudo|todavia|porém|e|ou|mas|nem</exception>
+                </token>
+                <token regexp='yes'>e|ou|nem</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <token min='1' max='8' regexp='yes'>\p{L}+
+                    <exception postag='V.[ISM].*|C.*|_PUNCT.*' postag_regexp='yes'/>
+                    <exception regexp='yes'>que|quem|onde|quando|como|embora|porque|pois|enquanto|caso|se|conforme|contudo|todavia|porém|e|ou|mas|nem</exception>
+                </token>
+                <token min='0'>,</token>
+                <token regexp='yes'>e|ou|mas</token>
+                <token min='0'>não</token>
+                <token>dentro</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <example>Os conflitos ocorrem fora da cidade e dos subúrbios, mas dentro do território nacional.</example>
+                <example>O fenómeno ocorre fora das cidades e das vilas, mas não dentro delas.</example>
+            </antipattern>
+
             <!-- DE → EM -->
             <rule>
                 <pattern>
@@ -1124,6 +1169,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="na">Foram identificados problemas <marker>dentro da</marker> organização.</example>
                 <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade, embora o aparelho funcione no laboratório e fora dele.</example>
                 <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade porque o aparelho funciona no laboratório e fora dele.</example>
+                <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade e os investigadores trabalham nos subúrbios.</example>
+                <example correction="na">Estes conflitos ocorrem <marker>dentro da</marker> cidade, embora o aparelho funcione no laboratório e fora dele.</example>
+                <example correction="na">Foram identificados problemas <marker>dentro da</marker> organização e foram propostas soluções.</example>
                 <example>O resultado está dentro da normalidade.</example>
             </rule>
 
