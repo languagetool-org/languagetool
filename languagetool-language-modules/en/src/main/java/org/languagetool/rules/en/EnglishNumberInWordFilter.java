@@ -18,35 +18,29 @@
  */
 package org.languagetool.rules.en;
 
-import org.languagetool.JLanguageTool;
 import org.languagetool.language.AmericanEnglish;
 import org.languagetool.rules.AbstractNumberInWordFilter;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
 
 public class EnglishNumberInWordFilter extends AbstractNumberInWordFilter {
-
-  private static MorfologikAmericanSpellerRule englishSpellerRule;
-
-  public EnglishNumberInWordFilter() throws IOException {
+  public EnglishNumberInWordFilter() {
     super(AmericanEnglish.getInstance());
-    ResourceBundle messages = JLanguageTool.getDataBroker().getResourceBundle(JLanguageTool.MESSAGE_BUNDLE, new Locale(language.getShortCode()));
-    if (englishSpellerRule == null) {
-      englishSpellerRule = new MorfologikAmericanSpellerRule(messages, AmericanEnglish.getInstance());
-    }
   }
   
   @Override
   public boolean isMisspelled(String word) throws IOException {
     //return !EnglishTagger.INSTANCE.tag(Arrays.asList(word)).get(0).isTagged();
-    return englishSpellerRule.isMisspelled(word);
+    return spellerRule().isMisspelled(word);
   }
 
   @Override
   protected List<String> getSuggestions(String word) throws IOException {
-    return englishSpellerRule.getSpellingSuggestions(word);
+    return spellerRule().getSpellingSuggestions(word);
+  }
+
+  private MorfologikAmericanSpellerRule spellerRule() {
+    return (MorfologikAmericanSpellerRule) language.getDefaultSpellingRule();
   }
 }

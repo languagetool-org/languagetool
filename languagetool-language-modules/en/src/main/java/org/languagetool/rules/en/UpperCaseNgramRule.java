@@ -30,6 +30,7 @@ import org.languagetool.rules.ngrams.Probability;
 import org.languagetool.rules.patterns.PatternToken;
 import org.languagetool.rules.patterns.PatternTokenBuilder;
 import org.languagetool.rules.spelling.CachingWordListLoader;
+import org.languagetool.rules.spelling.SpellingCheckRule;
 import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
 import org.languagetool.tools.StringTools;
 
@@ -51,7 +52,6 @@ public class UpperCaseNgramRule extends Rule {
 
   public static final int THRESHOLD = 50;
 
-  private static MorfologikAmericanSpellerRule spellerRule = null;
   private static LinguServices linguServices = null;
 
   private static final Pattern PUNCT_PATTERN = Pattern.compile("[.!?:]");
@@ -526,23 +526,8 @@ public class UpperCaseNgramRule extends Rule {
     antiPatterns = cacheAntiPatterns(lang, ANTI_PATTERNS);
 
     initTrie();
-    initSpeller();
     if (userConfig != null && linguServices == null) {
       linguServices = userConfig.getLinguServices();
-    }
-  }
-
-  private void initSpeller() {
-    if (spellerRule == null) {
-      synchronized (UpperCaseNgramRule.class) {
-        if (spellerRule == null) {
-          try {
-            spellerRule = new MorfologikAmericanSpellerRule(messages, lang);
-          } catch (IOException e) {
-            throw new RuntimeException(e);
-          }
-        }
-      }
     }
   }
 
@@ -637,9 +622,9 @@ public class UpperCaseNgramRule extends Rule {
   }
   
   boolean isMisspelled(String word) throws IOException {
-    synchronized (spellerRule) {
-      return linguServices == null ? spellerRule.isMisspelled(word) : !linguServices.isCorrectSpell(word, lang);
-    }
+    return linguServices == null
+      ? Objects.requireNonNull(lang.getDefaultSpellingRule()).isMisspelled(word)
+      : !linguServices.isCorrectSpell(word, lang);
   }
 
   // a very rough guess whether the word at the given position might be part of a title
