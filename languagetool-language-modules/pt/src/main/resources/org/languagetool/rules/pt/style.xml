@@ -959,19 +959,31 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- CAMINHAR CAMINHOS percorrer/trilhar caminhos -->
-        <rule id='ERRO_TRADUÇÃO_CAMINHAR_CAMINHOS' name="[Erro tradução] 'caminhar' caminhos → 'percorrer/trilhar'" tone_tags="clarity">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-01-06 (Checked/Enhanced) (1-JAN-2022+)      -->
+        <rule id='ERRO_TRADUÇÃO_CAMINHAR_CAMINHOS' name="✂️ Caminhar caminhos → Percorrer/trilhar caminhos" type='style' tags='picky' tone_tags='clarity'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
             <pattern>
                 <marker>
-                    <token inflected='yes'>caminhar</token>
+                    <token inflected='yes' postag='V.+' postag_regexp='yes'>caminhar</token>
                 </marker>
-                <token>caminhos</token>
+                <token min='0' max='2' postag='DA.+|DI.+|DD.+|DP.+' postag_regexp='yes'/>
+                <token min='0' max='1' postag='AQ.+' postag_regexp='yes'/>
+                <token inflected='yes'>caminho</token>
             </pattern>
-            <message>Expressão não pode ser traduzida literalmente.</message>
+            <message>Para maior clareza e naturalidade, pondere empregar um verbo mais adequado neste contexto.</message>
             <suggestion><match no='1' postag='V.+' postag_regexp='yes'>percorrer</match></suggestion>
             <suggestion><match no='1' postag='V.+' postag_regexp='yes'>trilhar</match></suggestion>
             <example correction="percorrer|trilhar">Deve <marker>caminhar</marker> caminhos descobertos por tentativa e erro.</example>
+            <example correction="percorrer|trilhar">Temos de <marker>caminhar</marker> um caminho diferente.</example>
+            <example correction="percorrer|trilhar">Devemos <marker>caminhar</marker> novos caminhos.</example>
+            <example correction="percorrer|trilhar">É necessário <marker>caminhar</marker> os nossos próprios caminhos.</example>
+            <example correction="percorreu|trilhou">A equipa <marker>caminhou</marker> vários caminhos.</example>
+            <example correction="percorre|trilha">Ele <marker>caminha</marker> o mesmo caminho todos os dias.</example>
+            <example>Gosto de caminhar pelos caminhos da serra.</example>
+            <example>Devemos caminhar por novos caminhos.</example>
+            <example>Ele caminhou até ao caminho principal.</example>
+            <example>É saudável caminhar todos os dias.</example>
+            <example>Continuamos a caminhar ao longo do caminho.</example>
         </rule>
 
 
