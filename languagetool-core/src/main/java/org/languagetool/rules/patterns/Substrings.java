@@ -28,6 +28,7 @@ import java.util.Arrays;
  * This class is used to avoid more expensive regular expression matching where possible.
  */
 class Substrings {
+  static final Substrings UNKNOWN = new Substrings(false, false, new String[0]);
   final String[] substrings;
   private final int minLength;
 

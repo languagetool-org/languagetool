@@ -191,8 +191,6 @@ public abstract class StringMatcher {
    */
   @Nullable
   static Substrings getRequiredSubstrings(String regexp) {
-    Substrings UNKNOWN = new Substrings(false, false, new String[0]);
-
     RegexpParser<Substrings> parser = new RegexpParser<>(regexp) {
       @Override
       Substrings handleConcatenation(Substrings left, Substrings right) {
@@ -201,17 +199,17 @@ public abstract class StringMatcher {
 
       @Override
       Substrings handleOr(List<Substrings> components) {
-        return UNKNOWN;
+        return Substrings.UNKNOWN;
       }
 
       @Override
       protected Substrings optional(Substrings groupResults, char op) {
-        return UNKNOWN;
+        return Substrings.UNKNOWN;
       }
 
       @Override
       protected Substrings unknown() {
-        return UNKNOWN;
+        return Substrings.UNKNOWN;
       }
 
       @Override
