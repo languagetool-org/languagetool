@@ -20,6 +20,9 @@ package org.languagetool.rules.spelling.multitoken;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
+import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.similarity.LevenshteinDistance;
 import org.languagetool.JLanguageTool;
@@ -33,24 +36,30 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.regex.Pattern;
 
-import static java.util.regex.Pattern.*;
+import static java.util.regex.Pattern.compile;
 
 public class MultitokenSpeller {
 
   private static final int MAX_LENGTH_DIFF = 3;
   private static final Pattern WHITESPACE_AND_SEP = compile("\\p{Zs}+");
+  private static final Comparator<WeightedSuggestion> WEIGHTED_SUGGESTION_COMPARATOR =
+    Comparator.comparingInt(WeightedSuggestion::getWeight).thenComparing(WeightedSuggestion::getWord);
 
   private final SpellingCheckRule spellingRule;
   private final Language language;
 
-  private HashMap<Character, HashMap<String, List<String>>> suggestionsMap;
-  private HashMap<String, List<String>> suggestionsMapNoSpacesKey;
-  private HashMap<String, String[]> candidatePartsByKey;
+  // first char to all suggestions starting with it
+  private Int2ObjectOpenHashMap<Map<String, String[]>> suggestionsMap;
+
+  private Map<String, String[]> suggestionsMapNoSpacesKey;
 
   /*
    * Ultra-naive speller that provides spelling suggestions for multitoken words from a list of words.
@@ -75,9 +84,8 @@ public class MultitokenSpeller {
   public List<String> getSuggestions(String originalWord, boolean areTokensAcceptedBySpeller) throws IOException {
     originalWord = WHITESPACE_AND_SEP.matcher(originalWord).replaceAll(" ");
     String normalizedWord = originalWord;
-    boolean accepted = areTokensAcceptedBySpeller;
     try {
-      return suggestionsCache.get(normalizedWord, () -> computeSuggestions(normalizedWord, accepted));
+      return suggestionsCache.get(normalizedWord, () -> computeSuggestions(normalizedWord, areTokensAcceptedBySpeller));
     } catch (ExecutionException e) {
       throw new RuntimeException("Error generating suggestions for: " + normalizedWord, e.getCause());
     }
@@ -93,7 +101,7 @@ public class MultitokenSpeller {
     // try searching the key
     String normalizedWordNoSpaces = normalizedWord.replace(" ","");
     if (suggestionsMapNoSpacesKey.containsKey(normalizedWordNoSpaces)) {
-      List<String> candidates = suggestionsMapNoSpacesKey.get(normalizedWordNoSpaces);
+      String[] candidates = suggestionsMapNoSpacesKey.get(normalizedWordNoSpaces);
       if (stopSearching(candidates, originalWord)) {
         return Collections.emptyList();
       }
@@ -101,8 +109,8 @@ public class MultitokenSpeller {
         weightedCandidates.add(new WeightedSuggestion(candidate, 0));
       }
     }
-    Character firstChar = normalizedWord.charAt(0);
-    HashMap<String, List<String>> candidatesByKey = suggestionsMap.get(firstChar);
+    char firstChar = normalizedWord.charAt(0);
+    Map<String, String[]> candidatesByKey = suggestionsMap.get(firstChar);
     if (weightedCandidates.isEmpty() && candidatesByKey != null) {
       String[] wordParts = splitBySpace(normalizedWord);
       int minLength = word.length() - MAX_LENGTH_DIFF;
@@ -112,14 +120,12 @@ public class MultitokenSpeller {
         if (candidateLength < minLength || candidateLength > maxLength) {
           continue;
         }
-        List<String> candidates = candidatesByKey.get(normalizedCandidate);
+        String[] candidates = candidatesByKey.get(normalizedCandidate);
         if (stopSearching(candidates, originalWord)) {
           return Collections.emptyList();
         }
-        String[] candidateParts = candidatePartsByKey.get(normalizedCandidate);
-        List<Integer> distances = distancesPerWord(candidateParts, wordParts, normalizedCandidate, normalizedWord);
-        int totalDistance = distances.stream().reduce(0, Integer::sum);
-        if (totalDistance < 1) {
+        int distance = acceptedDistance(normalizedCandidate, normalizedWord, wordParts);
+        if (distance == 0) {
           for (String candidate : candidates) {
             weightedCandidates.add(new WeightedSuggestion(candidate, 0));
           }
@@ -129,25 +135,9 @@ public class MultitokenSpeller {
           }
           continue;
         }
-        // for very short candidates, allow only distance=0 (casing and diacritics differences)
-        if (candidateLength < 7) {
-          continue;
-        }
-        boolean exceedsMaxDistancePerToken = false;
-        for (int i=0; i<distances.size(); i++) {
-          // usually 2, but 1 for short words
-          int maxDistance = (wordParts[i].length() > 5 && candidateParts[i].length() > 4 ? 2: 1);
-          if (distances.get(i) > maxDistance) {
-            exceedsMaxDistancePerToken = true;
-            break;
-          }
-        }
-        if (exceedsMaxDistancePerToken) {
-          continue;
-        }
-        if (totalDistance <= maxEditDistance(normalizedCandidate, normalizedWord)) {
+        if (distance > 0) {
           for (String candidate : candidates) {
-            weightedCandidates.add(new WeightedSuggestion(candidate, totalDistance));
+            weightedCandidates.add(new WeightedSuggestion(candidate, distance));
           }
         }
       }
@@ -162,7 +152,7 @@ public class MultitokenSpeller {
     if (weightedCandidates.isEmpty()) {
       return Collections.emptyList();
     }
-    Collections.sort(weightedCandidates);
+    weightedCandidates.sort(WEIGHTED_SUGGESTION_COMPARATOR);
     List<String> results = new ArrayList<>();
     int weightFirstCandidate = weightedCandidates.get(0).getWeight();
     if (areTokensAcceptedBySpeller && weightedCandidates.get(0).getWord().toUpperCase().equals(originalWord)) {
@@ -173,7 +163,7 @@ public class MultitokenSpeller {
       return Collections.emptyList();
     }
     for (WeightedSuggestion weightedCandidate : weightedCandidates) {
-      // keep only cadidates with the distance of the first candidate
+      // keep only candidates with the distance of the first candidate
       if (weightedCandidate.getWeight() - weightFirstCandidate < 1
         && !results.contains(weightedCandidate.getWord())) {
         results.add(weightedCandidate.getWord());
@@ -182,7 +172,7 @@ public class MultitokenSpeller {
     return results;
   }
 
-  private boolean stopSearching(List<String> candidates, String originalWord) {
+  private boolean stopSearching(String[] candidates, String originalWord) {
     for (String candidate : candidates) {
       if (isException(originalWord, candidate)) {
         return true;
@@ -210,16 +200,44 @@ public class MultitokenSpeller {
     return (int) (2 + 0.25 * (correctLength - 7) - 0.6 * firstCharWrong);
   }
 
-  private List<Integer> distancesPerWord(String[] parts1, String[] parts2, String s1, String s2) {
-    List<Integer> distances = new ArrayList<>();
-    if (parts1.length == parts2.length && parts1.length > 1) {
-      for (int i=0; i<parts1.length; i++) {
-        distances.add(levenshteinDistance(parts1[i], parts2[i]));
+  /**
+   * Returns the edit distance to use as suggestion weight, or {@code -1} if the candidate is too far away.
+   */
+  private int acceptedDistance(String candidate, String word, String[] wordParts) {
+    String[] candidateParts = splitBySpace(candidate);
+
+    int totalDistance = 0;
+
+    if (wordParts.length > 1 && wordParts.length == candidateParts.length) {
+      for (int i = 0; i < candidateParts.length; i++) {
+        String wordPart = wordParts[i];
+        String candidatePart = candidateParts[i];
+        int distance = levenshteinDistance(candidatePart, wordPart);
+        if (distance > maxDistancePerToken(candidatePart, wordPart)) {
+          return -1;
+        }
+        totalDistance += distance;
       }
     } else {
-      distances.add(levenshteinDistance(s1, s2));
+      totalDistance = levenshteinDistance(candidate, word);
+      if (totalDistance > maxDistancePerToken(candidateParts[0], wordParts[0])) {
+        return -1;
+      }
     }
-    return distances;
+
+    if (totalDistance == 0) {
+      return 0;
+    }
+    // For very short candidates, allow only distance=0 (casing and diacritics differences).
+    if (candidate.length() < 7) {
+      return -1;
+    }
+    return totalDistance <= maxEditDistance(candidate, word) ? totalDistance : -1;
+  }
+
+  // Allow two edits only when both tokens are long enough; otherwise allow one.
+  private static int maxDistancePerToken(String candidate, String word) {
+    return word.length() > 5 && candidate.length() > 4 ? 2 : 1;
   }
 
   private List<Float> firstCharacterDistances(String s1, String s2) {
@@ -297,9 +315,8 @@ public class MultitokenSpeller {
     if (suggestionsMap != null) {
       return;
     }
-    suggestionsMap = new HashMap<>();
-    suggestionsMapNoSpacesKey = new HashMap<>();
-    candidatePartsByKey = new HashMap<>();
+    suggestionsMap = new Int2ObjectOpenHashMap<>();
+    suggestionsMapNoSpacesKey = new Object2ObjectOpenHashMap<>();
     for (String filePath : filePaths) {
       try (InputStream stream = JLanguageTool.getDataBroker().getFromResourceDirAsStream(filePath);
            BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
@@ -317,11 +334,8 @@ public class MultitokenSpeller {
               //Ignore one-token suggestions. They are provided by the spelling rule, or other rules
               continue;
             }
-            Character firstChar = normalizedKey.charAt(0);
-            HashMap<String, List<String>> suggestionsMapByChar = suggestionsMap.computeIfAbsent(firstChar, k -> new HashMap<>());
-            if (!suggestionsMapByChar.containsKey(normalizedKey)) {
-              candidatePartsByKey.put(normalizedKey, splitBySpace(normalizedKey));
-            }
+            char firstChar = normalizedKey.charAt(0);
+            Map<String, String[]> suggestionsMapByChar = suggestionsMap.computeIfAbsent(firstChar, k -> new Object2ObjectOpenHashMap<>());
             addToMap(suggestionsMapByChar, normalizedKey, line);
             addToMap(suggestionsMapNoSpacesKey, normalizedKey.replace(" ",""), line);
           }
@@ -332,10 +346,12 @@ public class MultitokenSpeller {
     }
   }
 
-  private static void addToMap(Map<String, List<String>> map, String key, String value) {
-    List<String> list = map.computeIfAbsent(key, k -> new ArrayList<>());
-    if (!list.contains(value)) {
-      list.add(value);
+  private static void addToMap(Map<String, String[]> map, String key, String value) {
+    String[] array = map.get(key);
+    if (array == null) {
+      map.put(key, new String[]{value});
+    } else if (!ArrayUtils.contains(array, value)) {
+      map.put(key, ArrayUtils.add(array, value));
     }
   }
 
