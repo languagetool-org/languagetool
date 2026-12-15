@@ -2523,7 +2523,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rule>
 
 
-        <rule id='FORMAL_DEPRECIATIVO' name="🇵🇹🤵 Termos depreciativos">
+        <rule id='FORMAL_DEPRECIATIVO' name="🇵🇹🤵👎 Termos depreciativos">
             <!-- IDEA inclusive -->
             <pattern>
                 <token regexp='yes' inflected="yes">&depreciativo_pt_pt;<exception postag_regexp='yes' postag='NP.+'/></token>
@@ -3598,137 +3598,109 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='PASSAR_TEMPO_DECORRER_TEMPO' name="🇵🇹🤵 'passar' tempo → decorrer">
+        <rulegroup id='PASSAR_TEMPO_DECORRER_TEMPO' name="🇵🇹🤵 'Passar' tempo → 'decorrer'" type='style' tags='picky' tone_tags='formal'>
+            <!-- Rewritten for European Portuguese with ChatGPT 6.2, 2026-12-15 -->
+            <!-- Prefer conservative patterns that distinguish elapsed time
+                 from time spent performing an activity. -->
 
-            <antipattern>
-                <token regexp='yes'>&expressoes_de_tempo_simples;
-                <exception scope='previous' postag_regexp='yes' postag='Z0.+'/>
-            </token>
-            <token postag='VMP00.+' postag_regexp='yes'/>
-            <example>O casamento deles acabou ano passado.</example>
-            <example>A minha irmã morreu no ano passado.</example>
-            <example>Segundo o jornal, houve um grande incêndio na noite passada.</example>
-            <example>Nossa amiga viajou a uma cidade pequena na semana passada.</example>
-            <example>Meu irmão casou-se com a mulher do seu amigo no ano passado.</example>
-            <example>Quanto tempo você dormiu na noite passada?</example>
-        </antipattern>
+            <rule> <!-- Temporal subject + verb + desde -->
+                <antipattern>
+                    <token regexp='yes'>em|por|durante|após|entre|no|na|nos|nas|num|numa|nuns|numas</token>
+                    <token min='0' max='3' postag='DA.+|DI.+|Z0.+|AQ.+' postag_regexp='yes'/>
+                    <token regexp='yes'>segundos?|minutos?|horas?|dias?|semanas?|mês|meses|anos?|décadas?|séculos?|tempo</token>
+                    <token inflected='yes'>passar</token>
+                    <example>Em dois dias passaram desde a fronteira até ao litoral.</example>
+                </antipattern>
 
-        <antipattern>
-            <token inflected='yes'>passar
-            <exception scope='previous' postag_regexp='yes' postag='SENT_START|RG|CS|_PUNCT|RM'/>
-        </token>
-        <token min="0" max="1" postag='DA.+|DI.+' postag_regexp='yes'/>
-        <token min="0" max="1" postag='Z0.+' postag_regexp='yes'/>
-        <token regexp='yes'>&expressoes_de_tempo_simples;</token>
-        <token postag='SPS00|(SPS00:)?D[AI].+|V.+|NC.+|AQ.+|RG' postag_regexp='yes'>
-        </token>
-        <example>Eu passei doze horas no trem.</example>
-        <example>Onde você vai passar o Dia das Mães?</example>
-        <example>No ano passado, ele passou três meses no mar.</example>
-        <example>Ele passou três anos na prisão.</example>
-        <example>Preferiria passar o dia em casa, dormindo.</example>
-        <example>Consigo passar meses sem uma bebida alcoólica, mas nem mesmo uma hora sem um cigarro.</example>
-        <example>Tom passou alguns anos em Boston quando estava na faculdade.</example>
-        <example>Nós passamos três dias em Bagdá.</example>
-        <example>Neste ano passei dias tão bonitos no exterior como no ano passado.</example>
-        <example>Minha mãe passa o dia inteiro limpando.</example>
-        <example>Tom passou o dia inteiro lendo na cama.</example>
-        <example>Ontem Tom passou o dia todo mandriando.</example>
-        <example>Ele acreditava que era macaco, e passava dias inteiros nas árvores.</example>
-    </antipattern>
-
-    <antipattern>
-        <token postag='RG|CS|NC.+|AQ.+' postag_regexp='yes'/>
-        <token inflected='yes'>passar
-        <exception postag_regexp='yes' postag='VMP00.+'/>
-        <exception scope="previous" postag_regexp='no' postag='SENT_START'/>
-    </token>
-    <token min="0" max="1" postag='DA.+|DI.+' postag_regexp='yes'/>
-    <token min="0" max="1" postag='Z0.+' postag_regexp='yes'/>
-    <token regexp='yes'>&expressoes_de_tempo_simples;</token>
-    <token postag='SPS00|(SPS00:)?D[AI].+|DA.+|DI.+|V.+|_PUNCT' postag_regexp='yes'>
-        <exception regexp='no'>desde</exception>
-        <exception scope="next" regexp='yes'>&meses_ano_abrev;|&meses_ano;|&dias_semana_abrev;|&dias_semana;|&partes_do_dia;|&expressoes_de_tempo;</exception>
-    </token>
-    <example>Após passar quatro anos sem recrutar novos astronautas, a Nasa anunciou hoje que voltará a aceitar inscrições d...</example>
-    <example>Após passar dezoito meses em treino na Cidade das Estrelas, Sharman subiu ao espaço em 18 de Maio de 1991 na mi...</example>
-    <example>Passou o dia dos pais em branco.</example>
-    <example>Passo algumas horas do meu dia mantendo o meu site.</example>
-    <example>Passa dois anos na Argélia, primeiro em Orléansville (Chlef) e depois em Argel.</example>
-    <example>Passo o dia inteiro na praia.</example>
-    <example>Passava o dia inteiro lá, tentando se superar a cada dia e assim o fez.</example>
-</antipattern>
-
-<antipattern>
-    <token postag='SENT_START|SPS00' postag_regexp='yes'/>
-    <token inflected='yes'>passar
-    <exception postag_regexp='yes' postag='VMP00.+'/>
-</token>
-<token min="0" max="1" postag='DA.+|DI.+' postag_regexp='yes'/>
-<token min="0" max="1" postag='Z0.+' postag_regexp='yes'/>
-<token regexp='yes'>&expressoes_de_tempo_simples;</token>
-<token postag='SENT_END|SPS00|(SPS00:)?D[AI].+|PD.+|V.+' postag_regexp='yes'>
-    <exception regexp='no'>desde</exception>
-    <exception scope="next" regexp='yes'>&meses_ano_abrev;|&meses_ano;|&dias_semana_abrev;|&dias_semana;|&partes_do_dia;|&expressoes_de_tempo;</exception>
-</token>
-<example>Passo semana sem acessar a conta do facebook e, se saio sem celular, muitas vezes nem faz diferença para ...</example>
-<example>Passo algumas horas do meu dia mantendo o meu site.</example>
-<example>Passa dois anos na Argélia, primeiro em Orléansville (Chlef) e depois em Argel.</example>
-<example>Passo muitas horas a escrever frases para o Tatoeba.</example>
-<example>Eu gosto de pescar; é uma maneira muito relaxante de passar o dia.</example>
-            </antipattern>
-
-            <antipattern>
-                <token inflected='yes'>passar</token>
-                <token postag='(SPS00:)?[DP][ADIPRT].+' postag_regexp='yes'/>
-                <token regexp='yes'>&expressoes_de_tempo_simples;</token>
-                <token postag='(SPS00:)?[DP][ADIPRT].+' postag_regexp='yes'/>
-                <token postag='V.+' postag_regexp='yes'/>
-                <example>Ela chega e passa o dia a gritar com o Rui.</example>
-            </antipattern>
-
-            <!-- Subrule1: -->
-            <rule>
                 <pattern>
-                    <token regexp='yes'>&expressoes_de_tempo_simples;</token>
+                    <token regexp='yes'>segundos?|minutos?|horas?|dias?|semanas?|mês|meses|anos?|décadas?|séculos?|tempo</token>
                     <marker>
-                        <token inflected='yes'>passar
-                        <exception postag_regexp='yes' postag='VMIS[12].+|VMIP1.+'/>
-                    </token>
-                </marker>
-                <token>
-                    <exception postag_regexp='yes' postag='NC.+|AQ.+|DA.+|DI.+'/>
-                    <exception regexp='yes'>a|por</exception> <!-- SPS00 can't be used above or will remove good results -->
-                </token>
-            </pattern>
-            <message>Num contexto formal, é preferível escrever 'decorrer'.</message>
-            <suggestion><match no='2' postag='V.+' postag_regexp='yes'>decorrer</match></suggestion>
-            <example correction="decorreram">Dez minutos <marker>passaram</marker> desde o início do show.</example>
-        </rule>
+                        <token inflected='yes' postag='VM[IS].3[SP]0' postag_regexp='yes'>passar</token>
+                    </marker>
+                    <token>desde</token>
+                </pattern>
+                <message>Num contexto formal, quando se refere ao tempo decorrido, prefira o verbo «decorrer».</message>
+                <suggestion><match no='2' postag='VM[IS].3[SP]0' postag_regexp='yes'>decorrer</match></suggestion>
+                <example correction="decorreram">Dez minutos <marker>passaram</marker> desde o início da apresentação.</example>
+                <example correction="decorreu">Um ano <marker>passou</marker> desde a publicação do artigo.</example>
+                <example correction="decorreram">Várias semanas <marker>passaram</marker> desde que iniciámos a investigação.</example>
+                <example>As horas passaram a ser contabilizadas de outra forma.</example>
+                <example>As semanas passaram depressa.</example>
+                <example>O casamento deles acabou no ano passado.</example>
+            </rule>
 
-        <!-- Subrule2: -->
-        <rule>
-            <pattern>
-                <marker>
-                    <token inflected='yes'>passar
-                    <exception scope='previous' regexp='yes'>&pronomes_retos;|sempre|para|que</exception>
-                    <exception scope='previous' postag_regexp='yes' postag='SPS00:DA.+'/> <!-- "no passado dia" -->
-                    <exception scope='previous' postag_regexp='yes' postag='VMIP3.+|VMN0000'/>
-                    <exception postag_regexp='yes' postag='VMI[CFI].+|VMIS[12].+|VMIP1.+'/>
-                </token>
-            </marker>
-            <token min="0" max="1" postag='DA.+|DI.+' postag_regexp='yes'/>
-            <token min="0" max="1" postag='Z0.+' postag_regexp='yes'/>
-            <token regexp='yes'>&expressoes_de_tempo_simples;
-            <exception scope='next' postag_regexp='yes' postag='V.+|CC|Z0.+'/>
-            <exception scope='next' regexp='no'>ao</exception> <!-- "ao lado de" (SPS00+SPS00+SPS00: SPS00 can't be used above or will remove good results) -->
-        </token>
-    </pattern>
-    <message>Num contexto formal, é preferível escrever 'decorrer'.</message>
-    <suggestion><match no='1' postag='V.+' postag_regexp='yes'>decorrer</match></suggestion>
-    <example correction="Decorridos"><marker>Passados</marker> os 30 dias tudo mudou.</example>
-    <example correction="Decorreram"><marker>Passaram</marker> horas desde o início do show.</example>
-</rule>
+            <rule> <!-- Temporal subject + verb + sentence-ending punctuation -->
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token postag='DA.+|DI.+|Z0.+' postag_regexp='yes'/>
+                    <token regexp='yes'>segundos?|minutos?|horas?|dias?|semanas?|mês|meses|anos?|décadas?|séculos?</token>
+                    <marker>
+                        <token inflected='yes' postag='VMIS3[SP]0' postag_regexp='yes'>passar</token>
+                    </marker>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <message>Num contexto formal, quando se refere ao tempo decorrido, prefira o verbo «decorrer».</message>
+                <suggestion><match no='4' postag='VMIS3[SP]0' postag_regexp='yes'>decorrer</match></suggestion>
+                <example correction="decorreram">Dois anos <marker>passaram</marker>.</example>
+                <example correction="decorreu">Um mês <marker>passou</marker>.</example>
+                <example correction="decorreram">Várias semanas <marker>passaram</marker>.</example>
+                <example>As horas passaram a ser registadas automaticamente.</example>
+                <example>Os dias passaram rapidamente.</example>
+                <example>O tempo passa depressa.</example>
+            </rule>
+
+            <rule> <!-- Sentence-initial verb + temporal subject + desde -->
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <marker>
+                        <token inflected='yes' postag='VM[IS].3[SP]0' postag_regexp='yes'>passar</token>
+                    </marker>
+                    <token min='0' max='1' postag='DA.+|DI.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='Z0.+' postag_regexp='yes'/>
+                    <token regexp='yes'>segundos?|minutos?|horas?|dias?|semanas?|mês|meses|anos?|décadas?|séculos?|tempo</token>
+                    <token>desde</token>
+                </pattern>
+                <message>Num contexto formal, quando se refere ao tempo decorrido, prefira o verbo «decorrer».</message>
+                <suggestion><match no='2' postag='VM[IS].3[SP]0' postag_regexp='yes'>decorrer</match></suggestion>
+                <example correction="Decorreram"><marker>Passaram</marker> horas desde o início da apresentação.</example>
+                <example correction="Decorreram"><marker>Passaram</marker> três anos desde a publicação do estudo.</example>
+                <example correction="Decorreu"><marker>Passou</marker> um mês desde a última reunião.</example>
+                <example correction="Decorreram"><marker>Passaram</marker> várias semanas desde o incidente.</example>
+                <example>Passou três anos na prisão.</example>
+                <example>Passou o dia inteiro na praia.</example>
+                <example>Passo muitas horas a escrever artigos.</example>
+                <example>Passaram três dias em Lisboa.</example>
+                <example>Passou algumas horas a estudar.</example>
+                <example>Passou o dia dos pais em casa.</example>
+                <example>Ele passou três meses no estrangeiro.</example>
+                <example>Ela chega e passa o dia a gritar com o Rui.</example>
+                <example>Passaram três dias.</example>
+            </rule>
+
+            <rule> <!-- Absolute participial construction -->
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <marker>
+                        <token inflected='yes' postag='VMP00[SP][MF]' postag_regexp='yes'>passar</token>
+                    </marker>
+                    <token min='0' max='1' postag='DA.+|DI.+' postag_regexp='yes'/>
+                    <token min='0' max='1' postag='Z0.+' postag_regexp='yes'/>
+                    <token regexp='yes'>segundos?|minutos?|horas?|dias?|semanas?|mês|meses|anos?|décadas?|séculos?|tempo</token>
+                    <token regexp='yes'>,|tudo|nada</token>
+                </pattern>
+                <message>Num contexto formal, quando se refere ao tempo decorrido, prefira o verbo «decorrer».</message>
+                <suggestion><match no='2' postag='VMP00[SP][MF]' postag_regexp='yes'>decorrer</match></suggestion>
+                <example correction="Decorridos"><marker>Passados</marker> os 30 dias tudo mudou.</example>
+                <example correction="Decorridas"><marker>Passadas</marker> algumas horas, retomámos a investigação.</example>
+                <example correction="Decorrido"><marker>Passado</marker> um ano, publicámos os resultados.</example>
+                <example correction="Decorrida"><marker>Passada</marker> uma semana, repetimos a experiência.</example>
+                <example correction="Decorridos"><marker>Passados</marker> três meses, recebemos uma resposta.</example>
+                <example>Passados três dias na praia, regressámos a casa.</example>
+                <example>Passadas várias horas a estudar, decidiu descansar.</example>
+                <example>Passado o dia em Lisboa, regressou à Amadora.</example>
+                <example>A minha irmã visitou-me no ano passado.</example>
+                <example>Na semana passada, publicámos um artigo.</example>
+            </rule>
 
         </rulegroup>
 
