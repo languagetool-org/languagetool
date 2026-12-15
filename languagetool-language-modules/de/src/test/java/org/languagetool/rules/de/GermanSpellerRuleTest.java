@@ -874,7 +874,8 @@ public class GermanSpellerRuleTest {
     assertCorrect("Toggeltröt", rule, lt);
     assertCorrect("Toggeltröts", rule, lt);
     assertCorrect("Toggeltrötn", rule, lt);
-    MyGermanSpellerRule ruleCH = new MyGermanSpellerRule(TestTools.getMessages("de"), GERMAN_CH);
+
+    var ruleCH = new MySwissGermanSpellerRule(TestTools.getMessages("de"));
     ruleCH.addIgnoreWords("Fußelmappse/N");
     assertCorrect("Fusselmappse", ruleCH, lt);
     assertCorrect("Fusselmappsen", ruleCH, lt);
@@ -889,11 +890,11 @@ public class GermanSpellerRuleTest {
     assertIncorrect("Universitetsmitarbeitenden", rule, lt);
   }
 
-  private void assertCorrect(String word, MyGermanSpellerRule rule, JLanguageTool lt) throws IOException {
+  private void assertCorrect(String word, GermanSpellerRule rule, JLanguageTool lt) throws IOException {
     assertThat(rule.match(lt.getAnalyzedSentence(word)).length, is(0));
   }
 
-  private void assertIncorrect(String word, MyGermanSpellerRule rule, JLanguageTool lt) throws IOException {
+  private void assertIncorrect(String word, GermanSpellerRule rule, JLanguageTool lt) throws IOException {
     assertThat(rule.match(lt.getAnalyzedSentence(word)).length, is(1));
   }
 
@@ -1026,7 +1027,7 @@ public class GermanSpellerRuleTest {
     assertEquals(1, rule.match(lt.getAnalyzedSentence("Feynmand")).length);  // from spelling.txt formed compound (second part is too short)
 
     assertEquals(1, rule.match(lt.getAnalyzedSentence("Einpseudowortmitssfürlanguagetooltests-Auto")).length);
-    HunspellRule ruleCH = new GermanSpellerRule(TestTools.getMessages("de"), GERMAN_CH);
+    HunspellRule ruleCH = GERMAN_CH.getDefaultSpellingRule();
     assertEquals(1, ruleCH.match(lt.getAnalyzedSentence("Einpseudowortmitßfürlanguagetooltests-Auto")).length);
     assertEquals(0, ruleCH.match(lt.getAnalyzedSentence("Einpseudowortmitssfürlanguagetooltests-Auto")).length);
 
@@ -1086,6 +1087,21 @@ public class GermanSpellerRuleTest {
     }
     boolean doIgnoreWord(String word) throws IOException {
       return super.ignoreWord(Collections.singletonList(word), 0);
+    }
+
+    void addIgnoreWords(String line) {
+      addSuppressions(loadSuppressions(List.of(line)));
+    }
+  }
+
+  private static class MySwissGermanSpellerRule extends SwissGermanSpellerRule {
+    MySwissGermanSpellerRule(ResourceBundle messages) throws IOException {
+      super(messages, GERMAN_CH);
+      ensureInitialized();
+    }
+
+    void addIgnoreWords(String line) {
+      addSuppressions(loadSuppressions(List.of(line)));
     }
   }
 
