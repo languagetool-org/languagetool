@@ -5706,4 +5706,97 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
+    <category id='INFORMAL_PT_PT' name="🇵🇹🤗 Linguagem informal" type='style' tone_tags='informal'>
+
+
+        <rulegroup id='ARCHAISMS_PT_PT' name="🇵🇹🤗 Arcaísmos e formas de uso pouco corrente" type='style' tone_tags='informal'>
+            <!-- Created by Tiago F. Santos, Portuguese rule, BARBARISMS 2017-05-08 -->
+            <!-- Rewritten for European Portuguese with ChatGPT 6.2, 2026-12-15 -->
+            <!-- Use conservative patterns to avoid false positives with modern,
+                 regional, technical and legal vocabulary. -->
+
+            <url>https://pt.wiktionary.org/wiki/Categoria:Arca%C3%ADsmo_(Portugu%C3%AAs)</url>
+            <short>Arcaísmo</short>
+
+            <rule> <!-- Vosmecê / Vossemecê / Vomecê -->
+                <pattern>
+                    <token regexp='yes'>vos(?:se)?mecê|vomecê</token>
+                </pattern>
+                <message>Em linguagem contemporânea, pondere utilizar uma forma de tratamento mais corrente, como <suggestion>você</suggestion>, se for adequada ao contexto.</message>
+                <example correction="você">Pois <marker>vosmecê</marker> tem razão!</example>
+                <example correction="Você"><marker>Vossemecê</marker> sabe a resposta?</example>
+                <example>Você sabe a resposta?</example>
+            </rule>
+
+            <rule> <!-- Plural -->
+                <pattern>
+                    <token regexp='yes'>vos(?:se)?mecês|vomecês</token>
+                </pattern>
+                <message>Em linguagem contemporânea, pondere utilizar <suggestion>vocês</suggestion>, se for adequado ao contexto.</message>
+                <example correction="vocês">Pois <marker>vosmecês</marker> têm razão!</example>
+                <example correction="Vocês"><marker>Vosmecês</marker> sabem a resposta?</example>
+                <example correction="vocês">Será que <marker>vossemecês</marker> compreenderam?</example>
+                <example>Vocês sabem a resposta?</example>
+            </rule>
+
+            <rule> <!-- Aqueste / Aquesse -->
+                <pattern>
+                    <token regexp='yes'>aquest[ae]s?|aquess[ae]s?</token>
+                </pattern>
+                <message>Este demonstrativo é antiquado. Pondere utilizar uma forma mais corrente.</message>
+                <suggestion><match no='1' regexp_match='(?i)^aqu(.*)$' regexp_replace='$1'/></suggestion>
+                <example correction="este">Observe <marker>aqueste</marker> documento.</example>
+                <example correction="esta">Leia <marker>aquesta</marker> carta.</example>
+                <example correction="estes">Consulte <marker>aquestes</marker> livros.</example>
+                <example correction="estas">Leia <marker>aquestas</marker> páginas.</example>
+                <example correction="esse">Consulte <marker>aquesse</marker> livro.</example>
+                <example correction="essa">Leia <marker>aquessa</marker> carta.</example>
+                <example>Estes bens são considerados aquestos.</example>
+                <example>Observe este documento.</example>
+            </rule>
+
+            <rule> <!-- Leixar -->
+                <pattern>
+                    <token>leixar</token>
+                </pattern>
+                <message>Este verbo é um arcaísmo. Em linguagem contemporânea, prefira <suggestion>deixar</suggestion>.</message>
+                <example correction="deixar">Não devemos <marker>leixar</marker> os nossos amigos.</example>
+                <example>Não devemos deixar os nossos amigos.</example>
+                <example>O poeta utilizou uma leixa na composição.</example>
+            </rule>
+
+            <rule> <!-- Diabro -->
+                <pattern>
+                    <token regexp='yes'>diabros?</token>
+                </pattern>
+                <message>Esta forma é arcaica. Pondere utilizar uma forma mais corrente.</message>
+                <suggestion><match no='1' regexp_match='(?i)^diabro(s?)$' regexp_replace='diabo$1'/></suggestion>
+                <example correction="diabo">Ele tinha medo do <marker>diabro</marker>.</example>
+                <example correction="diabos">Temia todos os <marker>diabros</marker>.</example>
+                <example>Ele tinha medo do diabo.</example>
+            </rule>
+
+            <rule> <!-- Adir: restrict to explicit arithmetic contexts -->
+                <pattern>
+                    <marker>
+                        <token inflected='yes' postag='V.+' postag_regexp='yes'>adir</token>
+                    </marker>
+                    <token regexp='yes'>[0-9]+</token>
+                    <token regexp='yes'>a|com</token>
+                    <token regexp='yes'>[0-9]+</token>
+                </pattern>
+                <message>Em contextos aritméticos, prefira um verbo mais corrente, como «adicionar».</message>
+                <suggestion><match no='1' postag='V.+' postag_regexp='yes'>adicionar</match></suggestion>
+                <example correction="adicionamos">Se <marker>adimos</marker> 2 a 3, obtemos 5.</example>
+                <example>O herdeiro decidiu adir a herança.</example>
+                <example>Os herdeiros adiram a herança.</example>
+                <example>Se adicionamos 2 a 3, obtemos 5.</example>
+            </rule>
+        </rulegroup>
+
+
+    </category>
+
+
+
 </rules>
