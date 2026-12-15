@@ -18,6 +18,7 @@
  */
 package org.languagetool.rules.patterns;
 
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.tuple.Triple;
 import org.jetbrains.annotations.Nullable;
@@ -26,8 +27,6 @@ import org.languagetool.chunking.ChunkTag;
 import org.languagetool.rules.CorrectExample;
 import org.languagetool.rules.ErrorTriggeringExample;
 import org.languagetool.rules.IncorrectExample;
-import org.languagetool.synthesis.BaseSynthesizer;
-import org.languagetool.synthesis.Synthesizer;
 import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
 import org.languagetool.tools.StringInterner;
 import org.languagetool.tools.StringTools;
@@ -746,20 +745,21 @@ public class XMLRuleHandler extends DefaultHandler {
 
   private Supplier<Set<String>> getKnownPostagsSupplier() {
     if (knownPostagsSupplier == null) {
-      knownPostagsSupplier = memoize(() -> {
-        if (language == null) {
-          return null;
-        }
-        try {
-          List<String> tags = language.getAllPossibleTags();
-          return tags == null ? null : new HashSet<>(tags);
-        } catch (IOException e) {
-          //LoggerFactory.getLogger(XMLRuleHandler.class).warn("Could not load possible postags for {}: {}", language, e.getMessage());
-        }
-        return null;
-      });
+      knownPostagsSupplier = memoize(posTagSupplier(language));
     }
     return knownPostagsSupplier;
+  }
+
+  private static Supplier<Set<String>> posTagSupplier(Language language) {
+    if (language == null) return () -> null;
+    return () -> {
+      try {
+        return new ObjectOpenHashSet<>(language.getAllPossibleTags());
+      } catch (IOException e) {
+        //LoggerFactory.getLogger(XMLRuleHandler.class).warn("Could not load possible postags for {}: {}", language, e.getMessage());
+        return null;
+      }
+    };
   }
 
   /** Wraps a Supplier so its (possibly expensive) computation runs at most once. */
