@@ -357,52 +357,106 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- COM A GENTE connosco/conosco -->
-        <rule id='COM_A_GENTE_CONNOSCO_CONOSCO_PT_BR' name="🇧🇷 Com a gente → Conosco" tags="picky">
+        <rulegroup id='FORMAL_COM_A_GENTE_COM_NÓS_PT_BR' name="🇧🇷🤵 Com a gente/com nós → Conosco" type='style' tone_tags='formal'>
             <!-- IDEA shorten_it -->
-            <!--      Created by Tiago Santos and localised by Marco A.G.Pinto, Portuguese rule 2021-06-03 (17-MAR-2021+)      -->
-            <!--
-            Tu vens com a gente? → Tu vens conosco?
-            -->
-            <pattern>
-                <token>com</token>
-                <token>a</token>
-                <token>gente</token>
-            </pattern>
-            <message>O uso de &quot;com a gente&quot; é informal.</message>
-            <suggestion>conosco</suggestion>
+            <!-- Original rules created by Tiago F. Santos (2016/2021) -->
+            <!-- Localised by Marco A.G.Pinto in 2021 -->
+            <!-- Unified and enhanced with ChatGPT 6.2, 2026-12-15 -->
+
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/connosco-com-a-gente-e-com-nos-no-portugues-europeu/26842</url>
             <short>Linguagem informal</short>
-            <example correction="conosco">Ele veio <marker>com a gente</marker> para o revéillon.</example>
-        </rule>
+
+            <rule tags='picky'> <!-- COM A GENTE -->
+
+                <!-- Preserve the nominal meaning of "gente". -->
+                <antipattern>
+                    <token>com</token>
+                    <token>a</token>
+                    <token>gente</token>
+                    <token regexp='yes'>de|do|da|dos|das|que</token>
+                    <example>Ele conversou com a gente da aldeia.</example>
+                    <example>Ela falou com a gente que estava na praça.</example>
+                </antipattern>
+
+                <antipattern>
+                    <token>com</token>
+                    <token>a</token>
+                    <token>gente</token>
+                    <token postag='AQ.+' postag_regexp='yes'/>
+                    <example>Ele gosta de conversar com a gente humilde.</example>
+                </antipattern>
+
+                <pattern>
+                    <token>com</token>
+                    <token>a</token>
+                    <token>gente</token>
+                </pattern>
+                <message>Em linguagem formal, prefira <suggestion>conosco</suggestion> quando se refere à primeira pessoa do plural.</message>
+                <example correction="conosco">Ele veio <marker>com a gente</marker> para a festa.</example>
+                <example correction="conosco">Você quer viajar <marker>com a gente</marker>?</example>
+                <example correction="conosco">Ela trabalhou <marker>com a gente</marker> durante vários anos.</example>
+                <example>Ele veio conosco para a festa.</example>
+                <example>Ele gosta de conversar com gente inteligente.</example>
+            </rule>
+
+            <rule> <!-- COM NÓS -->
+
+                <!-- Preserve reinforced personal pronouns. -->
+                <antipattern>
+                    <token>com</token>
+                    <token>nós</token>
+                    <token regexp='yes'>mesmos|mesmas|próprios|próprias|todos|todas|ambos|ambas|outros|outras|que</token>
+                    <example>Ele precisa conversar com nós mesmos.</example>
+                    <example>Ela compartilhou a informação com nós todos durante a reunião.</example>
+                    <example>Ele falou com nós que participamos do projeto.</example>
+                </antipattern>
+
+                <!-- Preserve numerals without requiring punctuation. -->
+                <antipattern>
+                    <token>com</token>
+                    <token>nós</token>
+                    <token postag='Z.+' postag_regexp='yes'/>
+                    <example>Ela quer viajar com nós dois amanhã.</example>
+                </antipattern>
+
+                <!-- Explicit protection for common numerals. -->
+                <antipattern>
+                    <token>com</token>
+                    <token>nós</token>
+                    <token regexp='yes'>dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez</token>
+                </antipattern>
+
+                <!-- Preserve nominal and adjectival complements. -->
+                <antipattern>
+                    <token>com</token>
+                    <token>nós</token>
+                    <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+                    <example>Ele conversou com nós brasileiros.</example>
+                    <example>Utilizou uma corda com nós apertados.</example>
+                </antipattern>
+
+                <!-- Preserve "nós" as the plural of "nó". -->
+                <antipattern>
+                    <token regexp='yes'>cordas?|cordões|cordão|cabos?|fios?|barbantes?|linhas?|laços?</token>
+                    <token>com</token>
+                    <token>nós</token>
+                    <example>Utilizou uma corda com nós.</example>
+                </antipattern>
+
+                <pattern>
+                    <token>com</token>
+                    <token>nós</token>
+                </pattern>
+                <message>Em linguagem formal, prefira <suggestion>conosco</suggestion> quando o pronome não é acompanhado de uma expressão que o especifique ou reforce.</message>
+                <example correction="conosco">Ele veio <marker>com nós</marker> para a festa.</example>
+                <example correction="conosco">Você quer trabalhar <marker>com nós</marker>?</example>
+                <example correction="conosco">Ela falou <marker>com nós</marker> durante a reunião.</example>
+                <example>Ele veio conosco para a festa.</example>
+            </rule>
+        </rulegroup>
 
 
-        <rule id='FORMAL_COM_NÓS_PT_BR' name="🇧🇷 Expressões 'com nós'">
-            <!-- IDEA shorten_it -->
-            <!--    Created by Tiago F. Santos, Portuguese rule, 2016-12-28      -->
-            <!-- MARCOAGPINTO 2021-06-09 (17-MAR-2021+) *START* -->
-            <!--
-            Ele veio com nós para o revéillon. → Ele veio conosco para o revéillon.
-            -->
-            <antipattern>
-                <token>com</token>
-                <token>nós</token>
-                <token postag='Z0.+|DI.+|PI.+' postag_regexp='yes'/>
-                <token postag='_PUNCT'/>
-            </antipattern>
-            <!-- MARCOAGPINTO 2021-06-09 (17-MAR-2021+) *END* -->
-            <pattern>
-                <token>com</token>
-                <token>nós</token>
-            </pattern>
-            <message>Será que quis dizer <suggestion>conosco</suggestion>?</message>
-            <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/connosco-com-a-gente-e-com-nos-no-portugues-europeu/26842</url>
-            <short>Linguagem informal</short>
-            <example correction="conosco">Ele veio <marker>com nós</marker> para o revéillon.</example>
-        </rule>
-
-
-        <rulegroup id='DEPRECIATIVO_PT_BR' name="🇧🇷 Termos depreciativos" type="style" tags="picky">
+        <rulegroup id='DEPRECIATIVO_PT_BR' name="🇧🇷👎 Termos depreciativos" type="style" tags="picky">
             <!-- IDEA inclusive -->
             <rule>
                 <antipattern>
