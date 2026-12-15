@@ -151,27 +151,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='LHE_S_ME_TE_VOS_VERB' name="🇧🇷 Lhe(s)/me/te/vos + Verbo" tone_tags="formal">
-            <!--
-            Lhe amo muito. → Amo-lhe muito.
-            Te vejo amanhã na biblioteca. → Vejo-te amanhã na biblioteca.
-            Te vejo por aí. → Vejo-te por aí.
-            Me manda uma foto sua, por favor. → Manda-me uma foto sua, por favor.
-            -->
-            <pattern>
-                <token postag='SENT_START'/>
-                <marker>
-                    <!-- This doesn't have all the pronouns described in the thingy... -->
-                    <!-- TODO discuss! -->
-                    <token regexp='yes'>lhes?|vos</token>
-                    <token postag='VMIP[13]S0|VMM02S0' postag_regexp='yes'/>
-                </marker>
-            </pattern>
-            <message>Substitua por <suggestion><match no='3' case_conversion='startupper'/>-<match no="2" case_conversion="alllower"/></suggestion>.</message>
-            <example correction="Amo-lhes"><marker>Lhes amo</marker> muito.</example>
-        </rule>
-
-
         <rulegroup id="EMAIL" name="🇧🇷 E-mail (correio eletrônico)" tone_tags="formal">
             <rule>
                 <pattern>
@@ -198,8 +177,50 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-
     <category id='FORMAL_SPEECH_PT_BR' name="🇧🇷🤵 Linguagem Formal" type='style' tone_tags='formal'>
+
+
+        <rule id='LHE_S_ME_TE_VOS_VERB' name="🇧🇷🤵 Pronome oblíquo no início da frase → ênclise" type='style' tone_tags='formal'>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-15 -->
+            <!-- Sentence-initial proclisis is common in Brazilian Portuguese.
+                 Prefer enclisis in formal writing.
+                 Future and conditional forms are excluded because they
+                 may require mesoclisis. -->
+
+            <antipattern>
+                <token postag='SENT_START'/>
+                <token regexp='yes'>lhes?</token>
+                <token inflected='yes'>amar</token>
+                <example>Lhe amo muito.</example>
+                <example>Lhes amo muito.</example>
+            </antipattern>
+
+            <pattern>
+                <token postag='SENT_START'/>
+                <marker>
+                    <token regexp='yes'>lhes?|me|te|vos</token>
+                    <token postag='VMI[PIS][123][SP]0|VMM[123][SP]0|VMSP3[SP]0' postag_regexp='yes'/>
+                </marker>
+            </pattern>
+            <message>Em textos formais, prefira a ênclise no início da frase: <suggestion><match no='3' case_conversion='startupper'/>-<match no='2' case_conversion='alllower'/></suggestion>.</message>
+            <example correction="Vejo-te"><marker>Te vejo</marker> amanhã na biblioteca.</example>
+            <example correction="Vejo-te"><marker>Te vejo</marker> por aí.</example>
+            <example correction="Manda-me"><marker>Me manda</marker> uma foto sua, por favor.</example>
+            <example correction="Desculpe-me"><marker>Me desculpe</marker> pelo atraso.</example>
+            <example correction="Disseram-me"><marker>Me disseram</marker> que você chegou.</example>
+            <example correction="Entreguei-lhe"><marker>Lhe entreguei</marker> o documento.</example>
+            <example correction="Enviei-lhes"><marker>Lhes enviei</marker> os documentos solicitados.</example>
+            <example correction="Agradeço-vos"><marker>Vos agradeço</marker> pela ajuda.</example>
+            <example correction="Parecia-me"><marker>Me parecia</marker> uma boa ideia.</example>
+            <example>Eu te vejo amanhã na biblioteca.</example>
+            <example>Não me disseram nada.</example>
+            <example>Quem lhe entregou o documento?</example>
+            <example>Sempre me ajudaram.</example>
+            <example>Me avisará quando chegar.</example>
+            <example>Me avisaria se fosse necessário.</example>
+            <example>Te ver novamente foi maravilhoso.</example>
+            <example>Vejo-te amanhã na biblioteca.</example>
+        </rule>
 
 
         <rule id='FAZER_ESPORTE_DESPORTO' name="🇧🇷🤵 Praticar esporte/desporto" type='style' tone_tags='formal'>
