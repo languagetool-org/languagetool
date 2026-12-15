@@ -368,16 +368,54 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
             <rule tags='picky'> <!-- COM A GENTE -->
 
-                <!-- Preserve the nominal meaning of "gente". -->
+                <!-- Preserve nominal complements introduced by contracted prepositions. -->
+                <!-- Exclude common temporal, modal and instrumental adjuncts. -->
                 <antipattern>
                     <token>com</token>
                     <token>a</token>
                     <token>gente</token>
-                    <token regexp='yes'>de|do|da|dos|das|que</token>
+                    <token regexp='yes'>do|da|dos|das</token>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'>
+                        <exception regexp='yes'>manhã|tarde|noite|madrugada|dia|dias|forma|maneira|modo|jeito|início|começo|fim|carro|ônibus|trem|avião|barco|metrô|bicicleta|moto</exception>
+                    </token>
                     <example>Ele conversou com a gente da aldeia.</example>
+                    <example>Ela falou com a gente do bairro.</example>
+                    <example>Ele trabalhou com a gente da empresa.</example>
+                </antipattern>
+
+                <!-- Preserve nominal complements introduced by "de"
+                     and followed by a proper noun. -->
+                <antipattern>
+                    <token>com</token>
+                    <token>a</token>
+                    <token>gente</token>
+                    <token>de</token>
+                    <token postag='NP.+' postag_regexp='yes'/>
+                </antipattern>
+
+                <!-- Preserve common nominal expressions with "de". -->
+                <antipattern>
+                    <token>com</token>
+                    <token>a</token>
+                    <token>gente</token>
+                    <token>de</token>
+                    <token regexp='yes'>bem|confiança|valor|respeito|origem|idade|paz|fé|talento|coragem|prestígio</token>
+                    <example>Ele gosta de conversar com a gente de bem.</example>
+                    <example>Ela trabalha com a gente de confiança.</example>
+                </antipattern>
+
+                <!-- Preserve relative clauses, but not cleft constructions. -->
+                <antipattern>
+                    <token>com
+                        <exception scope='previous' inflected='yes'>ser</exception>
+                    </token>
+                    <token>a</token>
+                    <token>gente</token>
+                    <token>que</token>
                     <example>Ela falou com a gente que estava na praça.</example>
                 </antipattern>
 
+                <!-- Preserve the nominal meaning of "gente" with adjectives. -->
                 <antipattern>
                     <token>com</token>
                     <token>a</token>
@@ -395,6 +433,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="conosco">Ele veio <marker>com a gente</marker> para a festa.</example>
                 <example correction="conosco">Você quer viajar <marker>com a gente</marker>?</example>
                 <example correction="conosco">Ela trabalhou <marker>com a gente</marker> durante vários anos.</example>
+                <example correction="conosco">Ele veio <marker>com a gente</marker> de carro.</example>
+                <example correction="conosco">Ela trabalhou <marker>com a gente</marker> de manhã.</example>
+                <example correction="conosco">Ele viajou <marker>com a gente</marker> de avião.</example>
+                <example correction="conosco">Foi <marker>com a gente</marker> que ela falou.</example>
                 <example>Ele veio conosco para a festa.</example>
                 <example>Ele gosta de conversar com gente inteligente.</example>
             </rule>
@@ -405,10 +447,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <antipattern>
                     <token>com</token>
                     <token>nós</token>
-                    <token regexp='yes'>mesmos|mesmas|próprios|próprias|todos|todas|ambos|ambas|outros|outras|que</token>
+                    <token regexp='yes'>mesmos|mesmas|próprios|próprias|todos|todas|ambos|ambas|outros|outras</token>
                     <example>Ele precisa conversar com nós mesmos.</example>
                     <example>Ela compartilhou a informação com nós todos durante a reunião.</example>
+                </antipattern>
+
+                <!-- Preserve specifying relative clauses with first-person plural verbs. -->
+                <!-- Exclude cleft constructions introduced by "ser". -->
+                <antipattern>
+                    <token>com
+                        <exception scope='previous' inflected='yes'>ser</exception>
+                    </token>
+                    <token>nós</token>
+                    <token>que</token>
+                    <token postag='R.+' postag_regexp='yes' min='0' max='2'/>
+                    <token postag='V...1P0' postag_regexp='yes'/>
                     <example>Ele falou com nós que participamos do projeto.</example>
+                    <example>Ele falou com nós que também trabalhamos no projeto.</example>
+                    <example>Ele conversou com nós que não participamos da reunião.</example>
                 </antipattern>
 
                 <!-- Preserve numerals without requiring punctuation. -->
@@ -451,6 +507,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="conosco">Ele veio <marker>com nós</marker> para a festa.</example>
                 <example correction="conosco">Você quer trabalhar <marker>com nós</marker>?</example>
                 <example correction="conosco">Ela falou <marker>com nós</marker> durante a reunião.</example>
+                <example correction="conosco">Foi <marker>com nós</marker> que ela falou.</example>
+                <example correction="conosco">É <marker>com nós</marker> que você precisa conversar.</example>
                 <example>Ele veio conosco para a festa.</example>
             </rule>
         </rulegroup>
