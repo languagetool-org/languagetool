@@ -50,7 +50,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 <rules lang="pt" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/languagetool-org/languagetool/master/languagetool-core/src/main/resources/org/languagetool/rules/rules.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 
-    <category id='CLARITY' name='Clareza' type='style' tone_tags="clarity">
+
+
+    <category id='CLARITY' name='🛰️ Clareza' type='style' tone_tags='clarity'>
+
 
         <rule id='CONJUNCTION_REPETITION' name="Repetição de conjunções" default='on'>
             <!-- Created by Tiago F. Santos, Portuguese rule, 2016-12-03	-->
@@ -129,18 +132,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
+        <rule id='COLOCAÇÃO_ADVÉRBIO' name="🛰️ Colocação do advérbio após o verbo" type='style' tags='picky' tone_tags='clarity'>
+            <!-- Enhanced with ChatGPT 6.2 and new disambiguator for 2026+ -->
+            <!-- Prefer precision over recall: preverbal adverbs are often grammatically correct. -->
+            <!-- TODO: Consider DI.+ separately, with appropriate safeguards. -->
 
-        <rule id='COLOCAÇÃO_ADVÉRBIO' name="Colocação de advérbio" tone_tags='clarity'>
-        <!-- TO-DO: DI.+ ; It will require messing with the antipattern since DI.+ is more than a mere "[ao]s?" from DA.+ -->
             <antipattern>
+                <!-- Preserve natural preverbal adverb placement before prepositional complements. -->
                 <token postag='RM'>
-                    <exception scope='previous' regexp='yes'>agora|apenas|após|aqui|assim|até|bem|cá|como|depois|embora|enquanto|esquerda|hoje|lá|mais|manhã|mesmo|modo|muito|onde|ontem|pois|quando|quase|só|também|tão|tarde</exception> <!-- RG -->
+                    <exception scope='previous' regexp='yes'>agora|apenas|após|aqui|assim|até|bem|cá|como|depois|embora|enquanto|esquerda|hoje|lá|mais|manhã|mesmo|modo|muito|onde|ontem|pois|quando|quase|só|também|tão|tarde</exception>
                 </token>
                 <token postag='V.+' postag_regexp='yes'/>
                 <token postag='SPS00|DA.+' postag_regexp='yes'>
                     <exception regexp='yes'>[ao]s?|com|de|por|sem</exception>
-                    <exception scope='next' regexp='yes'>agora|apenas|após|aqui|assim|até|bem|cá|como|depois|embora|enquanto|esquerda|hoje|lá|mais|manhã|mesmo|modo|muito|onde|ontem|pois|quando|quase|só|também|tão|tarde</exception> <!-- RG -->
-                    <exception scope='next' postag_regexp='yes' postag='Z0.+'/>
+                    <exception scope='next' regexp='yes'>agora|apenas|após|aqui|assim|até|bem|cá|como|depois|embora|enquanto|esquerda|hoje|lá|mais|manhã|mesmo|modo|muito|onde|ontem|pois|quando|quase|só|também|tão|tarde</exception>
+                    <exception scope='next' postag='Z0.+' postag_regexp='yes'/>
                 </token>
                 <example>Depois de tentar em vão encontrá-lo, eles lentamente seguem em frente.</example>
                 <example>O Tom raramente vai para lugares como esse.</example>
@@ -154,6 +160,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <antipattern>
+                <!-- Preserve first-person constructions. -->
                 <token postag='RM'/>
                 <token postag='VMIP1.+' postag_regexp='yes'/>
                 <token postag='SPS00|DA.+' postag_regexp='yes'/>
@@ -166,6 +173,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <antipattern>
+                <!-- Preserve pronominal and determiner constructions. -->
                 <token postag='N.+|AQ.+|[DP].+' postag_regexp='yes'/>
                 <token postag='RM'/>
                 <token postag='VMIS1.+|VMIP3.+' postag_regexp='yes'/>
@@ -179,13 +187,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Eu finalmente descobri o que havia de errado com a minha TV.</example>
                 <example>Tom realmente precisa de você.</example>
                 <example>Eu finalmente terminei a minha dissertação.</example>
-                <example>Os golfinhos realmente dormem com um olho aberto? </example>
+                <example>Os golfinhos realmente dormem com um olho aberto?</example>
                 <example>Pela primeira vez na vida, alguém finalmente aprecia o que eu faço.</example>
                 <example>Eu finalmente atingi o meu limite.</example>
                 <example>A escolha da estrutura de dados normalmente começa com a escolha do tipo de dado abstrato.</example>
             </antipattern>
 
             <antipattern>
+                <!-- Preserve infinitive constructions. -->
                 <token postag='RM'/>
                 <token postag='VMN0000|VMN03.+' postag_regexp='yes'/>
                 <token regexp='yes'>[ao]s?</token>
@@ -202,35 +211,64 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </antipattern>
 
             <antipattern>
+                <!-- Protect against ambiguous adjective/verb readings. -->
                 <token postag='V.+' postag_regexp='yes'/>
-                <token postag='RM' postag_regexp='no'/>
+                <token postag='RM'/>
                 <token postag='AQ.+' postag_regexp='yes'/>
                 <token postag='N.+|AQ.+' postag_regexp='yes'/>
                 <example>A equipa obtém sistematicamente melhores resultados no jogo.</example>
             </antipattern>
 
+            <antipattern>
+                <!-- Preserve coordinated adverbs, including shared -mente suffixes. -->
+                <token postag='RM|RG|AQ.+' postag_regexp='yes'/>
+                <token regexp='yes'>e|ou|nem</token>
+                <token postag='RM'/>
+                <token postag='V.+' postag_regexp='yes'/>
+                <example>O sistema rápida e eficazmente processa os dados.</example>
+                <example>O investigador cuidadosamente e sistematicamente analisa os resultados.</example>
+                <example>O programa automática e silenciosamente instala as atualizações.</example>
+                <example>A equipa rápida e corretamente identifica os problemas.</example>
+            </antipattern>
+
             <pattern>
                 <marker>
                     <token postag='RM'>
-                        <exception scope='previous' postag_regexp='yes' postag='SENT_START|VMIP1.+|VMN0000|VMP00.+|VMIS.+|VMN0000:.+'/>
-                        <exception scope='previous' regexp='yes'>agora|apenas|após|aqui|assim|até|bem|cá|como|depois|embora|enquanto|esquerda|hoje|lá|mais|manhã|mesmo|modo|muito|onde|ontem|pois|quando|quase|só|também|tão|tarde</exception> <!-- RG -->
-                        <exception scope='previous' regexp='yes'>es[st][ae]s?|is[st]o|para|por|porque|quanto|quem?|sem?</exception> <!-- Force specific words to avoid false positives-->
-                        <exception scope='previous' regexp='yes' inflected='yes'>estar|ir|poder|ser</exception> <!-- Force specific verbs to avoid false positives-->
-                        <exception regexp='yes'>exclusivamente|simplesmente|somente|unicamente</exception> <!-- Force specific adverbs at start -->
+                        <!-- Grammatical context. -->
+                        <exception scope='previous' postag='SENT_START|VMIP1.+|VMN0000|VMP00.+|VMIS.+|VMN0000:.+|RM' postag_regexp='yes'/>
+
+                        <!-- Preserve adverbial groups and modifiers. -->
+                        <exception scope='previous' regexp='yes'>agora|apenas|após|aqui|assim|até|bastante|bem|cá|como|demasiado|depois|embora|enquanto|esquerda|hoje|jamais|lá|mais|mal|manhã|menos|mesmo|modo|muito|não|nem|nunca|onde|ontem|pois|pouco|quando|quase|só|também|tão|tarde</exception>
+
+                        <!-- Preserve pronouns and specific grammatical constructions. -->
+                        <exception scope='previous' regexp='yes'>est[ae]s?|ess[ae]s?|isto|isso|para|por|porque|quanto|que|quem|se|sem</exception>
+
+                        <!-- Preserve constructions with auxiliary or modal verbs. -->
+                        <exception scope='previous' regexp='yes' inflected='yes'>estar|ir|poder|ser</exception>
+
+                        <!-- Preserve focus, restriction, negation, modality and emphasis. -->
+                        <exception regexp='yes'>alegadamente|aparentemente|certamente|efetivamente|exclusivamente|finalmente|justamente|meramente|necessariamente|nomeadamente|obviamente|particularmente|possivelmente|precisamente|principalmente|provavelmente|raramente|realmente|simplesmente|somente|supostamente|unicamente|especialmente</exception>
                     </token>
                     <token postag='V.+' postag_regexp='yes'>
-                        <exception postag_regexp='yes' postag='RG|SPS0.+|VMI[IP]2.+|VMIM3.+|VMP00.+'/>
+                        <exception postag='RG|SPS0.+|VMI[IP]2.+|VMIM3.+|VMP00.+' postag_regexp='yes'/>
                     </token>
                     <token postag='VMP00.+|SPS00|DA.+' postag_regexp='yes'>
-                        <exception regexp='no'>como</exception> <!-- Force specific words to avoid false positives-->
+                        <exception>como</exception>
                     </token>
                 </marker>
             </pattern>
-            <message>&clarity_intro; prefira mover o advérbio.</message>
+            <message>&clarity_intro; para melhorar a fluidez da frase, pondere colocar o advérbio após o verbo.</message>
             <suggestion>\2 \1 \3</suggestion>
+
+            <!-- Positive examples. -->
             <example correction="é frequentemente dado">Sobre dinheiro <marker>frequentemente é dado</marker> o exemplo do Patinhas.</example>
             <example correction="incluem explicitamente a">Estas equações <marker>explicitamente incluem a</marker> aleatoriedade.</example>
             <example correction="incluem explicitamente o">Estas equações <marker>explicitamente incluem o</marker> acaso.</example>
+            <example correction="incluem explicitamente os">Estas equações <marker>explicitamente incluem os</marker> fatores ambientais.</example>
+            <example correction="analisa cuidadosamente os">O investigador <marker>cuidadosamente analisa os</marker> dados.</example>
+            <example correction="processa automaticamente os">O programa <marker>automaticamente processa os</marker> ficheiros.</example>
+
+            <!-- Original negative examples. -->
             <example>Você tem realmente ouvido para a música.</example>
             <example>As vésperas de Natal e ano novo são geralmente marcadas pela união de parentes distantes.</example>
             <example>A Índia possui um dos maiores suprimentos de tório do mundo, com quantidades comparativamente baixas de urânio.</example>
@@ -238,6 +276,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>Ele precisa decidir se responde de forma imprecisa, ignora a pergunta ou simplesmente abandona o questionário.</example>
             <example>Nessas ocasiões, somente será dado continuidade ao processo de produção após a correção do(s) arquivo(s).</example>
             <example>O produto somente estará reservado ao cliente após a finalização do pedido e aprovação pela operadora de cartão.</example>
+
+            <!-- Additional regression tests. -->
+            <example>O investigador provavelmente conhece os resultados.</example>
+            <example>O programa exclusivamente processa os ficheiros autorizados.</example>
+            <example>O medicamento possivelmente reduz os sintomas.</example>
+            <example>O investigador precisamente identificou o problema.</example>
+            <example>O sistema muito rapidamente processa os dados.</example>
+            <example>O programa extremamente cuidadosamente analisa os ficheiros.</example>
+            <example>O sistema menos frequentemente apresenta os resultados.</example>
+            <example>O investigador raramente consulta os documentos.</example>
+            <example>O relatório meramente descreve os acontecimentos.</example>
+            <example>A equipa aparentemente resolveu o problema.</example>
+            <example>O investigador especialmente valoriza os resultados experimentais.</example>
+            <example>O professor finalmente encontrou os documentos.</example>
         </rule>
 
 
@@ -510,7 +562,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='DOS_MESMOS_DESTES_DAS_MESMAS_DESTAS' name="✂️ Do mesmo/da mesma/dos mesmos/das mesmas → Deste/desta/destes/destas" tone_tags='clarity' type='style' tags='picky'>
+        <rulegroup id='DOS_MESMOS_DESTES_DAS_MESMAS_DESTAS' name="🛰️ Do mesmo/da mesma/dos mesmos/das mesmas → Deste/desta/destes/destas" tone_tags='clarity' type='style' tags='picky'>
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
@@ -24151,10 +24203,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-    <category id="GENERAL" name="🖌️ Regras gerais de estilo" type="style" tone_tags="general">
+    <category id="GENERAL" name="🖌️ Regras gerais de estilo" type='style' tone_tags='general'>
 
 
-        <rule id="GRAU_KELVIN" name="🖌️ Grau kelvin → kelvin">
+        <rule id="GRAU_KELVIN" name="🖌️ Grau kelvin → kelvin" type='style'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
             <!-- Avoid ambiguous grammatical number -->
@@ -24167,7 +24219,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>graus?</token>
                 <token regexp='yes'>kelvins?</token>
             </pattern>
-            <message>Segundo o Sistema Internacional de Unidades (SI), a unidade de temperatura termodinâmica «kelvin» não deve ser precedida de «grau».</message>
+            <message>Segundo o Sistema Internacional de Unidades (SI), a unidade de temperatura termodinâmica &quot;kelvin&quot; não deve ser precedida de &quot;grau&quot;.</message>
             <suggestion><match no='1' regexp_match='(?i)^grau(s?)$' regexp_replace='kelvin$1' case_conversion='preserve'/></suggestion>
             <url>https://www.ipq.pt/metrologia/sistema-internacional-de-unidades/</url>
             <example correction="kelvins">O núcleo do Sol tem uma temperatura de cerca de 15,7 milhões de <marker>graus kelvin</marker>.</example>
@@ -24185,7 +24237,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id="OK_EM_MINUSCULA" name="🖌️ Preferência por «OK» em vez de «ok»" tags='picky'>
+        <rule id="OK_EM_MINUSCULA" name="🖌️ Preferência por «OK» em vez de «ok»" type='style' tags='picky'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
             <!-- Preserve explicit interface labels -->
