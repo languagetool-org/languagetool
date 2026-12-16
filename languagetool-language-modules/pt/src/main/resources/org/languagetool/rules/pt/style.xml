@@ -12082,38 +12082,61 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
         <rule id='COBRIR_ABRANGER' name="🎓 Coberto → Abrangido (âmbito documental)" type='style' tags='picky' tone_tags='academic'>
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
             <!--
-            Sugestão estilística para textos académicos e técnicos.
+            Stylistic suggestion for academic and technical writing.
 
-            O verbo "cobrir" também pode significar "abranger" em português,
-            pelo que a sua utilização não constitui necessariamente
-            um erro de tradução.
+            The Portuguese verb "cobrir" can also mean "abranger",
+            so its use does not necessarily constitute a translation error.
 
-            A regra limita-se a assuntos, temas e outras matérias
-            abrangidos por documentos, relatórios, estudos ou textos.
+            Restrict the rule to subjects, topics and other matters
+            covered by documents, reports, studies or texts.
 
-            A substituição preserva o género e o número:
+            Preserve grammatical gender and number:
             coberto  → abrangido
             coberta  → abrangida
             cobertos → abrangidos
             cobertas → abrangidas
 
-            A regra não interfere com outros sentidos de "cobrir",
-            nomeadamente os relacionados com proteção, revestimento
-            ou cobertura jornalística.
+            Avoid other meanings of "cobrir", particularly those
+            associated with physical covering and news coverage.
             -->
+
+            <antipattern>
+                <token regexp='yes'>cobert[oa]s?</token>
+                <token regexp='yes'>por|pel[oa]s?</token>
+                <token min='0' max='1' postag='D.+' postag_regexp='yes'/>
+                <token regexp='yes'>artigos?</token>
+                <token regexp='yes'>jornalístic[oa]s?|noticios[oa]s?</token>
+                <example>Os temas foram cobertos por artigos jornalísticos.</example>
+                <example>As questões foram cobertas pelos artigos noticiosos.</example>
+                <example>O assunto foi coberto por um artigo jornalístico.</example>
+            </antipattern>
+
+            <antipattern>
+                <token regexp='yes'>cobert[oa]s?</token>
+                <token regexp='yes'>por|pel[oa]s?</token>
+                <token min='0' max='1' postag='D.+' postag_regexp='yes'/>
+                <token regexp='yes'>artigos?</token>
+                <token>de</token>
+                <token regexp='yes'>imprensa|jorna(is|l)</token>
+                <example>Os assuntos foram cobertos por artigos de imprensa.</example>
+                <example>O tema foi coberto por um artigo de jornal.</example>
+            </antipattern>
+
             <pattern>
                 <token regexp='yes'>assuntos?|temas?|temáticas?|tópicos?|questão|questões|problemáticas?|matérias?</token>
                 <token min='0' max='1'>não</token>
-                <token min='0' max='1' regexp='yes'>é|são|foi|foram|será|serão|está|estão|esteve|estiveram</token>
+                <token min='0' max='1' regexp='yes' inflected='yes' postag='V.+' postag_regexp='yes'>ser|estar</token>
                 <marker>
                     <token regexp='yes'>cobert[oa]s?</token>
                 </marker>
                 <token regexp='yes'>por|pel[oa]s?</token>
                 <token min='0' max='1' postag='D.+' postag_regexp='yes'/>
-                <token regexp='yes'>documentos?|relatórios?|estudos?|artigos?|textos?|manuais?|capítulos?|teses?|dissertação|dissertações</token>
+                <token regexp='yes'>documentos?|relatórios?|estudos?|artigos?|textos?|manual|manuais|capítulos?|teses?|dissertação|dissertações</token>
             </pattern>
-            <message>Em textos académicos, &quot;abrangido&quot; pode ser mais preciso para indicar o âmbito de um documento.</message>
+            <message>Em textos académicos, pondere esta alternativa estilística para indicar o âmbito de um documento.</message>
             <suggestion><match no='4' regexp_match='^cobert' regexp_replace='abrangid'/></suggestion>
             <example correction="abrangidos">Em relação a temas não <marker>cobertos</marker> por este documento.</example>
             <example correction="abrangidos">Temos assuntos <marker>cobertos</marker> pelo documento.</example>
@@ -12121,9 +12144,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="abrangido">Este tema está <marker>coberto</marker> por este documento.</example>
             <example correction="abrangidas">As questões foram <marker>cobertas</marker> pelo relatório.</example>
             <example correction="abrangida">A matéria é <marker>coberta</marker> por este estudo.</example>
+            <example correction="abrangidos">Os assuntos eram <marker>cobertos</marker> pelo manual.</example>
+            <example correction="abrangidas">As temáticas seriam <marker>cobertas</marker> pela dissertação.</example>
+            <example correction="abrangido">O tópico estava <marker>coberto</marker> pelo relatório.</example>
+            <example correction="abrangida">Embora a questão seja <marker>coberta</marker> pelo estudo, merece uma análise adicional.</example>
+            <example correction="abrangidos">Os temas <marker>cobertos</marker> pela tese são relevantes.</example>
+            <example correction="abrangidas">As matérias não foram <marker>cobertas</marker> pelo manual.</example>
             <example>O ponto foi coberto com tinta.</example>
             <example>Os temas foram cobertos pela imprensa.</example>
             <example>O relatório cobre todos os temas previstos.</example>
+            <example>As matérias foram cobertas pelos jornalistas.</example>
+            <example>Os documentos foram cobertos com uma película protetora.</example>
+            <example>Os assuntos foram abordados pelo relatório.</example>
+            <example>Os temas foram abrangidos pelo estudo.</example>
         </rule>
 
 
