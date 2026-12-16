@@ -1675,66 +1675,92 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!--          Tiago F. Santos Rules Start         ****START**** -->
-        <!-- ********************************************************** -->
-
-        <rulegroup id='COMER_A_REFEICAO' name="Comer + Determinante + Refeição" tone_tags="clarity">
+        <rulegroup id='COMER_A_REFEICAO' name="✂️ Comer o almoço/jantar/lanche ou a ceia → Almoçar/jantar/lanchar/cear" type='style' tone_tags='clarity' tags='picky'>
             <!-- Created by Tiago F. Santos, Portuguese rule, 2017-01-02 -->
-            <url>https://pt.everybodywiki.com/Lista_de_pleonasmos</url>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-16 -->
+            <!-- Conservative patterns to preserve specific meal references
+                 and avoid semantic changes. -->
+
             <antipattern>
-                <token postag='_PUNCT_COMMA'/>
-                <token>como</token>
+                <token inflected='yes'>comer</token>
                 <token regexp='yes'>o|a</token>
-                <token regexp='yes'>almoço|jantar|lanche|ceia|refeição</token>
-                <token regexp='yes'>,|e|ou</token>
-                <example>às refeições, como o almoço e o café da tarde.</example>
-                <example>necessita fazer alguma coisa, como o almoço ou o jantar</example>
+                <token regexp='yes'>almoço|jantar|lanche|ceia</token>
+                <token regexp='yes' negate='yes'>[.!?…]|agora|hoje|ontem|amanhã|cedo|tarde|daqui|a</token>
+                <example>Comi o almoço preparado pela minha mãe.</example>
+                <example>Comi o jantar de ontem.</example>
+                <example>Comi o lanche todo.</example>
+                <example>Comi a ceia de Natal.</example>
+                <example>Comi o almoço e a sobremesa.</example>
             </antipattern>
+
+            <antipattern>
+                <token inflected='yes'>comer</token>
+                <token regexp='yes'>o|a</token>
+                <token regexp='yes'>almoço|jantar|lanche|ceia</token>
+                <token>daqui</token>
+                <token negate='yes'>a</token>
+                <example>Prefiro comer o almoço daqui do restaurante.</example>
+            </antipattern>
+
+            <antipattern>
+                <token inflected='yes'>comer</token>
+                <token regexp='yes'>o|a</token>
+                <token regexp='yes'>almoço|jantar|lanche|ceia</token>
+                <token>a</token>
+                <token negate='yes'>correr</token>
+                <example>Comi o jantar a que tinha direito.</example>
+            </antipattern>
+
             <rule>
                 <pattern>
-                    <token inflected='yes'>comer</token>
+                    <token inflected='yes' postag='V.+' postag_regexp='yes'>comer</token>
                     <token>o</token>
                     <token>almoço</token>
                 </pattern>
-                <message>Substitua por <suggestion><match no='1' postag='V.+' postag_regexp='yes'>almoçar</match></suggestion>.</message>
+                <message>Para tornar a frase mais concisa, pondere utilizar <suggestion><match no='1' postag='V.+' postag_regexp='yes'>almoçar</match></suggestion>.</message>
                 <example correction="almoçar">Vou <marker>comer o almoço</marker> daqui a pouco.</example>
+                <example correction="Almoçaram"><marker>Comeram o almoço</marker> ontem.</example>
+                <example>Comi o almoço que preparaste.</example>
+                <example>Comi o almoço inteiro.</example>
             </rule>
+
             <rule>
                 <pattern>
-                    <token inflected='yes'>comer</token>
+                    <token inflected='yes' postag='V.+' postag_regexp='yes'>comer</token>
                     <token>o</token>
                     <token>jantar</token>
                 </pattern>
-                <message>Substitua por <suggestion><match no='1' postag='V.+' postag_regexp='yes'>jantar</match></suggestion>.</message>
+                <message>Para tornar a frase mais concisa, pondere utilizar <suggestion><match no='1' postag='V.+' postag_regexp='yes'>jantar</match></suggestion>.</message>
                 <example correction="jantar">Vou <marker>comer o jantar</marker> daqui a pouco.</example>
+                <example correction="Jantei"><marker>Comi o jantar</marker> cedo.</example>
+                <example>Comi o jantar que estava no frigorífico.</example>
+                <example>Comi o jantar de Natal.</example>
             </rule>
+
             <rule>
                 <pattern>
-                    <token inflected='yes'>comer</token>
+                    <token inflected='yes' postag='V.+' postag_regexp='yes'>comer</token>
                     <token>o</token>
                     <token>lanche</token>
                 </pattern>
-                <message>Substitua por <suggestion><match no='1' postag='V.+' postag_regexp='yes'>lanchar</match></suggestion>.</message>
+                <message>Para tornar a frase mais concisa, pondere utilizar <suggestion><match no='1' postag='V.+' postag_regexp='yes'>lanchar</match></suggestion>.</message>
                 <example correction="Lanchei"><marker>Comi o lanche</marker> a correr.</example>
+                <example correction="Lancharam"><marker>Comeram o lanche</marker> ontem.</example>
+                <example>Comi o lanche que trouxeste.</example>
+                <example>Comi o lanche do meu irmão.</example>
             </rule>
+
             <rule>
                 <pattern>
-                    <token inflected='yes'>comer</token>
+                    <token inflected='yes' postag='V.+' postag_regexp='yes'>comer</token>
                     <token>a</token>
                     <token>ceia</token>
                 </pattern>
-                <message>Substitua por <suggestion><match no='1' postag='V.+' postag_regexp='yes'>cear</match></suggestion>.</message>
-                <example correction="Ceei"><marker>Comi a ceia</marker> de Natal muito tarde.</example>
-            </rule>
-            <rule>
-                <pattern>
-                    <token inflected='yes'>comer</token>
-                    <token>a</token>
-                    <token>refeição</token>
-                </pattern>
-                <message>Redundância.</message>
-                <suggestion>\1</suggestion>
-                <example correction="Comeu"><marker>Comeu a refeição</marker> sem vontade.</example>
+                <message>Para tornar a frase mais concisa, pondere utilizar <suggestion><match no='1' postag='V.+' postag_regexp='yes'>cear</match></suggestion>.</message>
+                <example correction="Ceei"><marker>Comi a ceia</marker> tarde.</example>
+                <example correction="cear">Vou <marker>comer a ceia</marker> daqui a pouco.</example>
+                <example>Comi a ceia de Natal muito tarde.</example>
+                <example>Comi a ceia que estava na mesa.</example>
             </rule>
         </rulegroup>
 
@@ -2486,7 +2512,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
         </rulegroup>
 
-        <rulegroup type='style' id='PLEONASMOS' name="Pleonasmo: Pleonasmos">
+        <rulegroup type='style' id='PLEONASMOS' name="💬 Pleonasmos">
             <!--  Rule group made semi automatically with the Wikipedia list
             tokenizer spreadsheet in the forum	     -->
             <!-- Created by Tiago F. Santos, Portuguese rule, 2016-10-27 -->
@@ -2494,7 +2520,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <url>https://pt.everybodywiki.com/Lista_de_pleonasmos</url>
             <!--url>https://www.normaculta.com.br/lista-dos-pleonasmos-mais-comuns/</url-->
             <short>Pleonasmo</short>
-            <rule id='REDUNDANCY_CEGO' name="Pleonasmo: Cego dos olhos">
+            <rule id='REDUNDANCY_CEGO' name="💬 Cego dos olhos">
                 <pattern>
                     <token inflected='yes'>cego</token>
                     <token>dos</token>
@@ -2506,7 +2532,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_AGORA_JA' name="Pleonasmo: Agora já">
+            <rule id='REDUNDANCY_AGORA_JA' name="💬 Agora já">
                 <pattern>
                     <token>agora</token>
                     <token inflected='yes'>já</token>
@@ -2516,7 +2542,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\2</suggestion>
                 <example correction='agora|já'><marker>agora já</marker></example>
             </rule>
-            <rule id='REDUNDANCY_PREPARAR_ANTES' name="Pleonasmo: Preparar antes">
+            <rule id='REDUNDANCY_PREPARAR_ANTES' name="💬 Preparar antes">
                 <pattern>
                     <token regexp='yes' inflected='yes'>pre(?:parar|venir)|planejar</token>
                     <token min='0'>com</token>
@@ -2526,7 +2552,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='prevenir'><marker>prevenir antes</marker></example>
             </rule>
-            <rule id='REDUNDANCY_JUNTO_COM' name="Pleonasmo: Junto com">
+            <rule id='REDUNDANCY_JUNTO_COM' name="💬 Junto com">
                 <pattern>
                     <token inflected='yes'>junto</token>
                     <token>com</token>
@@ -2537,7 +2563,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_UNANIMES' name="Pleonasmo: Todos foram unânimes">
+            <rule id='REDUNDANCY_UNANIMES' name="💬 Todos foram unânimes">
                 <pattern>
                     <token inflected='yes'>todo</token>
                     <token inflected='yes'>ser</token>
@@ -2547,7 +2573,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\2 \3</suggestion>
                 <example correction='Foram unânimes'><marker>Todos foram unânimes</marker></example>
             </rule>
-            <rule id='REDUNDANCY_CLIMATOLOGIA' name="Pleonasmo: Climatologia">
+            <rule id='REDUNDANCY_CLIMATOLOGIA' name="💬 Climatologia">
                 <pattern>
                     <token inflected='yes'>climatologia</token>
                     <token>geográfica</token>
@@ -2558,7 +2584,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_VOLTAR_ATRAS' name="Pleonasmo: Voltar atrás">
+            <rule id='REDUNDANCY_VOLTAR_ATRAS' name="💬 Voltar atrás">
                 <pattern>
                     <token inflected='yes'>voltar</token>
                     <token>atrás</token>
@@ -2568,7 +2594,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion><match no='1' postag='V.+' postag_regexp='yes'>retroceder</match></suggestion>
                 <example correction='voltar|retroceder'><marker>voltar atrás</marker></example>
             </rule>
-            <rule id='REDUNDANCY_MALUCO' name="Pleonasmo: Maluco">
+            <rule id='REDUNDANCY_MALUCO' name="💬 Maluco">
                 <pattern>
                     <token inflected='yes'>maluco</token>
                     <token regexp='yes'>das?</token>
@@ -2578,7 +2604,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='maluco'><marker>maluco da cabeça</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SUBIR' name="Pleonasmo: Subir para cima">
+            <rule id='REDUNDANCY_SUBIR' name="💬 Subir para cima">
                 <pattern>
                     <token inflected='yes'>subir</token>
                     <token regexp='yes'>pa?ra</token>
@@ -2588,7 +2614,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='subir'><marker>subir para cima</marker></example>
             </rule>
-            <rule id='REDUNDANCY_DESCER' name="Pleonasmo: Descer para baixo">
+            <rule id='REDUNDANCY_DESCER' name="💬 Descer para baixo">
                 <pattern>
                     <token inflected='yes'>descer</token>
                     <token regexp='yes'>pa?ra</token>
@@ -2598,7 +2624,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='descer'><marker>descer para baixo</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ENTRAR' name="Pleonasmo: Entrar para dentro">
+            <rule id='REDUNDANCY_ENTRAR' name="💬 Entrar para dentro">
                 <pattern>
                     <token inflected='yes'>entrar</token>
                     <token min='0' regexp='yes'>agora|já</token>
@@ -2609,7 +2635,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='entrar'><marker>entrar para dentro</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SAIR' name="Pleonasmo: Sair para fora">
+            <rule id='REDUNDANCY_SAIR' name="💬 Sair para fora">
                 <pattern>
                     <token inflected='yes'>sair</token>
                     <token min='0' regexp='yes'>pa?ra</token>
@@ -2619,7 +2645,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='sair'><marker>sair para fora</marker></example>
             </rule>
-            <rule id='REDUNDANCY_UNANIMIDADE' name="Pleonasmo: Unanimidade de todos">
+            <rule id='REDUNDANCY_UNANIMIDADE' name="💬 Unanimidade de todos">
                 <pattern>
                     <token inflected='yes'>unanimidade</token>
                     <token>de</token>
@@ -2629,7 +2655,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='unanimidade'><marker>unanimidade de todos</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ACABAMENTO' name="Pleonasmo: Acabamento final">
+            <rule id='REDUNDANCY_ACABAMENTO' name="💬 Acabamento final">
                 <pattern>
                     <token inflected='yes'>acabamento</token>
                     <token regexp='yes'>final|finais</token>
@@ -2638,7 +2664,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='acabamento'><marker>acabamento final</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SURPRESA' name="Pleonasmo: Surpresa inesperada">
+            <rule id='REDUNDANCY_SURPRESA' name="💬 Surpresa inesperada">
                 <pattern>
                     <token regexp='yes'>surpresas?</token>
                     <token regexp='yes'>inesperadas?</token>
@@ -2647,7 +2673,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='surpresa'><marker>surpresa inesperada</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SURPRESA_2' name="Pleonasmo: Surpresa inesperada">
+            <rule id='REDUNDANCY_SURPRESA_2' name="💬 Surpresa inesperada">
                 <pattern>
                     <token regexp='yes'>inesperadas?</token>
                     <token regexp='yes'>surpresas?</token>
@@ -2656,7 +2682,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\2</suggestion>
                 <example correction='surpresa'><marker>inesperada surpresa</marker></example>
             </rule>
-            <rule id='REDUNDANCY_INTRODUZIR_DENTRO' name="Pleonasmo: Introduzir dentro">
+            <rule id='REDUNDANCY_INTRODUZIR_DENTRO' name="💬 Introduzir dentro">
                 <pattern>
                     <token inflected='yes'>introduzir</token>
                     <token>dentro</token>
@@ -2665,7 +2691,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='introduzir'><marker>introduzir dentro</marker></example>
             </rule>
-            <rule id='REDUNDANCY_INAUGURAR_NOVO' name="Pleonasmo: Inaugurar novo">
+            <rule id='REDUNDANCY_INAUGURAR_NOVO' name="💬 Inaugurar novo">
                 <pattern>
                     <token inflected='yes'>inaugurar</token>
                     <token min='0' regexp='yes'>[ao]s?|u[nm]a?s?</token>
@@ -2675,7 +2701,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='inaugurar'><marker>inaugurar novo</marker></example>
             </rule>
-            <rule id='REDUNDANCY_PREPARAR_DE_ANTEMAO' name="Pleonasmo: Preparar de antemão">
+            <rule id='REDUNDANCY_PREPARAR_DE_ANTEMAO' name="💬 Preparar de antemão">
                 <pattern>
                     <token inflected='yes'>preparar</token>
                     <token>de</token>
@@ -2685,7 +2711,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='preparar'><marker>preparar de antemão</marker></example>
             </rule>
-            <rule id='REDUNDANCY_PISAR' name="Pleonasmo: Pisar com os pés">
+            <rule id='REDUNDANCY_PISAR' name="💬 Pisar com os pés">
                 <pattern>
                     <token regexp='yes' inflected='yes'>pisar|calcar</token>
                     <token>com</token>
@@ -2698,7 +2724,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_DECAPITAR' name="Pleonasmo: Decapitar a cabeça">
+            <rule id='REDUNDANCY_DECAPITAR' name="💬 Decapitar a cabeça">
                 <pattern>
                     <token regexp='yes' inflected='yes'>decapitar|degolar</token>
                     <token regexp='yes'>as?</token>
@@ -2709,7 +2735,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='decapitar'><marker>decapitar a cabeça</marker></example>
                 <example correction='degolar'><marker>degolar a cabeça</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ENCARAR_1' name="Pleonasmo: Encarar de frente">
+            <rule id='REDUNDANCY_ENCARAR_1' name="💬 Encarar de frente">
                 <pattern>
                     <token regexp='yes' inflected='yes'>encar.+</token>
                     <token min='0' regexp='yes'>[ao]s?</token>
@@ -2722,7 +2748,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='encarar'><marker>encarar de frente</marker></example>
                 <example correction='encararam os perigos'><marker>encararam os perigos de frente</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ENCARAR_2' name='Pleonasmo: Encarar cara a cara'>
+            <rule id='REDUNDANCY_ENCARAR_2' name='💬 Encarar cara a cara'>
                 <pattern>
                     <token regexp='yes' inflected='yes'>encar.+</token>
                     <token min='0' regexp='yes'>[ao]s?</token>
@@ -2736,7 +2762,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='encarar'><marker>encarar cara a cara</marker>.</example>
                 <example correction='encararam a situação'><marker>encararam a situação cara a cara</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_GRITAR' name="Pleonasmo: Gritar alto">
+            <rule id='REDUNDANCY_GRITAR' name="💬 Gritar alto">
                 <pattern>
                     <token inflected='yes'>gritar</token>
                     <token min='0' regexp='yes'>bem|muit(?:o|íssimo)</token>
@@ -2747,7 +2773,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='gritar'><marker>gritar alto</marker></example>
                 <example correction='gritar'><marker>gritar muito alto</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SUSSURAR' name="Pleonasmo: Sussurar baixo">
+            <rule id='REDUNDANCY_SUSSURAR' name="💬 Sussurar baixo">
                 <pattern>
                     <token inflected='yes'>sussurar</token>
                     <token min='0' regexp='yes'>bem|muito|muitíssimo</token>
@@ -2757,7 +2783,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='sussurar'><marker>sussurar baixo</marker></example>
             </rule>
-            <rule id='REDUNDANCY_CHEIRAR' name="Pleonasmo: Cheirar com o nariz">
+            <rule id='REDUNDANCY_CHEIRAR' name="💬 Cheirar com o nariz">
                 <pattern>
                     <token inflected='yes'>cheirar</token>
                     <token>com</token>
@@ -2770,7 +2796,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_DUPLA' name="Pleonasmo: Dupla de dois">
+            <rule id='REDUNDANCY_DUPLA' name="💬 Dupla de dois">
                 <pattern>
                     <token inflected='yes'>dupla</token>
                     <token>de</token>
@@ -2780,7 +2806,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='dupla'><marker>dupla de dois</marker></example>
             </rule>
-            <rule id='REDUNDANCY_VERDADE' name="Pleonasmo: Verdade verdadeira">
+            <rule id='REDUNDANCY_VERDADE' name="💬 Verdade verdadeira">
                 <pattern>
                     <token inflected='yes'>verdade</token>
                     <token regexp='yes'>verdadeiras?</token>
@@ -2789,7 +2815,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='verdade'><marker>verdade verdadeira</marker></example>
             </rule>
-            <rule id='REDUNDANCY_OLHAR' name="Pleonasmo: Olhar com os olhos">
+            <rule id='REDUNDANCY_OLHAR' name="💬 Olhar com os olhos">
                 <pattern>
                     <token inflected='yes'>olhar</token>
                     <token>com</token>
@@ -2800,7 +2826,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='olhar'><marker>olhar com os olhos</marker></example>
             </rule>
-            <rule id='REDUNDANCY_LAMBER' name="Pleonasmo: Lamber com a língua">
+            <rule id='REDUNDANCY_LAMBER' name="💬 Lamber com a língua">
                 <pattern>
                     <token inflected='yes'>lamber</token>
                     <token>com</token>
@@ -2811,7 +2837,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='lamber'><marker>lamber com a língua</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ISTO' name="Pleonasmo: Isto é um fato real">
+            <rule id='REDUNDANCY_ISTO' name="💬 Isto é um fato real">
                 <pattern>
                     <token>isto</token>
                     <token inflected='yes'>ser</token>
@@ -2823,7 +2849,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1 \2 \3 \4</suggestion>
                 <example correction='isto é um facto'><marker>isto é um facto real</marker></example>
             </rule>
-            <rule id='REDUNDANCY_MULTIDÃO' name="Pleonasmo: Multidão de pessoas (gente)">
+            <rule id='REDUNDANCY_MULTIDÃO' name="💬 Multidão de pessoas (gente)">
                 <pattern>
                     <token inflected='yes'>multidão</token>
                     <token>de</token>
@@ -2833,7 +2859,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='multidão'><marker>multidão de pessoas</marker></example>
             </rule>
-            <rule id='REDUNDANCY_MORDER' name="Pleonasmo: Morder com os dentes">
+            <rule id='REDUNDANCY_MORDER' name="💬 Morder com os dentes">
                 <pattern>
                     <token inflected='yes'>morder</token>
                     <token>com</token>
@@ -2844,7 +2870,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='morder'><marker>morder com os dentes</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ESTREIA' name="Pleonasmo: Estreia pela primeira vez">
+            <rule id='REDUNDANCY_ESTREIA' name="💬 Estreia pela primeira vez">
                 <pattern>
                     <token inflected='yes'>estrear</token>
                     <token>pela</token>
@@ -2855,7 +2881,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='estreia'><marker>estreia pela primeira vez</marker></example>
             </rule>
-            <rule id='REDUNDANCY_PANORAMA' name="Pleonasmo: Panorama geral">
+            <rule id='REDUNDANCY_PANORAMA' name="💬 Panorama geral">
                 <pattern>
                     <token inflected='yes'>panorama</token>
                     <token>geral</token>
@@ -2864,7 +2890,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='panorama'><marker>panorama geral</marker></example>
             </rule>
-            <rule id='REDUNDANCY_PREFIRO' name="Pleonasmo: Prefiro mais">
+            <rule id='REDUNDANCY_PREFIRO' name="💬 Prefiro mais">
                 <pattern>
                     <token inflected='yes'>preferir</token>
                     <token>mais</token>
@@ -2873,7 +2899,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='prefiro'><marker>prefiro mais</marker></example>
             </rule>
-            <rule id='REDUNDANCY_MAIS' name="Pleonasmo: Mais melhor">
+            <rule id='REDUNDANCY_MAIS' name="💬 Mais melhor">
                 <pattern>
                     <token inflected='yes'>mais</token>
                     <token>melhor</token>
@@ -2884,7 +2910,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_PRÓPRIA' name="Pleonasmo: Própria autobiografia">
+            <rule id='REDUNDANCY_PRÓPRIA' name="💬 Própria autobiografia">
                 <pattern>
                     <token regexp='yes'>próprias?</token>
                     <token regexp='yes'>autobiografias?</token>
@@ -2895,7 +2921,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_VIÚVO' name="Pleonasmo: Viúvo da falecida">
+            <rule id='REDUNDANCY_VIÚVO' name="💬 Viúvo da falecida">
                 <pattern>
                     <token inflected='yes'>viúvo</token>
                     <token>da</token>
@@ -2905,7 +2931,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='viúva'><marker>viúva da falecida</marker></example>
             </rule>
-            <rule id='REDUNDANCY_FACTO' name="Pleonasmo: Facto verídico">
+            <rule id='REDUNDANCY_FACTO' name="💬 Facto verídico">
                 <pattern>
                     <token inflected='yes' regexp='yes'>fac?tos?</token>
                     <token regexp='yes'>verídicos?</token>
@@ -2914,7 +2940,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='facto'><marker>facto verídico</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ALMIRANTE' name="Pleonasmo: Almirante da marinha">
+            <rule id='REDUNDANCY_ALMIRANTE' name="💬 Almirante da marinha">
                 <pattern>
                     <token inflected='yes'>almirante</token>
                     <token>da</token>
@@ -2924,7 +2950,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='almirante'><marker>almirante da marinha</marker></example>
             </rule>
-            <rule id='REDUNDANCY_DEMENTE' name="Pleonasmo: Demente mental">
+            <rule id='REDUNDANCY_DEMENTE' name="💬 Demente mental">
                 <pattern>
                     <token regexp='yes'>dementes?</token>
                     <token regexp='yes'>ment(?:al|ais)</token>
@@ -2933,7 +2959,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='demente'><marker>demente mental</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SUICIDOU' name="Pleonasmo: Suicidar(-se) a si mesmo">
+            <rule id='REDUNDANCY_SUICIDOU' name="💬 Suicidar(-se) a si mesmo">
                 <pattern>
                     <token inflected='yes' regexp='yes'>suicidar|suicidou</token>
                     <token min='0' regexp='yes' spacebefore='no'>&hifen;</token>
@@ -2946,7 +2972,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion><match no='1' include_skipped='all'/><match no='2' include_skipped='all'/><match no='3' include_skipped='all'/></suggestion>
                 <example correction='suicidou-se'><marker>suicidou-se a si mesmo</marker></example>
             </rule>
-            <rule id='REDUNDANCY_COMER' name="Pleonasmo: Comer com a boca">
+            <rule id='REDUNDANCY_COMER' name="💬 Comer com a boca">
                 <pattern>
                     <token inflected='yes'>comer</token>
                     <token>com</token>
@@ -2957,7 +2983,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='comer'><marker>comer com a boca</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ANDAR' name="Pleonasmo: Andar os pés">
+            <rule id='REDUNDANCY_ANDAR' name="💬 Andar os pés">
                 <pattern>
                     <token inflected='yes'>andar</token>
                     <token min='0'>com</token>
@@ -2968,7 +2994,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='andar'><marker>andar os pés</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ADIAR' name="Pleonasmo: Adiar para depois">
+            <rule id='REDUNDANCY_ADIAR' name="💬 Adiar para depois">
                 <pattern>
                     <token inflected='yes'>adiar</token>
                     <token regexp='yes'>pa?ra</token>
@@ -2980,7 +3006,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_CONCLUSÃO' name="Pleonasmo: Conclusão final">
+            <rule id='REDUNDANCY_CONCLUSÃO' name="💬 Conclusão final">
                 <pattern>
                     <token inflected='yes'>conclusão</token>
                     <token>final</token>
@@ -2989,7 +3015,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='conclusão'><marker>conclusão final</marker></example>
             </rule>
-            <rule id='REDUNDANCY_MAR' name="Pleonasmo: Mar salgado">
+            <rule id='REDUNDANCY_MAR' name="💬 Mar salgado">
                 <pattern>
                     <token inflected='yes'>mar</token>
                     <token>salgado</token>
@@ -2998,7 +3024,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='mar'><marker>mar salgado</marker></example>
             </rule>
-            <rule id='REDUNDANCY_SURDO' name="Pleonasmo: Surdo do ouvido">
+            <rule id='REDUNDANCY_SURDO' name="💬 Surdo do ouvido">
                 <pattern>
                     <token regexp='yes'>surdos?</token>
                     <token>do</token>
@@ -3008,7 +3034,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='surdo'><marker>surdo do ouvido</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ARDER' name="Pleonasmo: Arder em chamas">
+            <rule id='REDUNDANCY_ARDER' name="💬 Arder em chamas">
                 <pattern>
                     <token inflected='yes'>arder</token>
                     <token>em</token>
@@ -3018,7 +3044,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='arder'><marker>arder em chamas</marker></example>
             </rule>
-            <rule id='REDUNDANCY_ÁGUA' name="Pleonasmo: água molhada">
+            <rule id='REDUNDANCY_ÁGUA' name="💬 água molhada">
                 <pattern>
                     <token regexp='yes'>águas?</token>
                     <token regexp='yes'>molhadas?</token>
@@ -3027,7 +3053,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='água'><marker>água molhada</marker></example>
             </rule>
-            <rule id='REDUNDANCY_PÁSSAROS' name="Pleonasmo: Pássaros alados">
+            <rule id='REDUNDANCY_PÁSSAROS' name="💬 Pássaros alados">
                 <pattern>
                     <token inflected='yes'>pássaro</token>
                     <token inflected='yes'>alado</token>
@@ -3036,7 +3062,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='pássaros'><marker>pássaros alados</marker></example>
             </rule>
-            <rule id='REDUNDANCY_MONOPOLIO' name="Pleonasmo: Monopólio exclusivo">
+            <rule id='REDUNDANCY_MONOPOLIO' name="💬 Monopólio exclusivo">
                 <pattern>
                     <token inflected='yes'>monopólio</token>
                     <token inflected='yes'>exclusivo</token>
@@ -3047,7 +3073,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_GANHAR_2' name="Pleonasmo: Ganhar grátis">
+            <rule id='REDUNDANCY_GANHAR_2' name="💬 Ganhar grátis">
                 <pattern>
                     <token regexp='yes' inflected='yes'>ganhar|dar</token>
                     <token min='0'>outro</token>
@@ -3058,7 +3084,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='ganhar'><marker>ganhar grátis</marker></example>
             </rule>
-            <rule id='REDUNDANCY_GANHAR_3' name="Pleonasmo: Ganhar grátis">
+            <rule id='REDUNDANCY_GANHAR_3' name="💬 Ganhar grátis">
                 <pattern>
                     <token regexp='yes' inflected='yes'>ganhar|dar</token>
                     <token>de</token>
@@ -3068,7 +3094,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='ganhar'><marker>ganhar de graça</marker></example>
             </rule>
-            <rule id='REDUNDANCY_VIUVA' name="Pleonasmo: Viúva do falecido">
+            <rule id='REDUNDANCY_VIUVA' name="💬 Viúva do falecido">
                 <pattern>
                     <token regexp='yes'>viúv[ao]s?</token>
                     <token regexp='yes'>d[ao]s?</token>
@@ -3078,7 +3104,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='viúva'><marker>viúva do falecido</marker></example>
             </rule>
-            <rule id='REDUNDANCY_1_AO' name='Pleonasmo: Ao seu critério pessoal'>
+            <rule id='REDUNDANCY_1_AO' name='💬 Ao seu critério pessoal'>
                 <pattern>
                     <token>ao</token>
                     <token>seu</token>
@@ -3089,7 +3115,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1 \2 \3</suggestion>
                 <example correction='ao seu critério'><marker>ao seu critério pessoal</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_2_ABERTURA' name='Pleonasmo: Abertura inaugural'>
+            <rule id='REDUNDANCY_2_ABERTURA' name='💬 Abertura inaugural'>
                 <pattern>
                     <token regexp='yes'>aberturas?</token>
                     <token regexp='yes'>inaugur(?:al|ais)</token>
@@ -3098,7 +3124,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='abertura'><marker>abertura inaugural</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_3_ABUSAR' name='Pleonasmo: Abusar demais'>
+            <rule id='REDUNDANCY_3_ABUSAR' name='💬 Abusar demais'>
                 <pattern>
                     <token inflected='yes'>abusar</token>
                     <token>demais</token>
@@ -3107,7 +3133,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='abusar'><marker>abusar demais</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_4_AMANHECER' name='Pleonasmo: Amanhecer do dia'>
+            <rule id='REDUNDANCY_4_AMANHECER' name='💬 Amanhecer do dia'>
                 <pattern>
                     <token regexp='yes' inflected='yes'>amanhecer|entardecer</token>
                     <token regexp='yes'>d?[eo]s?</token>
@@ -3117,7 +3143,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='amanhecer'><marker>amanhecer do dia</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_5_AMANHECER' name='Pleonasmo: Amanhecer do dia'>
+            <rule id='REDUNDANCY_5_AMANHECER' name='💬 Amanhecer do dia'>
                 <pattern>
                     <token regexp='yes'>d?[eo]s?</token>
                     <token regexp='yes'>dias?</token>
@@ -3129,7 +3155,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='entardecera'><marker>o dia entardecera</marker>.</example>
                 <example correction='não entardecera'><marker>o dia não entardecera</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_5_ANEXAR' name='Pleonasmo: Anexar junto'>
+            <rule id='REDUNDANCY_5_ANEXAR' name='💬 Anexar junto'>
                 <pattern>
                     <token inflected='yes'>anexar</token>
                     <token>junto</token>
@@ -3138,7 +3164,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='anexar'><marker>anexar junto</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_7_BILATERAL' name='Pleonasmo: Bilateral entre os dois'>
+            <rule id='REDUNDANCY_7_BILATERAL' name='💬 Bilateral entre os dois'>
                 <pattern>
                     <token regexp='yes'>bilater(?:al|ais)</token>
                     <token>entre</token>
@@ -3150,7 +3176,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\2 \3 \4</suggestion>
                 <example correction='bilateral entre|entre os dois'><marker>bilateral entre os dois</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_8_CANJA' name='Pleonasmo: Canja de galinha'>
+            <rule id='REDUNDANCY_8_CANJA' name='💬 Canja de galinha'>
                 <pattern>
                     <token regexp='yes'>canjas?</token>
                     <token>de</token>
@@ -3160,7 +3186,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='canja'><marker>canja de galinha</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_9_CARDUME' name='Pleonasmo: Cardume de peixe'>
+            <rule id='REDUNDANCY_9_CARDUME' name='💬 Cardume de peixe'>
                 <pattern>
                     <token regexp='yes'>cardumes?</token>
                     <token>de</token>
@@ -3170,7 +3196,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='cardume'><marker>cardume de peixe</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_10_CERTEZA' name='Pleonasmo: Certeza absoluta'>
+            <rule id='REDUNDANCY_10_CERTEZA' name='💬 Certeza absoluta'>
                 <pattern>
                     <token regexp='yes'>certezas?</token>
                     <token regexp='yes'>absolutas?</token>
@@ -3181,7 +3207,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_12_CONSENSO' name='Pleonasmo: Consenso geral'>
+            <rule id='REDUNDANCY_12_CONSENSO' name='💬 Consenso geral'>
                 <pattern>
                     <token inflected='yes'>consenso</token>
                     <token>geral</token>
@@ -3190,7 +3216,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='consenso'><marker>consenso geral</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_13_CONTINUAR' name='Pleonasmo: Continuar a permanecer'>
+            <rule id='REDUNDANCY_13_CONTINUAR' name='💬 Continuar a permanecer'>
                 <pattern>
                     <token inflected='yes'>continuar</token>
                     <token min='0'>a</token>
@@ -3200,7 +3226,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\3</suggestion>
                 <example correction='permanecer'><marker>continuar a permanecer</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_15_CURSAR' name='Pleonasmo: Cursar um curso'>
+            <rule id='REDUNDANCY_15_CURSAR' name='💬 Cursar um curso'>
                 <pattern>
                     <token inflected='yes'>cursar</token>
                     <token regexp='yes'>os?|um|uns</token>
@@ -3210,7 +3236,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='cursar'><marker>cursar um curso</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_16_DE' name='Pleonasmo: De jeito maneira' default="off">
+            <rule id='REDUNDANCY_16_DE' name='💬 De jeito maneira' default="off">
                 <pattern>
                     <token>de</token>
                     <token>jeito</token>
@@ -3221,7 +3247,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>de forma alguma</suggestion>
                 <example correction='de forma alguma'><marker>de jeito maneira</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_17_DEFICIT' name='Pleonasmo: Deficit negativo'>
+            <rule id='REDUNDANCY_17_DEFICIT' name='💬 Deficit negativo'>
                 <pattern>
                     <token regexp='yes'>deficits?</token>
                     <token regexp='yes'>negativos?</token>
@@ -3230,7 +3256,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='deficit'><marker>deficit negativo</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_18_DEFUNTO' name='Pleonasmo: Defunto morto'>
+            <rule id='REDUNDANCY_18_DEFUNTO' name='💬 Defunto morto'>
                 <pattern>
                     <token regexp='yes'>defunt[ao]s?</token>
                     <token regexp='yes'>mort[ao]s?</token>
@@ -3242,7 +3268,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_20_EMPRÉSTIMO' name='Pleonasmo: Empréstimo temporário'>
+            <rule id='REDUNDANCY_20_EMPRÉSTIMO' name='💬 Empréstimo temporário'>
                 <pattern>
                     <token regexp='yes'>empréstimos?</token>
                     <token regexp='yes'>temporários?</token>
@@ -3251,7 +3277,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='empréstimo'><marker>empréstimo temporário</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_22_ENFRENTAR' name='Pleonasmo: Enfrentar de frente'>
+            <rule id='REDUNDANCY_22_ENFRENTAR' name='💬 Enfrentar de frente'>
                 <pattern>
                     <token inflected='yes'>enfrentar</token>
                     <token>de</token>
@@ -3261,7 +3287,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='enfrentar'><marker>enfrentar de frente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_23_ENXAME' name='Pleonasmo: Enxame de abelha'>
+            <rule id='REDUNDANCY_23_ENXAME' name='💬 Enxame de abelha'>
                 <pattern>
                     <token regexp='yes'>enxames?</token>
                     <token>de</token>
@@ -3271,7 +3297,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='enxame'><marker>enxame de abelha</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_24_ERÁRIO' name='Pleonasmo: Erário público'>
+            <rule id='REDUNDANCY_24_ERÁRIO' name='💬 Erário público'>
                 <pattern>
                     <token regexp='yes'>erários?</token>
                     <token regexp='yes'>públicos?</token>
@@ -3280,7 +3306,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='erário'><marker>erário público</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_25_ESCOLHA' name='Pleonasmo: Escolha opcional'>
+            <rule id='REDUNDANCY_25_ESCOLHA' name='💬 Escolha opcional'>
                 <pattern>
                     <token regexp='yes'>escolhas?</token>
                     <token regexp='yes'>opciona(?:l|is)</token>
@@ -3289,7 +3315,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='escolha'><marker>escolha opcional</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_26_ESTRELA' name='Pleonasmo: Estrela no céu'>
+            <rule id='REDUNDANCY_26_ESTRELA' name='💬 Estrela no céu'>
                 <pattern>
                     <token inflected='yes'>estrela</token>
                     <token regexp='yes'>[nd]o</token>
@@ -3301,7 +3327,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_29_FATO' name='Pleonasmo: Fato real'>
+            <rule id='REDUNDANCY_29_FATO' name='💬 Fato real'>
                 <pattern>
                     <token regexp='yes'>fac?tos?</token>
                     <token regexp='yes'>rea(?:l|is)</token>
@@ -3310,7 +3336,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='facto'><marker>facto real</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_30_FUGIR' name='Pleonasmo: Fugir para outro lugar'>
+            <rule id='REDUNDANCY_30_FUGIR' name='💬 Fugir para outro lugar'>
                 <pattern>
                     <token inflected='yes'>fugir</token>
                     <token regexp='yes'>pa?ra</token>
@@ -3321,7 +3347,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='fugir'><marker>fugir para outro lugar</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_31_GOTEIRAS' name='Pleonasmo: Goteiras no teto'>
+            <rule id='REDUNDANCY_31_GOTEIRAS' name='💬 Goteiras no teto'>
                 <pattern>
                     <token regexp='yes'>goteiras?</token>
                     <token>no</token>
@@ -3333,7 +3359,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_33_INDIVIDUALIDADE' name='Pleonasmo: Individualidade de cada um'>
+            <rule id='REDUNDANCY_33_INDIVIDUALIDADE' name='💬 Individualidade de cada um'>
                 <pattern>
                     <token regexp='yes'>individu(?:al|ais)(?:idade)?</token>
                     <token regexp='yes'>de|pa?ra</token>
@@ -3346,7 +3372,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_36_METADES' name='Pleonasmo: Metades iguais'>
+            <rule id='REDUNDANCY_36_METADES' name='💬 Metades iguais'>
                 <pattern>
                     <token regexp='yes'>metades?</token>
                     <token regexp='yes'>igua(?:l|is)</token>
@@ -3356,7 +3382,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>partes \2</suggestion>
                 <example correction='metades|partes iguais'><marker>metades iguais</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_37_MONOCULTURA' name='Pleonasmo: Monocultura exclusiva'>
+            <rule id='REDUNDANCY_37_MONOCULTURA' name='💬 Monocultura exclusiva'>
                 <pattern>
                     <token regexp='yes'>monoculturas?</token>
                     <token regexp='yes'>exclusivas?</token>
@@ -3365,7 +3391,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='monocultura'><marker>monocultura exclusiva</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_38_MULTIDÃO' name='Pleonasmo: Multidão de pessoa'>
+            <rule id='REDUNDANCY_38_MULTIDÃO' name='💬 Multidão de pessoa'>
                 <pattern>
                     <token regexp='yes'>multid(?:ão|ões)</token>
                     <token>de</token>
@@ -3377,7 +3403,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_40_ORGANIZAR' name='Pleonasmo: Organizar uma torcida organizada'>
+            <rule id='REDUNDANCY_40_ORGANIZAR' name='💬 Organizar uma torcida organizada'>
                 <pattern>
                     <token inflected='yes'>organizar</token>
                     <token regexp='yes'>(?:u[mn])?a?s?</token>
@@ -3388,7 +3414,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='organizar'><marker>organizar uma torcida organizada</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_41_PLANEADA' name='Pleonasmo: Planeada antecipadamente'>
+            <rule id='REDUNDANCY_41_PLANEADA' name='💬 Planeada antecipadamente'>
                 <pattern>
                     <token regexp='yes'>plane.+</token>
                     <token>antecipadamente</token>
@@ -3397,7 +3423,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='planeada'><marker>planeada antecipadamente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_42_PLANEADA' name='Pleonasmo: Planeada com antecedência'>
+            <rule id='REDUNDANCY_42_PLANEADA' name='💬 Planeada com antecedência'>
                 <pattern>
                     <token regexp='yes'>plane.+</token>
                     <token>com</token>
@@ -3407,7 +3433,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='planeada'><marker>planeada com antecedência</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_43_PLANO' name='Pleonasmo: Plano para o futuro'>
+            <rule id='REDUNDANCY_43_PLANO' name='💬 Plano para o futuro'>
                 <pattern>
                     <token inflected='yes'>plano</token>
                     <token regexp='yes'>pa?ra</token>
@@ -3418,7 +3444,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='plano'><marker>plano para o futuro</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_44_PLEBISCITO' name='Pleonasmo: Plebiscito popular'>
+            <rule id='REDUNDANCY_44_PLEBISCITO' name='💬 Plebiscito popular'>
                 <pattern>
                     <token inflected='yes'>plebiscito</token>
                     <token>popular</token>
@@ -3427,7 +3453,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='plebiscito'><marker>plebiscito popular</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_45_POSSIVELMENTE' name='Pleonasmo: Possivelmente poderá ocorrer'>
+            <rule id='REDUNDANCY_45_POSSIVELMENTE' name='💬 Possivelmente poderá ocorrer'>
                 <pattern>
                     <token>possivelmente</token>
                     <token inflected='yes'>poder</token>
@@ -3438,7 +3464,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='poderá ocorrer'><marker>possivelmente poderá ocorrer</marker>.</example>
                 <example correction='poderá questionar'><marker>possivelmente poderá questionar</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_46_PREVER' name='Pleonasmo: Prever de antemão'>
+            <rule id='REDUNDANCY_46_PREVER' name='💬 Prever de antemão'>
                 <pattern>
                     <token inflected='yes'>prever</token>
                     <token>de</token>
@@ -3448,7 +3474,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='prever'><marker>prever de antemão</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_47_PROJETAR' name='Pleonasmo: Projetar para o futuro'>
+            <rule id='REDUNDANCY_47_PROJETAR' name='💬 Projetar para o futuro'>
                 <pattern>
                     <token regexp='yes' inflected='yes'>projec?tar|projec?tos?</token>
                     <token min='0' regexp='yes'>pa?ra</token>
@@ -3461,7 +3487,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_49_RAZÃO' name='Pleonasmo: Razão ser porque'>
+            <rule id='REDUNDANCY_49_RAZÃO' name='💬 Razão ser porque'>
                 <pattern>
                     <token regexp='yes'>raz(?:ão|ões)|motivos?</token>
                     <token inflected='yes'>ser</token>
@@ -3471,7 +3497,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\3</suggestion>
                 <example correction='porque'><marker>razão ser porque</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_51_RETORNAR' name='Pleonasmo: Retornar de novo'>
+            <rule id='REDUNDANCY_51_RETORNAR' name='💬 Retornar de novo'>
                 <pattern>
                     <token regexp='yes'>(?:retorn|repet|refaz).+</token>
                     <token>de</token>
@@ -3482,7 +3508,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='retornar'><marker>retornar de novo</marker>.</example>
                 <example correction='repetir'><marker>repetir de novo</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_52_SEGREDO' name='Pleonasmo: Segredo secreto'>
+            <rule id='REDUNDANCY_52_SEGREDO' name='💬 Segredo secreto'>
                 <pattern>
                     <token regexp='yes'>segredos?</token>
                     <token regexp='yes'>secretos?</token>
@@ -3491,7 +3517,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='segredo'><marker>segredo secreto</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_53_SINTOMAS' name='Pleonasmo: Sintomas indicativos'>
+            <rule id='REDUNDANCY_53_SINTOMAS' name='💬 Sintomas indicativos'>
                 <pattern>
                     <token regexp='yes'>sintomas?</token>
                     <token regexp='yes'>indicativos?</token>
@@ -3500,7 +3526,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='sintomas'><marker>sintomas indicativos</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_54_SONHAR' name='Pleonasmo: Sonhar um sonho'>
+            <rule id='REDUNDANCY_54_SONHAR' name='💬 Sonhar um sonho'>
                 <pattern>
                     <token inflected='yes'>sonhar</token>
                     <token>um</token>
@@ -3510,7 +3536,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='sonhar'><marker>sonhar um sonho</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_55_SORRISO' name='Pleonasmo: Sorriso nos lábios'>
+            <rule id='REDUNDANCY_55_SORRISO' name='💬 Sorriso nos lábios'>
                 <pattern>
                     <token inflected='yes'>sorriso</token>
                     <token>nos</token>
@@ -3520,7 +3546,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='sorriso'><marker>sorriso nos lábios</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_56_SUPERAVIT' name='Pleonasmo: Superavit positivo'>
+            <rule id='REDUNDANCY_56_SUPERAVIT' name='💬 Superavit positivo'>
                 <pattern>
                     <token regexp='yes'>superavits?</token>
                     <token regexp='yes'>positivos?</token>
@@ -3529,7 +3555,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='superavit'><marker>superavit positivo</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_57_SUSSURRAR' name='Pleonasmo: Sussurrar baixinho'>
+            <rule id='REDUNDANCY_57_SUSSURRAR' name='💬 Sussurrar baixinho'>
                 <pattern>
                     <token inflected='yes'>sussurrar</token>
                     <token regexp='yes'>baix(?:o|inho)</token>
@@ -3538,7 +3564,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='sussurrar'><marker>sussurrar baixinho</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_58_TRILATERAL' name='Pleonasmo: Trilateral entre três'>
+            <rule id='REDUNDANCY_58_TRILATERAL' name='💬 Trilateral entre três'>
                 <pattern>
                     <token inflected='yes'>trilateral</token>
                     <token>entre</token>
@@ -3548,7 +3574,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='trilateral'><marker>trilateral entre três</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_59_ÚLTIMA' name='Pleonasmo: Última versão definitiva'>
+            <rule id='REDUNDANCY_59_ÚLTIMA' name='💬 Última versão definitiva'>
                 <pattern>
                     <token inflected='yes'>último</token>
                     <token regexp='yes'>e|versão</token>
@@ -3558,7 +3584,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\2 \3</suggestion>
                 <example correction='versão definitiva'><marker>última versão definitiva</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_60_UNÂNIME' name='Pleonasmo: Unânime de todos'>
+            <rule id='REDUNDANCY_60_UNÂNIME' name='💬 Unânime de todos'>
                 <pattern>
                     <token>unânime</token>
                     <token regexp='yes'>de|por</token>
@@ -3568,7 +3594,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='unânime'><marker>unânime de todos</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_61_VEREADOR' name='Pleonasmo: Vereador municipal'>
+            <rule id='REDUNDANCY_61_VEREADOR' name='💬 Vereador municipal'>
                 <pattern>
                     <token regexp='yes'>vereador[ea]?s?|prefeitos?</token>
                     <token regexp='yes'>municip(?:al|ais)</token>
@@ -3579,7 +3605,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_1_AINDA_CONTINUAR' name='Pleonasmo: ainda continuar'>
+            <rule id='REDUNDANCY_1_AINDA_CONTINUAR' name='💬 ainda continuar'>
                 <pattern>
                     <token inflected='yes'>ainda</token>
                     <token>continuar</token>
@@ -3588,7 +3614,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\2</suggestion>
                 <example correction='continuar'><marker>ainda continuar</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_2_ACONTECER' name='Pleonasmo: acontecer anteriormente'>
+            <rule id='REDUNDANCY_2_ACONTECER' name='💬 acontecer anteriormente'>
                 <pattern>
                     <token inflected='yes'>acontecer</token>
                     <token>anteriormente</token>
@@ -3597,7 +3623,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='acontecer'><marker>acontecer anteriormente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_3_ACRESCENTAR' name='Pleonasmo: acrescentar ainda mais'>
+            <rule id='REDUNDANCY_3_ACRESCENTAR' name='💬 acrescentar ainda mais'>
                 <pattern>
                     <token inflected='yes'>acrescentar</token>
                     <token min='0'>ainda</token>
@@ -3607,7 +3633,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='acrescentar'><marker>acrescentar ainda mais</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_4_ADIAR' name='Pleonasmo: adiar para outro dia'>
+            <rule id='REDUNDANCY_4_ADIAR' name='💬 adiar para outro dia'>
                 <pattern>
                     <token inflected='yes'>adiar</token>
                     <token>para</token>
@@ -3620,7 +3646,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_6_AMPUTAR' name='Pleonasmo: amputar totalmente'>
+            <rule id='REDUNDANCY_6_AMPUTAR' name='💬 amputar totalmente'>
                 <pattern>
                     <token inflected='yes' regexp='yes'>amputar|aniquilar</token>
                     <token>totalmente</token>
@@ -3629,7 +3655,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='amputar'><marker>amputar totalmente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_7_ARRANCAR' name='Pleonasmo: arrancar fora'>
+            <rule id='REDUNDANCY_7_ARRANCAR' name='💬 arrancar fora'>
                 <pattern>
                     <token inflected='yes'>arrancar</token>
                     <token>fora</token>
@@ -3640,7 +3666,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_9_AVANÇAR' name='Pleonasmo: avançar em direção ao futuro'>
+            <rule id='REDUNDANCY_9_AVANÇAR' name='💬 avançar em direção ao futuro'>
                 <pattern>
                     <token inflected='yes'>avançar</token>
                     <token>em</token>
@@ -3652,7 +3678,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='avançar'><marker>avançar em direção ao futuro</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_10_AVANÇAR' name='Pleonasmo: avançar para a frente'>
+            <rule id='REDUNDANCY_10_AVANÇAR' name='💬 avançar para a frente'>
                 <pattern>
                     <token inflected='yes'>avançar</token>
                     <token>para</token>
@@ -3665,7 +3691,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_13_COLABORAR' name='Pleonasmo: colaborar juntos'>
+            <rule id='REDUNDANCY_13_COLABORAR' name='💬 colaborar juntos'>
                 <pattern>
                     <token inflected='yes'>colaborar</token>
                     <token>juntos</token>
@@ -3674,7 +3700,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='colaborar'><marker>colaborar juntos</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_14_COMBINAR' name='Pleonasmo: combinar juntos'>
+            <rule id='REDUNDANCY_14_COMBINAR' name='💬 combinar juntos'>
                 <pattern>
                     <token inflected='yes'>combinar</token>
                     <token>juntos</token>
@@ -3683,7 +3709,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='combinar'><marker>combinar juntos</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_15_COMPARAR' name='Pleonasmo: comparar e contrastar'>
+            <rule id='REDUNDANCY_15_COMPARAR' name='💬 comparar e contrastar'>
                 <pattern>
                     <token inflected='yes'>comparar</token>
                     <token>e</token>
@@ -3695,7 +3721,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_17_CONTINUAR' name='Pleonasmo: continuar ainda'>
+            <rule id='REDUNDANCY_17_CONTINUAR' name='💬 continuar ainda'>
                 <pattern>
                     <token inflected='yes'>continuar</token>
                     <token>ainda</token>
@@ -3704,7 +3730,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='continuar'><marker>continuar ainda</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_18_CRESCER' name='Pleonasmo: crescer em tamanho'>
+            <rule id='REDUNDANCY_18_CRESCER' name='💬 crescer em tamanho'>
                 <pattern>
                     <token inflected='yes'>crescer</token>
                     <token>em</token>
@@ -3714,7 +3740,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='crescer'><marker>crescer em tamanho</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_19_DEPRECIAR' name='Pleonasmo: depreciar em valor'>
+            <rule id='REDUNDANCY_19_DEPRECIAR' name='💬 depreciar em valor'>
                 <pattern>
                     <token inflected='yes'>depreciar</token>
                     <token>em</token>
@@ -3724,7 +3750,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='depreciar'><marker>depreciar em valor</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_20_ENCARAR' name='Pleonasmo: encarar a situação de frente'>
+            <rule id='REDUNDANCY_20_ENCARAR' name='💬 encarar a situação de frente'>
                 <pattern>
                     <token inflected='yes'>encarar</token>
                     <token regexp='yes'>[ao]s?</token>
@@ -3736,7 +3762,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='encarar'><marker>encarar a situação de frente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_21_ESCRUTINAR' name='Pleonasmo: escrutinar com cuidado'>
+            <rule id='REDUNDANCY_21_ESCRUTINAR' name='💬 escrutinar com cuidado'>
                 <pattern>
                     <token inflected='yes'>escrutinar</token>
                     <token>com</token>
@@ -3748,7 +3774,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_23_FOCAR' name='Pleonasmo: focar principalmente em'>
+            <rule id='REDUNDANCY_23_FOCAR' name='💬 focar principalmente em'>
                 <pattern>
                     <token inflected='yes'>focar</token>
                     <token>principalmente</token>
@@ -3760,7 +3786,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_25_MESCLAR' name='Pleonasmo: mesclar juntos'>
+            <rule id='REDUNDANCY_25_MESCLAR' name='💬 mesclar juntos'>
                 <pattern>
                     <token inflected='yes'>mesclar</token>
                     <token>juntos</token>
@@ -3769,7 +3795,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='mesclar'><marker>mesclar juntos</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_26_MISTURAR' name='Pleonasmo: misturar juntos'>
+            <rule id='REDUNDANCY_26_MISTURAR' name='💬 misturar juntos'>
                 <pattern>
                     <token inflected='yes'>misturar</token>
                     <token>juntos</token>
@@ -3778,7 +3804,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='misturar'><marker>misturar juntos</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_27_OUVIR' name='Pleonasmo: ouvir o som de'>
+            <rule id='REDUNDANCY_27_OUVIR' name='💬 ouvir o som de'>
                 <pattern>
                     <token inflected='yes'>ouvir</token>
                     <token>o</token>
@@ -3789,7 +3815,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='ouvir'><marker>ouvir o som de</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_28_PERMANECER' name='Pleonasmo: permanecer ainda'>
+            <rule id='REDUNDANCY_28_PERMANECER' name='💬 permanecer ainda'>
                 <pattern>
                     <token inflected='yes'>permanecer</token>
                     <token>ainda</token>
@@ -3798,7 +3824,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='permanecer'><marker>permanecer ainda</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_29_PREFERIR' name='Pleonasmo: preferir mais'>
+            <rule id='REDUNDANCY_29_PREFERIR' name='💬 preferir mais'>
                 <pattern>
                     <token inflected='yes'>preferir</token>
                     <token min='0' regexp='yes'>muito|muitíssimo</token>
@@ -3808,7 +3834,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='preferir'><marker>preferir mais</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_30_PROSSEGIR' name='Pleonasmo: prosseguir em frente'>
+            <rule id='REDUNDANCY_30_PROSSEGIR' name='💬 prosseguir em frente'>
                 <pattern>
                     <token inflected='yes'>prosseguir</token>
                     <token>em</token>
@@ -3818,7 +3844,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='prosseguir'><marker>prosseguir em frente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_31_RECONSIDERAR' name='Pleonasmo: reconsiderar novamente'>
+            <rule id='REDUNDANCY_31_RECONSIDERAR' name='💬 reconsiderar novamente'>
                 <pattern>
                     <token inflected='yes'>reconsiderar</token>
                     <token>novamente</token>
@@ -3829,7 +3855,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_33_RECRUTAR' name='Pleonasmo: recrutar novo recrutar'>
+            <rule id='REDUNDANCY_33_RECRUTAR' name='💬 recrutar novo recrutar'>
                 <pattern>
                     <token inflected='yes'>recrutar</token>
                     <token>novo</token>
@@ -3839,7 +3865,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='recrutar'><marker>recrutar novo recrutar</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_34_RECUAR' name='Pleonasmo: recuar para trás'>
+            <rule id='REDUNDANCY_34_RECUAR' name='💬 recuar para trás'>
                 <pattern>
                     <token inflected='yes'>recuar</token>
                     <token>para</token>
@@ -3849,7 +3875,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='recuar'><marker>recuar para trás</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_35_REFAZER' name='Pleonasmo: refazer de novo'>
+            <rule id='REDUNDANCY_35_REFAZER' name='💬 refazer de novo'>
                 <pattern>
                     <token inflected='yes'>refazer</token>
                     <token>de</token>
@@ -3859,7 +3885,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='refazer'><marker>refazer de novo</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_36_REFAZER' name='Pleonasmo: refazer novamente'>
+            <rule id='REDUNDANCY_36_REFAZER' name='💬 refazer novamente'>
                 <pattern>
                     <token inflected='yes'>refazer</token>
                     <token>novamente</token>
@@ -3870,7 +3896,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_38_RESUMIR' name='Pleonasmo: resumir resumidamente'>
+            <rule id='REDUNDANCY_38_RESUMIR' name='💬 resumir resumidamente'>
                 <pattern>
                     <token inflected='yes'>resumir</token>
                     <token>resumidamente</token>
@@ -3879,7 +3905,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='resumir'><marker>resumir resumidamente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_39_RETORNAR' name='Pleonasmo: retornar novamente'>
+            <rule id='REDUNDANCY_39_RETORNAR' name='💬 retornar novamente'>
                 <pattern>
                     <token inflected='yes'>retornar</token>
                     <token>novamente</token>
@@ -3888,7 +3914,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='retornar'><marker>retornar novamente</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_40_ROUBAR' name='Pleonasmo: roubar o objeto alheio'>
+            <rule id='REDUNDANCY_40_ROUBAR' name='💬 roubar o objeto alheio'>
                 <pattern>
                     <token inflected='yes'>roubar</token>
                     <token min='0' regexp='yes'>os?</token>
@@ -3901,7 +3927,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
 
-            <rule id='REDUNDANCY_43_TIRAR' name='Pleonasmo: tirar de dentro da'>
+            <rule id='REDUNDANCY_43_TIRAR' name='💬 tirar de dentro da'>
                 <pattern>
                     <token inflected='yes'>tirar</token>
                     <token>de</token>
@@ -3912,7 +3938,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='tirar'><marker>tirar de dentro da</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_44_VACILAR' name='Pleonasmo: vacilar para frente e para trás'>
+            <rule id='REDUNDANCY_44_VACILAR' name='💬 vacilar para frente e para trás'>
                 <pattern>
                     <token inflected='yes'>vacilar</token>
                     <token>para</token>
@@ -3925,7 +3951,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='vacilar'><marker>vacilar para frente e para trás</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_45_VOAR' name='Pleonasmo: voar através do ar'>
+            <rule id='REDUNDANCY_45_VOAR' name='💬 voar através do ar'>
                 <pattern>
                     <token inflected='yes'>voar</token>
                     <token regexp='yes'>através|pelo</token>
@@ -3936,7 +3962,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>\1</suggestion>
                 <example correction='voar'><marker>voar através do ar</marker>.</example>
             </rule>
-            <rule id='REDUNDANCY_46_VISIVEL' name='Pleonasmo: voar através do ar'>
+            <rule id='REDUNDANCY_46_VISIVEL' name='💬 voar através do ar'>
                 <pattern>
                     <marker>
                         <token inflected='yes' regexp='yes'>ver|visível</token>
