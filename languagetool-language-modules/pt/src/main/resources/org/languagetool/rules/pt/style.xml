@@ -11634,23 +11634,53 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='IR_VERBO-A_DE-SEGUIR-SEGUIDA-INFINITIVO' name="🎓 Ir_verbo + [a/de seguir/seguida] + V.Inf." type="style" tone_tags="academic">
-            <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-02-2 + 2021-02-03 + 2021-02-04 (1-JAN-2021+)      -->
-            <rule>
+        <rulegroup id='IR_VERBO-A_DE-SEGUIR-SEGUIDA-INFINITIVO' name="🎓🔬 Simplificação da perífrase verbal «ir + infinitivo» em sequências temporais" type='style' tone_tags='academic' tags='picky'>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-16 -->
+            <!-- IDEA: shorten_it -->
+            <!-- Restrict the rule to the present indicative. -->
+            <!-- Preserve coordinated infinitives and temporal expressions. -->
+
+            <antipattern>
+                <token inflected='yes'>ir</token>
+                <token postag='VMN0000' skip='8'/>
+                <token regexp='yes'>e|ou|nem|mas</token>
+                <token postag='VMN0000'/>
+                <example>Vou explicar a seguir o processo e demonstrar os resultados.</example>
+                <example>A seguir vou analisar os dados e apresentar as conclusões.</example>
+            </antipattern>
+
+            <antipattern>
+                <token inflected='yes'>ir</token>
+                <token regexp='yes'>a|de|em</token>
+                <token regexp='yes'>seguir|seguida</token>
+                <token postag='VMN0000' skip='8'/>
+                <token regexp='yes'>e|ou|nem|mas</token>
+                <token postag='VMN0000'/>
+                <example>Vou a seguir explicar e demonstrar o processo.</example>
+                <example>Vamos em seguida analisar os dados e apresentar os resultados.</example>
+            </antipattern>
+
+            <rule> <!-- Vou a seguir explicar → Explico a seguir -->
                 <pattern>
                     <marker>
-                        <and>
-                            <token inflected='yes'>ir</token>
-                            <token postag='V.[IS].*' postag_regexp='yes'/>
-                        </and>
+                        <token regexp='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>vou|vais|vai|vamos|ides|vão</token>
                         <token regexp='yes'>a|de|em</token>
-                        <token regexp='yes'>seguir|seguida</token>
-                        <token postag='VMN0000'><exception>seguir</exception></token>
+                        <or>
+                            <token>seguir
+                                <exception scope='previous' regexp='yes'>de|em</exception>
+                            </token>
+                            <token>seguida
+                                <exception scope='previous'>a</exception>
+                            </token>
+                        </or>
+                        <token postag='VMN0000'>
+                            <exception regexp='yes'>ir|vir|seguir|sair|entrar|partir|chegar|voltar|regressar|deslocar|caminhar</exception>
+                            <exception scope='next' regexp='yes'>-.*</exception>
+                        </token>
                     </marker>
                 </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:V.N.* postagFrom:1 postagSelect:V.I.*"/>
-                <message>&simplify_msg;</message>
+                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:VMN0000 postagFrom:1 postagSelect:VMIP[123][SP]0"/>
+                <message>Para tornar a exposição mais concisa, pondere simplificar esta perífrase verbal, caso não seja necessário realçar a intenção futura.</message>
                 <suggestion>{suggestion} \2 \3</suggestion>
                 <example correction='Explico a seguir'><marker>Vou a seguir explicar</marker> o processo.</example>
                 <example correction='Explicas a seguir'><marker>Vais a seguir explicar</marker> o processo.</example>
@@ -11658,21 +11688,34 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='Explicamos a seguir'><marker>Vamos a seguir explicar</marker> o processo.</example>
                 <example correction='Explicais a seguir'><marker>Ides a seguir explicar</marker> o processo.</example>
                 <example correction='Explicam a seguir'><marker>Vão a seguir explicar</marker> o processo.</example>
+                <example correction='Analiso de seguida'><marker>Vou de seguida analisar</marker> os resultados.</example>
+                <example correction='Apresentamos em seguida'><marker>Vamos em seguida apresentar</marker> as conclusões.</example>
+                <example>Vou a seguir explicar e demonstrar o processo.</example>
+                <example>Vou a seguir sair do laboratório.</example>
+                <example>Ia a seguir explicar o processo.</example>
             </rule>
-            <rule>
+
+            <rule> <!-- Vou explicar a seguir → Explico a seguir -->
                 <pattern>
                     <marker>
-                        <and>
-                            <token inflected='yes'>ir</token>
-                            <token postag='V.[IS].*' postag_regexp='yes'/>
-                        </and>
-                        <token postag='VMN0000'><exception>seguir</exception></token>
+                        <token regexp='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>vou|vais|vai|vamos|ides|vão</token>
+                        <token postag='VMN0000'>
+                            <exception regexp='yes'>ir|vir|seguir|sair|entrar|partir|chegar|voltar|regressar|deslocar|caminhar|começar|continuar|aprender|ensinar|ajudar|passar|ficar|obrigar|convidar|incentivar|habituar</exception>
+                        </token>
                     </marker>
                     <token regexp='yes'>a|de|em</token>
-                    <token regexp='yes'>seguir|seguida</token>
+                    <or>
+                        <token>seguir
+                            <exception scope='previous' regexp='yes'>de|em</exception>
+                            <exception scope='next' regexp='yes'>a|ao|aos|à|às</exception>
+                        </token>
+                        <token>seguida
+                            <exception scope='previous'>a</exception>
+                        </token>
+                    </or>
                 </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:2 lemmaSelect:V.N.* postagFrom:1 postagSelect:V.I.*"/>
-                <message>&simplify_msg;</message>
+                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:2 lemmaSelect:VMN0000 postagFrom:1 postagSelect:VMIP[123][SP]0"/>
+                <message>Para tornar a exposição mais concisa, pondere simplificar esta perífrase verbal, caso não seja necessário realçar a intenção futura.</message>
                 <suggestion>{suggestion}</suggestion>
                 <example correction='Explico'><marker>Vou explicar</marker> a seguir o processo.</example>
                 <example correction='Explicas'><marker>Vais explicar</marker> a seguir o processo.</example>
@@ -11680,21 +11723,34 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='Explicamos'><marker>Vamos explicar</marker> a seguir o processo.</example>
                 <example correction='Explicais'><marker>Ides explicar</marker> a seguir o processo.</example>
                 <example correction='Explicam'><marker>Vão explicar</marker> a seguir o processo.</example>
+                <example correction='Analiso'><marker>Vou analisar</marker> de seguida os resultados.</example>
+                <example correction='Apresentamos'><marker>Vamos apresentar</marker> em seguida as conclusões.</example>
+                <example>Vou começar a seguir as instruções.</example>
+                <example>Vou aprender a seguir os procedimentos.</example>
+                <example>Vou explicar a seguir o processo e demonstrar os resultados.</example>
             </rule>
-            <rule>
+
+            <rule> <!-- A seguir vou explicar → A seguir explico -->
                 <pattern>
                     <token regexp='yes'>a|de|em</token>
-                    <token regexp='yes'>seguir|seguida</token>
+                    <or>
+                        <token>seguir
+                            <exception scope='previous' regexp='yes'>de|em</exception>
+                        </token>
+                        <token>seguida
+                            <exception scope='previous'>a</exception>
+                        </token>
+                    </or>
                     <marker>
-                        <and>
-                            <token inflected='yes'>ir</token>
-                            <token postag='V.[IS].*' postag_regexp='yes'/>
-                        </and>
-                        <token postag='VMN0000'/>
+                        <token regexp='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>vou|vais|vai|vamos|ides|vão</token>
+                        <token postag='VMN0000'>
+                            <exception regexp='yes'>ir|vir|seguir|sair|entrar|partir|chegar|voltar|regressar|deslocar|caminhar</exception>
+                            <exception scope='next' regexp='yes'>-.*</exception>
+                        </token>
                     </marker>
                 </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:V.N.* postagFrom:3 postagSelect:V.I.*"/>
-                <message>&simplify_msg;</message>
+                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:VMN0000 postagFrom:3 postagSelect:VMIP[123][SP]0"/>
+                <message>Para tornar a exposição mais concisa, pondere simplificar esta perífrase verbal, caso não seja necessário realçar a intenção futura.</message>
                 <suggestion>{suggestion}</suggestion>
                 <example correction='explico'>A seguir <marker>vou explicar</marker> o processo.</example>
                 <example correction='explicas'>A seguir <marker>vais explicar</marker> o processo.</example>
@@ -11702,9 +11758,46 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='explicamos'>A seguir <marker>vamos explicar</marker> o processo.</example>
                 <example correction='explicais'>A seguir <marker>ides explicar</marker> o processo.</example>
                 <example correction='explicam'>A seguir <marker>vão explicar</marker> o processo.</example>
+                <example correction='analiso'>De seguida <marker>vou analisar</marker> os dados.</example>
+                <example correction='apresentamos'>Em seguida <marker>vamos apresentar</marker> os resultados.</example>
+                <example>A seguir vou sair do laboratório.</example>
+                <example>A seguir vou analisar os dados e apresentar as conclusões.</example>
+            </rule>
+
+            <rule> <!-- A seguir, vou explicar → A seguir, explico -->
+                <pattern>
+                    <token regexp='yes'>a|de|em</token>
+                    <or>
+                        <token>seguir
+                            <exception scope='previous' regexp='yes'>de|em</exception>
+                        </token>
+                        <token>seguida
+                            <exception scope='previous'>a</exception>
+                        </token>
+                    </or>
+                    <token>,</token>
+                    <marker>
+                        <token regexp='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>vou|vais|vai|vamos|ides|vão</token>
+                        <token postag='VMN0000'>
+                            <exception regexp='yes'>ir|vir|seguir|sair|entrar|partir|chegar|voltar|regressar|deslocar|caminhar</exception>
+                            <exception scope='next' regexp='yes'>-.*</exception>
+                        </token>
+                    </marker>
+                </pattern>
+                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:5 lemmaSelect:VMN0000 postagFrom:4 postagSelect:VMIP[123][SP]0"/>
+                <message>Para tornar a exposição mais concisa, pondere simplificar esta perífrase verbal, caso não seja necessário realçar a intenção futura.</message>
+                <suggestion>{suggestion}</suggestion>
+                <example correction='explico'>A seguir, <marker>vou explicar</marker> o processo.</example>
+                <example correction='analiso'>De seguida, <marker>vou analisar</marker> os resultados.</example>
+                <example correction='apresentamos'>Em seguida, <marker>vamos apresentar</marker> as conclusões.</example>
+                <example correction='demonstram'>A seguir, <marker>vão demonstrar</marker> a validade do modelo.</example>
+                <example>A seguir, vou explicar e demonstrar o processo.</example>
+                <example>De seguida, vou regressar ao laboratório.</example>
             </rule>
 
         </rulegroup>
+
+
         <rulegroup id='E_NO_COMECO' name="🎓 Frase começa com 'E', 'Mas' ou 'Ou'" type="style" tags="picky" tone_tags="academic" default='off'>
             <rule>
                 <antipattern>
