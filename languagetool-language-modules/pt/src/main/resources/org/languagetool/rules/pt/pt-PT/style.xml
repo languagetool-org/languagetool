@@ -5660,23 +5660,42 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rule>
 
 
-    <rule id='VERBO_SER_ÚTIL_PARA_SERVIR_PARA' name="🇵🇹✂️ Ser útil para → servir para" type="style">
-        <!-- ChatGPT 5 and new disambiguator for 2026+ -->
-        <pattern>
-            <marker>
-                <token inflected='yes'>ser</token>
-                <token regexp='yes'>út(il|eis)</token>
-            </marker>
-            <token min='0' max='1' postag='RM'/>
-            <token>para</token>
-            <token postag='VMN0000'>
-                <exception regexp='yes' inflected='yes'>ser|estar|ficar|parecer|ter|haver|existir|sentir|gostar|odiar|amar|pensar|achar|crer|acreditar|lembrar|lembrar-se|recordar|imaginar|sonhar|ver|ouvir|perceber|notar|observar|reconhecer|servir</exception></token> <!-- ChatGPT 5 said these exceptions make the rule ~99% accurate -->
-        </pattern>
-        <message>Pode substituir &quot;ser útil&quot; por &quot;servir&quot; para uma formulação mais simples e natural.</message>
-        <suggestion><match no='1' postag='V.+' postag_regexp='yes'>servir</match></suggestion>
-        <example correction="serviu">Esta equação <marker>foi útil</marker> para ajudar a população.</example>
-        <example correction="serviu">Esta equação <marker>foi útil</marker> nomeadamente para ajudar a população.</example>
-    </rule>
+        <rule id='VERBO_SER_ÚTIL_PARA_SERVIR_PARA' name="🇵🇹✂️ Ser útil para → Servir para" type='style' tone_tags='clarity' tags='picky'>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-16 -->
+            <!-- Use conservative lexical patterns because usefulness
+                 and functionality are not always semantically equivalent. -->
+
+            <pattern>
+                <token regexp='yes' postag='NC.+' postag_regexp='yes'>ferramentas?|instrumentos?|dispositivos?|aparelhos?|máquinas?|equipamentos?|utensílios?</token>
+                <marker>
+                    <token inflected='yes' postag='VMI.+' postag_regexp='yes'>ser</token>
+                    <token regexp='yes'>út(il|eis)</token>
+                </marker>
+                <token>para</token>
+                <token regexp='yes' postag='VMN0000'>abrir|fechar|cortar|perfurar|apertar|desapertar|medir|pesar|misturar|triturar|aquecer|arrefecer|filtrar|bombear|transportar|levantar|fixar|prender|segurar|ligar|desligar|imprimir|digitalizar|gravar|ampliar</token>
+            </pattern>
+            <message>Se pretende descrever a função ou finalidade do objeto, pondere esta formulação mais concisa.</message>
+            <suggestion><match no='2' postag='VMI.+' postag_regexp='yes'>servir</match></suggestion>
+            <short>Formulação mais concisa</short>
+            <example correction="serve">Esta ferramenta <marker>é útil</marker> para cortar madeira.</example>
+            <example correction="servem">Estes instrumentos <marker>são úteis</marker> para medir distâncias.</example>
+            <example correction="serviu">Este aparelho <marker>foi útil</marker> para medir a temperatura.</example>
+            <example correction="servirá">Este dispositivo <marker>será útil</marker> para gravar imagens.</example>
+            <example correction="serviam">Estas máquinas <marker>eram úteis</marker> para transportar materiais.</example>
+            <example>Esta equação foi útil para ajudar a população.</example>
+            <example>Esta equação foi útil nomeadamente para ajudar a população.</example>
+            <example>Esta investigação foi útil para compreender a doença.</example>
+            <example>O relatório foi útil para esclarecer as dúvidas.</example>
+            <example>O medicamento é útil para aliviar a dor.</example>
+            <example>O exercício físico é útil para melhorar a saúde.</example>
+            <example>Esta informação será útil para tomar uma decisão.</example>
+            <example>Esta ferramenta é útil para aprender matemática.</example>
+            <example>Esta ferramenta é útil para melhorar a produtividade.</example>
+            <example>Esta ferramenta não é útil para cortar madeira.</example>
+            <example>Esta ferramenta pode ser útil para cortar madeira.</example>
+            <example>Esta ferramenta é útil sobretudo para cortar madeira.</example>
+            <example>Este instrumento é útil para os investigadores.</example>
+        </rule>
 
 
     </category>
