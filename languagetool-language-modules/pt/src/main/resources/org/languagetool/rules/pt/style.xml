@@ -11640,24 +11640,45 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- Restrict the rule to the present indicative. -->
             <!-- Preserve coordinated infinitives and temporal expressions. -->
 
+            <!-- Preserve coordinated infinitives sharing the same auxiliary.
+                 Do not impose an arbitrary token-distance limit.
+                 Stop at strong punctuation boundaries. -->
+
+            <!-- Preserve coordinated infinitives sharing the same auxiliary.
+                 Allow intervening adverbs, including those tagged as RG.
+                 Stop at strong punctuation boundaries. -->
+
             <antipattern>
-                <token inflected='yes'>ir</token>
-                <token postag='VMN0000' skip='8'/>
+                <token regexp='yes'>vou|vais|vai|vamos|ides|vão</token>
+                <token postag='VMN0000' skip='-1'>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
                 <token regexp='yes'>e|ou|nem|mas</token>
+                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
                 <token postag='VMN0000'/>
                 <example>Vou explicar a seguir o processo e demonstrar os resultados.</example>
                 <example>A seguir vou analisar os dados e apresentar as conclusões.</example>
+                <example>A seguir, vou explicar e demonstrar o processo.</example>
+                <example>A seguir, vou explicar os efeitos da alteração da temperatura da água nos oceanos tropicais e demonstrar os resultados.</example>
+                <example>Em seguida, vamos analisar os dados recolhidos durante a realização das experiências laboratoriais e apresentar as conclusões.</example>
+                <example>A seguir, vou explicar o processo e também demonstrar os resultados.</example>
             </antipattern>
 
             <antipattern>
-                <token inflected='yes'>ir</token>
+                <token regexp='yes'>vou|vais|vai|vamos|ides|vão</token>
                 <token regexp='yes'>a|de|em</token>
                 <token regexp='yes'>seguir|seguida</token>
-                <token postag='VMN0000' skip='8'/>
+                <token postag='VMN0000' skip='-1'>
+                    <exception scope='next' regexp='yes'>[.;:!?]</exception>
+                </token>
                 <token regexp='yes'>e|ou|nem|mas</token>
+                <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
                 <token postag='VMN0000'/>
                 <example>Vou a seguir explicar e demonstrar o processo.</example>
                 <example>Vamos em seguida analisar os dados e apresentar os resultados.</example>
+                <example>Vou a seguir explicar os efeitos da alteração da temperatura da água nos oceanos tropicais e demonstrar os resultados.</example>
+                <example>Vamos de seguida analisar os resultados obtidos durante a realização das diferentes experiências laboratoriais e apresentar as conclusões.</example>
+                <example>Vou a seguir explicar o processo e também demonstrar os resultados.</example>
             </antipattern>
 
             <rule> <!-- Vou a seguir explicar → Explico a seguir -->
@@ -11690,6 +11711,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='Explicam a seguir'><marker>Vão a seguir explicar</marker> o processo.</example>
                 <example correction='Analiso de seguida'><marker>Vou de seguida analisar</marker> os resultados.</example>
                 <example correction='Apresentamos em seguida'><marker>Vamos em seguida apresentar</marker> as conclusões.</example>
+                <example correction='Explico a seguir'><marker>Vou a seguir explicar</marker> os efeitos da alteração da temperatura da água nos oceanos tropicais.</example>
+                <example correction='Analiso de seguida'><marker>Vou de seguida analisar</marker> os dados e os resultados.</example>
                 <example>Vou a seguir explicar e demonstrar o processo.</example>
                 <example>Vou a seguir sair do laboratório.</example>
                 <example>Ia a seguir explicar o processo.</example>
@@ -11725,6 +11748,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='Explicam'><marker>Vão explicar</marker> a seguir o processo.</example>
                 <example correction='Analiso'><marker>Vou analisar</marker> de seguida os resultados.</example>
                 <example correction='Apresentamos'><marker>Vamos apresentar</marker> em seguida as conclusões.</example>
+                <example correction='Explico'><marker>Vou explicar</marker> a seguir os efeitos da alteração da temperatura da água nos oceanos tropicais.</example>
                 <example>Vou começar a seguir as instruções.</example>
                 <example>Vou aprender a seguir os procedimentos.</example>
                 <example>Vou explicar a seguir o processo e demonstrar os resultados.</example>
@@ -11760,6 +11784,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='explicam'>A seguir <marker>vão explicar</marker> o processo.</example>
                 <example correction='analiso'>De seguida <marker>vou analisar</marker> os dados.</example>
                 <example correction='apresentamos'>Em seguida <marker>vamos apresentar</marker> os resultados.</example>
+                <example correction='explico'>A seguir <marker>vou explicar</marker> os dados e os resultados.</example>
                 <example>A seguir vou sair do laboratório.</example>
                 <example>A seguir vou analisar os dados e apresentar as conclusões.</example>
             </rule>
@@ -11791,6 +11816,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='analiso'>De seguida, <marker>vou analisar</marker> os resultados.</example>
                 <example correction='apresentamos'>Em seguida, <marker>vamos apresentar</marker> as conclusões.</example>
                 <example correction='demonstram'>A seguir, <marker>vão demonstrar</marker> a validade do modelo.</example>
+                <example correction='explico'>A seguir, <marker>vou explicar</marker> os efeitos da alteração da temperatura da água nos oceanos tropicais.</example>
+                <example correction='analiso'>A seguir, <marker>vou analisar</marker> os dados e os resultados.</example>
                 <example>A seguir, vou explicar e demonstrar o processo.</example>
                 <example>De seguida, vou regressar ao laboratório.</example>
             </rule>
