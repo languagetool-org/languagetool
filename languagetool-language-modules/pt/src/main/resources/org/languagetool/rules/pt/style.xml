@@ -15111,40 +15111,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='TER_PARTICIPIO-PASSADO_V2' name='Ter + Particípio passado' tone_tags='objective' tags='picky'>
-            <!-- Used ChatGPT 4o for enhancements and extra accuracy -->
-
-            <antipattern>
-                <token regexp='yes'>tenho|tens|tem|temos|têm</token>
-                <token skip='-1' postag='VMP00SM'/>
-                <token postag='_PUNCT_INTERROGATION'/>
-                <example>Você tem pregado o que vive?</example>
-                <example>Como têm passado o tempo livre?</example>
-                <example>Você já tem comido o bolo?</example>
-                <example>Você tem dormido o suficiente?</example>
-            </antipattern>
-
-            <pattern>
-                <marker>
-                    <token regexp='yes'>tenho|tens|tem|temos|têm
-                        <exception scope='previous' postag_regexp='yes' postag='SENT_START|_QUOT|NP.+'/>
-                        <exception scope="previous" regexp="no">quem</exception></token>
-                    <token postag='VMP00SM'>
-                        <exception regexp='yes' inflected='yes'>abandonar|abrir|acabar|achar|adquirir|alcançar|aparecer|assemelhar|assistir|associar|atingir|cessar|chegar|começar|concluir|conseguir|cuidar|decidir|desaparecer|descansar|desistir|determinar|doutorar|encerrar|escolher|estar|evaporar|existir|ficar|finalizar|findar|fracassar|ganhar|imaginar|iniciar|julgar|manifestar|morrer|nascer|obter|optar|parecer|partir|perder|permanecer|receber|relaxar|renunciar|resolver|sair|selec?cionar|sentir|ser|sumir|superar|supor|surgir|terminar|triunfar|vencer|ver|vir|viver</exception></token> <!-- ChatGPT 4o -->
-                </marker>
-                <token regexp='yes'>[ao]s?|que|em|com|desde|u(m|ns)|umas?|muit[ao]s|há</token>
-            </pattern>
-            <filter class='org.languagetool.rules.pt.AdvancedSynthesizerFilter' args='lemmaFrom:2 lemmaSelect:V.* postagFrom:1 postagSelect:V.*'/>
-            <message>Use o presente perfeito para ações contínuas até o presente (ex: &quot;tenho lido muito&quot;) e o indicativo para ações habituais (ex: &quot;leio muito&quot;).</message>
-            <suggestion>{suggestion}</suggestion>
-            <example correction='pesquiso'>Eu <marker>tenho pesquisado</marker> o assunto há décadas.</example>
-            <example correction='pesquisas'>Tu <marker>tens pesquisado</marker> o assunto há décadas.</example>
-            <example correction='pesquisa'>O professor <marker>tem pesquisado</marker> o assunto há décadas.</example>
-            <example correction='pesquisamos'>Nós <marker>temos pesquisado</marker> o assunto há décadas.</example>
-            <example correction='pesquisam'>Os senhores <marker>têm pesquisado</marker> o assunto há décadas.</example>
-        </rule>
-
-
         <rulegroup id='SEM_FIM' name="✂️ Que nunca mais acaba(m) → Sem fim/Interminável(is)" type='style' tags='picky' tone_tags='objective'>
             <!--IDEA shorten_it-->
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
