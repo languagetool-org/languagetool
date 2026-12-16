@@ -18,6 +18,7 @@
  */
 package org.languagetool.rules.patterns;
 
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import org.jetbrains.annotations.ApiStatus;
 import org.languagetool.AnalyzedSentence;
 import org.languagetool.rules.Rule;
@@ -94,8 +95,8 @@ public abstract class RuleSet {
 
   private static RuleSet hinted(List<? extends Rule> rules, boolean withLemmaHints) {
     List<Rule> allRules = Collections.unmodifiableList(rules);
-    Map<String, BitSet> byToken = new HashMap<>();
-    Map<String, BitSet> byLemma = new HashMap<>();
+    Map<String, Object> byToken = new Object2ObjectOpenHashMap<>();
+    Map<String, Object> byLemma = new Object2ObjectOpenHashMap<>();
     BitSet unclassified = new BitSet();
     for (int i = 0; i < allRules.size(); i++) {
       Rule rule = allRules.get(i);
@@ -108,9 +109,22 @@ public abstract class RuleSet {
           Arrays.stream(tokenHints).filter(th -> !th.inflected).findFirst().orElse(null);
         if (firstHint != null) {
           classified = true;
-          Map<String, BitSet> map = firstHint.inflected ? byLemma : byToken;
+          Map<String, Object> map = firstHint.inflected ? byLemma : byToken;
           for (String hint : firstHint) {
-            map.computeIfAbsent(hint, __ -> new BitSet()).set(i);
+            Object o = map.get(hint);
+            if (o == null) {
+              map.put(hint, i);
+            } else {
+              BitSet bs;
+              if (o instanceof BitSet) {
+                bs = (BitSet) o;
+              }
+              else {
+                map.put(hint, bs = new BitSet());
+                bs.set((Integer) o);
+              }
+              bs.set(i);
+            }
           }
         }
       }
@@ -130,19 +144,22 @@ public abstract class RuleSet {
         included.or(unclassified);
         if (!byLemma.isEmpty()) {
           for (String lemma : sentence.getLemmaSet()) {
-            BitSet set = byLemma.get(lemma);
-            if (set != null) {
-              included.or(set);
-            }
+            addBits(included, byLemma, lemma);
           }
         }
         for (String token : sentence.getTokenSet()) {
-          BitSet set = byToken.get(token);
-          if (set != null) {
-            included.or(set);
-          }
+          addBits(included, byToken, token);
         }
         return filterList(included, allRules);
+      }
+
+      private void addBits(BitSet included, Map<String, Object> map, String key) {
+        Object set = map.get(key);
+        if (set instanceof BitSet bs) {
+          included.or(bs);
+        } else if (set != null) {
+          included.set((Integer) set);
+        }
       }
     };
   }
