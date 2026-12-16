@@ -1667,16 +1667,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='ANTES_PREFIRO' name="Prefiro">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
+        <rule id='ANTES_PREFIRO' name="✂️ Antes preferir → preferir" type='style' tags='picky' tone_tags='clarity'>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-16 -->
+            <!-- Restrict the rule to unambiguous present indicative forms
+                 to avoid removing temporal or contrastive meanings. -->
+
             <pattern>
-                <token>antes</token>
-                <token inflected='yes'>preferir</token>
+                <token regexp='yes'>eu|tu|ele|ela|nós|vós|eles|elas|você|vocês</token>
+                <marker>
+                    <token>antes</token>
+                    <token regexp='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>prefiro|preferes|prefere|preferis|preferem</token>
+                </marker>
             </pattern>
-            <message>&pleonasm_msg;</message>
-            <suggestion>\2</suggestion>
+            <message>Se não pretender realçar a preferência, pondere omitir &quot;antes&quot; para tornar a frase mais concisa.</message>
+            <suggestion>\3</suggestion>
             <example correction="prefiro">Eu <marker>antes prefiro</marker> a outra solução.</example>
+            <example correction="preferem">Eles <marker>antes preferem</marker> uma abordagem diferente.</example>
+            <example correction="prefere">Ela <marker>antes prefere</marker> uma solução mais simples.</example>
+            <example correction="preferes">Tu <marker>antes preferes</marker> ficar em casa.</example>
+            <example>Eu antes preferia trabalhar em casa.</example>
+            <example>Ela antes preferia estudar à noite.</example>
+            <example>Eu antes preferi não dizer nada.</example>
+            <example>Nós antes preferimos outra solução.</example>
+            <example>Antes prefiro perder dinheiro a perder a dignidade.</example>
+            <example>Antes preferia viver sozinho, mas agora não.</example>
+            <example>Eu, antes, prefiro analisar todas as possibilidades.</example>
         </rule>
+
 
         <!--          Tiago F. Santos Rules Start         ****START**** -->
         <!-- ********************************************************** -->
