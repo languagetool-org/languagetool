@@ -12217,62 +12217,43 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='PARA-POR_TER_PARTICIPIO-PASSADO' name='🎓 Por + V.Ter + V.Part.Pass. → V.Ter baseado no V.Part.Pass.' type="style" tone_tags="academic">
-            <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-09-01 + 2023-02-26 (Checked/Enhanced) (25-JUL-2022+) -->
-            <!--
-      Muitos fatores contribuíram para ter acontecido desse modo. → Muitos fatores contribuíram para acontecer desse modo.
-      Isso por eu ter estado a ler o artigo. → Isso por eu estar a ler o artigo.
-      Isso por eu ter estado a ler o artigo. → Isso por estar a ler o artigo.
-      -->
+        <rule id='POR_TER_TIDO_NECESSIDADE_DE' name="🎓✂️ Por ter tido necessidade de → Por ter necessitado de" type='style' tone_tags='academic' is_goal_specific='true' tags='picky'>
+            <!-- Original simplification idea by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, 2022-09-01 + 2023-02-26 -->
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-16 -->
+            <!-- Preserve the compound infinitive to avoid temporal and aspectual changes. -->
 
-            <antipattern>
+            <pattern>
                 <token>por</token>
-                <token min='0' max='1' postag='RN' postag_regexp='no'/>
-                <token>ter</token>
-                <token postag='VMP00P.+' postag_regexp='yes'/>
-                <token min='0' max='1'>de</token>
-                <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <example>Posso ir diretamente a exame por ter carradas de ECTS.</example>
-                <example>A faixa diferencia-se dos demais temas de Carnaval dos anos anteriores por não ter batidas aceleradas ou um refrão repetitivo, tendo uma levada de black music "mid-time".</example>
-            </antipattern>
+                <token regexp='yes'>ter|teres|termos|terdes|terem</token>
+                <marker>
+                    <token>tido</token>
+                    <token min='0' max='1'>a</token>
+                    <token>necessidade</token>
+                </marker>
+                <token>de</token>
+                <token postag='VMN.+' postag_regexp='yes'/>
+            </pattern>
+            <message>Em escrita académica, pode simplificar esta construção sem alterar o valor temporal da forma verbal.</message>
+            <suggestion>necessitado</suggestion>
 
-            <rule>
-                <pattern>
-                    <token regexp='no'>por</token>
-                    <or>
-                        <token postag='(SPS00:)?P[PDI].+|RN|RG|NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                        <token regexp='no'>que</token> <!-- "por que" = RG + RG -->
-                    </or>
-                    <marker>
-                        <token inflected='yes'>ter</token>
-                        <token postag_regexp='yes' postag='VMP00.+'>
-                            <exception scope='next' postag_regexp='no' postag='_PUNCT'/>
-                        </token>
-                    </marker>
-                </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:V.* postagFrom:3 postagSelect:V.*"/>
-                <message>&simplify_msg;</message>
-                <suggestion>{suggestion}</suggestion>
-                <example correction='estar'>Isso por eu <marker>ter estado</marker> a ler o artigo.</example>
-            </rule>
+            <!-- Positive examples -->
+            <example correction="necessitado">O investigador foi criticado por ter <marker>tido necessidade</marker> de repetir a experiência.</example>
+            <example correction="necessitado">O prazo foi alargado por terem <marker>tido necessidade</marker> de repetir os ensaios.</example>
+            <example correction="necessitado">O projeto atrasou-se por termos <marker>tido a necessidade</marker> de recolher novos dados.</example>
 
-            <rule>
-                <pattern>
-                    <token regexp='no'>por</token>
-                    <marker>
-                        <token inflected='yes'>ter</token>
-                        <token postag_regexp='yes' postag='VMP00.+'>
-                            <exception scope='next' postag_regexp='no' postag='_PUNCT'/>
-                        </token>
-                    </marker>
-                </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:3 lemmaSelect:V.* postagFrom:2 postagSelect:V.*"/>
-                <message>&simplify_msg;</message>
-                <suggestion>{suggestion}</suggestion>
-                <example correction='estar'>Isso por <marker>ter estado</marker> a ler o artigo.</example>
-            </rule>
-        </rulegroup>
+            <!-- Preserve valid compound infinitives -->
+            <example>Obrigado por me terem telefonado ontem a perguntar se tenho medido a pressão arterial.</example>
+            <example>Isso por eu ter estado a ler o artigo.</example>
+            <example>Isso por ter estado a ler o artigo.</example>
+            <example>Obrigado por terem respondido.</example>
+            <example>Foi premiado por ter desenvolvido um novo algoritmo.</example>
+            <example>Foi criticado por ter cometido um erro.</example>
+            <example>Foi dispensado por ter concluído o trabalho.</example>
+            <example>Lamento ter chegado atrasado.</example>
+            <example>Muitos fatores contribuíram para ter acontecido desse modo.</example>
+            <example>Posso ir diretamente a exame por ter carradas de ECTS.</example>
+            <example>O projeto foi suspenso por ter tido uma necessidade urgente de financiamento.</example>
+        </rule>
 
 
         <rule id='CIENTÍFICO_CORRIGIR_ERROS_FALHAS_IMPRECISÕES' name="🎓🔬 Falhas de precisão → imprecisões" type='style' tone_tags='academic' default='on'>
