@@ -171,7 +171,45 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </phrase>
     </phrases>
 
-    <category id='GRAMMAR' name="Gramática Geral" type="grammar">
+
+
+    <category id='GRAMMAR' name="Gramática Geral" type='grammar'>
+
+
+        <rule id='MAIS_MELHOR' name="💬 Mais melhor → Melhor" type='grammar'>
+
+            <!-- Protect comparative constructions. -->
+            <antipattern>
+                <token regexp='yes'>quant[ao]s?</token>
+                <token>mais</token>
+                <token regexp='yes'>melhor(es)?</token>
+            </antipattern>
+
+            <!-- "Mais" may quantify the expression "melhores práticas". -->
+            <antipattern>
+                <token>mais</token>
+                <token>melhores</token>
+                <token>práticas</token>
+            </antipattern>
+
+            <pattern>
+                <token>mais</token>
+                <token regexp='yes'>melhor(es)?</token>
+            </pattern>
+            <message>&pleonasm_msg;</message>
+            <suggestion>\2</suggestion>
+            <example correction="melhor">Esta escola é <marker>mais melhor</marker>.</example>
+            <example correction="melhores">Estas escolas são <marker>mais melhores</marker>.</example>
+            <example correction="melhor">Este programa está cada vez <marker>mais melhor</marker>.</example>
+            <example correction="melhor">Agora consigo trabalhar <marker>mais melhor</marker>.</example>
+            <example correction="Melhor"><marker>Mais melhor</marker> não podia ser.</example>
+            <example>Quanto mais, melhor.</example>
+            <example>Quanto mais melhor.</example>
+            <example>Precisamos de identificar mais melhores práticas.</example>
+            <example>Esta escola é muito melhor.</example>
+            <example>Estas escolas são melhores.</example>
+
+        </rule>
 
 
         <rule id="SUBST_DE_QUE_TER_DIREITO_A_QUE" name="Substantivo 'de que' … tem direito' → 'a que'">
