@@ -20,6 +20,7 @@ package org.languagetool.tagging.de;
 
 import com.google.common.base.Suppliers;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import org.apache.commons.lang3.RegExUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.Nullable;
@@ -62,6 +63,19 @@ public class GermanTagger extends BaseTagger {
   private static final Pattern anythingDash = compile(".*-");
   private static final Pattern innenPattern2 = compile("innen[a-zöäüß-]+");
   private static final Pattern DDD_ER_PATTERN = compile("\\d{4}+er");
+
+  private static final Map<String, List<String>> adjTagsBySuffix = Map.of(
+    "", AdjectiveTags.tagsForAdj,
+    "e", AdjectiveTags.tagsForAdjE,
+    "en", AdjectiveTags.tagsForAdjEn,
+    "er", AdjectiveTags.tagsForAdjEr,
+    "em", AdjectiveTags.tagsForAdjEm,
+    "es", AdjectiveTags.tagsForAdjEs
+  );
+  private static final Map<String, List<String>> pa2TagsBySuffix = adjTagsBySuffix.entrySet().stream()
+    .collect(Collectors.toUnmodifiableMap(Map.Entry::getKey, entry -> entry.getValue().stream()
+      .map(tag -> tag.replace("ADJ:", "PA2:") + ":VER")
+      .toList()));
 
   static {
     for (String nomAkkGenDat : asList("NOM", "AKK", "GEN", "DAT")) {
@@ -129,7 +143,8 @@ public class GermanTagger extends BaseTagger {
     Map<String, PrefixInfixVerb> verbInfos = new Object2ObjectOpenHashMap<>();
     Map<String, NominalizedVerb> nominalizedVerbInfos = new Object2ObjectOpenHashMap<>();
     Map<String, NominalizedGenitiveVerb> nominalizedGenVerbInfos = new Object2ObjectOpenHashMap<>();
-    Map<String, List<AdjInfo>> adjInfos = new Object2ObjectOpenHashMap<>();
+    Set<String> adjs = new ObjectOpenHashSet<>();
+    Set<String> pa2s = new ObjectOpenHashSet<>();
     String filename = "de/hunspell/spelling.txt";
     List<String> spellingWords = new CachingWordListLoader().loadWords(filename);
     for (String line : spellingWords) {
@@ -138,22 +153,14 @@ public class GermanTagger extends BaseTagger {
         throw new RuntimeException("Use '/P' or '/A', but not both for a word in " + filename + ": " + line);
       } if (line.endsWith("/P")) {
         String word = line.replaceFirst("/.*", "");
-        fillAdjInfos(word, "", toPA2(AdjectiveTags.tagsForAdj), adjInfos);
-        fillAdjInfos(word, "e", toPA2(AdjectiveTags.tagsForAdjE), adjInfos);
-        fillAdjInfos(word, "en", toPA2(AdjectiveTags.tagsForAdjEn), adjInfos);
-        fillAdjInfos(word, "er", toPA2(AdjectiveTags.tagsForAdjEr), adjInfos);
-        fillAdjInfos(word, "em", toPA2(AdjectiveTags.tagsForAdjEm), adjInfos);
-        fillAdjInfos(word, "es", toPA2(AdjectiveTags.tagsForAdjEs), adjInfos);
+        if (adjs.contains(word)) throw new AssertionError();
+        pa2s.add(word);
       } else if (line.endsWith("/A") &&
           !line.endsWith("ste/A") &&  // don't tag e.g. "fünftjünste/A", would miss the comparative tagging
           !line.endsWith("er/A")) {   // don't tag e.g. "margenstärker/A", would miss the comparative tagging
         String word = line.replaceFirst("/.*", "");
-        fillAdjInfos(word, "",  AdjectiveTags.tagsForAdj, adjInfos);
-        fillAdjInfos(word, "e",  AdjectiveTags.tagsForAdjE, adjInfos);
-        fillAdjInfos(word, "en", AdjectiveTags.tagsForAdjEn, adjInfos);
-        fillAdjInfos(word, "er", AdjectiveTags.tagsForAdjEr, adjInfos);
-        fillAdjInfos(word, "em", AdjectiveTags.tagsForAdjEm, adjInfos);
-        fillAdjInfos(word, "es", AdjectiveTags.tagsForAdjEs, adjInfos);
+        if (pa2s.contains(word)) throw new AssertionError();
+        adjs.add(word);
       } else if (line.contains("_") && !line.endsWith("_in")) {
         String[] parts = line.replace("#.*", "").trim().split("_");
         String prefix = parts[0];
@@ -175,23 +182,7 @@ public class GermanTagger extends BaseTagger {
           new NominalizedGenitiveVerb(uppercaseFirstChar(prefix), verbBaseform));
       }
     }
-    return new ExpansionInfos(verbInfos, nominalizedVerbInfos, nominalizedGenVerbInfos, adjInfos);
-  }
-
-  private static List<String> toPA2(List<String> tags) {
-    return tags.stream().
-      map(k -> k.replace("ADJ:", "PA2:")).
-      map(k -> k + ":VER").
-      collect(Collectors.toList());
-  }
-
-  private static void fillAdjInfos(String word, String suffix, List<String> tagsForForm, Map<String, List<AdjInfo>> adjInfos) {
-    List<AdjInfo> l = new ArrayList<>();
-    String fullform = word + suffix;
-    for (String tag : tagsForForm) {
-      l.add(new AdjInfo(word, fullform, tag));
-    }
-    adjInfos.put(fullform, l);
+    return new ExpansionInfos(verbInfos, nominalizedVerbInfos, nominalizedGenVerbInfos, adjs, pa2s);
   }
 
   private List<TaggedWord> addStem(List<TaggedWord> analyzedWordResults, String stem) {
@@ -342,10 +333,11 @@ public class GermanTagger extends BaseTagger {
             }
         }
       } else { // Word not known, try to decompose it and use the last part for POS tagging:
-        PrefixInfixVerb verbInfo = expansionInfos.get().verbInfos.get(word);
-        NominalizedVerb nomVerbInfo = expansionInfos.get().nominalizedVerbInfos.get(word);
-        NominalizedGenitiveVerb nomGenVerbInfo = expansionInfos.get().nominalizedGenVerbInfos.get(word);
-        List<AdjInfo> adjInfos = expansionInfos.get().adjInfos.get(word);
+        ExpansionInfos infos = expansionInfos.get();
+        PrefixInfixVerb verbInfo = infos.verbInfos.get(word);
+        NominalizedVerb nomVerbInfo = infos.nominalizedVerbInfos.get(word);
+        NominalizedGenitiveVerb nomGenVerbInfo = infos.nominalizedGenVerbInfos.get(word);
+        AdjInfo adjInfo = infos.getAdjInfo(word);
         boolean addNounTags = !nounTagExpansionExceptions.contains(word);
         //String prefixVerbLastPart = prefixedVerbLastPart(word);   // see https://github.com/languagetool-org/languagetool/issues/2740
         if (verbInfo != null) {   // e.g. "herumgeben" with "herum_geben" in spelling.txt
@@ -404,10 +396,8 @@ public class GermanTagger extends BaseTagger {
           for (TaggedWord taggedWord : taggedWords) {
             readings.add(new AnalyzedToken(word, taggedWord.getPosTag(), firstPart+taggedWord.getLemma()));
           }*/
-        } else if (adjInfos != null) {
-          for (AdjInfo adjInfo : adjInfos) {
-            readings.add(new AnalyzedToken(adjInfo.fullForm, adjInfo.tag, adjInfo.baseform));
-          }
+        } else if (adjInfo != null) {
+          adjInfo.addReadings(word, readings);
         } else if (isWeiseException(word)) {   // "idealerweise" etc. but not "überweise", "eimerweise"
           for (String tag : tagsForWeise) {
             readings.add(new AnalyzedToken(word, tag, word));
@@ -829,14 +819,18 @@ public class GermanTagger extends BaseTagger {
     }
   }
 
-  static class AdjInfo {
-    String baseform;
-    String fullForm;
-    String tag;
-    AdjInfo(String baseform, String fullForm, String tag) {
-      this.baseform = intern(baseform);
-      this.fullForm = intern(fullForm);
-      this.tag = intern(tag);
+  private record AdjInfo(String lemma, String suffix, boolean isAdj, boolean isPa2) {
+    void addReadings(String word, List<AnalyzedToken> readings) {
+      if (isAdj) {
+        for (String tag : adjTagsBySuffix.get(suffix)) {
+          readings.add(new AnalyzedToken(word, tag, lemma));
+        }
+      }
+      if (isPa2) {
+        for (String tag : pa2TagsBySuffix.get(suffix)) {
+          readings.add(new AnalyzedToken(word, tag, lemma));
+        }
+      }
     }
   }
 
@@ -862,13 +856,52 @@ public class GermanTagger extends BaseTagger {
     Map<String, PrefixInfixVerb> verbInfos;
     Map<String, NominalizedVerb> nominalizedVerbInfos;
     Map<String, NominalizedGenitiveVerb> nominalizedGenVerbInfos;
-    Map<String, List<AdjInfo>> adjInfos;
+    Set<String> adjs;
+    Set<String> pa2s;
+
     ExpansionInfos(Map<String, PrefixInfixVerb> verbInfos, Map<String, NominalizedVerb> nominalizedVerbInfos,
-                   Map<String, NominalizedGenitiveVerb> nominalizedGenVerbInfos, Map<String, List<AdjInfo>> adjInfos) {
+                   Map<String, NominalizedGenitiveVerb> nominalizedGenVerbInfos, Set<String> adjs, Set<String> pa2s) {
       this.verbInfos = verbInfos;
       this.nominalizedVerbInfos = nominalizedVerbInfos;
       this.nominalizedGenVerbInfos = nominalizedGenVerbInfos;
-      this.adjInfos = adjInfos;
+      this.adjs = adjs;
+      this.pa2s = pa2s;
+    }
+
+    @Nullable AdjInfo getAdjInfo(String word) {
+      boolean isAdj = adjs.contains(word);
+      boolean isPa2 = pa2s.contains(word);
+      if (isAdj || isPa2) return new AdjInfo(word, "", isAdj, isPa2);
+
+      String suffix = guessAdjSuffix(word);
+      if (!suffix.isEmpty()) {
+        String lemma = word.substring(0, word.length() - suffix.length());
+        isAdj = adjs.contains(lemma);
+        isPa2 = pa2s.contains(lemma);
+        return isAdj || isPa2 ? new AdjInfo(lemma, suffix, isAdj, isPa2) : null;
+      }
+      return null;
+    }
+
+    private static String guessAdjSuffix(String word) {
+      int length = word.length();
+      if (length < 3) {
+        return "";
+      }
+      char lastChar = word.charAt(length - 1);
+      if (lastChar == 'e') {
+        return "e";
+      }
+      if (word.charAt(length - 2) != 'e') {
+        return "";
+      }
+      return switch (lastChar) {
+        case 'n' -> "en";
+        case 'r' -> "er";
+        case 'm' -> "em";
+        case 's' -> "es";
+        default -> "";
+      };
     }
   }
 
