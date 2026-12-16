@@ -11462,93 +11462,99 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- SENDO CONSIDERADA considerada -->
-        <rulegroup id='SENDO_PARTPASS_PARTPASS' name="🎓 sendo + V.Part.Pass → V.Part.Pass" type='style' tone_tags="academic">
-            <!--IDEA shorten_it-->
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2023-02-18/19/20 (25-JUL-2022+) -->
-            <!--
-      Temos um número maior que zero e diferente de um, sendo elevado a três. → Temos um número maior que zero e diferente de um, elevado a três.
-      Temos um número maior que zero e diferente de dois, sendo elevado a um. → Temos um número maior que zero e diferente de dois, elevado a um.
-      Há o Instituto Federal do Amapá, sendo fundado em 29 de dezembro de 2008. → Há o Instituto Federal do Amapá, fundado em 29 de dezembro de 2008.
-      O primeiro estudo formal conhecido da lógica, sendo incorporado posteriormente à lógica formal. → O primeiro estudo formal conhecido da lógica, incorporado posteriormente à lógica formal.
-      -->
+        <rulegroup id='SENDO_PARTPASS_PARTPASS' name="🎓🔬 Sendo + particípio passado → Particípio passado" type='style' tone_tags='academic' tags='picky'>
+            <!-- IDEA: shorten_it -->
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-16 -->
+            <!-- Restrict the simplification to specific contexts.
+                 Removing "sendo" may otherwise change the temporal,
+                 causal or consequential meaning of the sentence. -->
 
-            <antipattern>
-                <token postag='V.+|UNKNOWN|SENT_START' postag_regexp='yes'/>
-                <token min="0" max="2" postag='V.+|NC.+|AQ.+' postag_regexp='yes'/>
-                <token min="0" max="1" postag='SPS00|DI.+' postag_regexp='yes'/>
-                <token min="1" max="7" postag='Z0.+|NC.+|AQ.+|NP.+|UNKNOWN|_PUNCT|SPS00' postag_regexp='yes'>
-                    <exception postag_regexp='no' postag='RG'/>
-                </token>
-                <token>sendo</token>
-                <token postag='VMP00.+' postag_regexp='yes'/>
-                <example>[15][16] A Remedy pressionou por uma versão para computadores e a Microsoft a autorizou em 2011, sendo lançada em fevereiro do ano seguinte e desenvolvida pela Nitro Games.</example>
-                <example>É só apelação grotesca chegando às raias da bizarrice disfarçada de pretensões artísticas sendo encoberta por um conceito distorcido de liberdade de expressão.</example>
-                <example>Obs: Para os resistores de 3 faixas a tolerância pode ser considerada em ± 20%, sendo definido sem cor.</example>
-<!--                <example>[55][56] O cantor confessou que tinha agredido a ex-namorada, sendo condenado a cinco anos de liberdade condicional e seis meses de trabalhos comunitários.</example> -->
-                <example>Por esse motivo, as procurações públicas possuem maior eficácia jurídica, sendo aceitas em qualquer órgão, além de possibilitar a emissão de certidões.Apesar de ser um documento formal, n...</example>
-                <example>Um noivo sendo levado para sua festa.</example>
-                <example>Ele foi ver Sara, que estava de cama, pálida, sendo tratada por Tafet.</example>
-                <example>No entanto, Grabowski foi removido da luta em 21 de dezembro, por razões não divulgadas, sendo substituído por Oleksiy Oliynyk.</example>
-<!--                <example>Então Jacob abandona o bando, sendo seguido por Seth e, mais tarde, por Leah.</example> -->
-                <example>A vacina pode ser efetuada de Setembro a Março, sendo recomendada em Outubro.</example>
-                <example>...elecimentos que vendem medicamentos e remédios, podendo também fazer a manipulação de medicamentos, sendo chamadas de farmácia de manipulação nesses casos.</example>
-                <example>Imediatamente após a apreensão, foi dado início a fase de cumprimento de mandados, sendo presos os líderes de organização criminosa voltada para o tráfico internacional de cocaína.</example>
-            </antipattern>
-
-            <!-- 2023-02-20/24 - MARCOAGPINTO - Fix for thesis -->
-            <antipattern>
-                <token postag='SPS00:DA.+' postag_regexp='yes'/>
-                <token min="1" max="2" postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token min="0" max="1" postag='_PUNCT_COMMA' postag_regexp='no'/>
-                <token>sendo</token>
-                <token postag='VMP00.+' postag_regexp='yes'/>
-                <token regexp='yes'>[ao]s?|por</token> <!-- "a" appears as SPS00 which removes tons of valid sentences -->
-                <example>Houve um reforço da coligação, sendo desconhecida a localização dos mentores.</example>
-                <example>Estes treinos melhoram o combate no terreno sendo adotados por um crescente número de unidades.</example>
-                <example>Essa questão constitui uma das mais complexas temáticas do mundo contemporâneo, sendo ignorado por muitos.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag='SPS00|(SPS00:)?D[AI].+' postag_regexp='yes'>
-                    <exception scope='previous' postag_regexp='yes' postag='VMP00.+|PI.+'/>
-                </token>
-                <token min="1" max="2" postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <token min="0" max="1" postag='_PUNCT_COMMA' postag_regexp='no'/>
-                <token>sendo</token>
-                <token postag='VMP00.+' postag_regexp='yes'/>
-                <token regexp='yes'>de|em</token>
-                <token postag='NC.+|AQ.+|NP.+' postag_regexp='yes'/>
-                <example>A técnica tem em conta a ordem dos elementos sendo aplicada em situações concretas.</example>
-                <example>A informação encontra-se em formato binário, sendo transmitida de máquina para máquina.</example>
-                <example>Foi retomada em 2005 no Mali, sendo disputada de dois em dois anos.</example>
-                <example>A divisão foi formada no dia 14 de maio de 1943 em Nagoya, sendo destruída em Saipan no dia 6 de julho de 1944.</example>
-                <example>Nas eleições de 1966 foi eleito deputado federal pelo Paraná, sendo empossado em fevereiro de 1967.</example>
-            </antipattern>
-
-            <rule>
+            <rule> <!-- Mathematical expressions -->
                 <pattern>
-                    <token postag='Z0.+|DI.+|NC.+|AQ.+|NP.+|VMP00.+' postag_regexp='yes'>
-                        <exception scope="previous" postag_regexp='yes' postag='PI.+|V.+|DP.+|RG|CC'/>
-                        <exception regexp='no'>mesmo</exception>
-                    </token>
-                    <token min="0" max="1" postag='_PUNCT_COMMA' postag_regexp='no'/>
+                    <token regexp='yes'>temos|consideremos</token>
+                    <token regexp='yes'>um|uma|dois|duas|os|as</token>
+                    <token regexp='yes'>números?|valore?s|valor|express(?:ão|ões)|quantidades?</token>
+                    <token min='0' max='12' regexp='yes'>maior(?:es)?|menor(?:es)?|igual|iguais|diferentes?|positiv[ao]s?|negativ[ao]s?|reais?|real|inteir[ao]s?|que|a|de|e|ou|zero|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|[0-9]+</token>
+                    <token>,</token>
                     <marker>
                         <token>sendo</token>
-                        <token postag='VMP00.+' postag_regexp='yes'/>
+                        <token regexp='yes' postag='VMP00.+' postag_regexp='yes'>elevad[ao]s?</token>
                     </marker>
-                    <token min="0" max="1" postag='_PUNCT_COMMA' postag_regexp='no'/>
-                    <token postag='RM|DA.+|SPS00' postag_regexp='yes'>
-                        <exception scope="next" postag_regexp='yes' postag='CS|RG|V.+|DA.+'/>
-                    </token>
+                    <token>a</token>
+                    <token regexp='yes'>zero|um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|[0-9]+</token>
                 </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>\4</suggestion>
+                <message>Para tornar a expressão matemática mais concisa, pondere omitir o verbo auxiliar &quot;sendo&quot;.</message>
+                <suggestion>\7</suggestion>
                 <example correction="elevado">Temos um número maior que zero e diferente de um, <marker>sendo elevado</marker> a três.</example>
                 <example correction="elevado">Temos um número maior que zero e diferente de dois, <marker>sendo elevado</marker> a um.</example>
+                <example correction="elevados">Temos dois números positivos, <marker>sendo elevados</marker> a três.</example>
+                <example>O número está sendo elevado a três.</example>
+                <example>O número foi multiplicado por dois, sendo posteriormente elevado a três.</example>
+                <example>Calculou-se o valor, sendo elevado a dois na etapa seguinte.</example>
+                <example>Jogam-se várias rodadas, sendo somados os pontos atingidos por cada dupla.</example>
+            </rule>
+
+            <rule> <!-- Historical and institutional descriptions -->
+                <pattern>
+                    <token regexp='yes'>há|existe|existem</token>
+                    <token regexp='yes'>o|a|os|as|um|uma|uns|umas</token>
+                    <token regexp='yes'>institutos?|universidades?|instituiç(?:ão|ões)|associaç(?:ão|ões)|fundaç(?:ão|ões)|organizaç(?:ão|ões)|empresas?|academias?|escolas?|centros?|faculdades?</token>
+                    <token min='0' max='8' regexp='yes'>[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*
+                        <exception regexp='yes'>e|ou|nem|mas|que|quando|enquanto</exception>
+                        <exception postag='V.+' postag_regexp='yes'/>
+                    </token>
+                    <token>,</token>
+                    <marker>
+                        <token>sendo</token>
+                        <token regexp='yes' postag='VMP00.+' postag_regexp='yes'>fundad[ao]s?|criad[ao]s?|inaugurad[ao]s?|estabelecid[ao]s?|constituíd[ao]s?</token>
+                    </marker>
+                    <token>em</token>
+                    <token regexp='yes'>[0-9]{1,4}</token>
+                </pattern>
+                <message>Para tornar a descrição histórica ou institucional mais concisa, pondere omitir o verbo auxiliar &quot;sendo&quot;.</message>
+                <suggestion>\7</suggestion>
                 <example correction="fundado">Há o Instituto Federal do Amapá, <marker>sendo fundado</marker> em 29 de dezembro de 2008.</example>
-                <example correction="incorporado">O primeiro estudo formal conhecido da lógica, <marker>sendo incorporado</marker> posteriormente à lógica formal.</example>
-                <example>Jogam-se várias rodadas, sendo somados os pontos atingidos por cada dupla, até que se atinjam 3 000 ou 5 000 pontos.</example>
+                <example correction="fundada">Há uma universidade, <marker>sendo fundada</marker> em 1980.</example>
+                <example correction="criado">Existe um instituto, <marker>sendo criado</marker> em 1995.</example>
+                <example>A divisão foi formada no dia 14 de maio de 1943 em Nagoya, sendo destruída em Saipan no dia 6 de julho de 1944.</example>
+                <example>Nas eleições de 1966 foi eleito deputado federal pelo Paraná, sendo empossado em fevereiro de 1967.</example>
+                <example>Foi retomada em 2005 no Mali, sendo disputada de dois em dois anos.</example>
+                <example>No entanto, Grabowski foi removido da luta em 21 de dezembro, por razões não divulgadas, sendo substituído por Oleksiy Oliynyk.</example>
+                <example>O cantor confessou que tinha agredido a ex-namorada, sendo condenado a cinco anos de liberdade condicional.</example>
+                <example>Então Jacob abandona o bando, sendo seguido por Seth e, mais tarde, por Leah.</example>
+            </rule>
+
+            <rule> <!-- Descriptive and structural characteristics -->
+                <pattern>
+                    <token regexp='yes'>temos|há|existe|existem</token>
+                    <token postag='DA.+|DI.+|Z0.+' postag_regexp='yes'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                    <token min='0' max='3' postag='AQ.+' postag_regexp='yes'/>
+                    <token>,</token>
+                    <marker>
+                        <token>sendo</token>
+                        <token regexp='yes' postag='VMP00.+' postag_regexp='yes'>constituíd[ao]s?|compost[ao]s?|formad[ao]s?|caracterizad[ao]s?</token>
+                    </marker>
+                    <token>por</token>
+                </pattern>
+                <message>Para tornar a descrição mais concisa, pondere omitir o verbo auxiliar «sendo».</message>
+                <suggestion>\7</suggestion>
+                <example correction="constituído">Temos um sistema, <marker>sendo constituído</marker> por três módulos.</example>
+                <example correction="composta">Existe uma estrutura modular, <marker>sendo composta</marker> por vários elementos.</example>
+                <example correction="caracterizado">Temos um modelo matemático, <marker>sendo caracterizado</marker> por duas variáveis.</example>
+                <example correction="constituídas">Existem duas estruturas, <marker>sendo constituídas</marker> por materiais diferentes.</example>
+                <example correction="formados">Temos três grupos, <marker>sendo formados</marker> por investigadores.</example>
+                <example correction="compostos">Temos os sistemas, <marker>sendo compostos</marker> por vários módulos.</example>
+                <example>A informação encontra-se em formato binário, sendo transmitida de máquina para máquina.</example>
+                <example>A técnica tem em conta a ordem dos elementos sendo aplicada em situações concretas.</example>
+                <example>A vacina pode ser efetuada de setembro a março, sendo recomendada em outubro.</example>
+                <example>Houve um reforço da coligação, sendo desconhecida a localização dos mentores.</example>
+                <example>Estes treinos melhoram o combate no terreno sendo adotados por um crescente número de unidades.</example>
+                <example>Um noivo sendo levado para sua festa.</example>
+                <example>Ele foi ver Sara, que estava de cama, pálida, sendo tratada por Tafet.</example>
+                <example>Imediatamente após a apreensão, foi dado início à fase de cumprimento de mandados, sendo presos os líderes da organização criminosa.</example>
+                <example>As procurações públicas possuem maior eficácia jurídica, sendo aceitas em qualquer órgão.</example>
+                <example>Essa questão constitui uma das mais complexas temáticas do mundo contemporâneo, sendo ignorado por muitos.</example>
             </rule>
         </rulegroup>
 
