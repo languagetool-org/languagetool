@@ -15567,6 +15567,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- Rewritten with ChatGPT 6.2, 2026-12-17 -->
             <!-- Enhanced with Bot AI feedback and the new disambiguator for 2026+. -->
             <!-- Conservative lexical patterns, accent restoration and case preservation. -->
+            <!-- Protect predicate boundaries in coordinated adverbs and enumerations. -->
 
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/adverbios-de-modo-coordenados/33758</url>
 
@@ -15577,6 +15578,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token postag='RM' regexp='yes'>.+mente</token>
                 <token postag='V.[ISM].+' postag_regexp='yes'/>
                 <example>Explicou claramente e rapidamente saiu da sala.</example>
+            </antipattern>
+
+            <antipattern>
+                <token postag='V.[ISM].+' postag_regexp='yes'/>
+                <token postag='RM' regexp='yes'>.+mente</token>
+                <token>,</token>
+                <token postag='RM' regexp='yes'>.+mente</token>
+                <token regexp='yes'>e|ou|nem</token>
+                <token postag='RM' regexp='yes'>.+mente</token>
+                <token postag='V.[ISM].+' postag_regexp='yes'/>
+                <example>Explicou claramente, rapidamente e rigorosamente saiu da sala.</example>
+                <example>Respondeu rapidamente, calmamente e silenciosamente regressou ao escritório.</example>
+                <example>Argumentou cientificamente, cuidadosamente e rigorosamente analisou os dados.</example>
+                <example>Falou publicamente, pacificamente e respeitosamente abandonou a sala.</example>
             </antipattern>
 
             <rule>
