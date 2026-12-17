@@ -15565,7 +15565,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- IDEA shorten_it -->
             <!-- Created by Tiago F. Santos, 2017-09-03 -->
             <!-- Rewritten with ChatGPT 6.2, 2026-12-17 -->
-            <!-- Conservative lexical patterns and restoration of graphical accents. -->
+            <!-- Enhanced with Bot AI feedback and the new disambiguator for 2026+. -->
+            <!-- Conservative lexical patterns, accent restoration and case preservation. -->
 
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/adverbios-de-modo-coordenados/33758</url>
 
@@ -15585,13 +15586,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM' regexp='yes'>(adequada|atenta|clara|coerente|consistente|correc?ta|cuidadosa|delicada|direc?ta|discreta|eficaz|eficiente|firme|honesta|lenta|objec?tiva|pausada|permanente|precisa|regular|respeitosa|rigorosa|segura|silenciosa|sincera|suave)mente</token>
                     </marker>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
                 <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere suprimi-lo no primeiro advérbio.</message>
-                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='^(.+)mente$' regexp_replace='$1'/></suggestion>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^(.+)mente$' regexp_replace='$1' case_conversion='preserve'/></suggestion>
                 <example correction="eficiente">O processo foi resolvido <marker>eficientemente</marker> e permanentemente.</example>
                 <example correction="lenta">O João caminhou <marker>lentamente</marker> e pausadamente.</example>
                 <example correction="clara">O professor explicou a matéria <marker>claramente</marker> e rigorosamente.</example>
+                <example correction="Clara"><marker>Claramente</marker> e rigorosamente explicou a matéria.</example>
                 <example>O professor explicou claramente e provavelmente saiu.</example>
                 <example>Explicou claramente e rapidamente saiu da sala.</example>
                 <example>O João caminhou lenta e pausadamente.</example>
@@ -15604,14 +15606,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM' regexp='yes'>(adequada|atenta|clara|coerente|consistente|correc?ta|cuidadosa|delicada|direc?ta|discreta|eficaz|eficiente|firme|honesta|lenta|objec?tiva|pausada|permanente|precisa|regular|respeitosa|rigorosa|segura|silenciosa|sincera|suave)mente</token>
                     </marker>
                     <token>,</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
                 <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência.</message>
-                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='^(.+)mente$' regexp_replace='$1'/></suggestion>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^(.+)mente$' regexp_replace='$1' case_conversion='preserve'/></suggestion>
                 <example correction="eficiente">O processo foi resolvido <marker>eficientemente</marker>, permanentemente e consistentemente.</example>
                 <example correction="cuidadosa">O relatório foi preparado <marker>cuidadosamente</marker>, rigorosamente e sistematicamente.</example>
+                <example correction="Clara"><marker>Claramente</marker>, cuidadosamente e rigorosamente explicou a matéria.</example>
                 <example>O processo foi resolvido eficientemente, posteriormente e com a ajuda de todos.</example>
             </rule>
 
@@ -15622,16 +15625,19 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM' regexp='yes'>(ardua|automatica|diaria|facil|involuntaria|precaria|rapida|sistematica|voluntaria)mente</token>
                     </marker>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
                 <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere suprimi-lo e repor o acento gráfico do adjetivo original.</message>
-                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='^(.*)a(.+)mente$' regexp_replace='$1á$2'/></suggestion>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^(r|f|di|autom|sistem|involunt|prec|volunt)?a(rdua|pida|cil|ria|tica)mente$' regexp_replace='$1á$2' case_conversion='preserve'/></suggestion>
                 <example correction="rápida">O problema foi resolvido <marker>rapidamente</marker> e eficazmente.</example>
                 <example correction="diária">Os dados são atualizados <marker>diariamente</marker> e automaticamente.</example>
                 <example correction="árdua">Trabalhámos <marker>arduamente</marker> e rigorosamente.</example>
                 <example correction="fácil">O problema resolveu-se <marker>facilmente</marker> e rapidamente.</example>
                 <example correction="automática">Os dados são processados <marker>automaticamente</marker> e regularmente.</example>
                 <example correction="sistemática">Os dados foram analisados <marker>sistematicamente</marker> e rigorosamente.</example>
+                <example correction="voluntária">Participaram <marker>voluntariamente</marker> e rigorosamente na investigação.</example>
+                <example correction="Árdua"><marker>Arduamente</marker> e rigorosamente trabalharam os investigadores.</example>
+                <example correction="Rápida"><marker>Rapidamente</marker> e eficazmente resolveram o problema.</example>
                 <example>O problema foi resolvido rápida e eficazmente.</example>
             </rule>
 
@@ -15642,14 +15648,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM' regexp='yes'>(ardua|automatica|diaria|facil|involuntaria|precaria|rapida|sistematica|voluntaria)mente</token>
                     </marker>
                     <token>,</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
-                <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência.</message>
-                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='^(.*)a(.+)mente$' regexp_replace='$1á$2'/></suggestion>
+                <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência, repondo o acento gráfico quando necessário.</message>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^(r|f|di|autom|sistem|involunt|prec|volunt)?a(rdua|pida|cil|ria|tica)mente$' regexp_replace='$1á$2' case_conversion='preserve'/></suggestion>
                 <example correction="rápida">O trabalho foi realizado <marker>rapidamente</marker>, cuidadosamente e rigorosamente.</example>
                 <example correction="automática">Os dados são processados <marker>automaticamente</marker>, regularmente e eficazmente.</example>
+                <example correction="Árdua"><marker>Arduamente</marker>, cuidadosamente e rigorosamente trabalharam os investigadores.</example>
+                <example correction="Sistemática"><marker>Sistematicamente</marker>, cuidadosamente e rigorosamente analisaram os dados.</example>
             </rule>
 
             <rule>
@@ -15659,13 +15667,17 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM' regexp='yes'>(cientifica|critica|especifica|pacifica)mente</token>
                     </marker>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
                 <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere suprimi-lo e repor o acento gráfico do adjetivo original.</message>
-                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='^(cient|cr|espec|pac)i(fica|tica)mente$' regexp_replace='$1í$2'/></suggestion>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^(cient|cr|espec|pac)i(fica|tica)mente$' regexp_replace='$1í$2' case_conversion='preserve'/></suggestion>
                 <example correction="crítica">O tema foi abordado <marker>criticamente</marker> e objetivamente.</example>
                 <example correction="científica">O fenómeno foi analisado <marker>cientificamente</marker> e rigorosamente.</example>
                 <example correction="pacífica">Os manifestantes protestaram <marker>pacificamente</marker> e respeitosamente.</example>
+                <example correction="específica">O problema foi abordado <marker>especificamente</marker> e rigorosamente.</example>
+                <example correction="Científica"><marker>Cientificamente</marker> e rigorosamente analisaram os dados.</example>
+                <example correction="Crítica"><marker>Criticamente</marker> e objetivamente analisaram o problema.</example>
+                <example>O fenómeno foi analisado científica e rigorosamente.</example>
             </rule>
 
             <rule>
@@ -15675,13 +15687,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM' regexp='yes'>(cientifica|critica|especifica|pacifica)mente</token>
                     </marker>
                     <token>,</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
-                <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência.</message>
-                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='^(cient|cr|espec|pac)i(fica|tica)mente$' regexp_replace='$1í$2'/></suggestion>
+                <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência, repondo o acento gráfico quando necessário.</message>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^(cient|cr|espec|pac)i(fica|tica)mente$' regexp_replace='$1í$2' case_conversion='preserve'/></suggestion>
                 <example correction="crítica">O tema foi analisado <marker>criticamente</marker>, objetivamente e rigorosamente.</example>
+                <example correction="Científica"><marker>Cientificamente</marker>, objetivamente e rigorosamente analisaram os dados.</example>
+                <example correction="Pacífica"><marker>Pacificamente</marker>, respeitosamente e silenciosamente protestaram os manifestantes.</example>
             </rule>
 
             <rule>
@@ -15691,11 +15705,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM'>publicamente</token>
                     </marker>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
                 <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere suprimi-lo e repor o acento gráfico do adjetivo original.</message>
-                <suggestion suppress_misspelled='yes'>pública</suggestion>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^publicamente$' regexp_replace='pública' case_conversion='preserve'/></suggestion>
                 <example correction="pública">A decisão foi contestada <marker>publicamente</marker> e pacificamente.</example>
+                <example correction="Pública"><marker>Publicamente</marker> e pacificamente contestaram a decisão.</example>
+                <example>A decisão foi contestada pública e pacificamente.</example>
             </rule>
 
             <rule>
@@ -15705,13 +15721,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token postag='RM'>publicamente</token>
                     </marker>
                     <token>,</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                     <token regexp='yes'>e|ou|nem</token>
-                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|lenta|objec?tiva|pacifica|pausada|permanente|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
+                    <token postag='RM' regexp='yes'>(adequada|ardua|atenta|automatica|cientifica|clara|coerente|consistente|correc?ta|critica|cuidadosa|delicada|diaria|direc?ta|discreta|eficaz|eficiente|especifica|facil|firme|honesta|involuntaria|lenta|objec?tiva|pacifica|pausada|permanente|precaria|precisa|publica|rapida|regular|respeitosa|rigorosa|segura|silenciosa|sincera|sistematica|suave|voluntaria)mente</token>
                 </pattern>
-                <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência.</message>
-                <suggestion suppress_misspelled='yes'>pública</suggestion>
+                <message>Para evitar a repetição do sufixo &quot;-mente&quot;, pondere reservá-lo para o último advérbio da sequência, repondo o acento gráfico quando necessário.</message>
+                <suggestion suppress_misspelled='yes'><match no='1' regexp_match='(?iu)^publicamente$' regexp_replace='pública' case_conversion='preserve'/></suggestion>
                 <example correction="pública">O projeto foi defendido <marker>publicamente</marker>, pacificamente e respeitosamente.</example>
+                <example correction="Pública"><marker>Publicamente</marker>, pacificamente e respeitosamente defenderam o projeto.</example>
             </rule>
         </rulegroup>
 
