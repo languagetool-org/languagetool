@@ -18496,83 +18496,119 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- DOS HUMANOS humano -->
-        <rulegroup id='DOS_HUMANOS_HUMANO' name="✂️ Do(s) + humano(s) → humano" type="style" tags='picky'>
-            <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-02-12 + 2022-08-28 (1-JAN-2022+)      -->
-            <!--
-      O comportamento dos humanos é previsível. → O comportamento humano é previsível.
-      Tempo e espaço são meras ilusões dos sentidos precários dos humanos. → Tempo e espaço são meras ilusões dos sentidos precários humanos.
-      -->
+        <rulegroup id='DOS_HUMANOS_HUMANO' name="✂️ 'dos humanos' → humano/humana/humanos/humanas" type='style' tags='picky'>
+            <!-- IDEA shorten_it -->
+            <!-- Original rule reviewed and enhanced by Marco A.G. Pinto, 2022-08-28 -->
+            <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+, 2026-12-17 -->
+            <!-- Conservative noun selection to preserve the original meaning. -->
 
-            <!-- antipattern for all rulegroup - 2022-08-28 -->
-            <!-- MARCOAGPINTO 2022-08-28 (Checked/Enhanced) (25-JUL-2022+) *START* -->
-            <!-- 0 hits in 600 000 sentences, only works with example sentence cases -->
+            <!-- Protect restricted or explicitly qualified groups of humans. -->
             <antipattern>
-                <token postag='SPS00' postag_regexp='no'/>
-                <token postag='NC.+|AQ.+' postag_regexp='yes'/>
-                <token regexp='yes'>dos?</token>
-                <token regexp='yes'>humanos?</token>
-                <token postag='NC.+|AQ.+' postag_regexp='yes'/>
-                <example>A deturpação da realidade por parte dos humanos pessimistas.</example>
+                <token>dos</token>
+                <token>humanos</token>
+                <token postag='AQ.+|NC.+|NP.+|SPS.+|PR.+' postag_regexp='yes'/>
+                <example>O comportamento dos humanos pessimistas é diferente.</example>
+                <example>A natureza dos humanos de Midgard é desconhecida.</example>
+                <example>O comportamento dos humanos que vivem isolados é diferente.</example>
             </antipattern>
-            <!-- MARCOAGPINTO 2022-08-28 (Checked/Enhanced) (25-JUL-2022+) *END* -->
+
+            <!-- Protect adverbially modified groups. -->
             <antipattern>
-                <token>por</token>
-                <token>meio</token>
-                <token regexp='yes'>dos?</token>
-                <token regexp='yes'>humanos?</token>
-                <example>Isso acontece mesmo por meio dos humanos.</example>
+                <token>dos</token>
+                <token>humanos</token>
+                <token regexp='yes'>mais|menos|muito|pouco|bastante|especialmente|particularmente|extremamente</token>
+                <example>O comportamento dos humanos mais jovens é diferente.</example>
             </antipattern>
+
+            <!-- Protect coordination and contrasts. -->
             <antipattern>
-                <token regexp='yes'>dos?</token>
-                <token regexp='yes'>humanos?</token>
-                <token postag='SPS.+' postag_regexp='yes'/>
-                <token postag='N.+|A.+' postag_regexp='yes'/>
-                <example>São colírios aos olhos dos humanos de Midgard.</example>
+                <token>dos</token>
+                <token>humanos</token>
+                <token regexp='yes'>e|ou|nem|mas</token>
+                <example>O comportamento dos humanos e dos animais foi analisado.</example>
             </antipattern>
+
+            <!-- Protect non-restrictive relative clauses. -->
             <antipattern>
-                <token regexp='yes'>dos?</token>
-                <token regexp='yes' skip='1'>humanos?</token>
-                <token postag='PR.+' postag_regexp='yes'/>
-                <example>são sinônimos dos humanos que não contentam-se em fixar-se em um lugar</example>
-                <example>são sinônimos dos humanos os quais não contentam-se em fixar-se em um lugar</example>
+                <token>dos</token>
+                <token>humanos</token>
+                <token>,</token>
+                <token regexp='yes'>que|os|cujo|cuja|cujos|cujas</token>
+                <example>O comportamento dos humanos, que habitam este planeta, é complexo.</example>
             </antipattern>
+
+            <!-- Masculine singular. -->
             <rule>
                 <pattern>
-                    <token postag='NC[^C].+' postag_regexp='yes'>
-                        <exception postag_regexp='yes' postag='DI.+|Z0.+|A.+'/>
-                        <exception regexp='yes'>ciúmes?|reis?|rainhas?|princesas?|príncipes?|presidentes?</exception>
-                    </token>
+                    <token regexp='yes' postag='NCMS.*' postag_regexp='yes'>comportamento|pensamento|organismo|metabolismo|raciocínio|desenvolvimento|envelhecimento</token>
                     <marker>
-                        <token regexp='yes'>dos?</token>
-                        <token regexp='yes'>humanos?</token>
+                        <token>dos</token>
+                        <token>humanos</token>
                     </marker>
-                    <token negate_pos="yes" postag='VM..3P.' postag_regexp='yes'/>
                 </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:3 lemmaSelect:NC.* postagFrom:1 postagSelect:NC(.)(.).* postagReplace:AQ0\b1\b20" />
                 <message>&simplify_msg;</message>
-                <suggestion>{suggestion}</suggestion>
+                <suggestion>humano</suggestion>
                 <example correction="humano">O comportamento <marker>dos humanos</marker> é previsível.</example>
-                <example>Graça de Deus, continuar a amar tudo aquilo que dentro e fora do meu ser se apresenta sob as vestes humanas.</example>
+                <example correction="humano">O metabolismo <marker>dos humanos</marker> é complexo.</example>
+                <example correction="humano">Este artigo aborda o envelhecimento <marker>dos humanos</marker>.</example>
+                <example>O presidente dos humanos tomou uma decisão.</example>
+                <example>O estudo dos humanos revelou novos dados.</example>
+                <example>O comportamento do humano foi analisado individualmente.</example>
+                <example>O comportamento dos humanos mais jovens é diferente.</example>
             </rule>
+
+            <!-- Feminine singular. -->
             <rule>
                 <pattern>
-                    <token postag='NC[^C].+' postag_regexp='yes'>
-                        <exception postag_regexp='yes' postag='DI.+|Z0.+|A.+'/>
-                        <exception regexp='yes'>ciúmes?|reis?|rainhas?|princesas?|príncipes?|presidentes?</exception>
-                    </token>
+                    <token regexp='yes' postag='NCFS.*' postag_regexp='yes'>natureza|condição|anatomia|fisiologia|biologia|psicologia|cognição|evolução|perceção|percepção|inteligência|memória|criatividade|consciência|mortalidade|longevidade</token>
                     <marker>
-                        <token regexp='yes'>dos?</token>
-                        <token regexp='yes'>humanos?</token>
+                        <token>dos</token>
+                        <token>humanos</token>
                     </marker>
-                    <token negate_pos="yes" postag='VM..3P.' postag_regexp='yes'/>
                 </pattern>
-                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:3 lemmaSelect:AQ0.* postagFrom:1 postagSelect:NC(.)(.).* postagReplace:AQ0\b1\b20" />
                 <message>&simplify_msg;</message>
-                <suggestion>{suggestion}</suggestion>
+                <suggestion>humana</suggestion>
+                <example correction="humana">A natureza <marker>dos humanos</marker> é complexa.</example>
+                <example correction="humana">A inteligência <marker>dos humanos</marker> permite resolver problemas.</example>
+                <example correction="humana">O artigo aborda a evolução <marker>dos humanos</marker>.</example>
+                <example>A rainha dos humanos vive naquele castelo.</example>
+                <example>A inteligência dos humanos que participaram no estudo foi avaliada.</example>
+            </rule>
+
+            <!-- Masculine plural. -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' postag='NCMP.*' postag_regexp='yes'>comportamentos|pensamentos|organismos|raciocínios|sentidos|sentimentos|instintos|reflexos</token>
+                    <marker>
+                        <token>dos</token>
+                        <token>humanos</token>
+                    </marker>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>humanos</suggestion>
                 <example correction="humanos">Tempo e espaço são meras ilusões dos comportamentos <marker>dos humanos</marker>.</example>
-                <example>Tempo e espaço são meras ilusões dos sentidos precários humanos.</example>
+                <example correction="humanos">Os sentidos <marker>dos humanos</marker> são limitados.</example>
+                <example correction="humanos">Os instintos <marker>dos humanos</marker> são estudados pela ciência.</example>
+                <example>Os reis dos humanos reuniram-se.</example>
+                <example>Os comportamentos dos humanos pessimistas foram analisados.</example>
+            </rule>
+
+            <!-- Feminine plural. -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' postag='NCFP.*' postag_regexp='yes'>características|capacidades|necessidades|limitações|emoções|sensações|perceções|percepções|reações|motivações|aptidões|habilidades</token>
+                    <marker>
+                        <token>dos</token>
+                        <token>humanos</token>
+                    </marker>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion>humanas</suggestion>
+                <example correction="humanas">As capacidades <marker>dos humanos</marker> são extraordinárias.</example>
+                <example correction="humanas">As emoções <marker>dos humanos</marker> são complexas.</example>
+                <example correction="humanas">Este estudo analisa as limitações <marker>dos humanos</marker>.</example>
+                <example>As propriedades dos humanos foram confiscadas.</example>
+                <example>As capacidades dos humanos e dos animais foram comparadas.</example>
             </rule>
         </rulegroup>
 
