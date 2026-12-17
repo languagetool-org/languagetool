@@ -120,7 +120,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
         }
         List<String> casingVariants = new ArrayList<>();
         String originalString = intern(stringAndTag[0]);
-        String tag = intern(settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]);
+        String tag = intern((settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]).trim());
         boolean containsSpace = originalString.indexOf(' ') > 0;
         casingVariants.add(originalString);
         if (containsSpace) {
