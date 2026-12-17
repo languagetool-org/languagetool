@@ -435,6 +435,80 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     <category id='FORMAL_SPEECH_PT_PT' name='🇵🇹🤵 Linguagem Formal' type='style' tone_tags='formal'>
 
 
+    <rulegroup id='VERBO_PRONOMINAL_DE_V3' name="🇵🇹🤵 Omissão da preposição 'de' em verbos de denominação" type='style' tone_tags='formal'>
+        <!-- IDEA shorten_it -->
+        <!-- Rewritten with ChatGPT 6.2, 2026-12-17, for the new 2026+ disambiguator -->
+        <!-- Conservative approach: prefer precision over recall. -->
+
+        <rule>
+            <pattern>
+                <marker>
+                    <token inflected='yes' postag='VMP00.+' postag_regexp='yes'>denominar</token>
+                    <token>de</token>
+                </marker>
+                <token inflected='yes' regexp='yes' postag='NC.+|AQ.+' postag_regexp='yes'>algoritmo|doença|efeito|equação|fenómeno|função|hipótese|matemática|método|modelo|paradoxo|princípio|protocolo|síndrome|sistema|teorema
+                    <exception postag='NP.+' postag_regexp='yes'/>
+                </token>
+            </pattern>
+            <message>Em português europeu, pode optar por omitir a preposição &quot;de&quot; nesta construção, tornando a redação mais concisa.</message>
+            <suggestion>\1</suggestion>
+            <example correction="denominada">Temos uma teoria <marker>denominada de</marker> matemática.</example>
+            <example correction="denominado">Este fenómeno é <marker>denominado de</marker> efeito de estufa.</example>
+            <example correction="denominada">A expressão é <marker>denominada de</marker> equação diferencial.</example>
+            <example>Ele foi denominado de João.</example>
+            <example>A cidade foi denominada de Lisboa.</example>
+            <example>O conceito foi denominado de acordo com a terminologia existente.</example>
+            <example>O sistema foi denominado de forma diferente.</example>
+        </rule>
+
+        <rule>
+            <pattern>
+                <marker>
+                    <token inflected='yes' postag='VMP00.+' postag_regexp='yes'>chamar
+                        <exception scope='previous' postag='AO.+' postag_regexp='yes'/>
+                    </token>
+                    <token>de</token>
+                </marker>
+                <token inflected='yes' regexp='yes' postag='AQ.+|NC.+' postag_regexp='yes'>arrogante|cobarde|corrupto|desonesto|herói|hipócrita|idiota|impostor|incompetente|irresponsável|mentiroso|traidor
+                    <exception postag='NP.+' postag_regexp='yes'/>
+                </token>
+            </pattern>
+            <message>Em português europeu, pode omitir a preposição &quot;de&quot; nesta construção de natureza predicativa.</message>
+            <suggestion>\1</suggestion>
+            <example correction="chamado">Ele foi <marker>chamado de</marker> mentiroso.</example>
+            <example correction="chamada">A investigadora foi <marker>chamada de</marker> incompetente.</example>
+            <example correction="chamados">Os soldados foram <marker>chamados de</marker> heróis.</example>
+            <example>Ele foi chamado de volta.</example>
+            <example>Ele foi chamado de propósito.</example>
+            <example>O médico foi chamado de urgência.</example>
+            <example>O funcionário foi chamado de novo.</example>
+            <example>O que chamamos de efeito Joule pode ser facilmente entendido com o exemplo do chuveiro.</example>
+            <example>É possível fazer chamadas de vídeo no WhatsApp.</example>
+            <example>Simão recebe chamada de Augusto para ir a um jantar.</example>
+            <example>Chamadas de voz e vídeo de alta qualidade.</example>
+            <example>2ª CHAMADA DE HISTÓRIA, GEOGRAFIA, FILOSOFIA E SOCIOLOGIA.</example>
+        </rule>
+
+        <rule>
+            <pattern>
+                <marker>
+                    <token inflected='yes' postag='VMP00.+' postag_regexp='yes'>intitular</token>
+                    <token>de</token>
+                </marker>
+                <token regexp='yes'>["“«]</token>
+                <token postag='N.+|A.+|D.+|V.+' postag_regexp='yes'/>
+            </pattern>
+            <message>Na apresentação do título de uma obra ou de um documento, prefira a construção sem a preposição &quot;de&quot;.</message>
+            <suggestion>\1</suggestion>
+            <example correction="intitulado">Foi publicado um artigo <marker>intitulado de</marker> “A ciência moderna”.</example>
+            <example correction="intitulada">A dissertação foi <marker>intitulada de</marker> «Teoria da Informação».</example>
+            <example>Foi publicado um artigo intitulado “A ciência moderna”.</example>
+            <example>O documento foi intitulado de acordo com as normas.</example>
+            <example>O MNE é, comummente, apelidado de “Necessidades” em virtude da localização da sua sede.</example>
+        </rule>
+    </rulegroup>
+
+
     <rulegroup id='SIMPLIFICAR_POR_ISSO_AÍ_ASSIM_DAÍ_ISSO_PT' name="🇵🇹🤵 Lamentar que algo tenha acontecido" type='style' tone_tags='formal' tags='picky'>
         <!-- IDEA shorten_it -->
         <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+, 2026-12-17 -->
@@ -4289,7 +4363,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <!-- IDEA shorten_it -->
 
 
-        <rule id='REDUNDANCY_24' name="🇵🇹[Pleonasmo] 24 horas por dia">
+        <rule id='REDUNDANCY_24' name="🇵🇹💬 24 horas por dia">
             <pattern>
                 <token>24</token>
                 <token regexp='yes'>horas?</token>
@@ -4302,7 +4376,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_5_AGRAVAR' name='🇵🇹[Pleonasmo] agravar ainda mais'>
+        <rule id='REDUNDANCY_5_AGRAVAR' name='🇵🇹💬 agravar ainda mais'>
             <pattern>
                 <token inflected='yes'>agravar</token>
                 <token>ainda</token>
@@ -4314,7 +4388,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_8_AUMENTAR' name='🇵🇹[Pleonasmo] aumentar ainda mais'>
+        <rule id='REDUNDANCY_8_AUMENTAR' name='🇵🇹💬 aumentar ainda mais'>
             <pattern>
                 <token inflected='yes'>aumentar</token>
                 <token>ainda</token>
@@ -4326,7 +4400,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_11_AVISAR' name='🇵🇹[Pleonasmo] avisar com antecedência'>
+        <rule id='REDUNDANCY_11_AVISAR' name='🇵🇹💬 avisar com antecedência'>
             <pattern>
                 <token inflected='yes'>avisar</token>
                 <token>com</token>
@@ -4338,7 +4412,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_PALMAS' name="🇵🇹[Pleonasmo] Bater palmas">
+        <rule id='REDUNDANCY_PALMAS' name="🇵🇹💬 Bater palmas">
             <pattern>
                 <token inflected='yes'>bater</token>
                 <token>palmas</token>
@@ -4352,7 +4426,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_12_CLASSIFICAR' name='🇵🇹[Pleonasmo] classificar em grupos'>
+        <rule id='REDUNDANCY_12_CLASSIFICAR' name='🇵🇹💬 classificar em grupos'>
             <pattern>
                 <token inflected='yes'>classificar</token>
                 <token>em</token>
@@ -4364,7 +4438,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_11_COMPARECER' name='🇵🇹[Pleonasmo] Comparecer em pessoa'>
+        <rule id='REDUNDANCY_11_COMPARECER' name='🇵🇹💬 Comparecer em pessoa'>
             <pattern>
                 <token inflected='yes'>comparecer</token>
                 <token>em</token>
@@ -4376,7 +4450,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_COMPARECER' name="🇵🇹[Pleonasmo] Comparecer pessoalmente">
+        <rule id='REDUNDANCY_COMPARECER' name="🇵🇹💬 Comparecer pessoalmente">
             <pattern>
                 <token inflected='yes'>comparecer</token>
                 <token>pessoalmente</token>
@@ -4387,7 +4461,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_16_COMPETIR' name='🇵🇹[Pleonasmo] competir uns com os outros'>
+        <rule id='REDUNDANCY_16_COMPETIR' name='🇵🇹💬 competir uns com os outros'>
             <pattern>
                 <token inflected='yes'>competir</token>
                 <token>uns</token>
@@ -4401,7 +4475,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_CONVIVER' name="🇵🇹[Pleonasmo] Conviver juntos">
+        <rule id='REDUNDANCY_CONVIVER' name="🇵🇹💬 Conviver juntos">
             <pattern>
                 <token inflected='yes'>conviver</token>
                 <token regexp='yes'>juntos?</token>
@@ -4412,7 +4486,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_CRIAR' name="🇵🇹[Pleonasmo] Criar novas">
+        <rule id='REDUNDANCY_CRIAR' name="🇵🇹💬 Criar novas">
             <pattern>
                 <token inflected='yes'>criar</token>
                 <token min='0' regexp='yes'>u[nm]a?s?</token>
@@ -4425,7 +4499,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_CHAPEU' name="🇵🇹[Pleonasmo] De chapéu">
+        <rule id='REDUNDANCY_CHAPEU' name="🇵🇹💬 De chapéu">
             <pattern>
                 <token>de</token>
                 <token inflected='yes'>chapéu</token>
@@ -4438,7 +4512,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_19_DETALHES' name='🇵🇹[Pleonasmo] Detalhes minuciosos'>
+        <rule id='REDUNDANCY_19_DETALHES' name='🇵🇹💬 Detalhes minuciosos'>
             <pattern>
                 <token regexp='yes'>detalhes?</token>
                 <token regexp='yes'>minuciosos?</token>
@@ -4449,7 +4523,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_ELO' name="🇵🇹[Pleonasmo] Elo de ligação">
+        <rule id='REDUNDANCY_ELO' name="🇵🇹💬 Elo de ligação">
             <pattern>
                 <token inflected='yes'>elo</token>
                 <token>de</token>
@@ -4461,7 +4535,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_27_EXPRESSAMENTE' name='🇵🇹[Pleonasmo] Expressamente proibido'>
+        <rule id='REDUNDANCY_27_EXPRESSAMENTE' name='🇵🇹💬 Expressamente proibido'>
             <pattern>
                 <token>expressamente</token>
                 <token regexp='yes'>proibid[ao]s?</token>
@@ -4472,7 +4546,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_28_EXULTAR' name='🇵🇹[Pleonasmo] Exultar de alegria'>
+        <rule id='REDUNDANCY_28_EXULTAR' name='🇵🇹💬 Exultar de alegria'>
             <pattern>
                 <token regexp='yes'>exult.+</token>
                 <token>de</token>
@@ -4484,7 +4558,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_22_EXULTAR' name='🇵🇹[Pleonasmo] exultar de felicidade'>
+        <rule id='REDUNDANCY_22_EXULTAR' name='🇵🇹💬 exultar de felicidade'>
             <pattern>
                 <token inflected='yes'>exultar</token>
                 <token>de</token>
@@ -4496,7 +4570,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_32_HABITAT' name='🇵🇹[Pleonasmo] Habitat natural'>
+        <rule id='REDUNDANCY_32_HABITAT' name='🇵🇹💬 Habitat natural'>
             <pattern>
                 <token regexp='yes'>habitats?</token>
                 <token regexp='yes'>natura(?:l|is)</token>
@@ -4507,7 +4581,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_NAO_HAVER_MAIS' name="🇵🇹[Pleonasmo] Já não há mais">
+        <rule id='REDUNDANCY_NAO_HAVER_MAIS' name="🇵🇹💬 Já não há mais">
             <pattern>
                 <token>já</token>
                 <token>não</token>
@@ -4520,7 +4594,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_34_JUNTAMENTE' name='🇵🇹[Pleonasmo] Juntamente com'>
+        <rule id='REDUNDANCY_34_JUNTAMENTE' name='🇵🇹💬 Juntamente com'>
             <pattern>
                 <token inflected='yes'>juntamente</token>
                 <token>com</token>
@@ -4531,7 +4605,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_35_LIVRE' name='🇵🇹[Pleonasmo] Livre escolha' default='off'>
+        <rule id='REDUNDANCY_35_LIVRE' name='🇵🇹💬 Livre escolha' default='off'>
             <pattern>
                 <token inflected='yes'>livre</token>
                 <token>escolha</token>
@@ -4542,7 +4616,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_24_MANTER' name='🇵🇹[Pleonasmo] manter a mesma'>
+        <rule id='REDUNDANCY_24_MANTER' name='🇵🇹💬 manter a mesma'>
             <pattern>
                 <token inflected='yes'>manter</token>
                 <token regexp='yes'>[ao]s?</token>
@@ -4554,7 +4628,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_39_OPINIÃO' name='🇵🇹[Pleonasmo] Opinião individual'>
+        <rule id='REDUNDANCY_39_OPINIÃO' name='🇵🇹💬 Opinião individual'>
             <pattern>
                 <token regexp='yes'>opini(?:ão|ões)</token>
                 <token regexp='yes'>individu(?:al|ais)</token>
@@ -4565,7 +4639,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_PAÍSES' name="🇵🇹[Pleonasmo] Países do mundo">
+        <rule id='REDUNDANCY_PAÍSES' name="🇵🇹💬 Países do mundo">
             <antipattern>
                 <token><exception postag='Z.+|DI.+|DA.+' postag_regexp='yes'/></token>
                 <token inflected='yes'>país</token>
@@ -4586,7 +4660,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_48_PROPRIEDADES' name='🇵🇹[Pleonasmo] Propriedades características'>
+        <rule id='REDUNDANCY_48_PROPRIEDADES' name='🇵🇹💬 Propriedades características'>
             <pattern>
                 <token regexp='yes'>propriedades?</token>
                 <token regexp='yes'>carac?terísticas?</token>
@@ -4597,7 +4671,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_32_RECORDAR' name='🇵🇹[Pleonasmo] recordar o passado'>
+        <rule id='REDUNDANCY_32_RECORDAR' name='🇵🇹💬 recordar o passado'>
             <pattern>
                 <token inflected='yes'>recordar</token>
                 <token>o</token>
@@ -4609,7 +4683,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_37_REPETIR' name='🇵🇹[Pleonasmo] repetir novamente'>
+        <rule id='REDUNDANCY_37_REPETIR' name='🇵🇹💬 repetir novamente'>
             <pattern>
                 <token inflected='yes'>repetir</token>
                 <token>novamente</token>
@@ -4620,7 +4694,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_SEGUIR_EM_FRENTE' name="🇵🇹[Pleonasmo] Seguir em frente">
+        <rule id='REDUNDANCY_SEGUIR_EM_FRENTE' name="🇵🇹💬 Seguir em frente">
             <pattern>
                 <marker>
                     <token inflected='yes'>seguir</token>
@@ -4635,7 +4709,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_SI_MESMO' name="🇵🇹[Pleonasmo] Si mesmo" default="off">
+        <rule id='REDUNDANCY_SI_MESMO' name="🇵🇹💬 Si mesmo" default="off">
             <pattern>
                 <token>si</token>
                 <token inflected='yes'>mesmo</token>
@@ -4646,7 +4720,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_41_SOLETRAR' name='🇵🇹[Pleonasmo] soletrar em detalhe'>
+        <rule id='REDUNDANCY_41_SOLETRAR' name='🇵🇹💬 soletrar em detalhe'>
             <pattern>
                 <token inflected='yes'>soletrar</token>
                 <token min='0'>em</token>
@@ -4658,7 +4732,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_42_TESTEMUNHAR' name='🇵🇹[Pleonasmo] testemunhar in loco o facto'>
+        <rule id='REDUNDANCY_42_TESTEMUNHAR' name='🇵🇹💬 testemunhar in loco o facto'>
             <pattern>
                 <token inflected='yes'>testemunhar</token>
                 <token min='0' regexp='yes'>os?</token>
@@ -4674,7 +4748,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='REDUNDANCY_63_VIVER' name='🇵🇹[Pleonasmo] Viver a vida'>
+        <rule id='REDUNDANCY_63_VIVER' name='🇵🇹💬 Viver a vida'>
             <pattern>
                 <token inflected='yes'>viver</token>
                 <token>a</token>
@@ -5621,36 +5695,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
     </rulegroup>
-
-
-    <rule id='VERBO_PRONOMINAL_DE_V3' name="🇵🇹✂️ 'V. Pronominal + de' → V. Pronominal" type="style" tone_tags="formal">
-        <!-- IDEA shorten_it -->
-        <!-- Used ChatGPT 4o for enhancements and extra accuracy -->
-        <pattern>
-            <marker>
-                 <token regexp='yes' inflected='yes'>apelidar|chamar|classificar|cognominar|denominar|designar|intitular<exception scope='previous' postag_regexp='yes' postag='AO.+'/></token>
-                 <token>de</token>
-            </marker>
-            <token min='0' postag='_QUOT' postag_regexp='no'/>
-            <token postag='NC.+|AQ.+' postag_regexp='yes'>
-                <exception postag_regexp='yes' postag='NP.+'/>
-                <exception regexp='yes' inflected='yes'>ac?ção|acesso|acontecimento|ajuda|alerta|análise|ansiedade|assistência|atenção|atitude|áudio|ausência|aviso|base|capacidade|cara|causa|cautela|chamada|chance|circunstância|comando|competência|condição|conhecimento|consciência|consequência|consideração|conta|contagem|crédito|cuidado|custo|desejo|deslocação|destaque|dica|dinheiro|direc?ção|direito|dúvida|efeito|emprego|entrada|escolha|esforço|estado|estima|estudo|eventualidade|exame|experiência|facto|falta|fato|fac?tura|finalidade|forma|frente|fronteira|função|fundamento|habilidade|homenagem|honra|imagem|importância|incerteza|indicação|indício|intenção|jeito|justificação|lembrança|liderança|limite|localização|maneira|medida|meio|melhoria|memória|menção|mérito|modo|momento|motivo|movimento|necessidade|notificação|objec?tivo|observação|opção|opinião|oportunidade|ordem|papel|parecer|parte|porção|posição|possibilidade|posto|precaução|preço|prémio|preocupação|prevenção|princípio|privilégio|progresso|propósito|prova|razão|recompensa|recordação|referência|regresso|relevância|respeito|resposta|resultado|retorno|retribuição|sabedoria|significância|situação|solução|telefone|tempo|tentativa|teste|trabalho|troco|urgência|uso|utilização|valor|vídeo|volta|vontade|voz</exception>
-                <exception regexp='yes' inflected='yes'>ac?tuação|aflição|alarme|amparo|ânsia|aparência|aptidão|assento|ac?tividade|auxílio|avaliação|barreira|capital|carência|cargo|celeridade|celular|certeza|citação|clima|cobrança|controle|controlo|decisão|deferência|defesa|desenvolvimento|deslocamento|destreza|determinação|distinção|encargo|ensaio|evidência|exemplo|face|firmeza|frac?ção|fronte|fundação|ganho|gasto|gesto|incidência|influência|ingresso|início|intercâmbio|intuito|ligação|local|manejo|meta|moral|movimentação|ocupação|orgulho|orientação|pagamento|pago|passagem|percepção|peso|pressa|presságio|presunção|procedimento|protec?ção|prudência|realce|regressão|reversão|rosto|segurança|significado|som|sugestão|talento|técnica|tributo|trocado|vantagem|vigilância|vulto|zelo</exception>
-            </token>
-        </pattern>
-        <message>Para certos verbos que indicam nomeação, designação ou categorização, o uso da preposição &quot;de&quot; é opcional, mas a sua omissão confere maior formalidade ou concisão à frase.</message>
-        <suggestion>\1</suggestion>
-        <example correction="denominada">Temos uma teoria <marker>denominada de</marker> matemática.</example>
-        <example>Ele foi denominado de João.</example>
-        <example>A cidade foi denominada de Lisboa.</example>
-        <example>Ele foi chamado de volta, em meio à sua viagem.</example>
-        <example>O que chamamos de efeito Joule pode ser facilmente entendido com o exemplo do chuveiro.</example>
-        <example>É possível fazer chamadas de vídeo no WhatsApp.</example>
-        <example>O MNE é, commumente, apelidado de “Necessidades” em virtude de ter a sua sede no Palácio das Necessidades em Lisboa.</example>
-        <example>Simão recebe chamada de Augusto para ir a um jantar mais logo.</example>
-        <example>CHAMADAS DE VOZ E VÍDEO: Chamadas de voz e vídeo de alta qualidade para qualquer lugar do mundo.</example>
-        <example>30/06/2020 2ª CHAMADA DE HISTÓRIA, GEOGRAFIA, FILOSOFIA, SOCIOLOGIA / 2ª ETAPA, 1ª E 2ª SÉRIES - EM.</example>
-    </rule>
 
 
         <rule id='VERBO_SER_ÚTIL_PARA_SERVIR_PARA' name="🇵🇹✂️ Ser útil para → Servir para" type='style' tone_tags='clarity' tags='picky'>
