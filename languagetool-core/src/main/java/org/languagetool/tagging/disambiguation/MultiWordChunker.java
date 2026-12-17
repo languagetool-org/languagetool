@@ -54,8 +54,8 @@ public class MultiWordChunker extends AbstractDisambiguator {
   private volatile boolean initialized;
   private Map<String, Integer> mStartSpace;
   private Map<String, Integer> mStartNoSpace;
-  private Map<String, AnalyzedToken> mFullSpace;
-  private Map<String, AnalyzedToken> mFullNoSpace;
+  private Map<String, MultiWordInfo> mFullSpace;
+  private Map<String, MultiWordInfo> mFullNoSpace;
 
   private final static int MAX_TOKENS_IN_MULTIWORD = 20;
 
@@ -86,8 +86,8 @@ public class MultiWordChunker extends AbstractDisambiguator {
 
       Object2IntOpenHashMap<String> mStartSpace = new Object2IntOpenHashMap<>();
       Object2IntOpenHashMap<String> mStartNoSpace = new Object2IntOpenHashMap<>();
-      Object2ObjectOpenHashMap<String, AnalyzedToken> mFullSpace = new Object2ObjectOpenHashMap<>();
-      Object2ObjectOpenHashMap<String, AnalyzedToken> mFullNoSpace = new Object2ObjectOpenHashMap<>();
+      Object2ObjectOpenHashMap<String, MultiWordInfo> mFullSpace = new Object2ObjectOpenHashMap<>();
+      Object2ObjectOpenHashMap<String, MultiWordInfo> mFullNoSpace = new Object2ObjectOpenHashMap<>();
 
       fillMaps(mStartSpace, mStartNoSpace, mFullSpace, mFullNoSpace);
 
@@ -105,7 +105,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
   }
 
   private void fillMaps(Map<String, Integer> mStartSpace, Map<String, Integer> mStartNoSpace, Map<String,
-    AnalyzedToken> mFullSpace, Map<String, AnalyzedToken> mFullNoSpace) {
+    MultiWordInfo> mFullSpace, Map<String, MultiWordInfo> mFullNoSpace) {
     try (InputStream stream = JLanguageTool.getDataBroker().getFromResourceDirAsStream(settings.filename)) {
       List<String> lines = loadWords(stream);
       for (String line : lines) {
@@ -120,7 +120,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
         }
         List<String> casingVariants = new ArrayList<>();
         String originalString = intern(stringAndTag[0]);
-        String tag = intern(settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]);
+        String tag = intern((settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]).trim());
         boolean containsSpace = originalString.indexOf(' ') > 0;
         casingVariants.add(originalString);
         if (containsSpace) {
@@ -138,7 +138,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
             } else {
               mStartNoSpace.put(firstChar, casingVariant.length());
             }
-            mFullNoSpace.put(casingVariant, new AnalyzedToken(casingVariant, tag, originalString));
+            mFullNoSpace.put(casingVariant, new MultiWordInfo(tag, originalString));
           } else {
             String[] tokens = casingVariant.split(" ");
             String firstToken = tokens[0];
@@ -149,7 +149,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
             } else {
               mStartSpace.put(firstToken, tokens.length);
             }
-            mFullSpace.put(casingVariant, new AnalyzedToken(casingVariant, tag, originalString));
+            mFullSpace.put(casingVariant, new MultiWordInfo(tag, originalString));
           }
         }
       }
@@ -158,7 +158,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
     }
   }
 
-  public List<String> getTokenLettercaseVariants(String originalToken, Map<String, AnalyzedToken> tokenMap) {
+  public List<String> getTokenLettercaseVariants(String originalToken, Map<String, ?> tokenMap) {
     List<String> newTokens = new ArrayList<>();
     if (settings.allowAllUppercase && !StringTools.isCamelCase(originalToken)) {
       // do not capitalize iPad, iPhone, etc. (single tokens)
@@ -235,14 +235,14 @@ public class MultiWordChunker extends AbstractDisambiguator {
           if (!anTokens[j].isWhitespace()) {
             keyBuilder.append(anTokens[j].getToken());
             String keyStr = keyBuilder.toString();
-            AnalyzedToken at = mFullSpace.get(keyStr);
-            if (at != null) {
-              if (!at.getPOSTag().equals(tagForNotAddingTags)) {
+            MultiWordInfo multiWord = mFullSpace.get(keyStr);
+            if (multiWord != null) {
+              if (!multiWord.posTag().equals(tagForNotAddingTags)) {
                 if (finalLen == 0) { // the key has only one token
-                  output[i] = setAndAnnotate(output[i], new AnalyzedToken(anTokens[j].getToken(), at.getPOSTag(), at.getLemma()));
+                  output[i] = setAndAnnotate(output[i], new AnalyzedToken(anTokens[j].getToken(), multiWord.posTag(), multiWord.lemma()));
                 } else {
-                  output[i] = prepareNewReading(at, output[i].getToken(), output[i], false);
-                  output[finalLen] = prepareNewReading(at, anTokens[finalLen].getToken(), output[finalLen], true);
+                  output[i] = prepareNewReading(multiWord, output[i].getToken(), output[i], false);
+                  output[finalLen] = prepareNewReading(multiWord, anTokens[finalLen].getToken(), output[finalLen], true);
                 }
               }
               if (addIgnoreSpelling) {
@@ -274,17 +274,17 @@ public class MultiWordChunker extends AbstractDisambiguator {
         while (j < anTokens.length && !anTokens[j].isWhitespace() && j - i < MAX_TOKENS_IN_MULTIWORD) {
           keyBuilder.append(anTokens[j].getToken());
           String keyStr = keyBuilder.toString();
-          AnalyzedToken at = mFullNoSpace.get(keyStr);
-          if (at != null) {
-            if (!at.getPOSTag().equals(tagForNotAddingTags)) {
+          MultiWordInfo multiWord = mFullNoSpace.get(keyStr);
+          if (multiWord != null) {
+            if (!multiWord.posTag().equals(tagForNotAddingTags)) {
               if (i == j) {
-                String postag = at.getPOSTag();
+                String postag = multiWord.posTag();
                 if (!isLowPriorityTag(postag) || !output[i].hasReading() || output[i].isPosTagUnknown()) {
-                  output[i] = setAndAnnotate(output[i], new AnalyzedToken(anTokens[j].getToken(), postag, at.getLemma()));
+                  output[i] = setAndAnnotate(output[i], new AnalyzedToken(anTokens[j].getToken(), postag, multiWord.lemma()));
                 }
               } else {
-                output[i] = prepareNewReading(at, anTokens[i].getToken(), output[i], false);
-                output[j] = prepareNewReading(at, anTokens[j].getToken(), output[j], true);
+                output[i] = prepareNewReading(multiWord, anTokens[i].getToken(), output[i], false);
+                output[j] = prepareNewReading(multiWord, anTokens[j].getToken(), output[j], true);
               }
             }
             if (addIgnoreSpelling) {
@@ -303,17 +303,19 @@ public class MultiWordChunker extends AbstractDisambiguator {
     return new AnalyzedSentence(output);
   }
 
-  private AnalyzedTokenReadings prepareNewReading(AnalyzedToken at, String token, AnalyzedTokenReadings atrs,
+  private AnalyzedTokenReadings prepareNewReading(MultiWordInfo multiWord, String token, AnalyzedTokenReadings atrs,
       boolean isLast) {
     StringBuilder sb = new StringBuilder();
     sb.append('<');
     if (isLast) {
       sb.append('/');
     }
-    sb.append(at.getPOSTag());
+    sb.append(multiWord.posTag());
     sb.append('>');
-    return setAndAnnotate(atrs, new AnalyzedToken(token, sb.toString(), at.getLemma()));
+    return setAndAnnotate(atrs, new AnalyzedToken(token, sb.toString(), multiWord.lemma()));
   }
+
+  private record MultiWordInfo(String posTag, String lemma) {}
 
   private AnalyzedTokenReadings setAndAnnotate(AnalyzedTokenReadings oldReading, AnalyzedToken newReading) {
     AnalyzedTokenReadings newAtr = oldReading;
