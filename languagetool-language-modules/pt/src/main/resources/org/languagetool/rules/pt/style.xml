@@ -16970,57 +16970,102 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='QUE_SE_V_PRESENTE' name="✂️ 'que se + V. presente' → V. part. passado">
+        <rulegroup id='QUE_SE_V_PRESENTE' name="✂️ 'que se + verbo' → particípio passado" type='style' tone_tags='clarity' tags='picky'>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-17 -->
+            <!-- Designed for the new Portuguese disambiguator (2026+). -->
+            <!-- Conservative approach: favour passive readings and preserve verbal aspect. -->
+            <!-- Restrict the context to avoid reflexive and pronominal constructions,
+                 verbal coordination and potentially significant temporal modifiers. -->
 
-            <antipattern>
-                <token regexp='yes'>[ao]s?|u(m|ns)|umas?</token>
-                <token min='1' max='2' postag='N.+|AQ.+' postag_regexp='yes'/>
-                <token>que</token>
-                <token>se</token>
-                <token postag='V.+' postag_regexp='yes'><exception scope='next' regexp='yes'>como|de|pela|agora</exception></token>
-                <token min='0' max='1' regexp='yes'>as?|às?</token>
-                <token postag='AQ.[CF].+|NC[CF].+|VMN0000|VMP00SF|RG' postag_regexp='yes'/>
-                <example>Não importa o horário que se faz a compra que vcs estão sempre atentos aos nossos pedidos.</example>
-                <example>Agora resta saber quem é o sax que se faz passar por “Claude Taylor”.</example>
-                <example>O macaco é um animal arborícola que se sente à vontade em árvores genealógicas.</example>
-                <example>Durante o casting, vemos uma personagem que se diz atriz e ‘engole cobras’.</example>
-                <example>O que esperar de um país onde a maior emissora que se julga a melhor, boicota a imagem da pesquisa científica.</example>
-                <example>Uma lésbica é uma mulher biológica que se sente atraída por outra mulher biológica.</example>
-            </antipattern>
-
-            <rule> <!-- Female -->
+            <rule> <!-- Feminine singular -->
                 <pattern>
-                    <token regexp='yes'>as?|umas?</token>
-                    <token min='1' max='2' postag='N.+|AQ.+' postag_regexp='yes'/>
+                    <token regexp='yes'>a|uma</token>
+                    <token postag='NCFS.+' postag_regexp='yes' regexp='yes' inflected='yes'>alteração|anomalia|diferença|discrepância|falha|informação|ocorrência|situação|tendência|tensão|variação</token>
                     <marker>
                         <token>que</token>
                         <token>se</token>
-                        <token postag='VMIP3.+' postag_regexp='yes' regexp='yes' inflected='yes'>sentir|ver|ouvir|dizer|fazer|escrever|pensar|viver|observar|notar|perceber|registar|lembrar|recordar|medir|avaliar|julgar|considerar</token>
+                        <token postag='VMIP3S0' regexp='yes' inflected='yes'>analisar|avaliar|constatar|detetar|detectar|documentar|identificar|medir|observar|registar|registrar</token>
                     </marker>
+                    <token regexp='yes'>em|no|na|nos|nas</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='V[MAS]I.+' postag_regexp='yes'/>
                 </pattern>
-                <message>Use presente para o que acontece agora e particípio para o que já ocorreu ou é formal.</message>
-                <suggestion><match no='5' postag='VMIP3(.)0' postag_regexp='yes' postag_replace='VMP00$1F'/></suggestion>
+                <message>Para tornar a frase mais concisa, pondere utilizar o particípio passado, caso se preserve o sentido original.</message>
+                <suggestion><match no='5' postag='VMP00SF'/></suggestion>
                 <example correction="observada">A tensão <marker>que se observa</marker> na empresa é péssima.</example>
-                <example correction="observadas">As tensões <marker>que se observam</marker> na empresa são péssimas.</example>
-                <example>A tensão sentida é do pior que há.</example>
-                <example>As tensões sentidas são do pior que há.</example>
+                <example correction="identificada">A falha <marker>que se identifica</marker> no sistema é preocupante.</example>
+                <example>A tensão que se observa diariamente na empresa é elevada.</example>
+                <example>A tensão que se observa na empresa todos os dias é elevada.</example>
+                <example>A mulher que se sente atraída por outra mulher.</example>
+                <example>A investigadora que se observa no espelho está preocupada.</example>
+                <example>A tensão observada na empresa é elevada.</example>
             </rule>
-            <rule> <!-- Male -->
+
+            <rule> <!-- Feminine plural -->
                 <pattern>
-                    <token regexp='yes'>os?|u(m|ns)</token>
-                    <token min='1' max='2' postag='N.+|AQ.+' postag_regexp='yes'/>
+                    <token regexp='yes'>as|umas</token>
+                    <token postag='NCFP.+' postag_regexp='yes' regexp='yes' inflected='yes'>alteração|anomalia|diferença|discrepância|falha|informação|ocorrência|situação|tendência|tensão|variação</token>
                     <marker>
                         <token>que</token>
                         <token>se</token>
-                        <token postag='VMIP3.+' postag_regexp='yes' regexp='yes' inflected='yes'>sentir|ver|ouvir|dizer|fazer|escrever|pensar|viver|observar|notar|perceber|registar|lembrar|recordar|medir|avaliar|julgar|considerar</token>
+                        <token postag='VMIP3P0' regexp='yes' inflected='yes'>analisar|avaliar|constatar|detetar|detectar|documentar|identificar|medir|observar|registar|registrar</token>
                     </marker>
+                    <token regexp='yes'>em|no|na|nos|nas</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='V[MAS]I.+' postag_regexp='yes'/>
                 </pattern>
-                <message>Use presente para o que acontece agora e particípio para o que já ocorreu ou é formal.</message>
-                <suggestion><match no='5' postag='VMIP3(.)0' postag_regexp='yes' postag_replace='VMP00$1M'/></suggestion>
+                <message>Para tornar a frase mais concisa, pondere utilizar o particípio passado, caso se preserve o sentido original.</message>
+                <suggestion><match no='5' postag='VMP00PF'/></suggestion>
+                <example correction="observadas">As tensões <marker>que se observam</marker> na empresa são péssimas.</example>
+                <example correction="identificadas">As falhas <marker>que se identificam</marker> no sistema são preocupantes.</example>
+                <example>As alterações que se observam e analisam são relevantes.</example>
+                <example>As investigadoras que se avaliam mutuamente são competentes.</example>
+                <example>As tensões observadas na empresa são elevadas.</example>
+            </rule>
+
+            <rule> <!-- Masculine singular -->
+                <pattern>
+                    <token regexp='yes'>o|um</token>
+                    <token postag='NCMS.+' postag_regexp='yes' regexp='yes' inflected='yes'>ambiente|comportamento|dado|efeito|erro|facto|fato|fenómeno|fenômeno|indicador|nível|parâmetro|padrão|problema|resultado|valor</token>
+                    <marker>
+                        <token>que</token>
+                        <token>se</token>
+                        <token postag='VMIP3S0' regexp='yes' inflected='yes'>analisar|avaliar|constatar|detetar|detectar|documentar|identificar|medir|observar|registar|registrar</token>
+                    </marker>
+                    <token regexp='yes'>em|no|na|nos|nas</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='V[MAS]I.+' postag_regexp='yes'/>
+                </pattern>
+                <message>Para tornar a frase mais concisa, pondere utilizar o particípio passado, caso se preserve o sentido original.</message>
+                <suggestion><match no='5' postag='VMP00SM'/></suggestion>
                 <example correction="observado">O ambiente <marker>que se observa</marker> na empresa é péssimo.</example>
+                <example correction="medido">O valor <marker>que se mede</marker> no laboratório é significativo.</example>
+                <example>O homem que se observa no espelho está preocupado.</example>
+                <example>O investigador que se considera competente apresentou o artigo.</example>
+                <example>O ambiente observado na empresa é agradável.</example>
+            </rule>
+
+            <rule> <!-- Masculine plural -->
+                <pattern>
+                    <token regexp='yes'>os|uns</token>
+                    <token postag='NCMP.+' postag_regexp='yes' regexp='yes' inflected='yes'>ambiente|comportamento|dado|efeito|erro|facto|fato|fenómeno|fenômeno|indicador|nível|parâmetro|padrão|problema|resultado|valor</token>
+                    <marker>
+                        <token>que</token>
+                        <token>se</token>
+                        <token postag='VMIP3P0' regexp='yes' inflected='yes'>analisar|avaliar|constatar|detetar|detectar|documentar|identificar|medir|observar|registar|registrar</token>
+                    </marker>
+                    <token regexp='yes'>em|no|na|nos|nas</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token postag='V[MAS]I.+' postag_regexp='yes'/>
+                </pattern>
+                <message>Para tornar a frase mais concisa, pondere utilizar o particípio passado, caso se preserve o sentido original.</message>
+                <suggestion><match no='5' postag='VMP00PM'/></suggestion>
                 <example correction="observados">Os ambientes <marker>que se observam</marker> na empresa são péssimos.</example>
-                <example>O clima sentido é do pior que há.</example>
-                <example>Os climas sentidos são do pior que há.</example>
+                <example correction="medidos">Os valores <marker>que se medem</marker> no laboratório são significativos.</example>
+                <example>Os dados que se analisam no laboratório e que se registam no relatório são importantes.</example>
+                <example>Os valores que se medem diariamente são diferentes.</example>
+                <example>Os investigadores que se observam no espelho estão preocupados.</example>
+                <example>Os valores medidos no laboratório são significativos.</example>
             </rule>
         </rulegroup>
 
