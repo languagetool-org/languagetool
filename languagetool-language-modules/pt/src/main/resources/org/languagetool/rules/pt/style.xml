@@ -16941,7 +16941,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='TOTALIZAR' name="✂️ 'perfazer um total de' → totalizar">
+        <rule id='TOTALIZAR' name="✂️ V. + um total de → V." type='style' tone_tags='clarity'>
+            <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+, 2026-12-17 -->
+            <!-- Preserve the original verb to avoid semantic changes. -->
+            <!-- Restrict the pattern to numerical quantities. -->
+
             <pattern>
                 <marker>
                     <token inflected='yes' regexp='yes'>alcançar|contabilizar|perfazer|somar|totalizar</token>
@@ -16949,12 +16953,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>total</token>
                     <token>de</token>
                 </marker>
-                <token postag='Z0.+|NC.+' postag_regexp='yes'/>
+                <token postag='Z0.+' postag_regexp='yes'/>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion><match no='1' postag='V.+' postag_regexp='yes'>totalizar</match></suggestion>
-            <example correction="totaliza">Isto <marker>perfaz um total de</marker> 10 equações.</example>
+            <message>Para tornar a frase mais concisa, pondere omitir a expressão &quot;um total de&quot;.</message>
+            <suggestion>\1</suggestion>
+            <example correction="perfaz">Isto <marker>perfaz um total de</marker> 10 equações.</example>
+            <example correction="alcançou">O projeto <marker>alcançou um total de</marker> 100 inscrições.</example>
+            <example correction="contabilizámos">Nós <marker>contabilizámos um total de</marker> 250 ocorrências.</example>
+            <example correction="contabilizamos">Nós <marker>contabilizamos um total de</marker> 250 ocorrências.</example>
+            <example correction="somaram">Os participantes <marker>somaram um total de</marker> 50 pontos.</example>
+            <example correction="totalizaram">As despesas <marker>totalizaram um total de</marker> 500 euros.</example>
             <example>Estiveram presentes 20 clubes que totalizaram 275 atletas.</example>
+            <example>O relatório apresenta um total de despesas superior ao previsto.</example>
+            <example>Contabilizou um total de votos inferior ao esperado.</example>
+            <example>Os participantes alcançaram os objetivos definidos.</example>
         </rule>
 
 
