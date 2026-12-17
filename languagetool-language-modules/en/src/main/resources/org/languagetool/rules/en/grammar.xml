@@ -21059,6 +21059,11 @@ USA
         <rulegroup id="SAVE_SAFE" name="save (safe)">
             <url>https://languagetool.org/insights/post/secure-vs-safe-word-choice/</url>
             <antipattern>
+                <token inflected="yes">live</token>
+                <token>safe</token>
+                <example>People could live safe and secure on their new land.</example>
+            </antipattern>
+            <antipattern>
                 <token case_sensitive="yes">SAVE</token>
                 <example>The program, known as SAVE.</example>
             </antipattern>
@@ -21143,11 +21148,6 @@ USA
                 <example correction="safe">Is it <marker>save</marker> to go there?</example>
             </rule>
             <rule>
-                <antipattern>
-                    <token inflected="yes">live</token>
-                    <token>safe</token>
-                    <example>People could live safe and secure on their new land.</example>
-                </antipattern>
                 <antipattern>
                     <token>need</token>
                     <token postag="RB" min="0" />
@@ -129465,7 +129465,8 @@ The accident victim died from her injuries.
                 <token postag="VB" />
             </antipattern>
             <antipattern>
-                <token inflected="yes" regexp="yes">be|seem</token>
+                <token inflected="yes" regexp="yes">be|seem|feel|become</token>
+                <token postag="RB" min="0" max="2"/>
                 <token>too</token>
                 <token regexp="yes">hurt|set|overcome</token>
                 <example>He is too set in his ways to change.</example>
