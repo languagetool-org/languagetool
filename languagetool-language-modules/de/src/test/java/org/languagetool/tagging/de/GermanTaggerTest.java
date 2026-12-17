@@ -51,6 +51,10 @@ public class GermanTaggerTest {
       "meistgewünscht/ADJ:GEN:SIN:FEM:GRU:SOL, meistgewünscht/ADJ:NOM:SIN:MAS:GRU:IND, " +
       "meistgewünscht/ADJ:NOM:SIN:MAS:GRU:SOL]", toSortedString(tagger.lookup("meistgewünschter")));
     assertEquals("meistgewünscht[meistgewünscht/ADJ:PRD:GRU]", toSortedString(tagger.lookup("meistgewünscht")));
+    assertEquals(new HashSet<>(AdjectiveTags.tagsForAdjE), getPosTags(tagger.lookup("meistgewünschte")));
+    assertEquals(new HashSet<>(AdjectiveTags.tagsForAdjEn), getPosTags(tagger.lookup("meistgewünschten")));
+    assertEquals(new HashSet<>(AdjectiveTags.tagsForAdjEm), getPosTags(tagger.lookup("meistgewünschtem")));
+    assertEquals(Collections.singleton("ADJ:PRD:GRU"), getPosTags(tagger.lookup("alufarben")));
   }
 
   @Test
@@ -668,6 +672,15 @@ public class GermanTaggerTest {
     assertThat(result4.get(0).getReadings().size(), is(7));
     String res4 = result4.toString();
     assertTrue(res4.contains("erstickend/PA1:DAT:SIN:FEM:GRU:SOL:VER"));
+  }
+
+  private Set<String> getPosTags(AnalyzedTokenReadings readings) {
+    assertNotNull(readings);
+    Set<String> tags = new HashSet<>();
+    for (AnalyzedToken reading : readings) {
+      tags.add(reading.getPOSTag());
+    }
+    return tags;
   }
 
   /**
