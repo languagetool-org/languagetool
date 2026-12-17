@@ -18528,13 +18528,27 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>O comportamento dos humanos e dos animais foi analisado.</example>
             </antipattern>
 
-            <!-- Protect non-restrictive relative clauses. -->
+            <!-- Protect comma-separated coordinated genitive complements. -->
             <antipattern>
                 <token>dos</token>
                 <token>humanos</token>
                 <token>,</token>
-                <token regexp='yes'>que|os|cujo|cuja|cujos|cujas</token>
+                <token regexp='yes'>de|d[ao]s?</token>
+                <example>O comportamento dos humanos, dos robôs e dos animais foi comparado.</example>
+                <example>A inteligência dos humanos, das máquinas e dos animais foi estudada.</example>
+                <example>Os sentimentos dos humanos, de outros primatas e de outros animais foram analisados.</example>
+            </antipattern>
+
+            <!-- Protect non-restrictive relative clauses introduced by punctuation. -->
+            <antipattern>
+                <token>dos</token>
+                <token>humanos</token>
+                <token regexp='yes'>,|—|–|-</token>
+                <token regexp='yes'>que|o|a|os|as|quem|cujo|cuja|cujos|cujas</token>
                 <example>O comportamento dos humanos, que habitam este planeta, é complexo.</example>
+                <example>O comportamento dos humanos — que foram observados no vídeo — foi analisado.</example>
+                <example>O comportamento dos humanos – que foram observados no vídeo – foi analisado.</example>
+                <example>O comportamento dos humanos, os quais participaram no estudo, foi analisado.</example>
             </antipattern>
 
             <!-- Masculine singular. -->
