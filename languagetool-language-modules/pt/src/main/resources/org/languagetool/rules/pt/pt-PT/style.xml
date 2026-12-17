@@ -435,6 +435,48 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     <category id='FORMAL_SPEECH_PT_PT' name='🇵🇹🤵 Linguagem Formal' type='style' tone_tags='formal'>
 
 
+    <rulegroup id='SIMPLIFICAR_POR_ISSO_AÍ_ASSIM_DAÍ_ISSO_PT' name="🇵🇹🤵 Lamentar que algo tenha acontecido" type='style' tone_tags='formal' tags='picky'>
+        <!-- IDEA shorten_it -->
+        <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+, 2026-12-17 -->
+        <!-- Avoid replacing causal connectors with semantically different adverbs. -->
+        <!-- Restrict the rule to conservative sentence-initial constructions. -->
+
+        <rule>
+            <pattern>
+                <token postag='SENT_START'/>
+                <token min='0' regexp='yes'>eu|nós</token>
+                <token regexp='yes' postag='VMIP1[SP]0' postag_regexp='yes'>lamento|lamentamos</token>
+                <token min='0'>muito</token>
+                <marker>
+                    <token>por</token>
+                    <token>isso</token>
+                    <token>ter</token>
+                    <token regexp='yes'>acontecido|ocorrido|sucedido</token>
+                </marker>
+                <token regexp='yes'>[.!]</token>
+            </pattern>
+            <message>Para uma formulação mais natural, pondere utilizar uma oração subordinada introduzida por &quot;que&quot;.</message>
+            <suggestion>que isso tenha \8</suggestion>
+            <example correction="que isso tenha acontecido">Lamento <marker>por isso ter acontecido</marker>.</example>
+            <example correction="que isso tenha acontecido">Lamento muito <marker>por isso ter acontecido</marker>.</example>
+            <example correction="que isso tenha ocorrido">Eu lamento muito <marker>por isso ter ocorrido</marker>.</example>
+            <example correction="que isso tenha sucedido">Nós lamentamos <marker>por isso ter sucedido</marker>.</example>
+            <example>Lamento que isso tenha acontecido.</example>
+            <example>Lamento isso ter acontecido.</example>
+            <example>Lamento, por isso, ter informado a chefe.</example>
+            <example>Lamento por isso ter acontecido algo tão grave.</example>
+            <example>Queria por isso ter informado a chefe.</example>
+            <example>Deveria por isso eu ter informado a chefe.</example>
+            <example>Decidi por isso abandonar o projeto.</example>
+            <example>O meu lamento por isso ter acontecido é sincero.</example>
+            <example>Lamento por isso ter falado com a chefe.</example>
+            <example>É importante por isso analisar os resultados.</example>
+            <example>Devemos por isso ter cuidado.</example>
+            <example>Podemos por isso concluir que a teoria está correta.</example>
+        </rule>
+    </rulegroup>
+
+
         <rule id='BICHA_DE_ESPERA' name="🇵🇹🤵 'Bicha' de espera → fila" type='style' tone_tags='formal'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
             <pattern>
@@ -5111,55 +5153,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rule>
 
 
-    <rulegroup id='SIMPLIFICAR_POR_ISSO_AÍ_ASSIM_DAÍ_ISSO_PT' name="🇵🇹✂️ por isso → aí/assim/daí/isso" type='style'>
-    <!-- IDEA shorten_it -->
-    <!--      Created by Marco A.G.Pinto, Portuguese rule 2022-01-24/25 (Checked/Enhanced) (1-JAN-2022+)      -->
-    <!--
-        Queria por isso ter informado a chefe. → Queria daí ter informado a chefe.
-        Deveria por isso eu ter informado a chefe. → Deveria aí eu ter informado a chefe.
-    -->
-        <rule>
-            <pattern>
-                <token negate_pos="yes" postag='VMIP.+|NC.+|AQ.+|DI.+|PI.+|RG' postag_regexp='yes'/>
-                <marker>
-                    <token>por</token>
-                    <token>isso</token>
-                </marker>
-                <token min="0" max="1" negate_pos="yes" postag='V.+' postag_regexp='yes'/>
-                <token postag='VMN0000|VMN03.+|VMIS2.+' postag_regexp='yes'/>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>aí</suggestion>
-            <suggestion>assim</suggestion>
-            <suggestion>daí</suggestion>
-            <example correction="aí|assim|daí">Queria <marker>por isso</marker> ter informado a chefe.</example>
-            <example>Quero assim saber a verdade.</example>
-        </rule>
-
-        <!--
-            Lamento por isso ter acontecido. → Lamento isso ter acontecido.
-            Lamento muito por isso ter acontecido. → Lamento muito isso ter acontecido.
-        -->
-        <rule>
-            <pattern>
-                <token postag='VMIP.+' postag_regexp='yes'/>
-                <token min="0" max="1" negate="yes">por</token>
-                <marker>
-                    <token>por</token>
-                    <token>isso</token>
-                </marker>
-                <token min="0" max="1" negate_pos="yes" postag='V.+' postag_regexp='yes'/>
-                <token postag='VMN0000'/>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>isso</suggestion>
-            <example correction="isso">Lamento <marker>por isso</marker> ter acontecido.</example>
-            <example correction="isso">Lamento muito <marker>por isso</marker> ter acontecido.</example>
-            <example>Lamento isso ter acontecido.</example>
-        </rule>
-    </rulegroup>
-
-
     <rulegroup id='SIMPLIFICAR_PP_OBJ_IND_V2' name="🇵🇹✂️ Pronome pessoal no dativo" type='style' tone_tags="objective">
         <!-- IDEA shorten_it -->
         <!-- Created by Marco A.G.Pinto, Portuguese rule 2022-09-16/20 (Checked/Enhanced) (25-JUL-2022+) -->
@@ -5781,7 +5774,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token regexp='yes'>a|com</token>
                     <token regexp='yes'>[0-9]+</token>
                 </pattern>
-                <message>Em contextos aritméticos, prefira um verbo mais corrente, como «adicionar».</message>
+                <message>Em contextos aritméticos, prefira um verbo mais corrente, como &quot;adicionar&quot;.</message>
                 <suggestion><match no='1' postag='V.+' postag_regexp='yes'>adicionar</match></suggestion>
                 <example correction="adicionamos">Se <marker>adimos</marker> 2 a 3, obtemos 5.</example>
                 <example>O herdeiro decidiu adir a herança.</example>
