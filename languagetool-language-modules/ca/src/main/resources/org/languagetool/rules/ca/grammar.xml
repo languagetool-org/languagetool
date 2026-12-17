@@ -8507,7 +8507,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     </marker>
                     <token postag="N.MS.*" postag_regexp="yes"><exception postag="N.[CF][SN].*|_GN_FS" postag_regexp="yes"/></token>
                 </pattern>
-                <message>¿Volíeu dir <suggestion>altre</suggestion> (davant d'un nom masculí? O bé hi manca una coma</message>
+                <message>¿Volíeu dir <suggestion>altre</suggestion> davant d'un nom masculí? Si no, potser hi manca una coma</message>
                 <suggestion>altra,</suggestion>
                 <example correction="altre|altra,">Aquells eren de l'<marker>altra</marker> bàndol.</example>
             </rule>
@@ -13729,11 +13729,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <antipattern>
                 <token inflected="yes">satisfer</token>
                 <token min="0">-li</token>
-                <token postag="[DA].*|PX.*" postag_regexp="yes" min="0" max="3"/>
-                <token regexp="yes" inflected="yes">necessitat|desig</token>
+                <token postag="[DA].*|PX.*" postag_regexp="yes" min="0" max="3"><exception>set</exception></token>
+                <token regexp="yes" inflected="yes">necessitat|desig|set|gana|fam|set_1</token>
                 <example>per a satisfer-li els desigs secrets</example>
                 <example>amb els desigs de satisfer-li les necessitats</example>
                 <example>i li satisfà les necessitats</example>
+                <example>Un got d'aigua freda li va satisfer la set.</example>
             </antipattern>
             <!-- <antipattern>
                 <token regexp="yes" inflected="yes">&verbs_no_intrans_consonant;|&verbs_no_intrans_vocal;<exception inflected="yes" regexp="yes">afectar|complaure|plaure</exception></token>
@@ -19783,6 +19784,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token>l'</token>
                 <token>home</token>
                 <example>El dissabte ha estat fet per a l'home, i no l'home per al dissabte.</example>
+            </antipattern>
+            <antipattern>
+                <token>tot</token>
+                <token>el</token>
+                <token regexp="yes">&dies_setmana;</token>
+                <example>Es va allargar tot el dissabte.</example>
             </antipattern>
             <rule>
                 <antipattern>
@@ -40949,7 +40956,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <pattern raw_pos="yes">
                     <token inflected="yes">anar</token>
                     <token>a</token>
-                    <token postag="NCFS000" regexp="yes">\p{Ll}.*a<exception regexp="yes">casa|missa|ca|comissaria|cura|escola|plaça</exception><exception regexp="yes">&noms_que_no_donen_infinitiu;</exception></token>
+                    <token postag="NCFS000" regexp="yes">\p{Ll}.*a<exception regexp="yes">casa|missa|ca|comissaria|cura|escola|plaça|impremta</exception><exception regexp="yes">&noms_que_no_donen_infinitiu;</exception></token>
                 </pattern>
                 <filter class="org.languagetool.rules.ca.CatalanSuppressMisspelledSuggestionsFilter" args="suppressMatch:true"/>
                 <message>Probablement hi falta un infinitiu.</message>
@@ -161330,8 +161337,10 @@ No t'ho explicaré, no cal que em burxis més-->
             </antipattern>
             <antipattern>
                 <token postag="NC.*" postag_regexp="yes"/>
+                <token min="0">no</token>
                 <token postag="AQ.*|V.P.*" postag_regexp="yes"/>
                 <token>però</token>
+                <token min="0" regexp="yes">no|sí</token>
                 <token postag="AQ.*|V.P.*" postag_regexp="yes"/>
                 <token regexp="yes">de|d'</token>
                 <example>un descens lent però progresssiu de la població.</example>
