@@ -5373,23 +5373,69 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rule>
 
 
-        <rule id='QUE_SE_VERBO_PART_PASSADO' name="🇵🇹✂️ 'Que se Verbo' → Verbo Part. Passado">
-           <pattern>
-                <token postag='NC[^C].+' postag_regexp='yes'><exception postag_regexp='yes' postag='RG|SPS0.+'/></token>
-                <marker>
-                    <token>que</token>
-                    <token>se</token>
-                    <token postag='VMIP3.+' postag_regexp='yes' regexp='yes' inflected='yes'>abater|abrir|acumular|aguçar|alojar|aplicar|apressar|assemelhar|associar|atirar|atribuir|basear|carregar|chamar|concentrar|concluir|converter|cruzar|dançar|depositar|depreender|desejar|denominar|desenvolver|designar|destacar|dever|disputar|distinguir|distribuir|dividir|efetivar|elevar|encaixar|encarregar|entregar|envolver|erguer|esconder|escrever|escutar|esperar|expandir|falar|formar|gastar|inclinar|infiltrar|inserir|interessar|juntar|lançar|levar|ligar|localizar|manifestar|materializar|movimentar|observar|obter|ofender|oferecer|ouvir|pagar|perder|pregar|preocupar|projetar|ramificar|realizar|referir|reger|repetir|reunir|situar|sobrepor|sofrer|somar|tecer|transmitir|usar|utilizar|ver|viver</token> <!-- Add verbs as found -->
-                    
-                </marker>
-                <token regexp='yes'>[àa]s?|aos?|com|em|n[ao]s?|n(um|uns)|numas?|para|por</token>
-                <token postag='V.+|NP.+|NC.+|AQ.+|Z0.+|SPS00|(SPS00:)?[DP].+' postag_regexp='yes'/>
-            </pattern>
-            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:V.* postagFrom:1 postagSelect:NC(.)(.).* postagReplace:VMP00[\b2][\b1].*" />
-            <message>Com esta sugestão, ambas as frases comunicam a mesma ideia-base e podem ser usadas intercambiavelmente na maioria dos contextos.</message>
-            <suggestion>{suggestion}</suggestion>
-            <example correction="levado">O Rui calcula o tempo <marker>que se leva</marker> a percorrer cada cidade.</example>
-        </rule>
+        <rulegroup id='QUE_SE_VERBO_PART_PASSADO' name="🇵🇹✂️ 'Que se + verbo' → Particípio passado" type='style'>
+            <!-- IDEA shorten_it -->
+            <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+ (2026-12-18) -->
+
+            <!-- Singular -->
+            <rule>
+                <pattern>
+                    <token postag='NC[MF]S.*' postag_regexp='yes'
+                           regexp='yes'>abordagem|algoritmo|amostra|dado|documento|equipamento|estratégia|ferramenta|instrumento|material|metodologia|método|modelo|procedimento|processo|recurso|técnica|tecnologia</token>
+                    <marker>
+                        <token>que</token>
+                        <token>se</token>
+                        <token postag='VMIP3S.*' postag_regexp='yes'
+                               regexp='yes' inflected='yes'>adotar|analisar|aplicar|avaliar|empregar|examinar|implementar|usar|utilizar</token>
+                    </marker>
+                    <token regexp='yes'>em|n[ao]s?|num|nuns|numas?</token>
+                    <token min='0' postag='AQ.+|D.+' postag_regexp='yes'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                    <token min='0' postag='AQ.+|NC.+' postag_regexp='yes'/>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter"
+                        args="lemmaFrom:4 lemmaSelect:V.* postagFrom:1 postagSelect:NC(.)(.).* postagReplace:VMP00[\b2][\b1].*" />
+                <message>Para tornar a frase mais concisa, pondere utilizar o particípio passado, caso não seja necessário preservar o valor temporal da oração relativa.</message>
+                <suggestion>{suggestion}</suggestion>
+                <example correction="utilizado">O manual descreve o método <marker>que se utiliza</marker> no laboratório.</example>
+                <example correction="empregada">O relatório identifica a técnica <marker>que se emprega</marker> na análise.</example>
+                <example correction="aplicada">Esta é a metodologia <marker>que se aplica</marker> em contexto académico.</example>
+                <example>Conheço uma pessoa que se preocupa com os animais.</example>
+                <example>O Rui calcula o tempo que se leva a percorrer cada cidade.</example>
+                <example>O manual descreve o método que se utiliza no laboratório e que permite obter melhores resultados.</example>
+                <example>O relatório apresenta o método que se deve utilizar.</example>
+            </rule>
+
+            <!-- Plural -->
+            <rule>
+                <pattern>
+                    <token postag='NC[MF]P.*' postag_regexp='yes'
+                           regexp='yes'>abordagens|algoritmos|amostras|dados|documentos|equipamentos|estratégias|ferramentas|instrumentos|materiais|metodologias|métodos|modelos|procedimentos|processos|recursos|técnicas|tecnologias</token>
+                    <marker>
+                        <token>que</token>
+                        <token>se</token>
+                        <token postag='VMIP3P.*' postag_regexp='yes'
+                               regexp='yes' inflected='yes'>adotar|analisar|aplicar|avaliar|empregar|examinar|implementar|usar|utilizar</token>
+                    </marker>
+                    <token regexp='yes'>em|n[ao]s?|num|nuns|numas?</token>
+                    <token min='0' postag='AQ.+|D.+' postag_regexp='yes'/>
+                    <token postag='NC.+|NP.+' postag_regexp='yes'/>
+                    <token min='0' postag='AQ.+|NC.+' postag_regexp='yes'/>
+                    <token regexp='yes'>[.!?]</token>
+                </pattern>
+                <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter"
+                        args="lemmaFrom:4 lemmaSelect:V.* postagFrom:1 postagSelect:NC(.)(.).* postagReplace:VMP00[\b2][\b1].*" />
+                <message>Para tornar a frase mais concisa, pondere utilizar o particípio passado, caso não seja necessário preservar o valor temporal da oração relativa.</message>
+                <suggestion>{suggestion}</suggestion>
+                <example correction="utilizados">O manual descreve os métodos <marker>que se utilizam</marker> no laboratório.</example>
+                <example correction="aplicadas">O relatório identifica as técnicas <marker>que se aplicam</marker> no setor.</example>
+                <example correction="empregadas">Estas são as ferramentas <marker>que se empregam</marker> na investigação.</example>
+                <example>As pessoas que se interessam pela ciência são curiosas.</example>
+                <example>O relatório descreve os métodos que se utilizam no laboratório e que permitem analisar os dados.</example>
+                <example>Estes são os procedimentos que se devem implementar.</example>
+            </rule>
+        </rulegroup>
 
 
     <rulegroup id='SIMPLIFICAR_SER_IGUAL_IGUALAR' name="🇵🇹✂️ Ser igual a → igualar" type='style'>
