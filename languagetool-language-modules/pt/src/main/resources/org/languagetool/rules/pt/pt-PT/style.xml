@@ -5567,6 +5567,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>Explicou-o para vós.</example>
         </antipattern>
 
+        <antipattern> <!-- Protect ambiguous sentence-initial noun phrases -->
+            <token postag='SENT_START'/>
+            <token postag='NC.+' postag_regexp='yes'/>
+            <token>para</token>
+            <token regexp='yes'>mim|ti|el[ae]s?|nós|vós|vocês?</token>
+            <example>Telefone para mim.</example>
+            <example>Pergunta para vocês.</example>
+            <example>Conta para ti.</example>
+        </antipattern>
+
         <rule> <!-- MIM → ME -->
             <pattern>
                 <token postag='SENT_START'/>
