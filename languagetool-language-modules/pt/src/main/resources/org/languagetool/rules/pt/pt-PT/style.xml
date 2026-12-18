@@ -5553,6 +5553,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             coordinated complements and emphatic pronouns.
         -->
 
+        <antipattern> <!-- Protect verbs with attached clitic pronouns -->
+            <token postag='V[^:]*:.+' postag_regexp='yes'/>
+            <token>para</token>
+            <token regexp='yes'>mim|ti|el[ae]s?|nós|vós|vocês?</token>
+            <example>Explica-o para mim.</example>
+            <example>Explicou-o para ti.</example>
+            <example>Explicou-o para ela.</example>
+            <example>Explicou-o para você.</example>
+            <example>Explicou-o para eles.</example>
+            <example>Explicou-o para vocês.</example>
+            <example>Explicaram-no para nós.</example>
+            <example>Explicou-o para vós.</example>
+        </antipattern>
+
         <rule> <!-- MIM → ME -->
             <pattern>
                 <token postag='SENT_START'/>
