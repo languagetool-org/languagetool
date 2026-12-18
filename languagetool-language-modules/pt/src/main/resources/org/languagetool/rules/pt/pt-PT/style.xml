@@ -3689,28 +3689,31 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rulegroup>
 
 
-        <rule id='PARA_NADA_DESNECESSARIAMENTE' name="🇵🇹🤵 Para nada → desnecessariamente" tone_tags='formal'>
-            <!-- Used ChatGPT 4o for enhancements and extra accuracy -->
-            <antipattern>
-                <token>não</token>
-                <token regexp='yes' inflected='yes'>conceder|concluir|determinar|esperar|finalizar|obter</token> <!-- Exceptions for below -->
-                <token min='0' max='1' postag='V.+' postag_regexp='yes'/>
-                <token min='0' regexp='yes'>[ao]s?|u(m|ns)|umas?|nu(m|ns)|numas?</token>
-                <token postag='N.[MF].+' postag_regexp='yes'/>
-                <example>Quando você vai para o treinamento de futebol, não espera conseguir nomeações presidenciais para nada.</example>
-            </antipattern>
+        <rule id='PARA_NADA_EM_VAO' name="🇵🇹🤵 Para nada → em vão" type='style' tone_tags='formal'>
+            <!-- Rewritten with ChatGPT 6.2, 2026-12-18, for the 2026+ disambiguator -->
+
             <pattern>
-                <token regexp='yes' inflected='yes'>adjudicar|administrar|afligir|aguardar|ajudar|analisar|antecipar|aplicar|arranjar|assentar|assistir|assumir|atuar|atribuir|auxiliar|avaliar|causar|coagir|comandar|completar|complicar|conceder|concluir|conduzir|conseguir|conservar|considerar|consumir|coordenar|criar|decidir|delegar|desenvolver|desenhar|desencadear|despender|desperdiçar|determinar|dirigir|dispor|dissipar|efec?tuar|elaborar|embaralhar|embaraçar|empregar|encarregar|entregar|entravar|esbanjar|esculpir|esperar|estimular|estruturar|exercer|executar|explicar|ficar|finalizar|forçar|formular|funcionar|gerar|gerenciar|gerir|governar|guiar|incentivar|induzir|iniciar|insistir|justificar|lidar|liderar|manipular|manusear|misturar|modelar|moldar|motivar|obrigar|obter|operar|optar|organizar|originar|permanecer|performar|persuadir|planear|planejar|praticar|preservar|preparar|prever|produzir|programar|projec?tar|provocar|realizar|reafirmar|resolver|reiterar|solucionar|suportar|suscitar|teimar|terminar|tratar|utilizar|usar</token>
-                <token min='0' regexp='yes'>[ao]s?|u(m|ns)|umas?|nu(m|ns)|numas?</token>
-                <token skip='4' postag='N.[MF].+' postag_regexp='yes'/>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|ele|ela|nós|vós|eles|elas</token>
+                <token regexp='yes' inflected='yes' postag='VMIS[123][SP]0P?' postag_regexp='yes'>aguardar|esperar</token>
+                <token regexp='yes'>um|uma|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|vários|várias|alguns|algumas|muitos|muitas|\d+</token>
+                <token regexp='yes'>&expressoes_de_tempo_simples;</token>
                 <marker>
                     <token>para</token>
                     <token>nada</token>
                 </marker>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>Num contexto formal empregue <suggestion>desnecessariamente</suggestion>.</message>
-            <example correction="desnecessariamente">A Ana utiliza equações complicadas <marker>para nada</marker>.</example>
-            <example correction="desnecessariamente">O Pedro cria os mapas com demasiadas cores <marker>para nada</marker>.</example>
+            <message>Num contexto formal, pondere empregar <suggestion>em vão</suggestion> para exprimir a ausência do resultado pretendido.</message>
+            <example correction="em vão">Esperei duas horas <marker>para nada</marker>.</example>
+            <example correction="em vão">Nós esperámos vários dias <marker>para nada</marker>.</example>
+            <example correction="em vão">Aguardei uma hora <marker>para nada</marker>.</example>
+            <example>Não esperei duas horas para nada.</example>
+            <example>Esperei duas horas para nada acontecer.</example>
+            <example>Este equipamento não serve para nada.</example>
+            <example>Não preciso dessa ferramenta para nada.</example>
+            <example>A Ana utiliza equações complicadas para nada.</example>
+            <example>O Pedro cria os mapas com demasiadas cores para nada.</example>
         </rule>
 
 
