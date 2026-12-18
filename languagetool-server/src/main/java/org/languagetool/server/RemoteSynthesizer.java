@@ -46,7 +46,7 @@ public class RemoteSynthesizer extends SynthesizeServerGrpc.SynthesizeServerImpl
       log.error("AnalyzedToken is null. Language: " + languageCode + ", Token:" + atrs + ", postagSelect: " + postagSelect);
       return null;
     }
-    if (lemmaReplace != null & !lemmaReplace.isEmpty()) {
+    if (lemmaReplace != null && !lemmaReplace.isEmpty()) {
       atr = new AnalyzedToken(atr.getToken(), atr.getPOSTag(), lemmaReplace);
     }
     String postagReplaceFinal = null;
