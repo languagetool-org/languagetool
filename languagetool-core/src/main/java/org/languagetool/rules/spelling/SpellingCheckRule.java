@@ -30,12 +30,9 @@ import org.languagetool.rules.ITSIssueType;
 import org.languagetool.rules.Rule;
 import org.languagetool.rules.RuleMatch;
 import org.languagetool.rules.SuggestedReplacement;
-import org.languagetool.rules.patterns.PatternToken;
-import org.languagetool.rules.patterns.PatternTokenBuilder;
 import org.languagetool.rules.spelling.suggestions.SuggestionsOrderer;
 import org.languagetool.rules.spelling.suggestions.SuggestionsOrdererFeatureExtractor;
 import org.languagetool.rules.spelling.suggestions.SuggestionsRanker;
-import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
 import org.languagetool.tokenizers.WordTokenizer;
 import org.languagetool.tools.StringTools;
 
@@ -101,7 +98,7 @@ public abstract class SpellingCheckRule extends Rule {
   private volatile String[] wordsToBeIgnoredDictionary = null;
   private volatile String[] wordsToBeIgnoredDictionaryIgnoreCase = null;
 
-  protected SpellerSuppressions suppressions = new SpellerSuppressions(List.of(), List.of());
+  protected SpellerSuppressions suppressions = new SpellerSuppressions(List.of(), new String[0][]);
   private boolean considerIgnoreWords = true;
   private boolean convertsCase = false;
   protected int ignoreWordsWithLength = 0;
@@ -128,7 +125,7 @@ public abstract class SpellingCheckRule extends Rule {
     this.language = language;
     this.languageModel = languageModel;
     if (userConfig != null && !userConfig.getAcceptedWords().isEmpty()) {
-      addSuppressions(new SpellerSuppressions(userConfig.getAcceptedWords(), List.of()));
+      addSuppressions(new SpellerSuppressions(userConfig.getAcceptedWords(), new String[0][]));
     }
     setLocQualityIssueType(ITSIssueType.Misspelling);
   }
@@ -243,7 +240,7 @@ public abstract class SpellingCheckRule extends Rule {
    * can also deal with phrases.
    */
   public void addIgnoreTokens(List<String> tokens) {
-    addSuppressions(new SpellerSuppressions(tokens, List.of()));
+    addSuppressions(new SpellerSuppressions(tokens, new String[0][]));
   }
 
   private void updateIgnoredWordDictionary() {
@@ -421,7 +418,7 @@ public abstract class SpellingCheckRule extends Rule {
   }
 
   protected SpellerSuppressions loadSuppressions(List<String> lines) {
-    return new SpellerSuppressions(lines, tokenizeNewWords() ? language.getWordTokenizer() : null, language);
+    return new SpellerSuppressions(lines, tokenizeNewWords() ? language.getWordTokenizer() : null);
   }
 
   /**
@@ -561,47 +558,28 @@ public abstract class SpellingCheckRule extends Rule {
    * @since 3.3
    */
   public void acceptPhrases(List<String> phrases) {
-    List<List<PatternToken>> antiPatterns = new ArrayList<>();
+    List<String[]> multitokenExclusions = new ArrayList<>();
     for (String phrase : phrases) {
       String[] parts = phrase.split(" ");
-      List<PatternToken> patternTokens = new ArrayList<>();
-      int i = 0;
-      boolean startsLowercase = false;
-      for (String part : parts) {
-        if (i == 0 && !part.equals(StringTools.uppercaseFirstChar(part))) {
-          startsLowercase = true;
-        }
-        patternTokens.add(new PatternTokenBuilder().csToken(part).build());
-        i++;
-      }
-      antiPatterns.add(patternTokens);
-      if (startsLowercase) {
-        antiPatterns.add(getTokensForSentenceStart(parts));
+      multitokenExclusions.add(parts);
+      if (!parts[0].equals(StringTools.uppercaseFirstChar(parts[0]))) {
+        multitokenExclusions.add(getTokensForSentenceStart(parts));
       }
     }
-    addSuppressions(new SpellerSuppressions(List.of(), makeAntiPatterns(antiPatterns, language)));
+    addSuppressions(new SpellerSuppressions(List.of(), multitokenExclusions.toArray(String[][]::new)));
   }
 
-  private static List<PatternToken> getTokensForSentenceStart(String[] parts) {
-    List<PatternToken> ucPatternTokens = new ArrayList<>();
-    int j = 0;
-    for (String part : parts) {
-      if (j == 0) {
-        // at sentence start, we also need to accept a phrase that starts with an uppercase char:
-        String uppercased = StringTools.uppercaseFirstChar(part);
-        ucPatternTokens.add(new PatternTokenBuilder().posRegex(JLanguageTool.SENTENCE_START_TAGNAME).build());
-        ucPatternTokens.add(new PatternTokenBuilder().csToken(uppercased).build());
-      } else {
-        ucPatternTokens.add(new PatternTokenBuilder().csToken(part).build());
-      }
-      j++;
-    }
-    return ucPatternTokens;
+  private static String[] getTokensForSentenceStart(String[] parts) {
+    String[] tokens = new String[parts.length + 1];
+    tokens[0] = "";  // the artificial SENT_START token
+    System.arraycopy(parts, 0, tokens, 1, parts.length);
+    tokens[1] = StringTools.uppercaseFirstChar(tokens[1]);
+    return tokens;
   }
 
   @Override
-  public List<DisambiguationPatternRule> getAntiPatterns() {
-    return suppressions.antiPatterns;
+  protected AnalyzedSentence getSentenceWithImmunization(AnalyzedSentence sentence) {
+    return suppressions.getSentenceWithImmunization(sentence);
   }
 
   /**

@@ -11,7 +11,7 @@ class GermanSpellerSuppressions extends SpellerSuppressions {
   final Set<String> wordsToBeIgnoredInCompounds = new ObjectOpenHashSet<>();
 
   GermanSpellerSuppressions(List<String> lines, Language language, Set<String> wordsToBeIgnoredInCompounds) {
-    super(lines, language.getWordTokenizer(), language);
+    super(lines, language.getWordTokenizer());
     this.wordsToBeIgnoredInCompounds.addAll(wordsToBeIgnoredInCompounds);
   }
 
