@@ -5118,7 +5118,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-    <rulegroup id='SIMPLIFICAR_REPETICAO_AUXILIAR_VERBO' name="🇵🇹✂️ Eliminação da redundância de auxiliar" type='style' tone_tags="objective">
+    <rulegroup id='SIMPLIFICAR_REPETICAO_AUXILIAR_VERBO' name="🇵🇹✂️ Eliminação da redundância de auxiliar" type='style' tone_tags='objective'>
         <!-- IDEA shorten_it -->
         <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-10-14 (25-JUL-2022+) -->
         <!--
@@ -5170,27 +5170,34 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rulegroup>
 
 
-    <rule id='SIMPLIFICAR_TAMBÉM_O_VERBO_PT_PT' name="🇵🇹✂️ Evitar redundância de adjetivos" tone_tags='clarity'>
-        <!-- IDEA shorten_it -->
-        <!-- ChatGPT 5 and new disambiguator for 2026+ -->
-        <pattern>
-            <token postag='N.+|AQ.+' postag_regexp='yes'/>
-            <token>que</token>
-            <token postag='V.+' postag_regexp='yes'/>
-            <token min='1' max='2' postag='NC.+|AQ.+' postag_regexp='yes'/>
-            <token min='1' max='3' postag='_PUNCT'/> <!-- max='3' for _TRESPONTOS -->
-            <marker>
-                <token postag='PD.+|DD.+|PP3.+' postag_regexp='yes'/>
-                <token regexp='yes'>até|igualmente|inclusive|também</token>
-                <token><match no='2'/></token>
-                <token><match no='3'/></token>
-            </marker>
-        </pattern>
-        <message>Evite a redundância para melhorar a clareza da perífrase.</message>
-        <suggestion>\6 \7 o \8</suggestion>
-        <example correction="esta também o é">Fiz a formação MULTIBANCO que é obrigatória; <marker>esta também é obrigatória</marker>?</example>
-        <example correction="esta igualmente o é">Fiz a formação que é obrigatória... <marker>esta igualmente é obrigatória</marker>?</example>
-    </rule>
+        <rule id='SIMPLIFICAR_TAMBÉM_O_VERBO_PT_PT' name="🇵🇹✂️ Evitar a repetição do predicativo" type='style' tone_tags='clarity'>
+            <!-- IDEA shorten_it -->
+            <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+ (2026-12-18) -->
+
+            <pattern>
+                <token postag='N.+|AQ.+' postag_regexp='yes'/>
+                <token>que</token>
+                <token regexp='yes'>é|são|era|eram|foi|foram|será|serão|seria|seriam</token>
+                <token postag='AQ.+' postag_regexp='yes'/>
+                <token min='1' max='3' regexp='yes'>[,;:!?…]|\.{1,3}</token>
+                <marker>
+                    <token regexp='yes'>est[ea]s?|ess[ea]s?|aquel[ea]s?|el[ea]s?|isto|isso|aquilo</token>
+                    <token regexp='yes'>até|igualmente|inclusive|inclusivamente|também</token>
+                    <token><match no='2'/></token>
+                    <token postag='AQ.+' postag_regexp='yes'><match no='3'/></token>
+                </marker>
+                <token regexp='yes'>[.!?;…]|\.{2,3}</token>
+            </pattern>
+            <message>Para evitar a repetição do adjetivo, pondere substituí-lo pelo pronome invariável &quot;o&quot;.</message>
+            <suggestion>\6 \7 o \8</suggestion>
+            <example correction="esta também o é">Fiz a formação MULTIBANCO que é obrigatória; <marker>esta também é obrigatória</marker>?</example>
+            <example correction="esta igualmente o é">Fiz a formação que é obrigatória... <marker>esta igualmente é obrigatória</marker>?</example>
+            <example correction="estes também o são">Conheço os procedimentos que são obrigatórios; <marker>estes também são obrigatórios</marker>?</example>
+            <example correction="este também o era">Conheci um método que era eficaz; <marker>este também era eficaz</marker>.</example>
+            <example>Conheço um método que parece eficaz; este também parece eficaz.</example>
+            <example>Fiz a formação que é obrigatória; esta também é necessária.</example>
+            <example>Fiz a formação que é obrigatória; esta também é obrigatória para os técnicos.</example>
+        </rule>
 
 
       <rule id='SIMPLIFICAR_A_SER_PP_A_INF' name="🇵🇹✂️ há + [Adv.] + Quant. + 'a ser Part.P.' → 'a Inf." type='style'>
