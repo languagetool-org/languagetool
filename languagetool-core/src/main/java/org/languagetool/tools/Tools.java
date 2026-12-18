@@ -127,7 +127,9 @@ public final class Tools {
       }
     }
     if (externalBitextRuleFile != null) {
-      bRules.addAll(ruleLoader.getRules(new FileInputStream(externalBitextRuleFile), externalBitextRuleFile.getAbsolutePath()));
+      try (InputStream extIs = new FileInputStream(externalBitextRuleFile)) {
+        bRules.addAll(ruleLoader.getRules(extIs, externalBitextRuleFile.getAbsolutePath()));
+      }
     }
     
     //load the false friend rules in the bitext mode:
