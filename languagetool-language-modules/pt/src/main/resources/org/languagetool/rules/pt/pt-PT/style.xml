@@ -5410,10 +5410,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>recordes?</token>
             </pattern>
             <message>Se se refere à obtenção de um resultado equivalente, pondere utilizar o verbo &quot;igualar&quot;.</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>igualar</match> <match no='5' regexp_match='^a' regexp_replace=''/></suggestion>
+            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>igualar</match> <match no='5' regexp_match='(?iu)^a' regexp_replace='' case_conversion='alllower'/></suggestion>
             <example correction="igualou o">A pontuação <marker>foi igual ao</marker> recorde anterior.</example>
             <example correction="igualaram os">Os tempos <marker>foram iguais aos</marker> recordes nacionais.</example>
             <example correction="iguala o">O resultado <marker>é igual ao</marker> recorde mundial.</example>
+            <example correction="iguala o">O resultado <marker>é igual AO</marker> recorde mundial.</example>
+            <example correction="igualaram os">Os tempos <marker>foram iguais AOS</marker> recordes nacionais.</example>
             <example>A soma é igual a zero.</example>
             <example>O resultado é igual ao valor esperado.</example>
             <example>O meu carro é igual ao teu.</example>
@@ -5435,9 +5437,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token regexp='yes'>anterior(es)?|históric[ao]s?|naciona(l|is)|mundia(l|is)|olímpic[ao]s?</token>
             </pattern>
             <message>Se se refere à obtenção de um resultado equivalente, pondere utilizar o verbo &quot;igualar&quot;.</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>igualar</match> <match no='5' regexp_match='^à' regexp_replace='a'/></suggestion>
+            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>igualar</match> <match no='5' regexp_match='(?iu)^à' regexp_replace='a' case_conversion='alllower'/></suggestion>
             <example correction="igualou a">A pontuação <marker>foi igual à</marker> marca anterior.</example>
             <example correction="igualaram as">As pontuações <marker>foram iguais às</marker> marcas anteriores.</example>
+            <example correction="igualou a">A pontuação <marker>foi igual À</marker> marca anterior.</example>
+            <example correction="igualaram as">As pontuações <marker>foram iguais ÀS</marker> marcas anteriores.</example>
             <example>Esta camisola é igual à minha.</example>
             <example>A soma é igual à soma dos valores anteriores.</example>
             <example>A qualidade é igual à da versão anterior.</example>
