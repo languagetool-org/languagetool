@@ -2831,6 +2831,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>En l'adreça URL introduïda abans.</example>
             </rule>
         </rulegroup>
+        <rule id="ESTATS_MEMBRES" name="estats membre -> estats membres">
+            <pattern>
+                <token regexp="yes">estats|països</token>
+                <token min="0">-</token>
+                <token>membre</token>
+            </pattern>
+            <message>Forma de plural adequada.</message>
+            <suggestion>\1 membres</suggestion>
+            <example correction="estats membres">Incloïa tots els <marker>estats membre</marker>.</example>
+        </rule>
         <rule id="HIPOTESIS_PLURAL" name="hipòtesi -> hipòtesis">
             <pattern>
                 <token postag="V.[IS]..P.." postag_regexp="yes"/>
@@ -65513,6 +65523,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <message>S'escriu sense guionet.</message>
                 <suggestion>\1 \3</suggestion>
                 <example correction="estat nació">Era un <marker>estat-nació</marker> antic.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp="yes">estats|països</token>
+                    <token>-</token>
+                    <token regexp="yes">membre|membres</token>
+                </pattern>
+                <message>S'escriu sense guionet.</message>
+                <suggestion><match no="1" case_conversion="alllower"/> <match no="3" regexp_match="^.*$" regexp_replace="membres" case_conversion="alllower"/></suggestion>
+                <example correction="estats membres">Eren <marker>estats-membre</marker>.</example>
+                <example correction="estats membres">Eren <marker>Estats-Membres</marker>.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp="yes">estat|país</token>
+                    <token>-</token>
+                    <token regexp="yes">membre|membres</token>
+                </pattern>
+                <message>S'escriu sense guionet.</message>
+                <suggestion><match no="1" case_conversion="alllower"/> <match no="3" regexp_match="^.*$" regexp_replace="membre" case_conversion="alllower"/></suggestion>
+                <example correction="estat membre">Era un <marker>Estat-membres</marker>.</example>
+                <example correction="estat membre">Era un <marker>estat-Membre</marker>.</example>
             </rule>
         </rulegroup>
         <rulegroup id="NOMBRE_SEPARAT" name="nombres que cal separar de la paraula">
