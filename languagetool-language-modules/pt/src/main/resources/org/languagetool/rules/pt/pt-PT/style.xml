@@ -5544,157 +5544,203 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rulegroup>
 
 
-    <rulegroup id='VERBO_PARA_PRONOME_PESSOAL_V2' name="🇵🇹✂️ Verbo + para + pronome → verbo com pronome hifenizado" type='style' tone_tags='formal'>
-        <!-- Used ChatGPT 4o for enhancements and extra accuracy -->
-        <!-- 2026: Replace the pronouns in the APs with PP.+ and test, also try to use all verbs after disambiguator is all fixed -->
+    <rulegroup id='VERBO_PARA_PRONOME_PESSOAL_V2' name="🇵🇹🤵✂️ Verbo de comunicação + para + pronome → verbo com pronome átono" type='style' tone_tags='formal'>
+        <!-- IDEA shorten_it -->
+        <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+ (2026-12-18) -->
+        <!--
+            Restrict the rule to safe cases of enclisis.
+            Avoid semantic changes, proclisis, mesoclisis,
+            coordinated complements and emphatic pronouns.
+        -->
 
-        <antipattern> <!-- Limit the rule to specific verbs (ChatGPT 4o) -->
-            <token postag='V.+' postag_regexp='yes'>
-                <exception inflected='yes' regexp='yes'>agradecer|anunciar|apresentar|atribuir|avisar|cobrar|comunicar|confessar|confiar|contar|dar|devolver|dizer|emprestar|ensinar|entregar|enviar|escrever|explicar|informar|ligar|mostrar|oferecer|pagar|pedir|perguntar|prometer|propor|recomendar|responder|telefonar</exception></token>
+        <antipattern> <!-- Protect verbs with attached clitic pronouns -->
+            <token postag='V[^:]*:.+' postag_regexp='yes'/>
             <token>para</token>
-            <token postag='PP.+' postag_regexp='yes'/>
+            <token regexp='yes'>mim|ti|el[ae]s?|nós|vós|vocês?</token>
+            <example>Explica-o para mim.</example>
+            <example>Explicou-o para ti.</example>
+            <example>Explicou-o para ela.</example>
+            <example>Explicou-o para você.</example>
+            <example>Explicou-o para eles.</example>
+            <example>Explicou-o para vocês.</example>
+            <example>Explicaram-no para nós.</example>
+            <example>Explicou-o para vós.</example>
         </antipattern>
 
-        <antipattern> <!-- The gerund doesn't sound very fluid or natural in European Portuguese -->
-            <token postag='VMG0000' postag_regexp='no'/>
-            <token>para</token>
-            <token regexp='yes'>mim|tu|ti|si|vocês?|el[ae]s?|nós|vós</token>
-            <example>Justamente agora estou telefonando para você.</example>
-            <example>Estive ligando para você a noite toda.</example>
-            <example>Eu realmente não entendo o que você está dizendo para mim.</example>
-            <example>Estou escrevendo para ela.</example>
-            <example>O que você está pedindo para nós exatamente?</example>
-            <example>Estão ligando para você.</example>
-            <example>O que ela está dando para você?</example>
-        </antipattern>
-
-        <antipattern>
-            <token postag='VMSP3.+|VMIS1.+' postag_regexp='yes'/>
-            <token>para</token>
-            <token regexp='yes'>ti|si|vocês?|vós</token>
-            <token postag='RN|DD.+|PI.+|NC.+|AQ.+' postag_regexp='yes'><exception postag='RG|PD.+' postag_regexp='yes'/></token>
-            <example>"Eu quero esse livro", disse para si mesmo.</example>
-            <example>Eu disse para vocês não se mexerem.</example>
-            <example>Tom, eu disse para você não me ligar.</example>
-            <example>Diga algumas palavras sábias. Se ninguém estiver por perto para ouvi-las, então as diga para si mesmo.</example>
-            <example>Flavia disse para si mesma que não devia esperar mais para instalar o interfone.</example>
-            <example>"O que eu devo fazer agora?" Ela disse para si própria.</example>
-            <example>Ela disse para si mesma que não havia motivo para pânico.</example>
-        </antipattern>
-
-        <antipattern>
+        <antipattern> <!-- Protect ambiguous sentence-initial noun phrases -->
+            <token postag='SENT_START'/>
             <token postag='NC.+' postag_regexp='yes'/>
             <token>para</token>
-            <token regexp='yes'>ti|si|vocês?|vós</token>
-            <example>Recomendado para você: Muçulmanos podem celebrar festas não-religiosas?</example>
-            <example>Telefone para você.</example>
-            <example>Eu tomei conta para você.</example>
-            <example>"Mary, telefone para ti." "Deixa-me adivinhar: é o Tom?"</example>
-            <example>É bom utilizar essas guloseimas como um disfarce, caso não dê para você escovar os dentes e a língua.</example>
+            <token regexp='yes'>mim|ti|el[ae]s?|nós|vós|vocês?</token>
+            <example>Telefone para mim.</example>
+            <example>Pergunta para vocês.</example>
+            <example>Conta para ti.</example>
         </antipattern>
 
-        <antipattern>
-            <token postag='V......:.+' postag_regexp='yes'/>
-            <token>para</token>
-            <token postag='PP.+' postag_regexp='yes'/>
-            <example>Mostre-o para mim no mapa.</example>
-            <example>Por favor, envie-o para mim por fax.</example>
-            <example>Mostre-o para mim.</example>
-            <example>Não, eu não vou dá-lo para você.</example>
-            <example>Vou dá-los para você.</example>
-            <example>Você pode explicá-lo para mim?</example>
-            <example>Enviá-lo para mim.</example>
-        </antipattern>
-
-        <antipattern>
-            <token postag='V.+' postag_regexp='yes'/>
-            <token>para</token>
-            <token min='1' max='4' postag='PP.+|RN|CS' postag_regexp='yes'><exception regexp='yes'>como|mim|quando</exception></token>
-            <token postag='VMN0000|VMN03.+' postag_regexp='yes'><exception scope='previous' regexp='yes'>[ao]s?|que</exception></token>
-            <example>Pedi para ele parar, ele continuou.</example>
-            <example>O médico dele disse para ele descansar.</example>
-            <example>Eu sempre pensei que ter um ataque do coração era a forma da natureza dizer para você morrer.</example>
-            <example>Tom está na porta. Por favor peça para ele entrar.</example>
-            <example>Não dava para ele conseguir o emprego.</example>
-            <example>Incontáveis vezes pedi para ele não mentir pra mim, ser sempre sincero.</example>
-            <example>"Devo dizer para ele te ligar quando chegar?" "Sim, por favor."</example>
-            <example>Por favor peça para ele me ligar.</example>
-            <example>Eu disse para ela não soltar a corda, mas foi isso o que ela fez.</example>
-            <example>Pedi para ele não falar alto.</example>
-            <example>Olhe nos olhos dele, diga o nome dele, e depois peça para ele se sentar.</example>
-            <example>Sabia que às vezes eu peço para ela me chamar de Kevin?</example>
-            <example>Peça para eles não brigarem.</example>
-            <example>Eu disse para vocês irem embora.</example>
-            <example>Pedi para eles consertarem o meu carro.</example>
-        </antipattern>
-
-        <antipattern>
-            <token postag='VMP00.+|VMI[FS].+|N.+|AQ.+' postag_regexp='yes'/>
-            <token postag='VMP00.+' postag_regexp='yes'/>
-            <token>para</token>
-            <token postag='PP.+' postag_regexp='yes'/>
-            <example>A história deste livro foi escrita para ela.</example>
-            <example>Essa canção parece ter sido escrita para nós dois.</example>
-            <example>... em vez de um formulário regular da empresa de custódia (este formulário será enviado para você).</example>
-            <example>A carta foi escrita para ela.</example>
-            <example>O senhor podia pedir uma chávena de chá emprestada para mim?</example>
-        </antipattern>
-
-        <rule> <!-- EU -->
+        <rule> <!-- MIM → ME -->
             <pattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token>para</token>
-                <token>mim</token>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|el[ae]s?|nós|vós|vocês?</token>
+                <marker>
+                    <token inflected='yes' regexp='yes' postag='VMI[PIS].+|VMM0[123][SP]0.*' postag_regexp='yes'>confessar|contar|dizer|explicar|falar|gritar|ligar|murmurar|perguntar|prometer|responder|sussurrar|telefonar</token>
+                    <token>para</token>
+                    <token>mim</token>
+                </marker>
+                <token min='0' max='1' regexp='yes'>ontem|hoje|amanhã|novamente|frequentemente|recentemente</token>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>\1-me</suggestion>
+            <message>Num contexto formal, pondere empregar o pronome pessoal átono para tornar a frase mais concisa.</message>
+            <suggestion>\3-me</suggestion>
             <example correction="Telefona-me"><marker>Telefona para mim</marker>.</example>
+            <example correction="ligou-me">Ela <marker>ligou para mim</marker> ontem.</example>
+            <example correction="Gritou-me"><marker>Gritou para mim</marker>.</example>
+            <example correction="Sussurrou-me"><marker>Sussurrou para mim</marker>.</example>
+            <example>Ela não telefonou para mim.</example>
+            <example>Quem telefonou para mim?</example>
+            <example>Telefonou para mim e para ela.</example>
+            <example>Telefonou para mim, não para ti.</example>
+            <example>Mostre-o para mim.</example>
+            <example>Escreveu este artigo para mim.</example>
+            <example>Telefonará para mim amanhã.</example>
         </rule>
 
-        <rule> <!-- TU/VOCÊ -->
+        <rule> <!-- TI → TE -->
             <pattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token>para</token>
-                <token regexp='yes'>tu|ti|si|você</token>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|el[ae]s?|nós|vós|vocês?</token>
+                <marker>
+                    <token inflected='yes' regexp='yes' postag='VMI[PIS].+|VMM0[123][SP]0.*' postag_regexp='yes'>confessar|contar|dizer|explicar|falar|gritar|ligar|murmurar|perguntar|prometer|responder|sussurrar|telefonar</token>
+                    <token>para</token>
+                    <token>ti</token>
+                </marker>
+                <token min='0' max='1' regexp='yes'>ontem|hoje|amanhã|novamente|frequentemente|recentemente</token>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>\1-te</suggestion>
-            <suggestion>\1-lhe</suggestion>
-            <example correction="Telefonei-te|Telefonei-lhe"><marker>Telefonei para ti</marker>.</example>
+            <message>Num contexto formal, pondere empregar o pronome pessoal átono para tornar a frase mais concisa.</message>
+            <suggestion>\3-te</suggestion>
+            <example correction="Telefonei-te"><marker>Telefonei para ti</marker>.</example>
+            <example correction="liguei-te">Eu <marker>liguei para ti</marker> ontem.</example>
+            <example correction="Disse-te"><marker>Disse para ti</marker>.</example>
+            <example correction="Falei-te"><marker>Falei para ti</marker>.</example>
+            <example correction="Prometi-te"><marker>Prometi para ti</marker>.</example>
+            <example>Telefonarei para ti amanhã.</example>
+            <example>Nunca telefonei para ti.</example>
+            <example>Telefonei para ti e para o teu irmão.</example>
+            <example>Comprei este livro para ti.</example>
+            <example>Disse para ti próprio.</example>
+            <example>Também falei para ti.</example>
         </rule>
 
-        <rule> <!-- ELE(S)/ELA(S) -->
+        <rule> <!-- ELE/ELA/VOCÊ → LHE -->
             <pattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token>para</token>
-                <token regexp='yes'>el[ae]s?</token>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|el[ae]s?|nós|vós|vocês?</token>
+                <marker>
+                    <token inflected='yes' regexp='yes' postag='VMI[PIS].+|VMM0[123][SP]0.*' postag_regexp='yes'>confessar|contar|dizer|explicar|falar|gritar|ligar|murmurar|perguntar|prometer|responder|sussurrar|telefonar</token>
+                    <token>para</token>
+                    <token regexp='yes'>ele|ela|você</token>
+                </marker>
+                <token min='0' max='1' regexp='yes'>ontem|hoje|amanhã|novamente|frequentemente|recentemente</token>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>\1-<match no='3' postag='PP3(.)(.)N00' postag_replace='PP3C$2D00'>ele</match></suggestion>
+            <message>Num contexto formal, pondere empregar o pronome pessoal átono para tornar a frase mais concisa.</message>
+            <suggestion>\3-lhe</suggestion>
             <example correction="Telefonei-lhe"><marker>Telefonei para ela</marker>.</example>
+            <example correction="liguei-lhe">Eu <marker>liguei para ele</marker> ontem.</example>
+            <example correction="Telefonei-lhe"><marker>Telefonei para você</marker>.</example>
+            <example correction="Confessei-lhe"><marker>Confessei para ela</marker>.</example>
+            <example correction="Contei-lhe"><marker>Contei para ela</marker>.</example>
+            <example correction="Expliquei-lhe"><marker>Expliquei para ele</marker>.</example>
+            <example correction="Perguntei-lhe"><marker>Perguntei para ela</marker>.</example>
+            <example correction="Respondi-lhe"><marker>Respondi para ele</marker>.</example>
+            <example correction="Murmurou-lhe"><marker>Murmurou para ela</marker>.</example>
+            <example>Ele telefonou para si próprio.</example>
+            <example>Ela telefonou para ela própria.</example>
+            <example>Disse para ele descansar.</example>
+            <example>Pedi para ele descansar.</example>
+            <example>A carta foi escrita para ela.</example>
+            <example>Disse para ela não sair de casa.</example>
+            <example>Escrevi para ela.</example>
+            <example>Nunca respondi para ele.</example>
+        </rule>
+
+        <rule> <!-- ELES/ELAS/VOCÊS → LHES -->
+            <pattern>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|el[ae]s?|nós|vós|vocês?</token>
+                <marker>
+                    <token inflected='yes' regexp='yes' postag='VMI[PIS].+|VMM0[123][SP]0.*' postag_regexp='yes'>confessar|contar|dizer|explicar|falar|gritar|ligar|murmurar|perguntar|prometer|responder|sussurrar|telefonar</token>
+                    <token>para</token>
+                    <token regexp='yes'>eles|elas|vocês</token>
+                </marker>
+                <token min='0' max='1' regexp='yes'>ontem|hoje|amanhã|novamente|frequentemente|recentemente</token>
+                <token regexp='yes'>[.!?]</token>
+            </pattern>
+            <message>Num contexto formal, pondere empregar o pronome pessoal átono para tornar a frase mais concisa.</message>
+            <suggestion>\3-lhes</suggestion>
             <example correction="Telefonei-lhes"><marker>Telefonei para elas</marker>.</example>
+            <example correction="liguei-lhes">Eu <marker>liguei para eles</marker> ontem.</example>
+            <example correction="Telefonaram-lhes"><marker>Telefonaram para vocês</marker>.</example>
+            <example correction="Expliquei-lhes"><marker>Expliquei para elas</marker>.</example>
+            <example correction="Respondi-lhes"><marker>Respondi para eles</marker>.</example>
+            <example correction="Perguntei-lhes"><marker>Perguntei para vocês</marker>.</example>
+            <example>Não telefonaram para vocês.</example>
+            <example>Pedi para eles entrarem.</example>
+            <example>Telefonei para vocês dois.</example>
+            <example>Disse para eles não entrarem.</example>
+            <example>Disse para vocês irem embora.</example>
+            <example>Telefonaria para elas amanhã.</example>
         </rule>
 
-        <rule> <!-- NÓS -->
+        <rule> <!-- NÓS → NOS -->
             <pattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token>para</token>
-                <token>nós</token>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|el[ae]s?|nós|vós|vocês?</token>
+                <marker>
+                    <token inflected='yes' regexp='yes' postag='VMI[PIS].+|VMM0[123][SP]0.*' postag_regexp='yes'>confessar|contar|dizer|explicar|falar|gritar|ligar|murmurar|perguntar|prometer|responder|sussurrar|telefonar
+                        <exception regexp='yes'>.*mos</exception>
+                    </token>
+                    <token>para</token>
+                    <token>nós</token>
+                </marker>
+                <token min='0' max='1' regexp='yes'>ontem|hoje|amanhã|novamente|frequentemente|recentemente</token>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>\1-nos</suggestion>
+            <message>Num contexto formal, pondere empregar o pronome pessoal átono para tornar a frase mais concisa.</message>
+            <suggestion>\3-nos</suggestion>
             <example correction="Telefonaram-nos"><marker>Telefonaram para nós</marker>.</example>
+            <example correction="ligaram-nos">Eles <marker>ligaram para nós</marker> ontem.</example>
+            <example correction="Explicaram-nos"><marker>Explicaram para nós</marker>.</example>
+            <example correction="Contaram-nos"><marker>Contaram para nós</marker>.</example>
+            <example correction="Responderam-nos"><marker>Responderam para nós</marker>.</example>
+            <example>Telefonaram para nós todos.</example>
+            <example>Telefonámos para nós próprios.</example>
+            <example>Quando telefonaram para nós, estávamos fora.</example>
+            <example>Disse para nós sairmos.</example>
+            <example>Não explicaram para nós.</example>
         </rule>
 
-        <rule> <!-- VÓS/VOCÊS -->
+        <rule> <!-- VÓS → VOS -->
             <pattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token>para</token>
-                <token regexp='yes'>vocês|vós</token>
+                <token postag='SENT_START'/>
+                <token min='0' max='1' regexp='yes'>eu|tu|el[ae]s?|nós|vós|vocês?</token>
+                <marker>
+                    <token inflected='yes' regexp='yes' postag='VMI[PIS].+|VMM0[123][SP]0.*' postag_regexp='yes'>confessar|contar|dizer|explicar|falar|gritar|ligar|murmurar|perguntar|prometer|responder|sussurrar|telefonar</token>
+                    <token>para</token>
+                    <token>vós</token>
+                </marker>
+                <token min='0' max='1' regexp='yes'>ontem|hoje|amanhã|novamente|frequentemente|recentemente</token>
+                <token regexp='yes'>[.!?]</token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>\1-vos</suggestion>
-            <example correction="Telefonaram-vos"><marker>Telefonaram para vocês</marker>.</example>
+            <message>Num contexto formal, pondere empregar o pronome pessoal átono para tornar a frase mais concisa.</message>
+            <suggestion>\3-vos</suggestion>
+            <example correction="Telefonaram-vos"><marker>Telefonaram para vós</marker>.</example>
+            <example correction="Telefonei-vos"><marker>Telefonei para vós</marker> ontem.</example>
+            <example correction="Expliquei-vos"><marker>Expliquei para vós</marker>.</example>
+            <example correction="Disse-vos"><marker>Disse para vós</marker>.</example>
+            <example>Nunca telefonaram para vós.</example>
+            <example>Telefonaram para vós e para os vossos colegas.</example>
+            <example>Disse para vós entrarem.</example>
         </rule>
 
     </rulegroup>
