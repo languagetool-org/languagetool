@@ -888,6 +888,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
   <rulegroup id="PAST_PARTICIPLE" name="Filtrar particípio passado">
     <!-- Created by Tiago F. Santos, Portuguese rule, 2017-08-02  -->
     <rule>
+      <antipattern> <!-- "São medidas eficazes e que reduzem os custos." -->
+         <token postag='V.+' postag_regexp='yes'/>
+         <token postag='VMP00PF'/>
+         <token postag='AQ0CP0'/>
+      </antipattern>
       <pattern>
         <token inflected='yes' regexp='yes'>&verbos_auxiliares_part_passado;</token>
         <token postag='R.+' postag_regexp="yes" min='0' max='4'>
