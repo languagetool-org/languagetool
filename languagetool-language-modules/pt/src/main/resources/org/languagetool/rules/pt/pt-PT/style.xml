@@ -4920,78 +4920,125 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rule>
 
 
-    <rulegroup id='SIMPLIFICAR_E_ESTAS_ESTES_QUE_PT_PT' name="🇵🇹✂️ E est(a/e)(s) → que" type='style'>
-    <!-- IDEA shorten_it -->
-    <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-10-12 (25-JUL-2022+) -->
-    <!--
-        A equação é fulcral no nosso estudo e este suporta diversas variáveis. → A equação é fulcral no nosso estudo que suporta diversas variáveis.
-        A equação é fulcral no nosso estudo e este não suporta diversas variáveis. → A equação é fulcral no nosso estudo que não suporta diversas variáveis.
-        A equação é fulcral na nossa investigação e esta suporta diversas variáveis. → A equação é fulcral na nossa investigação que suporta diversas variáveis.
-        A equação é fulcral na nossa investigação e esta não suporta diversas variáveis. → A equação é fulcral na nossa investigação que não suporta diversas variáveis.
-    -->
+    <rulegroup id='SIMPLIFICAR_E_ESTAS_ESTES_QUE_PT_PT' name="🇵🇹🤵✂️ 'e + pronome demonstrativo' → ', que'" type='style' tone_tags='formal'>
+        <!-- IDEA shorten_it -->
+        <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, 2022-10-12 -->
+        <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+, 2026-12-19 -->
 
-    <!-- global antipatterns to try to avoid false positives by using number agreement -->
+        <!-- Protect gender agreement with common-gender nouns -->
         <antipattern>
-            <token postag='AQ..S.+|NC.S.+' postag_regexp='yes'/>
+            <token postag='D..F[SP].*|AQ.F[SP].*' postag_regexp='yes'/>
+            <token postag='NCC[SP].+' postag_regexp='yes'/>
             <token>e</token>
-            <token postag='PD0.P.+' postag_regexp='yes'/>
-        </antipattern>
-        <antipattern>
-            <token postag='AQ..P.+|NC.P.+' postag_regexp='yes'/>
-            <token>e</token>
-            <token postag='PD0.S.+' postag_regexp='yes'/>
+            <token regexp='yes'>este|estes|esse|esses</token>
         </antipattern>
 
-        <!-- MALE -->
+        <antipattern>
+            <token postag='D..M[SP].*|AQ.M[SP].*' postag_regexp='yes'/>
+            <token postag='NCC[SP].+' postag_regexp='yes'/>
+            <token>e</token>
+            <token regexp='yes'>esta|estas|essa|essas</token>
+        </antipattern>
+
+        <!-- MASCULINE SINGULAR -->
         <rule>
             <pattern>
-                <token postag='AQ.[CM].+|NC[CM].+' postag_regexp='yes'/>
                 <marker>
+                    <token postag='NC[CM]S.+' postag_regexp='yes'/>
                     <token>e</token>
-                    <token postag='PD0M.+' postag_regexp='yes'>
-                        <exception regexp='yes'>[ao]s?|aquel[ae]s?</exception>
-                    </token>
+                    <token regexp='yes' postag='PD0MS.+' postag_regexp='yes'>este|esse</token>
                 </marker>
-                <token min="0" max="2" postag='RN|RG' postag_regexp='yes'> <!-- muitas vezes morriam RG + RG + VMII3P0 -->
-                    <exception postag_regexp='yes' postag='AQ.+|NC.+'/>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
                 </token>
-                <token postag='VMI.3.+' postag_regexp='yes'>
-                    <exception regexp='no'>é</exception>
-                    <exception scope="next" regexp='no'>por</exception>
+                <token regexp='yes' postag='VMI.3S.+' postag_regexp='yes'>\p{L}+
+                    <exception>é</exception>
+                    <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
+                    <exception scope='next' postag='PP...[AD].*' postag_regexp='yes'/>
                 </token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>que</suggestion>
-            <example correction="que">A equação é fulcral no nosso estudo <marker>e este</marker> suporta diversas variáveis.</example>
-            <example correction="que">A equação é fulcral no nosso estudo <marker>e esse</marker> suporta diversas variáveis.</example>
-            <example correction="que">A equação é fulcral no nosso estudo <marker>e este</marker> não suporta diversas variáveis.</example>
-            <example correction="que">A equação é fulcral no nosso estudo <marker>e esse</marker> não suporta diversas variáveis.</example>
+            <message>Para tornar a frase mais concisa, pondere utilizar uma oração relativa explicativa, caso o pronome demonstrativo retome o nome imediatamente anterior.</message>
+            <suggestion>\1, que</suggestion>
+            <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e este</marker> suporta diversas variáveis.</example>
+            <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e esse</marker> não suporta diversas variáveis.</example>
+            <example>O relatório descreve o procedimento e este revelou-se eficaz.</example>
+            <example>O relatório menciona os estudos e este apresenta novas conclusões.</example>
+            <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e este</marker> geralmente suporta diversas variáveis.</example>
+            <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e este</marker> normalmente não suporta diversas variáveis.</example>
         </rule>
 
-        <!-- FEMALE -->
+        <!-- FEMININE SINGULAR -->
         <rule>
             <pattern>
-                <token postag='AQ.[CF].+|NC[CF].+' postag_regexp='yes'/>
                 <marker>
+                    <token postag='NC[CF]S.+' postag_regexp='yes'/>
                     <token>e</token>
-                    <token postag='PD0F.+' postag_regexp='yes'>
-                        <exception regexp='yes'>[ao]s?|aquel[ae]s?</exception>
-                    </token>
+                    <token regexp='yes' postag='PD0FS.+' postag_regexp='yes'>esta|essa</token>
                 </marker>
-                <token min="0" max="2" postag='RN|RG' postag_regexp='yes'> <!-- muitas vezes morriam RG + RG + VMII3P0 -->
-                    <exception postag_regexp='yes' postag='AQ.+|NC.+'/>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
                 </token>
-                <token postag='VMI.3.+' postag_regexp='yes'>
-                    <exception regexp='no'>é</exception>
-                    <exception scope="next" regexp='no'>por</exception>
+                <token regexp='yes' postag='VMI.3S.+' postag_regexp='yes'>\p{L}+
+                    <exception>é</exception>
+                    <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
+                    <exception scope='next' postag='PP...[AD].*' postag_regexp='yes'/>
                 </token>
             </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion>que</suggestion>
-            <example correction="que">A equação é fulcral na nossa investigação <marker>e esta</marker> suporta diversas variáveis.</example>
-            <example correction="que">A equação é fulcral na nossa investigação <marker>e essa</marker> suporta diversas variáveis.</example>
-            <example correction="que">A equação é fulcral na nossa investigação <marker>e esta</marker> não suporta diversas variáveis.</example>
-            <example correction="que">A equação é fulcral na nossa investigação <marker>e essa</marker> não suporta diversas variáveis.</example>
+            <message>Para tornar a frase mais concisa, pondere utilizar uma oração relativa explicativa, caso o pronome demonstrativo retome o nome imediatamente anterior.</message>
+            <suggestion>\1, que</suggestion>
+            <example correction="investigação, que">A equação é fulcral na nossa <marker>investigação e esta</marker> suporta diversas variáveis.</example>
+            <example correction="investigação, que">A equação é fulcral na nossa <marker>investigação e essa</marker> não suporta diversas variáveis.</example>
+            <example>O investigador apresentou a proposta e esta revelou-se adequada.</example>
+            <example>A investigadora apresentou o estudo e esta respondeu às perguntas.</example>
+        </rule>
+
+        <!-- MASCULINE PLURAL -->
+        <rule>
+            <pattern>
+                <marker>
+                    <token postag='NC[CM]P.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token regexp='yes' postag='PD0MP.+' postag_regexp='yes'>estes|esses</token>
+                </marker>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
+                </token>
+                <token regexp='yes' postag='VMI.3P.+' postag_regexp='yes'>\p{L}+
+                    <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
+                    <exception scope='next' postag='PP...[AD].*' postag_regexp='yes'/>
+                </token>
+            </pattern>
+            <message>Para tornar a frase mais concisa, pondere utilizar uma oração relativa explicativa, caso o pronome demonstrativo retome o nome imediatamente anterior.</message>
+            <suggestion>\1, que</suggestion>
+            <example correction="modelos, que">O relatório apresenta vários <marker>modelos e estes</marker> permitem efetuar simulações.</example>
+            <example correction="modelos, que">O relatório apresenta vários <marker>modelos e esses</marker> não incluem todas as variáveis.</example>
+            <example>O relatório descreve os procedimentos e estes revelaram-se eficazes.</example>
+            <example>Os investigadores analisaram o modelo e estes publicaram os resultados.</example>
+        </rule>
+
+        <!-- FEMININE PLURAL -->
+        <rule>
+            <pattern>
+                <marker>
+                    <token postag='NC[CF]P.+' postag_regexp='yes'/>
+                    <token>e</token>
+                    <token regexp='yes' postag='PD0FP.+' postag_regexp='yes'>estas|essas</token>
+                </marker>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
+                </token>
+                <token regexp='yes' postag='VMI.3P.+' postag_regexp='yes'>\p{L}+
+                    <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
+                    <exception scope='next' postag='PP...[AD].*' postag_regexp='yes'/>
+                </token>
+            </pattern>
+            <message>Para tornar a frase mais concisa, pondere utilizar uma oração relativa explicativa, caso o pronome demonstrativo retome o nome imediatamente anterior.</message>
+            <suggestion>\1, que</suggestion>
+            <example correction="equações, que">O estudo apresenta várias <marker>equações e estas</marker> permitem calcular os resultados.</example>
+            <example correction="equações, que">O estudo apresenta várias <marker>equações e essas</marker> ainda não incluem todas as variáveis.</example>
+            <example correction="agentes, que">A comissão ouviu as <marker>agentes e estas</marker> apresentaram propostas.</example>
+            <example>O relatório apresenta as soluções e estas revelaram-se adequadas.</example>
+            <example>As investigadoras analisaram o modelo e estas publicaram os resultados.</example>
         </rule>
 
     </rulegroup>
@@ -5062,6 +5109,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="que">É uma ferramenta útil <marker>e que</marker> facilita o trabalho.</example>
             <example correction="que">É uma solução prática <marker>e que</marker> não exige alterações.</example>
             <example correction="que">São estratégias eficazes <marker>e que</marker> reduzem os custos.</example>
+            <example correction="que">São medidas eficazes <marker>e que</marker> reduzem os custos.</example>
             <example>Atenção àquilo que transmite e que permite ao recetor agir corretamente.</example>
             <example>Tom disse que não gosta de livros digitais e que prefere os livros físicos.</example>
             <example>É uma ferramenta que analisa os textos e que identifica os erros.</example>
