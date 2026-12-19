@@ -3865,7 +3865,25 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <!-- Rewritten with ChatGPT 6.2 for enhanced accuracy and compatibility with the 2026+ disambiguator -->
 
         <antipattern>
-            <token regexp='yes'>que|quanto|algo|nada|tudo|muito|pouco|mais|menos</token>
+            <token regexp='yes'>o|a|os|as|aquilo|tudo|algo|nada</token>
+            <token>que</token>
+            <token min='0' max='2' postag='R.+|PP.+' postag_regexp='yes'/>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
+        </antipattern>
+
+        <antipattern>
+            <token postag='NC.+' postag_regexp='yes'/>
+            <token postag='PR.+' postag_regexp='yes'>que</token>
+            <token min='0' max='2' postag='R.+|PP.+' postag_regexp='yes'/>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
+        </antipattern>
+
+        <antipattern>
+            <token regexp='yes'>quanto|algo|nada|tudo|muito|pouco|mais|menos</token>
             <token min='0' max='2' postag='R.+|PP.+' postag_regexp='yes'/>
             <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
             <token>a</token>
@@ -3901,6 +3919,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <example correction="estiveste">Ontem <marker>tiveste</marker> a ver televisão.</example>
         <example correction="estiver">Quando <marker>tiver</marker> a ver televisão, não me incomodes.</example>
         <example correction="estiveram">Elas <marker>tiveram</marker> a ver TV.</example>
+        <example correction="esteve">Ele disse que <marker>teve</marker> a ver TV.</example>
+        <example correction="estiveste">Soube que <marker>tiveste</marker> a trabalhar ontem.</example>
+        <example>Faz o que tiveres a fazer.</example>
         <example>Os funcionários que teve a trabalhar na empresa eram competentes.</example>
         <example>Faz o que tiveres a fazer.</example>
         <example>Quando tiveres a oportunidade de estudar, aproveita-a.</example>
