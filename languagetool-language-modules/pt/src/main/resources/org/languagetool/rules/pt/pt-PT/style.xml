@@ -4948,7 +4948,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>e</token>
                     <token regexp='yes' postag='PD0MS.+' postag_regexp='yes'>este|esse</token>
                 </marker>
-                <token min='0' max='2' regexp='yes'>não|já|ainda|também|nunca|sempre</token>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
+                </token>
                 <token regexp='yes' postag='VMI.3S.+' postag_regexp='yes'>\p{L}+
                     <exception>é</exception>
                     <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
@@ -4961,6 +4963,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e esse</marker> não suporta diversas variáveis.</example>
             <example>O relatório descreve o procedimento e este revelou-se eficaz.</example>
             <example>O relatório menciona os estudos e este apresenta novas conclusões.</example>
+            <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e este</marker> geralmente suporta diversas variáveis.</example>
+            <example correction="estudo, que">A equação é fulcral no nosso <marker>estudo e este</marker> normalmente não suporta diversas variáveis.</example>
         </rule>
 
         <!-- FEMININE SINGULAR -->
@@ -4971,7 +4975,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>e</token>
                     <token regexp='yes' postag='PD0FS.+' postag_regexp='yes'>esta|essa</token>
                 </marker>
-                <token min='0' max='2' regexp='yes'>não|já|ainda|também|nunca|sempre</token>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
+                </token>
                 <token regexp='yes' postag='VMI.3S.+' postag_regexp='yes'>\p{L}+
                     <exception>é</exception>
                     <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
@@ -4994,7 +5000,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>e</token>
                     <token regexp='yes' postag='PD0MP.+' postag_regexp='yes'>estes|esses</token>
                 </marker>
-                <token min='0' max='2' regexp='yes'>não|já|ainda|também|nunca|sempre</token>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
+                </token>
                 <token regexp='yes' postag='VMI.3P.+' postag_regexp='yes'>\p{L}+
                     <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
                     <exception scope='next' postag='PP...[AD].*' postag_regexp='yes'/>
@@ -5016,7 +5024,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>e</token>
                     <token regexp='yes' postag='PD0FP.+' postag_regexp='yes'>estas|essas</token>
                 </marker>
-                <token min='0' max='2' regexp='yes'>não|já|ainda|também|nunca|sempre</token>
+                <token min='0' max='2' postag='RN|RG|RM' postag_regexp='yes'>
+                    <exception postag='AQ.+|NC.+' postag_regexp='yes'/>
+                </token>
                 <token regexp='yes' postag='VMI.3P.+' postag_regexp='yes'>\p{L}+
                     <exception scope='next' regexp='yes'>por|[-‐‑].*</exception>
                     <exception scope='next' postag='PP...[AD].*' postag_regexp='yes'/>
