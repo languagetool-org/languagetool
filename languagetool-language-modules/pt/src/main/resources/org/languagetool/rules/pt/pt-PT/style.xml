@@ -2603,24 +2603,30 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rulegroup>
 
 
-    <rule id='PÔR_FIM_TERMO' name="🇵🇹🤵 pôr 'fim' → 'termo/término'" tags="picky" tone_tags="formal">
+    <rule id='PÔR_FIM_TERMO' name="🇵🇹🤵 'pôr fim a' → 'pôr termo a'" type='style' tags='picky' tone_tags='formal'>
+        <!-- Rewritten with ChatGPT GPT-6.2 (2026-12-19) -->
+
         <pattern>
-            <token skip='4' inflected='yes'>pôr</token>
+            <token inflected='yes'>pôr</token>
+            <token min='0' postag='RG|RM' postag_regexp='yes'/>
             <marker>
+                <token min='0'>um</token>
                 <token>fim</token>
             </marker>
-            <token postag='SPS00|(SPS00:)?D[AI].+' postag_regexp='yes'>
-                <exception regexp='yes'>d[ao]s?</exception>
-            </token>
+            <token regexp='yes'>a|ao|aos|à|às</token>
         </pattern>
-        <message>&informal_msg;</message>
+        <message>Num contexto formal, pondere utilizar a expressão &quot;pôr termo a&quot; como alternativa estilística a &quot;pôr fim a&quot;.</message>
         <suggestion>termo</suggestion>
-        <suggestion>término</suggestion>
-        <example correction="termo|término">O Rui pôs <marker>fim</marker> à vida.</example>
-        <example correction="termo|término">O Rui pôs um <marker>fim</marker> à vida.</example>
-        <example correction="termo|término">O Rui pôs <marker>fim</marker> ao contrato de trabalho.</example>
-        <example>Posto o fim das edições de Good Girl Gone Bad, no Brasil, a cantoras vendeu 330.000 cópias do mesmo.</example>
-        <example>A partícula era posta no cálice somente ao fim do "Agnus Dei" (Santo).</example>
+        <example correction="termo">O Rui pôs <marker>fim</marker> ao contrato de trabalho.</example>
+        <example correction="termo">O acordo pôs <marker>um fim</marker> à disputa.</example>
+        <example correction="termo">É necessário pôr <marker>fim</marker> a esta situação.</example>
+        <example correction="termo">O Governo decidiu pôr definitivamente <marker>fim</marker> às hostilidades.</example>
+        <example correction="termo">As negociações puseram finalmente <marker>fim</marker> ao conflito.</example>
+        <example>O Rui pôs o livro no fim da prateleira.</example>
+        <example>O documento foi posto no fim do relatório.</example>
+        <example>O responsável pôs o fim do contrato em discussão.</example>
+        <example>A decisão pôs termo ao conflito.</example>
+        <example>A partícula era posta no cálice somente ao fim do &quot;Agnus Dei&quot;.</example>
     </rule>
 
 
