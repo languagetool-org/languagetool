@@ -3861,35 +3861,93 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rule>
 
 
-    <rule id='TIVER_ESTIVER' name='🇵🇹🤵 tiver/estiver' tone_tags="formal">
+    <rule id='TIVER_ESTIVER' name="🇵🇹🤵 'Ter a + infinitivo' → 'Estar a + infinitivo'" type='style' tone_tags='formal'>
+        <!-- Rewritten with ChatGPT 6.2 for enhanced accuracy and compatibility with the 2026+ disambiguator -->
+
         <antipattern>
-            <token postag='NC.+|AQ.+|CS|RG' postag_regexp='yes'/>
-            <token regexp='yes'>teve|tiveste|tiver|tiveres|tiverem|tivermos|tiveram</token>
-            <token regexp='no'>a</token>
-            <token postag='VMN0000' postag_regexp='no'/>
-            <token postag='SPS00|CS' postag_regexp='yes'/>
-            <example>Quando tiver a ver com isso.</example>
-            <example>Faz o que tiveres a fazer com o documento.</example>
-            <example>Faz o que tiveres a fazer que isso basta.</example>
-            <example>Faz o que tiveres a fazer desde que seja o certo.</example>
-            <example>Alguns dos meus filmes tiveram a ver com lares desfeitos.</example>
+            <token regexp='yes'>o|a|os|as|aquilo|tudo|algo|nada</token>
+            <token>que</token>
+            <token min='0' max='4' postag='R.+|PP.+|D.+|N.+' postag_regexp='yes'/>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
         </antipattern>
+
+        <antipattern>
+            <token postag='NC.+' postag_regexp='yes'/>
+            <token postag='PR.+' postag_regexp='yes'>que</token>
+            <token min='0' max='4' postag='R.+|PP.+|D.+|N.+' postag_regexp='yes'/>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
+        </antipattern>
+
+        <antipattern>
+            <token regexp='yes'>quanto|algo|nada|tudo|muito|pouco|mais|menos</token>
+            <token min='0' max='2' postag='R.+|PP.+' postag_regexp='yes'/>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
+        </antipattern>
+
+        <antipattern>
+            <token regexp='yes'>me|te|o|a|nos|vos|os|as</token>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
+        </antipattern>
+
+        <antipattern>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token>ver</token>
+            <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
+            <token postag='SPS00|CC|CS' postag_regexp='yes'/>
+        </antipattern>
+
         <pattern>
             <marker>
-                <token regexp='yes'>teve|tiveste|tiver|tiveres|tiverem|tivermos|tiveram</token>
+                <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
             </marker>
-            <token regexp='no'>a</token>
-            <token postag='VMN0000' postag_regexp='no'/>
+            <token>a</token>
+            <token postag='VMN0000'/>
         </pattern>
-        <message>Possível confusão de termos.</message>
+        <message>Para exprimir uma ação em curso, pondere utilizar o verbo &quot;estar&quot; em vez de &quot;ter&quot;.</message>
         <suggestion><match no='1' postag='V.+' postag_regexp='yes'>estar</match></suggestion>
+        <example correction="Estive"><marker>Tive</marker> a estudar durante toda a manhã.</example>
+        <example correction="estiveste">Ontem <marker>tiveste</marker> a trabalhar até tarde.</example>
+        <example correction="esteve">Ele <marker>teve</marker> a dormir toda a tarde.</example>
+        <example correction="estivemos">Nós <marker>tivemos</marker> a conversar durante horas.</example>
+        <example correction="estiver">Quando <marker>tiver</marker> a estudar, não me incomodes.</example>
+        <example correction="estiveres">Quando <marker>tiveres</marker> a trabalhar, desliga o telemóvel.</example>
+        <example correction="estivermos">Quando <marker>tivermos</marker> a viajar, enviaremos fotografias.</example>
+        <example correction="estiverem">Quando <marker>tiverem</marker> a jogar, não os perturbes.</example>
         <example correction="esteve">Ele <marker>teve</marker> a ver TV.</example>
-        <example correction="estiveste">Quando <marker>tiveste</marker> a ver TV.</example>
-        <example correction="estiver">Quando <marker>tiver</marker> a ver TV.</example>
-        <example correction="estiveres">Quando <marker>tiveres</marker> a ver TV.</example>
-        <example correction="estiverem">Quando <marker>tiverem</marker> a ver TV.</example>
-        <example correction="estivermos">Quando <marker>tivermos</marker> a ver TV.</example>
+        <example correction="estiveste">Ontem <marker>tiveste</marker> a ver televisão.</example>
+        <example correction="estiver">Quando <marker>tiver</marker> a ver televisão, não me incomodes.</example>
         <example correction="estiveram">Elas <marker>tiveram</marker> a ver TV.</example>
+        <example correction="esteve">Ele disse que <marker>teve</marker> a ver TV.</example>
+        <example correction="estiveste">Soube que <marker>tiveste</marker> a trabalhar ontem.</example>
+        <example correction="esteve">Ele disse que a equipa <marker>teve</marker> a ver televisão.</example>
+        <example correction="esteve">Ele disse que lhe <marker>teve</marker> a explicar a matéria.</example>
+        <example correction="esteve">Ele disse que lhes <marker>teve</marker> a explicar o problema.</example>
+        <example>Faz o que tiveres a fazer.</example>
+        <example>Faz o que a equipa tiver a fazer.</example>
+        <example>Os funcionários que teve a trabalhar na empresa eram competentes.</example>
+        <example>Os trabalhos que a equipa tiver a fazer serão registados.</example>
+        <example>Quando tiveres a oportunidade de estudar, aproveita-a.</example>
+        <example>Quando tiver a ver com isso, avisa-me.</example>
+        <example>Alguns dos meus filmes tiveram a ver com lares desfeitos.</example>
+        <example>Não sei o que isso pode ter a ver com o assunto.</example>
+        <example>Tudo o que tiver a ver com informática interessa-me.</example>
+        <example>O problema teve diretamente a ver com a decisão anterior.</example>
+        <example>O problema teve a ver diretamente com a decisão anterior.</example>
+        <example>O resultado teve a ver e não com a sorte.</example>
+        <example>Se nada tiver a acrescentar, podemos terminar a reunião.</example>
+        <example>Se muito tiver a ganhar com a decisão, deverá ponderá-la.</example>
+        <example>Ela disse que os teve a trabalhar na empresa.</example>
+        <example>O diretor afirmou que nos teve a trabalhar durante o fim de semana.</example>
+        <example>O treinador disse que me teve a correr durante duas horas.</example>
     </rule>
 
 
