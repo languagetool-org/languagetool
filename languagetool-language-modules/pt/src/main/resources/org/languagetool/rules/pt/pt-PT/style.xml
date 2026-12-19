@@ -3867,7 +3867,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <antipattern>
             <token regexp='yes'>o|a|os|as|aquilo|tudo|algo|nada</token>
             <token>que</token>
-            <token min='0' max='2' postag='R.+|PP.+' postag_regexp='yes'/>
+            <token min='0' max='4' postag='R.+|PP.+|D.+|N.+' postag_regexp='yes'/>
             <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
             <token>a</token>
             <token postag='VMN0000'/>
@@ -3876,7 +3876,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <antipattern>
             <token postag='NC.+' postag_regexp='yes'/>
             <token postag='PR.+' postag_regexp='yes'>que</token>
-            <token min='0' max='2' postag='R.+|PP.+' postag_regexp='yes'/>
+            <token min='0' max='4' postag='R.+|PP.+|D.+|N.+' postag_regexp='yes'/>
             <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
             <token>a</token>
             <token postag='VMN0000'/>
@@ -3891,11 +3891,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </antipattern>
 
         <antipattern>
+            <token regexp='yes'>me|te|o|a|nos|vos|os|as|lhe|lhes</token>
+            <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
+            <token>a</token>
+            <token postag='VMN0000'/>
+        </antipattern>
+
+        <antipattern>
             <token regexp='yes'>tive|tiveste|teve|tivemos|tivestes|tiveram|tiver|tiveres|tivermos|tiverdes|tiverem</token>
             <token>a</token>
             <token>ver</token>
             <token min='0' max='2' postag='R.+' postag_regexp='yes'/>
-            <token>com</token>
+            <token postag='SPS00|CC|CS' postag_regexp='yes'/>
         </antipattern>
 
         <pattern>
@@ -3921,9 +3928,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <example correction="estiveram">Elas <marker>tiveram</marker> a ver TV.</example>
         <example correction="esteve">Ele disse que <marker>teve</marker> a ver TV.</example>
         <example correction="estiveste">Soube que <marker>tiveste</marker> a trabalhar ontem.</example>
+        <example correction="esteve">Ele disse que a equipa <marker>teve</marker> a ver televisão.</example>
         <example>Faz o que tiveres a fazer.</example>
+        <example>Faz o que a equipa tiver a fazer.</example>
         <example>Os funcionários que teve a trabalhar na empresa eram competentes.</example>
-        <example>Faz o que tiveres a fazer.</example>
+        <example>Os trabalhos que a equipa tiver a fazer serão registados.</example>
         <example>Quando tiveres a oportunidade de estudar, aproveita-a.</example>
         <example>Quando tiver a ver com isso, avisa-me.</example>
         <example>Alguns dos meus filmes tiveram a ver com lares desfeitos.</example>
@@ -3931,8 +3940,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <example>Tudo o que tiver a ver com informática interessa-me.</example>
         <example>O problema teve diretamente a ver com a decisão anterior.</example>
         <example>O problema teve a ver diretamente com a decisão anterior.</example>
+        <example>O resultado teve a ver e não com a sorte.</example>
         <example>Se nada tiver a acrescentar, podemos terminar a reunião.</example>
         <example>Se muito tiver a ganhar com a decisão, deverá ponderá-la.</example>
+        <example>Ela disse que os teve a trabalhar na empresa.</example>
+        <example>O diretor afirmou que nos teve a trabalhar durante o fim de semana.</example>
+        <example>O treinador disse que me teve a correr durante duas horas.</example>
     </rule>
 
 
