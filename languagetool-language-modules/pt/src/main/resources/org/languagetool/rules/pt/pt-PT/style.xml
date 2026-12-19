@@ -5043,6 +5043,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+ (2026-12-19) -->
 
             <pattern>
+                <token postag='SENT_START'/>
                 <token regexp='yes' postag='V.+' postag_regexp='yes'>é|são</token>
                 <token min='0' max='1' postag='DA.+|DI.+' postag_regexp='yes'/>
                 <token postag='NC.+' postag_regexp='yes'/>
@@ -5056,7 +5057,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token postag='VMIP3.+' postag_regexp='yes'/>
             </pattern>
             <message>Para tornar a frase mais concisa, pondere omitir a conjunção &quot;e&quot;, caso não seja necessário preservar a coordenação da construção original.</message>
-            <suggestion>\7</suggestion>
+            <suggestion>\8</suggestion>
             <example correction="que">São regras muito simples <marker>e que</marker> permitem agir corretamente.</example>
             <example correction="que">É uma ferramenta útil <marker>e que</marker> facilita o trabalho.</example>
             <example correction="que">É uma solução prática <marker>e que</marker> não exige alterações.</example>
@@ -5067,6 +5068,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>São regras simples, claras e que permitem agir corretamente.</example>
             <example>É uma solução que funciona e que apresenta bons resultados.</example>
             <example>É uma ferramenta útil que facilita o trabalho.</example>
+            <example>Sei que é uma ferramenta útil e que existem alternativas.</example>
+            <example>Sei que esta é uma ferramenta útil e que existem alternativas.</example>
+            <example>Sei que realmente é uma ferramenta útil e que existem alternativas.</example>
         </rule>
 
 
