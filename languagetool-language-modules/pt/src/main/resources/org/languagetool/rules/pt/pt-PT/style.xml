@@ -4853,19 +4853,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rulegroup>
 
 
-    <rule id='AVIÃO_DE_COMBATE_PT_PT' name="🇵🇹✂️ Avião de combate → caça" tone_tags="objective">
-        <!-- Used ChatGPT 4o for enhancements and extra accuracy -->
-        <!-- With "aeronave" there was the problem of it being a female word messing the suggestions -->
-        <pattern>
-            <token regexp='yes'>avi(ão|ões)|aeroplanos?|caças?|jac?tos?</token>
-            <token>de</token>
-            <token regexp='yes'>combate|guerra</token>
-        </pattern>
-        <message>Substitua o termo por &quot;caça&quot; apenas quando se referir a aeronaves de combate aéreo.</message>
-        <suggestion><match no='1' postag='NC.(.)000' postag_replace='NCC$1000'>caça</match></suggestion>
-        <example correction="caça">O <marker>avião de combate</marker> é muito rápido.</example>
-        <example correction="caças">Os <marker>aviões de combate</marker> são muito rápidos.</example>
-    </rule>
+    <rulegroup id='AVIÃO_DE_COMBATE_PT_PT' name="🇵🇹✂️ Avião de combate → caça" type='style' tone_tags='objective' tags='picky'>
+        <!-- IDEA shorten_it -->
+        <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+ -->
+
+        <rule>
+            <pattern>
+                <token regexp='yes'>avião|aeroplano</token>
+                <token>de</token>
+                <token>combate
+                    <exception scope='next' regexp='yes'>a|ao|aos|à|às</exception>
+                </token>
+            </pattern>
+            <message>Para tornar a frase mais concisa, pondere utilizar &quot;caça&quot;, caso se refira especificamente a um avião de caça.</message>
+            <suggestion>caça</suggestion>
+            <example correction="caça">O <marker>avião de combate</marker> é muito rápido.</example>
+            <example>O avião de combate a incêndios sobrevoou a região.</example>
+            <example>O avião de guerra foi desativado.</example>
+        </rule>
+
+        <rule>
+            <pattern>
+                <token regexp='yes'>aviões|aeroplanos</token>
+                <token>de</token>
+                <token>combate
+                    <exception scope='next' regexp='yes'>a|ao|aos|à|às</exception>
+                </token>
+            </pattern>
+            <message>Para tornar a frase mais concisa, pondere utilizar &quot;caças&quot;, caso se refira especificamente a aviões de caça.</message>
+            <suggestion>caças</suggestion>
+            <example correction="caças">Os <marker>aviões de combate</marker> são muito rápidos.</example>
+            <example>Os aviões de combate a incêndios chegaram ontem.</example>
+            <example>Os aviões de guerra foram desativados.</example>
+        </rule>
+    </rulegroup>
 
 
     <rule id='CHEGAR_AO_FIM_FINDAR_TERMINAR' name="🇵🇹✂️ Chegar ao fim → findar/terminar/acabar" type='style' tone_tags='objective'>
