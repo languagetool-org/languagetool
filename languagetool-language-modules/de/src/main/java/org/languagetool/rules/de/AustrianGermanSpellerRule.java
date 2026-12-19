@@ -21,9 +21,7 @@ package org.languagetool.rules.de;
 import org.languagetool.UserConfig;
 import org.languagetool.language.German;
 import org.languagetool.languagemodel.LanguageModel;
-import org.languagetool.rules.spelling.CachingWordListLoader;
 
-import java.io.IOException;
 import java.util.Collections;
 import java.util.ResourceBundle;
 
@@ -31,8 +29,6 @@ import java.util.ResourceBundle;
  * @since 3.9
  */
 public class AustrianGermanSpellerRule extends GermanSpellerRule {
-
-  private final CachingWordListLoader wordListLoader = new CachingWordListLoader();
   private static final String LANGUAGE_SPECIFIC_PLAIN_TEXT_DICT = "de/hunspell/spelling-de-AT.txt";
   
   public AustrianGermanSpellerRule(ResourceBundle messages, German language) {
@@ -49,14 +45,6 @@ public class AustrianGermanSpellerRule extends GermanSpellerRule {
   @Override
   public String getId() {
     return "AUSTRIAN_GERMAN_SPELLER_RULE";
-  }
-
-  @Override
-  protected void init() throws IOException {
-    super.init();
-    for (String ignoreWord : wordListLoader.loadWords("/de/hunspell/spelling-de-AT.txt")) {
-      addIgnoreWords(ignoreWord);
-    }
   }
 
   @Override

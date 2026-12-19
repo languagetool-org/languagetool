@@ -19,21 +19,30 @@
 package org.languagetool.rules.spelling;
 
 import com.google.common.base.Strings;
+import com.google.common.cache.Cache;
+import com.google.common.cache.CacheBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.Nullable;
 import org.languagetool.*;
 import org.languagetool.languagemodel.LanguageModel;
-import org.languagetool.rules.*;
+import org.languagetool.rules.ITSIssueType;
+import org.languagetool.rules.Rule;
+import org.languagetool.rules.RuleMatch;
+import org.languagetool.rules.SuggestedReplacement;
 import org.languagetool.rules.patterns.PatternToken;
 import org.languagetool.rules.patterns.PatternTokenBuilder;
-import org.languagetool.rules.spelling.suggestions.*;
+import org.languagetool.rules.spelling.suggestions.SuggestionsOrderer;
+import org.languagetool.rules.spelling.suggestions.SuggestionsOrdererFeatureExtractor;
+import org.languagetool.rules.spelling.suggestions.SuggestionsRanker;
 import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
 import org.languagetool.tokenizers.WordTokenizer;
 import org.languagetool.tools.StringTools;
 
 import java.io.IOException;
+import java.time.Duration;
 import java.util.*;
+import java.util.concurrent.ExecutionException;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -63,6 +72,11 @@ public abstract class SpellingCheckRule extends Rule {
   public static final String LANGUAGETOOLER = "LanguageTooler";
   public static final int MAX_TOKEN_LENGTH = 200;
 
+  private record SuppressionCacheKey(List<String> fileNames, Class<? extends SpellingCheckRule> ruleClass) {}
+  private static final Cache<SuppressionCacheKey, SpellerSuppressions> suppressionCache = CacheBuilder.newBuilder()
+    .expireAfterWrite(Duration.ofMinutes(10))
+    .build();
+
   protected final Language language;
 
   /**
@@ -87,10 +101,9 @@ public abstract class SpellingCheckRule extends Rule {
   private volatile String[] wordsToBeIgnoredDictionary = null;
   private volatile String[] wordsToBeIgnoredDictionaryIgnoreCase = null;
 
-  private List<DisambiguationPatternRule> antiPatterns = new ArrayList<>();
+  protected SpellerSuppressions suppressions = new SpellerSuppressions(List.of(), List.of());
   private boolean considerIgnoreWords = true;
   private boolean convertsCase = false;
-  protected final Set<String> wordsToBeIgnored = new ObjectOpenHashSet<>();
   protected int ignoreWordsWithLength = 0;
 
   private final static Pattern pHasNoLetterLatin = Pattern.compile("^[^\\p{script=latin}]+$");
@@ -114,8 +127,8 @@ public abstract class SpellingCheckRule extends Rule {
     super(messages);
     this.language = language;
     this.languageModel = languageModel;
-    if (userConfig != null) {
-      wordsToBeIgnored.addAll(userConfig.getAcceptedWords());
+    if (userConfig != null && !userConfig.getAcceptedWords().isEmpty()) {
+      addSuppressions(new SpellerSuppressions(userConfig.getAcceptedWords(), List.of()));
     }
     setLocQualityIssueType(ITSIssueType.Misspelling);
   }
@@ -230,7 +243,7 @@ public abstract class SpellingCheckRule extends Rule {
    * can also deal with phrases.
    */
   public void addIgnoreTokens(List<String> tokens) {
-    wordsToBeIgnored.addAll(tokens);
+    addSuppressions(new SpellerSuppressions(tokens, List.of()));
   }
 
   private void updateIgnoredWordDictionary() {
@@ -243,6 +256,10 @@ public abstract class SpellingCheckRule extends Rule {
    */
   public void setConsiderIgnoreWords(boolean considerIgnoreWords) {
     this.considerIgnoreWords = considerIgnoreWords;
+  }
+
+  protected boolean isConsiderIgnoreWords() {
+    return considerIgnoreWords;
   }
 
   /**
@@ -319,7 +336,7 @@ public abstract class SpellingCheckRule extends Rule {
   }
 
   protected boolean isInIgnoredSet(String word) {
-    return wordsToBeIgnored.contains(word);
+    return suppressions.hasIgnoredWord(word);
   }
 
   protected boolean isIgnoredNoCase(String word) {
@@ -370,21 +387,24 @@ public abstract class SpellingCheckRule extends Rule {
   }
 
   protected synchronized void init() throws IOException {
-    for (String ignoreWord : wordListLoader.loadWords(getIgnoreFileName())) {
-      addIgnoreWords(ignoreWord);
+    List<String> fileNames = new ArrayList<>(Arrays.asList(
+      getIgnoreFileName(), getSpellingFileName(), getLanguageVariantSpellingFileName()));
+    fileNames.addAll(getAdditionalSpellingFileNames());
+
+    try {
+      // We want to have a single cache for a MorfologikAmericanSpellerRule created with both bare English and American English,
+      // so we don't depend on the language.
+      // The rule class and file names are enough to differentiate between variants in practice.
+      SpellerSuppressions fromFiles = suppressionCache.get(new SuppressionCacheKey(fileNames, this.getClass()), () ->
+        loadSuppressions(fileNames.stream()
+          .filter(fileName -> fileName != null && JLanguageTool.getDataBroker().resourceExists(fileName))
+          .flatMap(fileName -> wordListLoader.loadWords(fileName).stream())
+          .toList()));
+      addSuppressions(fromFiles);
+    } catch (ExecutionException e) {
+      throw new RuntimeException(e);
     }
-    if (getSpellingFileName() != null) {
-      for (String ignoreWord : wordListLoader.loadWords(getSpellingFileName())) {
-        addIgnoreWords(ignoreWord);
-      }
-    }
-    for (String fileName : getAdditionalSpellingFileNames()) {
-      if (JLanguageTool.getDataBroker().resourceExists(fileName)) {
-        for (String ignoreWord : wordListLoader.loadWords(fileName)) {
-          addIgnoreWords(ignoreWord);
-        }
-      }
-    }
+
     updateIgnoredWordDictionary();
     for (String prohibitedWord : wordListLoader.loadWords(getProhibitFileName())) {
       addProhibitedWords(expandLine(prohibitedWord));
@@ -394,6 +414,14 @@ public abstract class SpellingCheckRule extends Rule {
         addProhibitedWords(expandLine(prohibitedWord));
       }
     }
+  }
+
+  protected final void addSuppressions(SpellerSuppressions sup) {
+    suppressions = suppressions.isEmpty() ? sup : suppressions.join(sup);
+  }
+
+  protected SpellerSuppressions loadSuppressions(List<String> lines) {
+    return new SpellerSuppressions(lines, tokenizeNewWords() ? language.getWordTokenizer() : null, language);
   }
 
   /**
@@ -506,35 +534,6 @@ public abstract class SpellingCheckRule extends Rule {
   }
 
   /**
-   * @param line the line as read from {@code spelling.txt}.
-   * @since 2.9, signature modified in 3.9
-   */
-  protected void addIgnoreWords(String line) {
-    if (!tokenizeNewWords()) {
-      wordsToBeIgnored.add(line);
-    } else {
-      // if line consists of several words (separated by " "), a DisambiguationPatternRule
-      // will be created where each words serves as a case-sensitive and non-inflected PatternToken
-      // so that the entire multi-word entry is ignored by the spell checker
-      List<String> tokens = language.getWordTokenizer().tokenize(line);
-      if (tokens.size() > 1) {
-        //System.out.println("Tokenized multi-token: " + line);
-        List<PatternToken> patternTokens = new ArrayList<>(tokens.size());
-        for (String token : tokens) {
-          if (token.trim().isEmpty()) {
-            continue;
-          }
-          patternTokens.add(new PatternToken(token, true, false, false));
-        }
-        antiPatterns.add(new DisambiguationPatternRule("INTERNAL_ANTIPATTERN", "(no description)", language,
-          patternTokens, null, null, DisambiguationPatternRule.DisambiguatorAction.IGNORE_SPELLING));
-      } else {
-        wordsToBeIgnored.add(line);
-      }
-    }
-  }
-
-  /**
    * @param words list of words to be prohibited.
    * @since 4.2
    */
@@ -580,7 +579,7 @@ public abstract class SpellingCheckRule extends Rule {
         antiPatterns.add(getTokensForSentenceStart(parts));
       }
     }
-    this.antiPatterns = makeAntiPatterns(antiPatterns, language);
+    addSuppressions(new SpellerSuppressions(List.of(), makeAntiPatterns(antiPatterns, language)));
   }
 
   private static List<PatternToken> getTokensForSentenceStart(String[] parts) {
@@ -602,7 +601,7 @@ public abstract class SpellingCheckRule extends Rule {
 
   @Override
   public List<DisambiguationPatternRule> getAntiPatterns() {
-    return antiPatterns;
+    return suppressions.antiPatterns;
   }
 
   /**
@@ -622,7 +621,7 @@ public abstract class SpellingCheckRule extends Rule {
     Comparator<String> comparator = caseSensitive ? Comparator.naturalOrder() : String.CASE_INSENSITIVE_ORDER;
     String[] array = caseSensitive ? wordsToBeIgnoredDictionary : wordsToBeIgnoredDictionaryIgnoreCase;
     if (array == null) {
-      array = wordsToBeIgnored.stream().sorted(comparator).toArray(String[]::new);
+      array = suppressions.sortedIgnoredWords(comparator);
       if (caseSensitive) {
         wordsToBeIgnoredDictionary = array;
       } else {

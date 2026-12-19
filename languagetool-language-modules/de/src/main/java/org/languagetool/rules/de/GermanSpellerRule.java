@@ -20,12 +20,14 @@ package org.languagetool.rules.de;
 
 import de.danielnaber.jwordsplitter.GermanWordSplitter;
 import de.danielnaber.jwordsplitter.InputTooLongException;
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import org.apache.commons.lang3.RegExUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.languagetool.*;
 import org.languagetool.language.German;
+import org.languagetool.language.SwissGerman;
 import org.languagetool.languagemodel.LanguageModel;
 import org.languagetool.rules.Example;
 import org.languagetool.rules.RuleMatch;
@@ -33,6 +35,7 @@ import org.languagetool.rules.SuggestedReplacement;
 import org.languagetool.rules.ngrams.Probability;
 import org.languagetool.rules.patterns.StringMatcher;
 import org.languagetool.rules.spelling.CommonFileTypes;
+import org.languagetool.rules.spelling.SpellerSuppressions;
 import org.languagetool.rules.spelling.hunspell.CompoundAwareHunspellRule;
 import org.languagetool.rules.spelling.morfologik.MorfologikMultiSpeller;
 import org.languagetool.synthesis.Synthesizer;
@@ -48,7 +51,7 @@ import java.util.stream.Collectors;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
 import static java.util.Collections.singletonList;
-import static java.util.regex.Pattern.*;
+import static java.util.regex.Pattern.compile;
 import static org.apache.commons.lang3.StringUtils.removeEnd;
 import static org.languagetool.rules.SuggestedReplacement.topMatch;
 import static org.languagetool.tools.StringTools.*;
@@ -171,7 +174,6 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
 
   private static final List<Pattern> PREVENT_SUGGESTION_PATTERNS = new ArrayList<>();
   private static final Pattern EXPAND_PATTERN = compile(".*/[ESNAPFT]");
-  private final Set<String> wordsToBeIgnoredInCompounds = new HashSet<>();
   private final Set<String> wordStartsToBeProhibited    = new HashSet<>();
   private final Set<String> wordEndingsToBeProhibited   = new HashSet<>();
   private final Set<String> wordsNeedingInfixS          = new HashSet<>();
@@ -1823,9 +1825,9 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
 
   @Override
   protected boolean isIgnoredNoCase(String word) {
-    return wordsToBeIgnored.contains(word) ||
+    return suppressions.hasIgnoredWord(word) ||
       // words from spelling.txt also accepted in uppercase (e.g. sentence start, bullet list items):
-        (FIRST_UPPER_CASE.matcher(word).matches() && wordsToBeIgnored.contains(word.toLowerCase(language.getLocale()))) ||
+        (FIRST_UPPER_CASE.matcher(word).matches() && suppressions.hasIgnoredWord(word.toLowerCase(language.getLocale()))) ||
       (ignoreWordsWithLength > 0 && word.length() <= ignoreWordsWithLength);
   }
 
@@ -1895,19 +1897,18 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
   }
 
   @Override
-  protected void addIgnoreWords(String origLine) {
-    // hack: Swiss German doesn't use "ß" but always "ss" - replace this, otherwise
-    // misspellings (from Swiss point-of-view) like "äußere" wouldn't be found:
-    String line = language.getShortCodeWithCountryAndVariant().equals("de-CH") ? origLine.replace("ß", "ss") : origLine;
-    if (origLine.endsWith("-*")) {
-      // words whose line ends with "-*" are only allowed in hyphenated compounds
-      wordsToBeIgnoredInCompounds.add(line.substring(0, line.length() - 2));
-      return;
+  protected SpellerSuppressions loadSuppressions(List<String> lines) {
+    Set<String> wordsToBeIgnoredInCompounds = new ObjectOpenHashSet<>();
+    List<String> expandedLines = new ArrayList<>();
+    for (String line : lines) {
+      if (line.endsWith("-*")) {
+        // words whose line ends with "-*" are only allowed in hyphenated compounds
+        wordsToBeIgnoredInCompounds.add(line.substring(0, line.length() - 2));
+      } else {
+        expandedLines.addAll(expandLine(line));
+      }
     }
-    List<String> words = expandLine(line);
-    for (String word : words) {
-      super.addIgnoreWords(word);
-    }
+    return new GermanSpellerSuppressions(expandedLines, language, wordsToBeIgnoredInCompounds);
   }
 
   @Override
@@ -3169,12 +3170,12 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
         int startAt = 0;
         int stopAt = words.length;
         String partialWord = words[0] + "-" + words[1];
-        if (super.ignoreWord(partialWord) || wordsToBeIgnoredInCompounds.contains(partialWord)) { // "Au-pair-Agentr"
+        if (super.ignoreWord(partialWord) || isIgnoredInCompounds(partialWord)) { // "Au-pair-Agentr"
           startAt = 2;
           suggestionLists.add(singletonList(words[0] + "-" + words[1]));
         }
         partialWord = words[words.length-2] + "-" + words[words.length-1];
-        if (super.ignoreWord(partialWord) || wordsToBeIgnoredInCompounds.contains(partialWord)) { // "Seniren-Au-pair"
+        if (super.ignoreWord(partialWord) || isIgnoredInCompounds(partialWord)) { // "Seniren-Au-pair"
           stopAt = words.length-2;
         }
         for (int idx = startAt; idx < stopAt; idx++) {
@@ -3294,7 +3295,7 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
     if (isCompound) {
       word = removeEnd(word, "-");
       boolean isMisspelled = !hunspell.spell(word);  // "Stil- und Grammatikprüfung" or "Stil-, Text- und Grammatikprüfung"
-      if (isMisspelled && (super.ignoreWord(word) || wordsToBeIgnoredInCompounds.contains(word))) {
+      if (isMisspelled && (super.ignoreWord(word) || isIgnoredInCompounds(word))) {
         isMisspelled = false;
       } else if (isMisspelled && word.endsWith("s") && isNeedingFugenS(removeEnd(word, "s"))) {
         // Vertuschungs- und Bespitzelungsmaßnahmen: remove trailing "s" before checking "Vertuschungs" so that the spell checker finds it
@@ -3373,19 +3374,19 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
     String stripFirst = word.substring(words[0].length()+1); // everything after the first "-"
     String stripLast  = word.substring(0, word.length()-words[words.length-1].length()-1); // everything up to the last "-"
 
-    if (super.ignoreWord(stripFirst) || wordsToBeIgnoredInCompounds.contains(stripFirst)) { // e.g., "Senioren-Au-pair"
+    if (super.ignoreWord(stripFirst) || isIgnoredInCompounds(stripFirst)) { // e.g., "Senioren-Au-pair"
       hasIgnoredWord = true;
       if (!super.ignoreWord(words[0])) {
         toSpellCheck.add(words[0]);
       }
-    } else if (super.ignoreWord(stripLast) || wordsToBeIgnoredInCompounds.contains(stripLast)) { // e.g., "Au-pair-Agentur"
+    } else if (super.ignoreWord(stripLast) || isIgnoredInCompounds(stripLast)) { // e.g., "Au-pair-Agentur"
       hasIgnoredWord = true;
       if (!super.ignoreWord(words[words.length-1])){
         toSpellCheck.add(words[words.length-1]);
       }
     } else {
       for (String word1 : words) {
-        if (super.ignoreWord(word1) || wordsToBeIgnoredInCompounds.contains(word1)) {
+        if (super.ignoreWord(word1) || isIgnoredInCompounds(word1)) {
           hasIgnoredWord = true;
         } else {
           toSpellCheck.add(word1);
@@ -3401,6 +3402,10 @@ public class GermanSpellerRule extends CompoundAwareHunspellRule {
       }
     }
     return hasIgnoredWord;
+  }
+
+  private boolean isIgnoredInCompounds(String s) {
+    return ((GermanSpellerSuppressions) suppressions).wordsToBeIgnoredInCompounds.contains(s);
   }
 
   private Tagger getTagger() {
