@@ -17012,19 +17012,91 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='DERIVADO_AO' name="Devido ao">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
+        <rule id='DERIVADO_AO' name="Derivado a → Devido a">
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>a</token>
+                <token regexp='yes'>partir|pedido|título|nível</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>ao</token>
+                <token regexp='yes'>longo|fim|cabo|nível|contrário|abrigo|lado</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>à</token>
+                <token regexp='yes'>luz|custa|semelhança|margem|base</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>à</token>
+                <token regexp='yes'>mão|pressa|direita|esquerda</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>aos</token>
+                <token>olhos</token>
+                <token regexp='yes'>de|do|da|dos|das</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>a</token>
+                <token regexp='yes'>um|certo|determinado</token>
+                <token>nível</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>aos</token>
+                <token>poucos</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>derivad[oa]s?</token>
+                <token>às</token>
+                <token regexp='yes'>vezes|escondidas|claras|cegas|pressas</token>
+            </antipattern>
+            <antipattern>
+                <token postag='D.+' postag_regexp='yes'/>
+                <token regexp='yes'>derivad[oa]s?</token>
+            </antipattern>
             <pattern>
                 <marker>
-                    <token>derivado</token>
+                    <token regexp='yes'>derivad[oa]s?</token>
                 </marker>
-                <token>ao</token>
-                <token regexp="yes">calor|frio</token>
+                <token regexp='yes'>a|ao|aos|à|às</token>
+                <token postag='NC.+|NP.+|AQ.+|D.+|PI.+' postag_regexp='yes'/>
             </pattern>
-            <message>Substitua por: </message>
-            <suggestion>devido</suggestion>
-            <example correction='devido'>Tudo isto é <marker>derivado</marker> ao calor.</example>
+            <message>Para exprimir uma causa, utilize a construção &quot;devido a&quot;. Para indicar uma origem ou proveniência, utilize &quot;derivado de&quot;.</message>
+            <suggestion><match no='1' regexp_match='(?iu)^derivad' regexp_replace='devid'/></suggestion>
+            <example correction="devido">Tudo isto é <marker>derivado</marker> ao calor.</example>
+            <example correction="devido">O atraso foi <marker>derivado</marker> a problemas técnicos.</example>
+            <example correction="devida">A interrupção foi <marker>derivada</marker> à falta de energia.</example>
+            <example correction="devidos">Os prejuízos foram <marker>derivados</marker> aos incêndios.</example>
+            <example correction="devidas">As falhas foram <marker>derivadas</marker> às fortes chuvas.</example>
+            <example correction="Devido"><marker>Derivado</marker> à greve, os serviços foram suspensos.</example>
+            <example>A expressão foi derivada aos olhos de todos.</example>
+            <example>O risco foi derivado a um nível elevado.</example>
+            <example>A fórmula foi derivada aos poucos.</example>
+            <example>O resultado foi derivado às pressas.</example>
+            <example correction="devido">O problema foi <marker>derivado</marker> a uma falha técnica.</example>
+            <example correction="devido">O atraso foi <marker>derivado</marker> a vários problemas.</example>
+            <example>O produto é derivado do petróleo.</example>
+            <example>A fórmula foi derivada a partir da equação original.</example>
+            <example>O modelo foi derivado ao longo de vários anos.</example>
+            <example>O resultado foi derivado ao aplicar a fórmula.</example>
+            <example>A expressão foi derivada à mão.</example>
+            <example>A expressão foi derivada aos olhos dos alunos.</example>
+            <example>O modelo foi derivado ao longo do tempo.</example>
+            <example>A equação foi derivada à luz da teoria.</example>
+            <example>A fórmula foi derivada a partir dos dados disponíveis.</example>
+            <example>Adicione o derivado à mistura.</example>
+            <example>Adicione este derivado à solução.</example>
+            <example>Adicione os derivados aos restantes compostos.</example>
         </rule>
+
 
         <rule id='ESQUECER_VERB' name="esquecer de">
             <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
