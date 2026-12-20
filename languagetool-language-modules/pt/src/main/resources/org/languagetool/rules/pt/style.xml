@@ -21541,32 +21541,47 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- VERBO1 QUE VERBO2 VERBO3 O QUE verbo2_infinitivo verbo3_infinitivo o que -->
-        <rule id='VERBO1_QUE_VERBO2_VERBO3_O_QUE' name="✂️ verbo2 + verbo3_infinitivo" type="style">
-            <!--IDEA shorten_it-->
-            <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-10-23 + 2020-11-17 (21-OCT-2020+)     -->
-            <antipattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token>que</token>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token postag='SPS.+' postag_regexp='yes'/>
-                <token>o</token>
-                <token>que</token>
-            </antipattern>
-            <pattern>
-                <token postag='V.+' postag_regexp='yes'/>
-                <marker>
+        <rulegroup id='VERBO1_QUE_VERBO2_VERBO3_O_QUE' name="✂️ 'Penso que posso + V. infinitivo' → 'Penso poder + V. infinitivo'" type='style' tone_tags='formal' tags='picky'>
+            <!-- IDEA shorten_it -->
+            <!-- Rewritten by ChatGPT GPT-6.2 (2026-12-20), adapted to the new 2026+ disambiguator -->
+
+            <rule>
+                <pattern>
+                    <token regexp='yes'>creio|penso|julgo</token>
+                    <marker>
+                        <token>que</token>
+                        <token>posso</token>
+                    </marker>
+                    <token postag='VMN.+' postag_regexp='yes'/>
+                    <token>o</token>
                     <token>que</token>
-                    <token postag='V.+' postag_regexp='yes'/>
-                    <token postag='V.+' postag_regexp='yes'/>
-                </marker>
-                <token>o</token>
-                <token>que</token>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp="yes" postag_replace='VMN03[SP]0'/> \4</suggestion>
-            <example correction="ir ver|irem ver">Falei com o Rui que me disse <marker>que ia ver</marker> o que se passava com o software.</example>
-        </rule>
+                </pattern>
+                <message>Num contexto formal, pondere utilizar o infinitivo para tornar a frase mais concisa.</message>
+                <suggestion>poder</suggestion>
+                <example correction="poder">Penso <marker>que posso</marker> resolver o que falta.</example>
+                <example correction="poder">Creio <marker>que posso</marker> explicar o que aconteceu.</example>
+                <example>Disse que ia ver o que se passava.</example>
+                <example>Penso que ele pode fazer o que pretende.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <token regexp='yes'>cremos|pensamos|julgamos</token>
+                    <marker>
+                        <token>que</token>
+                        <token>podemos</token>
+                    </marker>
+                    <token postag='VMN.+' postag_regexp='yes'/>
+                    <token>o</token>
+                    <token>que</token>
+                </pattern>
+                <message>Num contexto formal, pondere utilizar o infinitivo para tornar a frase mais concisa.</message>
+                <suggestion>poder</suggestion>
+                <example correction="poder">Julgamos <marker>que podemos</marker> resolver o que falta.</example>
+                <example correction="poder">Cremos <marker>que podemos</marker> compreender o que aconteceu.</example>
+                <example>Pensamos que podem fazer o que pretendem.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='VIR_A_VERBO_VERBO' name="✂️ Vir + a + Verbo → Verbo" type='style'>
