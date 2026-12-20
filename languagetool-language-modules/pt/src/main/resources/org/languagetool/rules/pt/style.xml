@@ -21584,19 +21584,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='VIR_A_VERBO_VERBO' name="✂️ Vir + a + Verbo → Verbo" type='style'>
+        <rule id='VIR_A_VERBO_VERBO' name="✂️ 'Vir a + infinitivo' → Verbo" type='style'>
+            <!-- IDEA shorten_it -->
+            <!-- Enhanced with ChatGPT 6.2 for the new Portuguese disambiguator (2026+) -->
+
             <pattern>
-                <token inflected='yes'>vir<exception>vi</exception></token><!-- please remove "vi" as a form of "vir" from dict -->
+                <token inflected='yes' postag='V.+' postag_regexp='yes'>vir
+                    <exception>vi</exception>
+                </token>
                 <token>a</token>
-                <token postag='VMN.+' postag_regexp='yes'/>
+                <token postag='VMN.+' postag_regexp='yes'>
+                    <exception inflected='yes' regexp='yes'>andar|caminhar|cantar|coxear|correr|dançar|fugir|galopar|marchar|nadar|pedalar|rastejar|saltitar|trotar|voar</exception>
+                </token>
             </pattern>
             <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:3 lemmaSelect:V.+ postagFrom:1 postagSelect:V.+ postagReplace:keepPronoun"/>
-            <message>&simplify_msg;</message>
+            <message>Para tornar a frase mais concisa, pondere eliminar a construção perifrástica, caso não seja necessário preservar a ideia de eventualidade ou concretização posterior.</message>
             <example correction="concretize">O nosso estudo terá grande aplicabilidade caso esta ameaça se <marker>venha a concretizar</marker>.</example>
             <example correction="especializar-se-ia">Acho que ele <marker>viria a especializar-se</marker> nisso.</example>
             <example correction="conheceu-a">Ele <marker>veio a conhecê-la</marker> bem.</example>
+            <example correction="descobriu">Ele <marker>veio a descobrir</marker> a verdade.</example>
+            <example correction="compreendeu">Mais tarde, ela <marker>veio a compreender</marker> a situação.</example>
+            <example correction="acontecer">Isso poderá <marker>vir a acontecer</marker>.</example>
             <example>Eu vi a professora Gómez ontem.</example>
             <example>Quando eles vieram a receita quiseram fazer logo.</example>
+            <example>Ele veio a correr para casa.</example>
+            <example>Ela veio a cantar pela rua.</example>
+            <example>O atleta veio a caminhar lentamente.</example>
+            <example>O cavalo veio a galopar pelo campo.</example>
         </rule>
 
 
