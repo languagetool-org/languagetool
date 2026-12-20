@@ -18498,7 +18498,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
         <rulegroup id='DOS_HUMANOS_HUMANO' name="✂️ 'dos humanos' → humano/humana/humanos/humanas" type='style' tags='picky'>
             <!-- IDEA shorten_it -->
-            <!-- Original rule reviewed and enhanced by Marco A.G. Pinto, 2022-08-28 -->
             <!-- Rewritten with ChatGPT 6.2 and new disambiguator for 2026+, 2026-12-17 -->
             <!-- Conservative noun selection to preserve the original meaning. -->
 
@@ -21463,38 +21462,49 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='PASSAR_A_VERBO' name="✂️ V.Passar + a + V. → V. (na forma de V.Passar)" type="style" tags="picky">
+        <rule id='PASSAR_A_VERBO' name="✂️ 'passando a + infinitivo' → gerúndio" type='style' tags='picky'>
+            <!-- IDEA shorten_it -->
+            <!-- Rewritten with ChatGPT 6.2 (2026-12-20), targeting the 2026+ Portuguese disambiguator -->
+
             <antipattern>
-                <token inflected='yes'>passar</token>
+                <token>passando</token>
                 <token>a</token>
-                <token postag_regexp="yes" postag='VMN0000(:PP.+)?'/>
-                <token regexp='yes'>e|ou|,</token>
-                <token min='0' postag='SPS.+' postag_regexp='yes'/>
-                <token postag_regexp="yes" postag='VMN0000(:PP.+)?'/>
-                <example>Os garotos passam a assumir e a vender os bens.</example>
+                <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
+                <token min='0' max='12' postag='N.+|A.+|D.+|P.+|R.+|SPS.+|Z.+|V.+|CS.*' postag_regexp='yes'>
+                    <exception regexp='yes'>e|ou|nem|[,;:.!?…()]</exception>
+                    <exception postag='V.N.*' postag_regexp='yes'/>
+                </token>
+                <token regexp='yes'>e|ou|nem|,</token>
+                <token min='0'>a</token>
+                <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
+                <example>O sistema foi atualizado, passando a registar e a transmitir os dados.</example>
+                <example>O sistema foi atualizado, passando a registar, processar e transmitir os dados.</example>
+                <example>O sistema foi atualizado, passando a registar dados e a transmitir informações.</example>
+                <example>O sistema foi atualizado, passando a registar os dados automaticamente e a transmitir informações.</example>
+                <example>O sistema foi atualizado, passando a registar dados, processar informações e transmitir resultados.</example>
+                <example>O sistema foi atualizado, passando a registar dados que recebe e a transmitir informações.</example>
             </antipattern>
+
             <pattern>
-                <or>
-                    <token postag='C.+' postag_regexp='yes'>
-                        <exception>que</exception></token>
-                    <token regexp='yes'>,|19{2}|20{2}|&meses_ano;</token>
-                </or>
+                <token regexp='yes'>,|assim</token>
                 <marker>
-                    <token inflected='yes'>passar
-                        <exception postag_regexp='yes' postag='VMP00.+|VMIS.+'/>
-                    </token>
+                    <token postag='VMG0000'>passando</token>
                     <token>a</token>
-                    <token postag_regexp="yes" postag='VMN0000(:PP.+)?'/>
+                    <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
                 </marker>
-                <token negate_pos='yes' postag='SENT_END'/>
             </pattern>
-            <filter class="org.languagetool.rules.pt.AdvancedSynthesizerFilter" args="lemmaFrom:4 lemmaSelect:V.* postagFrom:2 postagSelect:V.* postagReplace:keepPronoun"/>
-            <message>&simplify_msg;</message>
-            <example correction="reduzindo">E assim <marker>passando a reduzir</marker> as perdas.</example>
-            <example correction="usufruindo">adquiriu a Pioneer Airlines, <marker>passando a usufruir</marker> da extensa malha desta empresa</example>
-            <example correction="designam-se">E <marker>passam a designar-se</marker> por The Meteors.</example>
-            <example correction="sentir-me-ei">E <marker>passarei a sentir-me</marker> estrangeiro no meu próprio país.</example>
+            <filter class='org.languagetool.rules.pt.AdvancedSynthesizerFilter' args='lemmaFrom:4 lemmaSelect:V.* postagFrom:2 postagSelect:V.* postagReplace:keepPronoun'/>
+            <message>Para tornar a frase mais concisa, pondere utilizar diretamente o gerúndio, caso não seja necessário explicitar o início da ação ou a mudança de estado.</message>
+            <example correction="consumindo">O sistema foi otimizado, <marker>passando a consumir</marker> menos energia.</example>
+            <example correction="usufruindo">A companhia adquiriu outra empresa, <marker>passando a usufruir</marker> da sua rede de transportes.</example>
+            <example correction="reduzindo">A empresa melhorou a eficiência do processo e, assim <marker>passando a reduzir</marker> as perdas, aumentou a sua rentabilidade.</example>
+            <example correction="estudando">A equipa reviu a sua estratégia, <marker>passando a estudar</marker> formas de reduzir custos e aumentar lucros.</example>
+            <example>Os estudantes passaram a trabalhar em casa.</example>
+            <example>E passam a designar-se por The Meteors.</example>
+            <example>E passarei a sentir-me estrangeiro no meu próprio país.</example>
+            <example>A partir de janeiro, passaremos a trabalhar aos sábados.</example>
         </rule>
+
 
         <rule id='TER_SIDO_PART_PASSADO_VERBO' name="✂️ V.Ter + sido + V.Part.Pass. → V." type="style" tags='picky'>
             <antipattern>
