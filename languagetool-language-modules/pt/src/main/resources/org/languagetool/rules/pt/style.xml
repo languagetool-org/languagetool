@@ -22546,8 +22546,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- Enhanced by ChatGPT GPT-6.2 (2026-12-20), considering the new 2026+ disambiguator -->
             <antipattern>
                 <token postag='Z.+' postag_regexp='yes'/>
-                <token min='0' regexp='yes'>e|vírgula|ponto|,|\.</token>
+                <token min='0' regexp='yes'>e|vírgula|ponto</token>
                 <token postag='Z0.+' postag_regexp='yes'/>
+                <token>ou</token>
+                <token>menos</token>
+            </antipattern>
+            <antipattern>
+                <token regexp='yes'>[0-9]+</token>
+                <token regexp='yes' spacebefore='no'>[,.]</token>
+                <token regexp='yes' spacebefore='no'>[0-9]+</token>
                 <token>ou</token>
                 <token>menos</token>
             </antipattern>
@@ -22571,6 +22578,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="Até quatro"><marker>Quatro ou menos</marker> variáveis são suficientes na equação.</example>
             <example correction="até duas">O sistema permite selecionar <marker>duas ou menos</marker> opções.</example>
             <example correction="até 10">O programa suporta <marker>10 ou menos</marker> utilizadores.</example>
+            <example correction="até quatro">Em 2026, <marker>quatro ou menos</marker> variáveis são suficientes na equação.</example>
+            <example correction="até 4">Em 2026, <marker>4 ou menos</marker> variáveis são suficientes na equação.</example>
             <example>Até quatro variáveis são suficientes na equação.</example>
             <example>O sistema permite selecionar vinte e quatro ou menos opções.</example>
             <example>O sistema suporta cento e quatro ou menos utilizadores.</example>
