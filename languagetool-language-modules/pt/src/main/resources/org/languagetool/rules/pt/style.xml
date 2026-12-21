@@ -52,7 +52,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-    <category id='CLARITY' name='🛰️ Clareza' type='style' tone_tags='clarity'>
+  <category id='CLARITY' name='🛰️ Clareza' type='style' tone_tags='clarity'>
 
 
         <rule id='CONJUNCTION_REPETITION' name="Repetição de conjunções" default='on'>
@@ -4261,11 +4261,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='FORMAL' name='🤵 Linguagem formal' type='style' tone_tags='formal'>
+  <category id='FORMAL' name='🤵 Linguagem formal' type='style' tone_tags='formal'>
 
 
         <rulegroup id='DIA_NO_DIA' name="🤵 Dia → No dia" type='style' tone_tags='formal'>
@@ -11001,11 +11001,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='ACADEMIC' name='🎓 Linguagem acadêmica' type='style' tone_tags='academic'>
+  <category id='ACADEMIC' name='🎓 Linguagem acadêmica' type='style' tone_tags='academic'>
 
 
         <rule id="CUMPRIR_COM_TUDO_O_QUE" name="🎓🤵 Cumprir 'com tudo' o que → integralmente" type='style' tone_tags='academic scientific'>
@@ -14126,11 +14126,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='SCIENTIFIC' name="🔬 Linguagem científica" type='style' tone_tags='scientific'>
+  <category id='SCIENTIFIC' name="🔬 Linguagem científica" type='style' tone_tags='scientific'>
 
 
         <rule id='LINHA_RETA_RETA_V2' name="🔬 Traçar 'linha reta' → reta" type='style' tone_tags='scientific' is_goal_specific='true'>
@@ -14533,11 +14533,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='OBJECTIVE' name='Linguagem objetiva' type='style' tone_tags='objective'>
+  <category id='OBJECTIVE' name='Linguagem objetiva' type='style' tone_tags='objective'>
 
 
         <rulegroup id='MAGOADO_RESSENTIDO' name="Magoado → ressentido (mágoa persistente)" type='style' tags='picky'>
@@ -16232,11 +16232,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='REMOVE_PRONOUN' name='Remoção de pronomes' type='style' tone_tags='povrem'>
+  <category id='REMOVE_PRONOUN' name='Remoção de pronomes' type='style' tone_tags='povrem'>
 
 
         <rulegroup id='SUBSTANTIVO_PRONOME_VERBINF_REM_PRON' name="✂️ Por + Pron.Pessoal + V.Inf. → Omitir Pronome" type='style' tone_tags='clarity'>
@@ -16703,11 +16703,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='POSITIVE' name='🎯 Linguagem positiva' type='style' tone_tags='positive'>
+  <category id='POSITIVE' name='🎯 Linguagem positiva' type='style' tone_tags='positive'>
 
 
         <rule id='NAO_MILITARES_CIVIS' name="🎯 Entidade não militar → civil" tone_tags='positive'>
@@ -16751,11 +16751,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='SHORTEN_IT' name="✂️ Linguagem concisa" type='style'>
+  <category id='SHORTEN_IT' name="✂️ Linguagem concisa" type='style'>
 
 
         <rule id='ESTAR_AQUI_PARA_INFINITIVO' name="✂️ Estar aqui para + infinitivo → vir + infinitivo" type='style' tags='picky'>
@@ -21450,95 +21450,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rulegroup id='VERBO_ESTAR_A_VERBO_INF' name="✂️ V.Estar + a + V.Inf. → V.Conjugado / V.Estar + V.Gerúndio" type='style' tags='picky'>
-            <!--IDEA shorten_it-->
-            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
-
-            <!-- Preserve passive and other participial constructions -->
-            <antipattern>
-                <token inflected='yes'>estar</token>
-                <token>a</token>
-                <token postag='VMN0000'/>
-                <token postag='VMP00.+' postag_regexp='yes'/>
-                <example>A promoção do New Moon está a ser definida.</example>
-                <example>Esta compra uns ténis sem se dar conta que está a ser persuadida.</example>
-                <example>O meu carro está a ser reparado.</example>
-                <example>Um projecto de 3 anos (começou com AVB) que nos deu 3 campeonatos e uma liga europa está a ser trucidado.</example>
-                <example>O aparecimento “espontâneo” de vida, por outro lado, está a ser estudado.</example>
-            </antipattern>
-
-            <!-- Preserve reported speech with attached pronouns -->
-            <antipattern>
-                <token postag='V.+:PP3C.D00' postag_regexp='yes'/>
-                <token postag='CS'/>
-                <token inflected='yes'>estar</token>
-                <token>a</token>
-                <token postag='VMN0000'/>
-                <token postag='_PUNCT_PERIOD|_PUNCT_EXCLAMATION' postag_regexp='yes'/>
-                <example>Diga-lhe que estou a chegar.</example>
-                <example>Diga-lhes que estou a chegar.</example>
-            </antipattern>
-
-            <!-- Preserve standalone descriptions of ongoing actions -->
-            <antipattern>
-                <token regexp='yes'>[ao]s?
-                    <exception scope='previous' postag='CS'/>
-                </token>
-                <token min='1' max='2' postag='NC.+|AQ.+' postag_regexp='yes'/>
-                <token inflected='yes'>estar</token>
-                <token>a</token>
-                <token postag='VMN0000'/>
-                <token postag='_PUNCT_PERIOD|_PUNCT_EXCLAMATION' postag_regexp='yes'/>
-                <example>Ena, Shidoshi, a equipa está a aumentar.</example>
-                <example>O trem está a chegar!</example>
-                <example>A esferográfica está a falhar.</example>
-                <example>O telemóvel está a carregar.</example>
-                <example>A dívida nacional está a aumentar.</example>
-            </antipattern>
-
-            <!-- Preserve explicit temporal references before the verb -->
-            <antipattern>
-                <token>agora</token>
-                <token inflected='yes'>estar</token>
-                <token>a</token>
-                <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
-                <example>Agora estou a trabalhar.</example>
-            </antipattern>
-
-            <!-- Preserve explicit temporal references after the verb -->
-            <antipattern>
-                <token inflected='yes'>estar</token>
-                <token>a</token>
-                <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
-                <token>agora</token>
-                <example>Eu estou a trabalhar agora.</example>
-            </antipattern>
-
-            <rule>
-                <pattern>
-                    <token>
-                        <exception postag='SENT_START'/>
-                    </token>
-                    <marker>
-                        <token inflected='yes' postag='VMIP[123][SP]0' postag_regexp='yes'>estar</token>
-                        <token>a</token>
-                        <token postag='VMN0000(:PP.+)?' postag_regexp='yes'/>
-                    </marker>
-                </pattern>
-                <filter class='org.languagetool.rules.pt.AdvancedSynthesizerFilter' args='lemmaFrom:4 lemmaSelect:VMN0000.* postagFrom:2 postagSelect:VMIP[123][SP]0 postagReplace:keepPronoun'/>
-                <message>&simplify_msg;</message>
-                <suggestion>{suggestion}</suggestion>
-                <suggestion>\2 <match no='4' postag='VMN0000(:PP.+)?' postag_regexp='yes' postag_replace='VMG0000$1'/></suggestion>
-                <example correction="oriento|estou orientando">Temos diferentes perspetivas mediante a lógica pela qual me <marker>estou a orientar</marker>.</example>
-                <example correction="orientas|estás orientando">Temos diferentes perspetivas mediante a lógica pela qual me <marker>estás a orientar</marker>.</example>
-                <example correction="orienta|está orientando">Temos diferentes perspetivas mediante a lógica pela qual me <marker>está a orientar</marker>.</example>
-                <example correction="orientamos|estamos orientando">Temos diferentes perspetivas mediante a lógica pela qual nos <marker>estamos a orientar</marker>.</example>
-                <example correction="orientais|estais orientando">Temos diferentes perspetivas mediante a lógica pela qual nos <marker>estais a orientar</marker>.</example>
-                <example correction="orientam|estão orientando">Temos diferentes perspetivas mediante a lógica pela qual nos <marker>estão a orientar</marker>.</example>
-            </rule>
-        </rulegroup>
-
-
         <rule id='PASSAR_A_VERBO' name="✂️ 'passando a + infinitivo' → gerúndio" type='style' tags='picky'>
             <!-- IDEA shorten_it -->
             <!-- Rewritten with ChatGPT 6.2 (2026-12-20), targeting the 2026+ Portuguese disambiguator -->
@@ -24733,11 +24644,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
         </rulegroup>
 
-    </category>
+  </category>
 
 
 
-    <category id='INFORMAL' name="🤗 Linguagem informal" type='style' tone_tags='informal'>
+  <category id='INFORMAL' name="🤗 Linguagem informal" type='style' tone_tags='informal'>
 
 
         <rulegroup id='ARCHAISMS' name='🤗 Arcaísmos (Palavras que caíram em desuso)' default='off' tone_tags='informal'>
@@ -24786,11 +24697,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-    </category>
+  </category>
 
 
 
-    <category id='GENERAL' name="🖌️ Regras gerais de estilo" type='style' tone_tags='general'>
+  <category id='GENERAL' name="🖌️ Regras gerais de estilo" type='style' tone_tags='general'>
 
 
         <rule id="GRAU_KELVIN" name="🖌️ Grau kelvin → kelvin" type='style'>
@@ -24898,7 +24809,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-    </category>
+  </category>
 
 
 
