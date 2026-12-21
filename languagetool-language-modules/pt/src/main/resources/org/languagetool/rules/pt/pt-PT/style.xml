@@ -2405,7 +2405,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <antipattern>
                 <token inflected='yes'>gastar</token>
                 <token min='0' max='2' regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
-                <token>e</token>
+                <token>e
+                    <exception scope='next' regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</exception>
+                </token>
             </antipattern>
 
             <!-- #1: Non-participial verb forms -->
@@ -2440,6 +2442,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> vinte e cinco euros.</example>
                 <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> cento e dez euros.</example>
                 <example>Gastou muito e dinheiro não sobrou.</example>
+                <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> mais e mais dinheiro.</example>
+                <example>Gastou muito e dinheiro não sobrou.</example>
             </rule>
 
             <!-- #2: Past participles with auxiliaries -->
@@ -2466,6 +2470,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Foram gastos muitos recursos naturais.</example>
                 <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> 1 000 euros.</example>
                 <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> vinte e cinco euros.</example>
+                <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> mais e mais dinheiro.</example>
             </rule>
         </rulegroup>
 
