@@ -17519,19 +17519,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="contrapartida">A <marker>contra partida</marker> é grande.</example>
         </rule>
 
-        <rule id='DA' name="Dá" default='off'>
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
+
+        <rule id='DA' name="Da → Dá" default='on'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
             <pattern>
+                <or>
+                    <token postag='SENT_START'/>
+                    <token regexp='yes'>ele|ela|você|isto|isso|aquilo</token>
+                </or>
+                <token regexp='yes' min='0' max='2'>não|já|ainda|também|sempre|nunca|talvez</token>
                 <marker>
                     <token>da</token>
                 </marker>
-                <token postag="SPS00">
-                    <exception regexp='yes'>de|contra</exception></token>
+                <token>para</token>
+                <token postag='VMN.+' postag_regexp='yes'/>
             </pattern>
-            <message>Substitua por <suggestion>dá</suggestion>.</message>
+            <message>Neste contexto, utilize a forma verbal <suggestion>dá</suggestion>, com acento agudo.</message>
             <example correction="dá">Não <marker>da</marker> para acreditar.</example>
-            <example>O uso sistemático da agressão ou da contra agressão por parte de</example>
+            <example correction="Dá"><marker>Da</marker> para resolver o problema?</example>
+            <example correction="dá">Isso não <marker>da</marker> para explicar tudo.</example>
+            <example correction="dá">Ainda <marker>da</marker> para corrigir o erro.</example>
+            <example correction="dá">Será que isso <marker>da</marker> para aproveitar?</example>
+            <example>O uso sistemático da agressão ou da contra agressão por parte de terceiros.</example>
+            <example>Gosto mais da sem açúcar.</example>
+            <example>Prefiro a versão original e não gosto da para imprimir em casa.</example>
+            <example>Gosto mais da com chocolate.</example>
         </rule>
+
 
         <rule id='DAR_OS_BONS_DIAS' name="Dar os bons-dias">
             <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
