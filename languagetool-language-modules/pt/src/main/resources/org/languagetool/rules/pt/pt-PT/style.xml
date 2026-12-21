@@ -2653,19 +2653,83 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rulegroup>
 
 
-      <rule id='TER_QUE_DE' name="🇵🇹🤵 Ter 'que' infinitivo → 'de'" tone_tags='formal'>
-          <!-- ChatGPT 5 and new disambiguator for 2026+ -->
-          <pattern>
-              <token inflected='yes'>ter</token>
-              <marker>
-                  <token>que</token>
-              </marker>
-              <token postag='VMN000+' postag_regexp='yes'/>
-          </pattern>
-          <message>Em português europeu, recomenda-se &quot;ter de&quot; em vez de &quot;ter que&quot; em registo formal.</message>
-          <suggestion>de</suggestion>
-          <example correction="de">O Rui tem <marker>que</marker> ir à universidade.</example>
-      </rule>
+        <rulegroup id='TER_QUE_DE' name="🇵🇹🤵 Ter que + infinitivo → Ter de + infinitivo" type='style' tone_tags='formal'>
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+
+            <!-- Preserve the idiomatic expression "ter que ver com" -->
+            <antipattern>
+                <token>que</token>
+                <token>ver</token>
+                <token>com</token>
+            </antipattern>
+
+            <!-- Preserve potentially elliptical relative constructions -->
+            <antipattern>
+                <token inflected='yes'>ter</token>
+                <token>que</token>
+                <token regexp='yes'>beber|calçar|comer|dizer|fazer|vestir</token>
+                <token regexp='yes'>[.,;!?]</token>
+            </antipattern>
+
+            <!-- No intervening adverb or a specific adverb -->
+            <rule>
+                <pattern>
+                    <token inflected='yes'>ter</token>
+                    <token min='0' regexp='yes'>ainda|apenas|até|certamente|efetivamente|eventualmente|finalmente|frequentemente|geralmente|habitualmente|impreterivelmente|mesmo|necessariamente|normalmente|obrigatoriamente|possivelmente|provavelmente|raramente|realmente|sempre|só|também</token>
+                    <marker>
+                        <token>que</token>
+                    </marker>
+                    <token postag='VMN000+|VMSF[13]S0' postag_regexp='yes'>
+                        <exception regexp='yes'>der|for|.*(?:couber|disser|estiver|fizer|houver|puder|puser|quiser|souber|tiver|trouxer|vier)</exception>
+                    </token>
+                </pattern>
+                <message>Em português europeu, num registo formal, recomenda-se a construção &quot;ter de&quot; para exprimir necessidade ou obrigação.</message>
+                <suggestion>de</suggestion>
+                <example correction="de">O Rui tem <marker>que</marker> ir à universidade.</example>
+                <example correction="de">O Rui tem mesmo <marker>que</marker> ir à universidade.</example>
+                <example correction="de">O Rui tem ainda <marker>que</marker> ir à universidade.</example>
+                <example correction="de">O Rui tem raramente <marker>que</marker> ir à universidade.</example>
+                <example correction="de">Temos sempre <marker>que</marker> respeitar as regras.</example>
+                <example correction="de">Tive finalmente <marker>que</marker> sair de casa.</example>
+                <example correction="de">Teremos certamente <marker>que</marker> rever o relatório.</example>
+                <example correction="de">Eles tinham também <marker>que</marker> apresentar os documentos.</example>
+                <example correction="de">O trabalho tem necessariamente <marker>que</marker> ser concluído hoje.</example>
+                <example correction="de">Temos obrigatoriamente <marker>que</marker> apresentar a documentação.</example>
+                <example correction="de">O pedido tem impreterivelmente <marker>que</marker> ser entregue amanhã.</example>
+                <example correction="de">A Maria teve <marker>que</marker> alterar os seus planos.</example>
+                <example correction="de">Não temos <marker>que</marker> aceitar essa decisão.</example>
+                <example>Tenho muito que fazer.</example>
+                <example>Tenho pouco que acrescentar.</example>
+                <example>Tenho assuntos que resolver.</example>
+                <example>Não tenho nada que dizer.</example>
+                <example>Não temos que comer.</example>
+                <example>Isso não tem que ver com o problema.</example>
+                <example>Isso tem mesmo que ver com o problema.</example>
+                <example>O Rui tem mesmo de ir à universidade.</example>
+            </rule>
+
+            <!-- Intervening adverbs tagged as RM -->
+            <rule>
+                <pattern>
+                    <token inflected='yes'>ter</token>
+                    <token postag='RM'/>
+                    <marker>
+                        <token>que</token>
+                    </marker>
+                    <token postag='VMN000+|VMSF[13]S0' postag_regexp='yes'>
+                        <exception regexp='yes'>der|for|.*(?:couber|disser|estiver|fizer|houver|puder|puser|quiser|souber|tiver|trouxer|vier)</exception>
+                    </token>
+                </pattern>
+                <message>Em português europeu, num registo formal, recomenda-se a construção &quot;ter de&quot; para exprimir necessidade ou obrigação.</message>
+                <suggestion>de</suggestion>
+                <example correction="de">Temos urgentemente <marker>que</marker> resolver o problema.</example>
+                <example correction="de">Tive finalmente <marker>que</marker> sair de casa.</example>
+                <example correction="de">Temos obrigatoriamente <marker>que</marker> apresentar a documentação.</example>
+                <example>Isso tem diretamente que ver com o problema.</example>
+                <example>O agricultor tem semente que plantar.</example>
+                <example>Temos urgentemente de resolver o problema.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='FORMAL_DEPRECIATIVO' name="🇵🇹🤵👎 Termos depreciativos">
