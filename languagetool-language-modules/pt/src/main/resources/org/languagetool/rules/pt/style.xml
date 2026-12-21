@@ -4268,6 +4268,83 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     <category id='FORMAL' name='🤵 Linguagem formal' type='style' tone_tags='formal'>
 
 
+        <rulegroup id='DIA_NO_DIA' name="🤵 Dia → No dia" type='style' tone_tags='formal'>
+            <rule>
+                <!-- Enhanced with ChatGPT 6.2 -->
+
+                <antipattern>
+                    <token postag='SENT_START'/>
+                    <token min='0' max='2' postag='RG'/>
+                    <token inflected='yes'>ser</token>
+                    <token min='0' max='2' postag='RG'/>
+                    <token>dia</token>
+                </antipattern>
+
+                <antipattern>
+                    <token regexp='yes'>hoje|ontem|anteontem|amanhã</token>
+                    <token min='0' max='2' postag='RG'/>
+                    <token inflected='yes'>ser</token>
+                    <token min='0' max='2' postag='RG'/>
+                    <token>dia</token>
+                </antipattern>
+
+                <antipattern>
+                    <token inflected='yes' regexp='yes'>aceitar|adiar|agendar|alterar|antecipar|aprovar|assinalar|cancelar|confirmar|definir|designar|escolher|estabelecer|fixar|indicar|marcar|mencionar|preferir|propor|reagendar|referir|rejeitar|remarcar|reservar|selecionar|sugerir</token>
+                    <token min='0' max='2' postag='RG'/>
+                    <token>dia</token>
+                </antipattern>
+
+                <pattern>
+                    <token postag='V.+' postag_regexp='yes'/>
+                    <token min='0' max='5' postag='V.+|NC.+|NP.+|AQ.+|RG|D.+|P.+|SP.+' postag_regexp='yes'>
+                        <exception>dia</exception>
+                    </token>
+                    <marker>
+                        <token>dia
+                            <exception scope='previous' postag='D.+|SP.+|Z.+' postag_regexp='yes'/>
+                            <exception scope='previous' regexp='yes'>cada|todo|qualquer|próximo|último|primeiro|mesmo</exception>
+                        </token>
+                        <token regexp='yes'>0?[1-9]|[12][0-9]|3[01]</token>
+                        <token min='0'>de</token>
+                        <token regexp='yes'>&meses_ano_abrev;|&meses_ano;</token>
+                    </marker>
+                </pattern>
+                <message>Em textos formais, pondere utilizar a expressão &quot;no dia&quot; ao indicar uma data.</message>
+                <suggestion>no dia \4 de \6</suggestion>
+                <example correction="no dia 1 de janeiro">Temos consulta <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">Temos grandes festas <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">Quero jantar <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">Quero jantar bem <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">Isso é <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">Isto acontecerá <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">A consulta é <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">A grande consulta é <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">A consulta principal é <marker>dia 1 de janeiro</marker>.</example>
+                <example correction="no dia 1 de janeiro">Tenho consulta <marker>dia 1 janeiro</marker>.</example>
+                <example correction="no dia 6 de janeiro">Tenho consulta <marker>dia 6 janeiro</marker>.</example>
+                <example correction="no dia 31 de dezembro">O evento decorrerá <marker>dia 31 dezembro</marker>.</example>
+                <example correction="no dia 1 de janeiro">A nova versão será publicada <marker>dia 1 janeiro</marker> de 2027.</example>
+                <example>Temos consulta no dia 1 de janeiro.</example>
+                <example>A consulta está marcada para dia 1 de janeiro.</example>
+                <example>Hoje é dia 1 de janeiro.</example>
+                <example>Amanhã será dia 1 de janeiro.</example>
+                <example>É dia 1 de janeiro.</example>
+                <example>Escolhi dia 1 de janeiro.</example>
+                <example>Trabalhamos dia a dia.</example>
+                <example>Foi um dia maravilhoso.</example>
+                <example>Temos reuniões todo dia 1 de janeiro.</example>
+                <example>Ele disse que hoje já é dia 1 de janeiro.</example>
+                <example>Ele afirmou que amanhã já será dia 1 de janeiro.</example>
+                <example>Ela disse que ontem ainda era dia 31 de dezembro.</example>
+                <example>Confirmou dia 5 de maio.</example>
+                <example>Confirmou finalmente dia 5 de maio.</example>
+                <example>Preferimos dia 6 de janeiro.</example>
+                <example>Escolheram dia 15 de março.</example>
+                <example>Propôs dia 20 de abril.</example>
+            </rule>
+        </rulegroup>
+
+
         <rule id='BAIXAR_DOSE_REDUZIR' name="🤵 'Baixar' dose/quantidade → reduzir" type='style' tone_tags='formal' tags='picky'>
             <!-- ChatGPT 5 and new disambiguator for 2026+ -->
             <!-- Evita o sentido informático de "baixar", equivalente a transferir/descarregar. -->
@@ -22664,7 +22741,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
         <rule id='PERDER_A_VIDA' name="✂️ perder a vida → morrer/falecer/perecer" tags='picky' tone_tags='clarity'>
             <!-- STYLE: Simplification / Conciseness -->
-
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
             <pattern>
                 <token inflected='yes'>perder</token>
