@@ -2402,6 +2402,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         <rulegroup id='GASTAR_DESPENDER_DESEMBOLSAR' name="🇵🇹🤵 Gastar → despender/desembolsar" type='style' tone_tags='formal' is_goal_specific='true'>
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
+            <antipattern>
+                <token inflected='yes'>gastar</token>
+                <token min='0' max='2' regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
+                <token>e</token>
+            </antipattern>
+
             <!-- #1: Non-participial verb forms -->
             <rule>
                 <antipattern>
@@ -2412,7 +2418,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <marker>
                         <token inflected='yes' postag='VM[^P].+' postag_regexp='yes'>gastar</token>
                     </marker>
-                    <token min='0' max='5' regexp='yes'>o|a|os|as|um|uma|uns|umas|algum|alguma|alguns|algumas|muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos|tod[oa]s?|elevad[oa]s?|consideráve[li]s?|grandes?|pequenas?|pequenos?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|cem|cento|mil|milhão|milhões|milhar|milhares|de|\d+(?:[.,]\d+)*</token>
+                    <token min='0' max='5' regexp='yes'>o|a|os|as|um|uma|uns|umas|algum|alguma|alguns|algumas|muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos|tod[oa]s?|elevad[oa]s?|consideráve[li]s?|grandes?|pequenas?|pequenos?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezasseis|dezassete|dezoito|dezanove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzent[oa]s|trezent[oa]s|quatrocent[oa]s|quinhent[oa]s|seiscent[oa]s|setecent[oa]s|oitocent[oa]s|novecent[oa]s|mil|milhão|milhões|milhar|milhares|bilião|biliões|trilião|triliões|de|e|\d+(?:[.,\p{Zs}]\d+)*</token>
                     <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>dinheiro|numerário|quantia|montante|verba|capital|cêntimo|centavo|euro|dólar|libra|escudo|franco|iene|yuan|rublo|rupia|real|kwanza|metical</token>
                 </pattern>
                 <message>Num contexto formal, pondere utilizar &quot;despender&quot; ou, tratando-se de um pagamento efetivo, &quot;desembolsar&quot;.</message>
@@ -2430,6 +2436,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Os gastos do consumidor diminuíram.</example>
                 <example>A empresa tinha gasto muito dinheiro.</example>
                 <example>Tenho gastado muito dinheiro.</example>
+                <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> 1 000 euros.</example>
+                <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> vinte e cinco euros.</example>
+                <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> cento e dez euros.</example>
+                <example>Gastou muito e dinheiro não sobrou.</example>
             </rule>
 
             <!-- #2: Past participles with auxiliaries -->
@@ -2439,7 +2449,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <marker>
                         <token inflected='yes' postag='VMP00.+' postag_regexp='yes'>gastar</token>
                     </marker>
-                    <token min='0' max='5' regexp='yes'>o|a|os|as|um|uma|uns|umas|algum|alguma|alguns|algumas|muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos|tod[oa]s?|elevad[oa]s?|consideráve[li]s?|grandes?|pequenas?|pequenos?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|cem|cento|mil|milhão|milhões|milhar|milhares|de|\d+(?:[.,]\d+)*</token>
+                    <token min='0' max='5' regexp='yes'>o|a|os|as|um|uma|uns|umas|algum|alguma|alguns|algumas|muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos|tod[oa]s?|elevad[oa]s?|consideráve[li]s?|grandes?|pequenas?|pequenos?|dois|duas|três|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|treze|catorze|quatorze|quinze|dezasseis|dezassete|dezoito|dezanove|vinte|trinta|quarenta|cinquenta|sessenta|setenta|oitenta|noventa|cem|cento|duzent[oa]s|trezent[oa]s|quatrocent[oa]s|quinhent[oa]s|seiscent[oa]s|setecent[oa]s|oitocent[oa]s|novecent[oa]s|mil|milhão|milhões|milhar|milhares|bilião|biliões|trilião|triliões|de|e|\d+(?:[.,\p{Zs}]\d+)*</token>
                     <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>dinheiro|numerário|quantia|montante|verba|capital|cêntimo|centavo|euro|dólar|libra|escudo|franco|iene|yuan|rublo|rupia|real|kwanza|metical</token>
                 </pattern>
                 <message>Num contexto formal, pondere utilizar &quot;despender&quot; ou, tratando-se de um pagamento efetivo, &quot;desembolsar&quot;.</message>
@@ -2454,6 +2464,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Temos gastos e impostos a pagar todos os meses.</example>
                 <example>Ele tinha gasto muito tempo a contabilizar as despesas.</example>
                 <example>Foram gastos muitos recursos naturais.</example>
+                <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> 1 000 euros.</example>
+                <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> vinte e cinco euros.</example>
             </rule>
         </rulegroup>
 
