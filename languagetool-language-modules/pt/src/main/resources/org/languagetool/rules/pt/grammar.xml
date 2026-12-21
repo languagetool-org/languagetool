@@ -17678,25 +17678,46 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='ESTAR_SOBRE_O_EFEITO_DE' name="V.Estar 'sobre' o efeito de → sob">
-            <!-- Created by Marco A.G.Pinto, Portuguese rule 2023-03-31 (Checked/Enhanced) (2-MAR-2023+) -->
-            <!--
-      Ele estava sobre o efeito de drogas. → Ele estava sob o efeito de drogas.
-      Ele estava sobre o efeito dessa droga. → Ele estava sob o efeito dessa droga.
-      -->
+        <rule id='ESTAR_SOBRE_O_EFEITO_DE' name="Estar sobre o(s) efeito(s) de → Estar sob o(s) efeito(s) de">
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
+
+            <!-- Preserve common topical uses of "sobre" with sentence-initial subjects -->
+            <antipattern>
+                <token postag='SENT_START'/>
+                <token regexp='yes' min='0' max='1'>o|a|os|as|um|uma|uns|umas</token>
+                <token inflected='yes' regexp='yes'>conversa|discussão|debate|diálogo</token>
+                <token inflected='yes'>estar</token>
+                <token>sobre</token>
+                <token regexp='yes'>os?</token>
+                <token regexp='yes'>efeitos?</token>
+            </antipattern>
             <pattern>
                 <token inflected='yes'>estar</token>
                 <marker>
                     <token>sobre</token>
                 </marker>
-                <token regexp="yes">os?</token>
-                <token regexp="yes">efeitos?</token>
-                <token postag='SPS00|SPS00:D[ADI].+' postag_regexp='yes'/>
+                <token regexp='yes'>os?</token>
+                <token regexp='yes'>efeitos?</token>
+                <token regexp='yes'>de|d[oa]s?|dum|duma|duns|dumas|d(?:est|ess|aquel)[ea]s?|d(?:ist|iss|aquil)o</token>
             </pattern>
-            <message>Neste caso empregue 'sob'.</message>
+            <message>Nesta expressão, empregue a preposição &quot;sob&quot; em vez de &quot;sobre&quot;.</message>
             <suggestion>sob</suggestion>
             <example correction="sob">Ele estava <marker>sobre</marker> o efeito de drogas.</example>
             <example correction="sob">Ele estava <marker>sobre</marker> o efeito dessa droga.</example>
+            <example correction="sob">Ela estava <marker>sobre</marker> o efeito da anestesia.</example>
+            <example correction="sob">Ele estava <marker>sobre</marker> os efeitos do medicamento.</example>
+            <example correction="sob">Ele estava <marker>sobre</marker> o efeito de um sedativo.</example>
+            <example correction="sob">Ele estava <marker>sobre</marker> o efeito dum sedativo.</example>
+            <example>Ele estava sob o efeito de drogas.</example>
+            <example>Ela estava sob os efeitos da anestesia.</example>
+            <example>Ele estava a falar sobre o efeito dessa droga.</example>
+            <example>O medicamento atua sobre o efeito de outra substância.</example>
+            <example>A conversa estava já sobre os efeitos da medida.</example>
+            <example>A conversa estava sobre os efeitos da medida.</example>
+            <example>O debate estava sobre os efeitos da medida.</example>
+            <example correction="sob">O autor do livro estava <marker>sobre</marker> o efeito de drogas.</example>
+            <example correction="sob">O autor de um livro estava <marker>sobre</marker> o efeito de drogas.</example>
+            <example correction="sob">O livro estava <marker>sobre</marker> o efeito das altas temperaturas e as páginas amarelaram.</example>
         </rule>
 
 
