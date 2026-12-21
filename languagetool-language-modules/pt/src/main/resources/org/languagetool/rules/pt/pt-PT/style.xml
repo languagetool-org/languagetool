@@ -2410,20 +2410,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 </token>
             </antipattern>
 
-            <antipattern>
-                <token inflected='yes'>gastar</token>
-                <token min='0' max='2' regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
-                <token>e</token>
-                <token regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
-                <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>dinheiro|numerário|quantia|montante|verba|capital|cêntimo|centavo|euro|dólar|libra|escudo|franco|iene|yuan|rublo|rupia|real|kwanza|metical</token>
-                <token postag='V.[IS].+' postag_regexp='yes'/>
-            </antipattern>
-
             <!-- #1: Non-participial verb forms -->
             <rule>
                 <antipattern>
                     <token regexp='yes' inflected='yes'>ter|haver|ser</token>
                     <token regexp='yes'>gast[oa]s?|gastad[oa]s?</token>
+                </antipattern>
+                <antipattern>
+                    <token inflected='yes' postag='VM(?:I|S[PI]).+' postag_regexp='yes'>gastar</token>
+                    <token min='0' max='2' regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
+                    <token>e</token>
+                    <token regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>dinheiro|numerário|quantia|montante|verba|capital|cêntimo|centavo|euro|dólar|libra|escudo|franco|iene|yuan|rublo|rupia|real|kwanza|metical</token>
+                    <token min='0'>não</token>
+                    <token postag='V.[IS].+' postag_regexp='yes'/>
                 </antipattern>
                 <pattern>
                     <marker>
@@ -2454,10 +2454,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="despendeu|desembolsou">A Ana <marker>gastou</marker> mais e mais dinheiro.</example>
                 <example>Gastou muito e dinheiro não sobrou.</example>
                 <example>O motor gastou muito e mais dinheiro foi necessário para o reparar.</example>
+                <example correction="Despender|Desembolsar"><marker>Gastar</marker> mais e mais dinheiro é insustentável.</example>
+                <example correction="Despender|Desembolsar"><marker>Gastar</marker> mais e mais dinheiro não é sustentável.</example>
+                <example>O motor gastou muito e mais dinheiro não foi necessário.</example>
             </rule>
 
             <!-- #2: Past participles with auxiliaries -->
             <rule>
+                <antipattern>
+                    <token regexp='yes' inflected='yes' postag='VM(?:I|S[PI]).+' postag_regexp='yes'>ter|haver|ser</token>
+                    <token inflected='yes' postag='VMP00.+' postag_regexp='yes'>gastar</token>
+                    <token min='0' max='2' regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
+                    <token>e</token>
+                    <token regexp='yes'>muit[oa]s?|pouc[oa]s?|tant[oa]s?|demasiad[oa]s?|bastantes?|mais|menos</token>
+                    <token regexp='yes' inflected='yes' postag='NC.+' postag_regexp='yes'>dinheiro|numerário|quantia|montante|verba|capital|cêntimo|centavo|euro|dólar|libra|escudo|franco|iene|yuan|rublo|rupia|real|kwanza|metical</token>
+                    <token min='0'>não</token>
+                    <token postag='V.[IS].+' postag_regexp='yes'/>
+                </antipattern>
                 <pattern>
                     <token regexp='yes' inflected='yes'>ter|haver|ser</token>
                     <marker>
@@ -2482,6 +2495,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> vinte e cinco euros.</example>
                 <example correction="despendido|desembolsado">Ele tinha <marker>gasto</marker> mais e mais dinheiro.</example>
                 <example>O motor tinha gasto muito e mais dinheiro foi necessário para o reparar.</example>
+                <example correction="despendido|desembolsado">Ter <marker>gasto</marker> mais e mais dinheiro foi um erro.</example>
+                <example correction="despendido|desembolsado">Ter <marker>gasto</marker> mais e mais dinheiro não foi sensato.</example>
+                <example>O motor tinha gasto muito e mais dinheiro não foi necessário.</example>
             </rule>
         </rulegroup>
 
