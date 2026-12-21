@@ -17721,23 +17721,32 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='ESTAR-ESTÃO_A_PLURAL' name="Usar infinitivo ESTAR/ESTÃO + A + INFINITIVO">
-            <!-- Created by Marco A.G.Pinto, 2016-XX-XX -->
+        <rule id='ESTAR-ESTÃO_A_PLURAL' name="Estar + a + infinitivo não flexionado">
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+            <antipattern>
+                <token postag='VMN0(2S|[123]P)0' postag_regexp='yes'/>
+                <token regexp='yes' spacebefore='no'>&hifen;</token>
+            </antipattern>
             <pattern>
+                <token inflected='yes' postag='VM[ISNMG].+' postag_regexp='yes'>estar</token>
+                <token>a</token>
                 <marker>
-                    <token inflected="yes">estar
-                        <exception>estado</exception></token>
-                    <token>a</token>
-                    <token postag="VMN03P0">
-                        <exception negate_pos='yes' postag_regexp='yes' postag="V.+"/></token>
+                    <token postag='VMN0(2S|[123]P)0' postag_regexp='yes'>
+                        <exception negate_pos='yes' postag='V.+' postag_regexp='yes'/>
+                    </token>
                 </marker>
-                <token>
-                    <exception regexp='yes' spacebefore='no'>&hifen;</exception></token>
             </pattern>
-            <message>Usar infinitivo: <suggestion><match no='3' postag_regexp= "yes" postag="V.+" postag_replace="VMN0000"/></suggestion></message>
-            <example correction="pedir">Alguns carteiros <marker>estão a pedirem</marker> a reforma.</example>
-            <example>Alguns carteiros <marker>estão a pedi-la</marker>.</example>
+            <message>Na construção perifrástica «estar a + infinitivo», utilize o infinitivo não flexionado: <suggestion><match no='3' postag='VMN0(2S|[123]P)0' postag_regexp='yes' postag_replace='VMN0000'/></suggestion>.</message>
+            <example correction="pedir">Alguns carteiros estão a <marker>pedirem</marker> a reforma.</example>
+            <example correction="trabalhar">Tu estás a <marker>trabalhares</marker> muito.</example>
+            <example correction="estudar">Nós estamos a <marker>estudarmos</marker> matemática.</example>
+            <example correction="falar">Vós estais a <marker>falardes</marker> demasiado alto.</example>
+            <example>Alguns carteiros estão a pedir a reforma.</example>
+            <example>Alguns carteiros estão a pedi-la.</example>
+            <example>É importante estarmos a trabalhar.</example>
+            <example>É importante pedirem ajuda.</example>
         </rule>
+
 
         <rule id='FALARAM-SE_DE' name="Falou-se de">
             <pattern>
