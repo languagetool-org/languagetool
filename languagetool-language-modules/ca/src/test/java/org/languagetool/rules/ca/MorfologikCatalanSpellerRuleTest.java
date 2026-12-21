@@ -52,7 +52,7 @@ public class MorfologikCatalanSpellerRuleTest {
         null, Collections.emptyList());
     // buggy!
     assertSuggestionsTest("La part grosa", "[grossa]", 1);
-    assertSuggestionsTest("pissara", "[passarà, pissarra, posarà, passara, posara]", 1);
+    assertSuggestionsTest("pissara", "[pissarra]", 1);
     assertSuggestionsTest("Tornaràn", "[Tornaran]", 1);
     // prefixes and suffixes.
     assertSuggestionsTest("S'autodefineixin com a populars.", "", 0);
@@ -150,7 +150,8 @@ public class MorfologikCatalanSpellerRuleTest {
     assertSuggestionsTest("adquireixquen", "[adquirisquen, adquiresquen]", 1);
     assertSuggestionsTest("calificació", "[qualificació]", 1);
     assertSuggestionsTest("desconte", "[descompte, descompta]", 1);
-    assertSuggestionsTest("transtors", "[transcurs]", 1); // millorable
+    assertSuggestionsTest("transtors", "[tresors, transcurs, trastorns, trastos, tractors]", 1); // millorable
+    assertSuggestionsTest("transtor", "[tresor, tristor, trastos, trastorn, tractor]", 1); // millorable
     assertSuggestionsTest("atentats", "[atemptats]", 1);
     assertSuggestionsTest("síntomes", "[símptomes]", 1);
     assertSuggestionsTest("atentats", "[atemptats]", 1);
@@ -232,7 +233,7 @@ public class MorfologikCatalanSpellerRuleTest {
     assertSuggestionsTest("relajarme", "[relaxar-me, relaxara, relaxarem, relaxaria, relaxaré]", 1);
     assertSuggestionsTest("aborrirnos", "[avorrir-nos]", 1);
     assertSuggestionsTest("aburrirnos", "[avorrir-nos]", 1);
-    assertSuggestionsTest("aborirnos", "[abolir-nos, avorrir-nos, borinos]", 1);
+    assertSuggestionsTest("aborirnos", "[avorrir-nos]", 1);
     assertSuggestionsTest("sescontaminarla", "[descontaminar-la, descontaminara, descontaminaria, descontaminarà]", 1);
     assertSuggestionsTest("anarsen", "[anar-se'n, anaren, anassen, anessen, enarcen]", 1);
     assertSuggestionsTest("danarsen", "[d'anar-se'n, denerven]", 1);
@@ -296,8 +297,8 @@ public class MorfologikCatalanSpellerRuleTest {
     // assertEquals(1, matches.length);
     assertSuggestionsTest("l'unic", "[únic]", 1);
     assertSuggestionsTest("\uD83E\uDDE1\uD83E\uDDE1\uD83E\uDDE1l'unic", "[únic]", 1);
-    assertSuggestionsTest("🧡 Bacances", "[Vacances, Balances, Recances, Barcasses, Balancés]", 1);
-    assertSuggestionsTest("- Bacances", "[Vacances, Balances, Recances, Barcasses, Balancés]", 1);
+    assertSuggestionsTest("🧡 Bacances", "[Vacances]", 1);
+    assertSuggestionsTest("- Bacances", "[Vacances]", 1);
     // Sol Picó (🐌+🐚)
     assertSuggestionsTest("Sol Picó (\uD83D\uDC0C+\uD83D\uDC1A)", "", 0);
     assertSuggestionsTest("rà dio", "[Ràdio]", 1);
