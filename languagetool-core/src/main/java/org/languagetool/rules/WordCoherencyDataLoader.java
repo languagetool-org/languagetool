@@ -25,8 +25,6 @@ import org.languagetool.JLanguageTool;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 
 /**
  * Loads word variations words from a UTF-8 file. One entry per line,
@@ -51,21 +49,26 @@ public class WordCoherencyDataLoader {
         if (parts.length != 2) {
           throw new IOException("Format error in file " + path + ", line: " + line);
         }
-        if(map.containsKey(parts[0])) {
-          map.get(parts[0]).add(parts[1]);
-        } else {
-          map.put(parts[0], Stream.of(parts[1]).collect(Collectors.toCollection(ObjectOpenHashSet::new)));
-        }
-        if(map.containsKey(parts[1])) {
-          map.get(parts[1]).add(parts[0]);
-        } else {
-          map.put(parts[1], Stream.of(parts[0]).collect(Collectors.toCollection(ObjectOpenHashSet::new)));
-        }
+        addAlternative(map, parts[0], parts[1]);
+        addAlternative(map, parts[1], parts[0]);
       }
     } catch (IOException e) {
       throw new RuntimeException("Could not load coherency data from " + path, e);
     }
     return Collections.unmodifiableMap(map);
+  }
+
+  private void addAlternative(Map<String, Set<String>> map, String word, String alternative) {
+    Set<String> alternatives = map.get(word);
+    if (alternatives == null) {
+      map.put(word, Collections.singleton(alternative));
+    } else if (!alternatives.contains(alternative)) {
+      if (alternatives.size() == 1) {
+        alternatives = new ObjectOpenHashSet<>(alternatives);
+        map.put(word, alternatives);
+      }
+      alternatives.add(alternative);
+    }
   }
 
 }
