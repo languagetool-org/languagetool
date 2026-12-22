@@ -19,8 +19,7 @@
 
 package org.languagetool.tagging.disambiguation;
 
-import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import com.carrotsearch.hppc.IntHashSet;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
 import org.jetbrains.annotations.NotNull;
@@ -52,10 +51,10 @@ public class MultiWordChunker extends AbstractDisambiguator {
   private final @NotNull Settings settings;
 
   private volatile boolean initialized;
-  private Map<String, Integer> mStartSpace;
-  private Map<String, Integer> mStartNoSpace;
-  private Map<String, MultiWordInfo> mFullSpace;
-  private Map<String, MultiWordInfo> mFullNoSpace;
+  private final NormalizedStringMaps.ToInt mStartSpace = new NormalizedStringMaps.ToInt();
+  private final IntHashSet mStartNoSpace = new IntHashSet();
+  private final NormalizedStringMaps.ToObject<Object> mFullSpace = new NormalizedStringMaps.ToObject<>();
+  private final NormalizedStringMaps.ToObject<Object> mFullNoSpace = new NormalizedStringMaps.ToObject<>();
 
   private final static int MAX_TOKENS_IN_MULTIWORD = 20;
 
@@ -84,28 +83,13 @@ public class MultiWordChunker extends AbstractDisambiguator {
     synchronized (this) {
       if (initialized) return;
 
-      Object2IntOpenHashMap<String> mStartSpace = new Object2IntOpenHashMap<>();
-      Object2IntOpenHashMap<String> mStartNoSpace = new Object2IntOpenHashMap<>();
-      Object2ObjectOpenHashMap<String, MultiWordInfo> mFullSpace = new Object2ObjectOpenHashMap<>();
-      Object2ObjectOpenHashMap<String, MultiWordInfo> mFullNoSpace = new Object2ObjectOpenHashMap<>();
+      fillMaps();
 
-      fillMaps(mStartSpace, mStartNoSpace, mFullSpace, mFullNoSpace);
-
-      mStartSpace.trim();
-      mStartNoSpace.trim();
-      mFullSpace.trim();
-      mFullNoSpace.trim();
-
-      this.mStartSpace = mStartSpace;
-      this.mStartNoSpace = mStartNoSpace;
-      this.mFullSpace = mFullSpace;
-      this.mFullNoSpace = mFullNoSpace;
       initialized = true;
     }
   }
 
-  private void fillMaps(Map<String, Integer> mStartSpace, Map<String, Integer> mStartNoSpace, Map<String,
-    MultiWordInfo> mFullSpace, Map<String, MultiWordInfo> mFullNoSpace) {
+  private void fillMaps() {
     try (InputStream stream = JLanguageTool.getDataBroker().getFromResourceDirAsStream(settings.filename)) {
       List<String> lines = loadWords(stream);
       for (String line : lines) {
@@ -118,39 +102,24 @@ public class MultiWordChunker extends AbstractDisambiguator {
           throw new RuntimeException(
             "Invalid format in " + settings.filename + ": '" + line + "', expected one element with no separator");
         }
-        List<String> casingVariants = new ArrayList<>();
         String originalString = intern(stringAndTag[0]);
+        assert NormalizedStringMaps.supportsNormalization(originalString)
+          : "Unsupported length-changing uppercase mapping in " + settings.filename + ": " + originalString;
         String tag = intern((settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]).trim());
         boolean containsSpace = originalString.indexOf(' ') > 0;
-        casingVariants.add(originalString);
-        if (containsSpace) {
-          casingVariants.addAll(getTokenLettercaseVariants(originalString, mFullSpace));
+        if (!containsSpace) {
+          char firstChar = originalString.charAt(0);
+          assert !NormalizedStringMaps.isSharpS(firstChar)
+            : "Unsupported initial sharp s in " + settings.filename + ": " + originalString;
+          mStartNoSpace.add(NormalizedStringMaps.caseFold(firstChar));
+          addCandidate(mFullNoSpace, originalString, tag);
         } else {
-          casingVariants.addAll(getTokenLettercaseVariants(originalString, mFullNoSpace));
-        }
-        for (String casingVariant : casingVariants) {
-          if (!containsSpace) {
-            String firstChar = casingVariant.substring(0, 1);
-            if (mStartNoSpace.containsKey(firstChar)) {
-              if (mStartNoSpace.get(firstChar) < casingVariant.length()) {
-                mStartNoSpace.put(firstChar, casingVariant.length());
-              }
-            } else {
-              mStartNoSpace.put(firstChar, casingVariant.length());
-            }
-            mFullNoSpace.put(casingVariant, new MultiWordInfo(tag, originalString));
-          } else {
-            String[] tokens = casingVariant.split(" ");
-            String firstToken = tokens[0];
-            if (mStartSpace.containsKey(firstToken)) {
-              if (mStartSpace.get(firstToken) < tokens.length) {
-                mStartSpace.put(firstToken, tokens.length);
-              }
-            } else {
-              mStartSpace.put(firstToken, tokens.length);
-            }
-            mFullSpace.put(casingVariant, new MultiWordInfo(tag, originalString));
+          String[] tokens = originalString.split(" ");
+          String firstToken = tokens[0];
+          if (mStartSpace.get(firstToken) < tokens.length) {
+            mStartSpace.put(firstToken, tokens.length);
           }
+          addCandidate(mFullSpace, originalString, tag);
         }
       }
     } catch (IOException e) {
@@ -158,35 +127,86 @@ public class MultiWordChunker extends AbstractDisambiguator {
     }
   }
 
-  public List<String> getTokenLettercaseVariants(String originalToken, Map<String, ?> tokenMap) {
-    List<String> newTokens = new ArrayList<>();
+  private MultiWordInfo matchCasingVariant(@Nullable MultiWordInfo current, String originalToken, String posTag,
+                                           String lookup) {
+    boolean wasAlreadyMapped = current != null;
+    if (originalToken.equals(lookup)) {
+      current = new MultiWordInfo(posTag, originalToken);
+    }
     if (settings.allowAllUppercase && !StringTools.isCamelCase(originalToken)) {
       // do not capitalize iPad, iPhone, etc. (single tokens)
       String tokenAllUppercase = originalToken.toUpperCase();
-      if (!tokenMap.containsKey(tokenAllUppercase) && !originalToken.equals(tokenAllUppercase)) {
-        newTokens.add(tokenAllUppercase);
+      if (!wasAlreadyMapped && !originalToken.equals(tokenAllUppercase)) {
+        if (tokenAllUppercase.equals(lookup)) {
+          current = new MultiWordInfo(posTag, originalToken);
+        }
       }
     }
     if (settings.allowFirstCapitalized) {
       String tokenFirstCapitalized = StringTools.uppercaseFirstChar(originalToken);
-      if (!tokenMap.containsKey(tokenFirstCapitalized) && !originalToken.equals(tokenFirstCapitalized)) {
-        newTokens.add(tokenFirstCapitalized);
+      if (!wasAlreadyMapped && !originalToken.equals(tokenFirstCapitalized)) {
+        if (tokenFirstCapitalized.equals(lookup)) {
+          current = new MultiWordInfo(posTag, originalToken);
+        }
       }
       // Titlecasing is only relevant for multi-token entries, and only done for expressions that are entirely lowercase
       // It is also limited to when first-letter capitalisation is allowed.
       if (settings.allowTitlecase && originalToken.split(" ").length > 1 && StringTools.allStartWithLowercase(originalToken)) {
         String tokenNaivelyTitlecased = WordUtils.capitalize(originalToken);
         if (!tokenNaivelyTitlecased.equals(tokenFirstCapitalized) && !originalToken.equals(tokenNaivelyTitlecased)) {
-          newTokens.add(tokenNaivelyTitlecased);
+          if (tokenNaivelyTitlecased.equals(lookup)) {
+            current = new MultiWordInfo(posTag, originalToken);
+          }
         }
         String tokenSmartlyTitlecased = StringTools.titlecaseGlobal(originalToken);
         if (!tokenSmartlyTitlecased.equals(tokenFirstCapitalized) && !tokenSmartlyTitlecased.equals(tokenNaivelyTitlecased) &&
           !originalToken.equals(tokenSmartlyTitlecased)) {
-          newTokens.add(tokenSmartlyTitlecased);
+          if (tokenSmartlyTitlecased.equals(lookup)) {
+            current = new MultiWordInfo(posTag, originalToken);
+          }
         }
       }
     }
-    return newTokens;
+    return current;
+  }
+
+  private MultiWordInfo findCandidate(NormalizedStringMaps.ToObject<Object> map, String lookup) {
+    int index = map.indexOf(lookup);
+    if (!map.indexExists(index)) {
+      return null;
+    }
+
+    Object value = map.indexGet(index);
+    if (value instanceof String posTag) {
+      return matchCasingVariant(null, map.keyAt(index), posTag, lookup);
+    }
+
+    String[] candidates = (String[]) value;
+    MultiWordInfo match = null;
+    for (int i = 0; i < candidates.length; i += 2) {
+      match = matchCasingVariant(match, candidates[i], candidates[i + 1], lookup);
+    }
+    return match;
+  }
+
+  private static void addCandidate(NormalizedStringMaps.ToObject<Object> map, String base, String posTag) {
+    int index = map.indexOf(base);
+    if (!map.indexExists(index)) {
+      map.indexInsert(index, base, posTag);
+      return;
+    }
+
+    Object currentValue = map.indexGet(index);
+    String[] candidates;
+    if (currentValue instanceof String currentPosTag) {
+      candidates = new String[]{map.keyAt(index), currentPosTag, base, posTag};
+    } else {
+      String[] currentCandidates = (String[]) currentValue;
+      candidates = Arrays.copyOf(currentCandidates, currentCandidates.length + 2);
+      candidates[currentCandidates.length] = base;
+      candidates[currentCandidates.length + 1] = posTag;
+    }
+    map.indexReplace(index, candidates);
   }
 
   @Override
@@ -235,7 +255,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
           if (!anTokens[j].isWhitespace()) {
             keyBuilder.append(anTokens[j].getToken());
             String keyStr = keyBuilder.toString();
-            MultiWordInfo multiWord = mFullSpace.get(keyStr);
+            MultiWordInfo multiWord = findCandidate(mFullSpace, keyStr);
             if (multiWord != null) {
               if (!multiWord.posTag().equals(tagForNotAddingTags)) {
                 if (finalLen == 0) { // the key has only one token
@@ -268,13 +288,13 @@ public class MultiWordChunker extends AbstractDisambiguator {
           finalLen = j;
         }
       }
-      if (mStartNoSpace.containsKey(tok.substring(0, 1))) {
+      if (mStartNoSpace.contains(NormalizedStringMaps.caseFold(tok.charAt(0)))) {
         int j = i;
         StringBuilder keyBuilder = new StringBuilder();
         while (j < anTokens.length && !anTokens[j].isWhitespace() && j - i < MAX_TOKENS_IN_MULTIWORD) {
           keyBuilder.append(anTokens[j].getToken());
           String keyStr = keyBuilder.toString();
-          MultiWordInfo multiWord = mFullNoSpace.get(keyStr);
+          MultiWordInfo multiWord = findCandidate(mFullNoSpace, keyStr);
           if (multiWord != null) {
             if (!multiWord.posTag().equals(tagForNotAddingTags)) {
               if (i == j) {
