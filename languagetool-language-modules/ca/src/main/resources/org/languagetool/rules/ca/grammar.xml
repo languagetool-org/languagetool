@@ -15676,6 +15676,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="hagués mort">Si no <marker>hagués mor</marker> tan jove.</example>
                 <example>No ens ha pas de desanimar.</example>
                 <example>No s'han pas de veure com a narracions.</example>
+                <example>Hauria ara de preocupar-me per això?</example>
             </rule>
             <rule>
                 <antipattern>
@@ -25902,8 +25903,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token>coneguts</token>
                 </antipattern>
                 <pattern>
-                    <!-- interpretar|reconèixer|traduir|anonemar|denominar|definir|declarar|funcionar -->
-                    <token postag="V.[PIS].*|NC.*" skip="1" postag_regexp="yes" regexp="yes" inflected="yes">&seguits_per_COM_A;<exception scope="previous" regexp="yes">tan|tants?</exception><exception scope="next" postag="[NAV].*|_PUNCT.*" postag_regexp="yes"/></token>
+                    <!-- "veure" i altres necessiten un tractament especial, és ambigu en molts casos -->
+                    <token postag="V.[PIS].*|NC.*" skip="1" postag_regexp="yes" regexp="yes" inflected="yes">interpretar|reconèixer|traduir|anonemar|denominar|definir|declarar<exception scope="previous" regexp="yes">tan|tants?</exception><exception scope="next" postag="[NAV].*|_PUNCT.*" postag_regexp="yes"/></token>
                     <marker>
                         <token>com<exception scope="previous" regexp="yes">tals?|molt</exception><exception postag="allow_com"/></token>
                     </marker>
@@ -43847,6 +43848,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example correction="Ho ha dit"><marker>Ho ha ditl</marker> fa una estona.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token postag="DN.*" postag_regexp="yes"/>
+                    <token>ha</token>
+                    <example>Unes 500000 ha foren confiscades.</example>
+                </antipattern>
                 <pattern>
                     <marker>
                         <token>ha<exception postag="_obligacio|LOC_ADV" postag_regexp="yes"/><exception scope="previous">hi</exception></token>
@@ -43894,7 +43900,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <pattern>
-                    <token regexp="yes" inflected="yes">haver|tenir|acabar</token>
+                    <token regexp="yes" inflected="yes">haver|tenir|acabar|pendent</token>
                     <token regexp="yes">de|que|per</token>
                     <marker>
                         <token regexp="yes">fe|fé|fè</token>
