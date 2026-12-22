@@ -77,7 +77,6 @@ public class HunspellRule extends SpellingCheckRule {
   private final List<String> commonGermanWords = Arrays.asList("-", "das", "sein", "mein", "meine", "meinen", "meines", "meiner", "haben", "kein", "keine", "keinen", "keinem", "keines", "keiner", "ein", "eines", "eins", "einen", "einem", "eine", "einer", "rund", "sehr", "mach", "noch", "nein", "ja", "hallo", "hi", "das", "die", "der", "den", "dem", "des", "nacht", "diesen", "dieser", "dies", "dieses", "diesem", "zum", "zur", "beim", "noch", "nichts", "aufs", "aufm", "aufn", "ausn", "ausm", "aus", "fürs", "für", "osten", "rein", "raus", "namen", "shippen", "amt", "wir");
   private final Pattern MINUS_PLUS = Pattern.compile("-+");
 
-  private static final ConcurrentMap<URL, List<String>> ignoreFileContents = new ConcurrentHashMap<>();
   private static final ConcurrentMap<String, Pattern> nonWordPatterns = new ConcurrentHashMap<>();
 
   public static Queue<String> getActiveChecks() {
@@ -468,7 +467,6 @@ public class HunspellRule extends SpellingCheckRule {
       if (JLanguageTool.getDataBroker().resourceExists(shortDicPath)) {
         String aff = shortDicPath.substring(0, shortDicPath.length() - 3) + "aff";
         hunspell = Hunspell.forDictionaryInResources(langCountry, shortDicPath, aff);
-        addIgnoreWords();
         nonWordPattern = nonWordPatterns.computeIfAbsent("resource:" + shortDicPath, __ ->
           computeNonWordPattern(JLanguageTool.getDataBroker().getFromResourceDirAsStream(aff)));
       } else if (new File(shortDicPath + ".dic").exists()) {
@@ -513,20 +511,6 @@ public class HunspellRule extends SpellingCheckRule {
   @NotNull
   protected String getDictFilenameInResources(String langCountry) {
     return "/" + language.getShortCode() + "/hunspell/" + langCountry + FILE_EXTENSION;
-  }
-
-  private void addIgnoreWords() throws IOException {
-    URL ignoreUrl = JLanguageTool.getDataBroker().getFromResourceDirAsUrl(getIgnoreFileName());
-    wordsToBeIgnored.addAll(ignoreFileContents.computeIfAbsent(ignoreUrl, (url) -> {
-      try  {
-        return Resources.readLines(url, StandardCharsets.UTF_8).stream()
-                .filter(line -> !line.startsWith("#"))
-                .collect(Collectors.toList());
-      } catch(IOException e) {
-        logger.error("Could not read ignore file: " + url, e);
-        return Collections.emptyList();
-      }
-    }));
   }
 
   @Override

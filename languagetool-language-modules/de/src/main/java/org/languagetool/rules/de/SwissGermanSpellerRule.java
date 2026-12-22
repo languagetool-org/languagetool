@@ -21,18 +21,16 @@ package org.languagetool.rules.de;
 import org.languagetool.UserConfig;
 import org.languagetool.language.German;
 import org.languagetool.languagemodel.LanguageModel;
-import org.languagetool.rules.spelling.CachingWordListLoader;
+import org.languagetool.rules.spelling.SpellerSuppressions;
 
-import java.io.IOException;
 import java.util.Collections;
+import java.util.List;
 import java.util.ResourceBundle;
 
 /**
  * @since 3.9
  */
 public class SwissGermanSpellerRule extends GermanSpellerRule {
-
-  private final CachingWordListLoader wordListLoader = new CachingWordListLoader();
   private static final String LANGUAGE_SPECIFIC_PLAIN_TEXT_DICT = "de/hunspell/spelling-de-CH.txt";
   
   public SwissGermanSpellerRule(ResourceBundle messages, German language) {
@@ -52,11 +50,10 @@ public class SwissGermanSpellerRule extends GermanSpellerRule {
   }
 
   @Override
-  protected synchronized void init() throws IOException {
-    super.init();
-    for (String ignoreWord : wordListLoader.loadWords("/de/hunspell/spelling-de-CH.txt")) {
-      addIgnoreWords(ignoreWord);
-    }
+  protected SpellerSuppressions loadSuppressions(List<String> lines) {
+    // Swiss German doesn't use "ß" but always "ss" - replace this, otherwise
+    // misspellings (from Swiss point-of-view) like "äußere" wouldn't be found:
+    return super.loadSuppressions(lines.stream().map(s -> s.replace("ß", "ss")).toList());
   }
 
   @Override

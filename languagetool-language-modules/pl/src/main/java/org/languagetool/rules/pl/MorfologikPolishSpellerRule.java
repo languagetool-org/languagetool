@@ -27,6 +27,7 @@ import org.languagetool.rules.spelling.morfologik.MorfologikSpellerRule;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 public final class MorfologikPolishSpellerRule extends MorfologikSpellerRule {
@@ -98,6 +99,8 @@ public final class MorfologikPolishSpellerRule extends MorfologikSpellerRule {
   }
 
   private final UserConfig userConfig;
+  // Rules can be shared across checking threads, so runtime-learned compounds need concurrent access.
+  private final Set<String> runtimeIgnoredWords = ConcurrentHashMap.newKeySet();
 
   public MorfologikPolishSpellerRule(ResourceBundle messages,
                                      Language language, UserConfig userConfig, List<Language> altLanguages) throws IOException {
@@ -121,6 +124,11 @@ public final class MorfologikPolishSpellerRule extends MorfologikSpellerRule {
   @Override
   public Pattern tokenizingPattern() {
     return POLISH_TOKENIZING_CHARS;
+  }
+
+  @Override
+  protected boolean ignoreWord(String word) throws IOException {
+    return (isConsiderIgnoreWords() && runtimeIgnoredWords.contains(word)) || super.ignoreWord(word);
   }
 
   @Override
@@ -174,7 +182,7 @@ public final class MorfologikPolishSpellerRule extends MorfologikSpellerRule {
    * @since 2.5
    */
   private boolean isNotCompound(String word) throws IOException {
-    List<String> probablyCorrectWords = new ArrayList<>();
+    boolean probablyCorrectWord = false;
     List<String> testedTokens = new ArrayList<>(2);
     for (int i = 2; i < word.length(); i++) {
       // chop from left to right
@@ -184,7 +192,7 @@ public final class MorfologikPolishSpellerRule extends MorfologikSpellerRule {
         && !isMisspelled(speller1, second)
         && second.length() > first.length()) { // but not for short words such as "premoc"
         // ignore this match, it's fine
-        probablyCorrectWords.add(word); // FIXME: some strange words are being accepted, like prekupa
+        probablyCorrectWord = true; // FIXME: some strange words are being accepted, like prekupa
       } else {
         testedTokens.clear();
         testedTokens.add(first);
@@ -197,12 +205,12 @@ public final class MorfologikPolishSpellerRule extends MorfologikSpellerRule {
           || (taggedToks.get(0).hasPosTag("num:comp")
           && !taggedToks.get(0).hasPosTag("adv")))
           && taggedToks.get(1).hasPartialPosTag("adj:")) {
-          probablyCorrectWords.add(word);
+          probablyCorrectWord = true;
         }
       }
     }
-    if (!probablyCorrectWords.isEmpty()) {
-      addIgnoreTokens(probablyCorrectWords);
+    if (probablyCorrectWord) {
+      runtimeIgnoredWords.add(word);
       return false;
     }
     return true;
