@@ -17828,19 +17828,74 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='FOI_ATRAVÉS_DAS_QUAIS' name="Foi pelas quais">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
-            <pattern>
-                <token>foi</token>
-                <marker>
+        <rulegroup id='FOI_ATRAVÉS_DAS_QUAIS' name="Foi através do qual/da qual/dos quais/das quais → Foi através dele/dela/deles/delas">
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>foi</token>
                     <token>através</token>
-                    <token>das</token>
-                </marker>
-                <token>quais</token>
-            </pattern>
-            <message>Substitua por <suggestion>pelas</suggestion>.</message>
-            <example correction="pelas">Foi <marker>através das</marker> quais que ele estudou.</example>
-        </rule>
+                    <marker>
+                        <token>do</token>
+                        <token>qual</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Utilize o pronome pessoal <suggestion>dele</suggestion> em vez do pronome relativo sem antecedente.</message>
+                <example correction="dele">Foi através <marker>do qual</marker> que ele obteve o documento.</example>
+                <example>Este é o sistema através do qual ele obteve o documento.</example>
+                <example>Foi através dele que ele obteve o documento.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>foi</token>
+                    <token>através</token>
+                    <marker>
+                        <token>da</token>
+                        <token>qual</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Utilize o pronome pessoal <suggestion>dela</suggestion> em vez do pronome relativo sem antecedente.</message>
+                <example correction="dela">Foi através <marker>da qual</marker> que ele conseguiu ajuda.</example>
+                <example>Esta é a instituição através da qual ele conseguiu ajuda.</example>
+                <example>Foi através dela que ele conseguiu ajuda.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>foi</token>
+                    <token>através</token>
+                    <marker>
+                        <token>dos</token>
+                        <token>quais</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Utilize o pronome pessoal <suggestion>deles</suggestion> em vez do pronome relativo sem antecedente.</message>
+                <example correction="deles">Foi através <marker>dos quais</marker> que ele obteve os dados.</example>
+                <example>Estes são os serviços através dos quais ele obteve os dados.</example>
+                <example>Foi através deles que ele obteve os dados.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag='SENT_START'/>
+                    <token>foi</token>
+                    <token>através</token>
+                    <marker>
+                        <token>das</token>
+                        <token>quais</token>
+                    </marker>
+                    <token>que</token>
+                </pattern>
+                <message>Utilize o pronome pessoal <suggestion>delas</suggestion> em vez do pronome relativo sem antecedente.</message>
+                <example correction="delas">Foi através <marker>das quais</marker> que ele estudou.</example>
+                <example>Estas são as plataformas através das quais ele estudou.</example>
+                <example>Foi através delas que ele estudou.</example>
+            </rule>
+        </rulegroup>
+
 
         <rule id='FOI_SOU_UM-UMA' name="Foi só um/uma">
             <!-- Created by Marco A.G.Pinto -->
