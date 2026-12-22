@@ -17748,42 +17748,80 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='FALARAM-SE_DE' name="Falou-se de — construção impessoal">
+        <rulegroup id='FALARAM-SE_DE' name="Falou-se de — construção impessoal">
             <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <!-- Preserve reciprocal constructions without a following topic complement -->
-            <antipattern>
-                <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
-                <token>de</token>
-                <token regexp='yes'>manhã|tarde|noite|madrugada|longe|perto
-                    <exception scope='next'>de</exception>
-                </token>
-            </antipattern>
-            <antipattern>
-                <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
-                <token>de</token>
-                <token>vez</token>
-                <token>em</token>
-                <token>quando
-                    <exception scope='next'>de</exception>
-                </token>
-            </antipattern>
-            <pattern>
-                <marker>
+            <!-- Standard impersonal construction -->
+            <rule>
+                <antipattern>
                     <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
-                </marker>
-                <token>de</token>
-            </pattern>
-            <message>Na construção impessoal, o verbo deve estar na terceira pessoa do singular: <suggestion><match no='1' postag_regexp='yes' postag='(V...)3P(.:PP3CNO00)' postag_replace='$13S$2'/></suggestion>.</message>
-            <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de vários problemas.</example>
-            <example correction="falava-se">Antigamente <marker>falavam-se</marker> de outros assuntos.</example>
-            <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de manhã de vários problemas.</example>
-            <example correction="falava-se">Antigamente <marker>falavam-se</marker> de vez em quando de outros assuntos.</example>
-            <example>Hoje falou-se de vários problemas.</example>
-            <example>Os dois amigos falaram-se de manhã.</example>
-            <example>Os vizinhos falavam-se de vez em quando.</example>
-            <example>Os dois amigos falaram-se de manhã</example>
-        </rule>
+                    <token>de</token>
+                    <token regexp='yes'>manhã|tarde|noite|madrugada|longe|perto</token>
+                </antipattern>
+                <antipattern>
+                    <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
+                    <token>de</token>
+                    <token>vez</token>
+                    <token>em</token>
+                    <token>quando</token>
+                </antipattern>
+                <pattern>
+                    <marker>
+                        <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
+                    </marker>
+                    <token>de</token>
+                </pattern>
+                <message>Na construção impessoal, o verbo deve estar na terceira pessoa do singular: <suggestion><match no='1' postag_regexp='yes' postag='(V...)3P(.:PP3CNO00)' postag_replace='$13S$2'/></suggestion>.</message>
+                <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de vários problemas.</example>
+                <example correction="falava-se">Antigamente <marker>falavam-se</marker> de outros assuntos.</example>
+                <example>Hoje falou-se de vários problemas.</example>
+                <example>Os dois amigos falaram-se de manhã.</example>
+                <example>Os dois amigos falaram-se de manhã</example>
+                <example>Os dois amigos falaram-se de manhã, no café.</example>
+                <example>Os vizinhos falavam-se de vez em quando.</example>
+            </rule>
+
+            <!-- Short adverbial expression followed by a topic complement -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
+                    </marker>
+                    <token>de</token>
+                    <token regexp='yes'>manhã|tarde|noite|madrugada|longe|perto</token>
+                    <token min='0'>,</token>
+                    <token regexp='yes'>de|do|da|dos|das</token>
+                </pattern>
+                <message>Na construção impessoal, o verbo deve estar na terceira pessoa do singular: <suggestion><match no='1' postag_regexp='yes' postag='(V...)3P(.:PP3CNO00)' postag_replace='$13S$2'/></suggestion>.</message>
+                <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de manhã de vários problemas.</example>
+                <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de manhã, de vários problemas.</example>
+                <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de manhã dos problemas.</example>
+                <example correction="falara-se|falou-se">Hoje <marker>falaram-se</marker> de manhã, dos problemas.</example>
+                <example>Os dois amigos falaram-se de manhã, no café.</example>
+            </rule>
+
+            <!-- "De vez em quando" followed by a topic complement -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token inflected='yes' postag_regexp='yes' postag='V...3P.:PP3CNO00'>falar</token>
+                    </marker>
+                    <token>de</token>
+                    <token>vez</token>
+                    <token>em</token>
+                    <token>quando</token>
+                    <token min='0'>,</token>
+                    <token regexp='yes'>de|do|da|dos|das</token>
+                </pattern>
+                <message>Na construção impessoal, o verbo deve estar na terceira pessoa do singular: <suggestion><match no='1' postag_regexp='yes' postag='(V...)3P(.:PP3CNO00)' postag_replace='$13S$2'/></suggestion>.</message>
+                <example correction="falava-se">Antigamente <marker>falavam-se</marker> de vez em quando de outros assuntos.</example>
+                <example correction="falava-se">Antigamente <marker>falavam-se</marker> de vez em quando, de outros assuntos.</example>
+                <example correction="falava-se">Antigamente <marker>falavam-se</marker> de vez em quando dos assuntos.</example>
+                <example correction="falava-se">Antigamente <marker>falavam-se</marker> de vez em quando, dos assuntos.</example>
+                <example>Os vizinhos falavam-se de vez em quando.</example>
+                <example>Os vizinhos falavam-se de vez em quando, no café.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='FOI_ATRAVÉS_DAS_QUAIS' name="Foi pelas quais">
