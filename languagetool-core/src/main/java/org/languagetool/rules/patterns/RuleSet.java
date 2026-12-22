@@ -110,7 +110,7 @@ public abstract class RuleSet {
         if (firstHint != null) {
           classified = true;
           Map<String, Object> map = firstHint.inflected ? byLemma : byToken;
-          for (String hint : firstHint) {
+          for (String hint : firstHint.values) {
             Object o = map.get(hint);
             if (o == null) {
               map.put(hint, i);

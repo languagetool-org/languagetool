@@ -18,7 +18,6 @@
  */
 package org.languagetool.rules.patterns;
 
-import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.languagetool.AnalyzedSentence;
@@ -159,7 +158,7 @@ public abstract class AbstractTokenBasedRule extends AbstractPatternRule {
   /**
    * Represents possible values of a {@link PatternToken}'s lemma or text.
    */
-  static class TokenHint extends ObjectOpenHashSet<String> {
+  static class TokenHint {
     private static final Comparator<TokenHint> comparator = Comparator
       .comparing(TokenHint::size)
       .thenComparing(th -> -th.minValueLength);
@@ -167,30 +166,48 @@ public abstract class AbstractTokenBasedRule extends AbstractPatternRule {
     final boolean inflected;
     final int tokenIndex;
     final byte minValueLength;
+    final String[] values;
 
     private TokenHint(boolean inflected, Set<String> possibleValues, int tokenIndex) {
-      super(possibleValues.size());
       this.inflected = inflected;
       this.tokenIndex = tokenIndex;
 
       byte minValueLength = Byte.MAX_VALUE;
+      String[] values = new String[possibleValues.size()];
+      int valueCount = 0;
       for (String possibleValue : possibleValues) {
         String low = possibleValue.toLowerCase();
         //noinspection StringEquality: lowercase values are already interned
         if (low != possibleValue) {
           low = StringInterner.intern(low);
         }
-        add(low);
+        values[valueCount++] = low;
         if (low.length() < minValueLength) {
           minValueLength = (byte) low.length();
         }
       }
 
       this.minValueLength = minValueLength;
+      this.values = sortedDistinct(values);
     }
 
-    private Object[] rawArray() {
-      return key;
+    private static String[] sortedDistinct(String[] values) {
+      Arrays.sort(values);
+      int uniqueCount = 0;
+      for (String value : values) {
+        if (uniqueCount == 0 || !value.equals(values[uniqueCount - 1])) {
+          values[uniqueCount++] = value;
+        }
+      }
+      return uniqueCount == values.length ? values : Arrays.copyOf(values, uniqueCount);
+    }
+
+    private int size() {
+      return values.length;
+    }
+
+    private boolean contains(String value) {
+      return Arrays.binarySearch(values, value) >= 0;
     }
 
     /**
@@ -203,10 +220,8 @@ public abstract class AbstractTokenBasedRule extends AbstractPatternRule {
       // iterate over the smaller of the two sets: for tokens with thousands of possible values this
       // avoids scanning all of them for every sentence
       if (size() <= sentenceValues.size()) {
-        for (Object hint : rawArray()) {
-          if (hint == null) continue;
-
-          List<Integer> hintIndices = getHintIndices(sentence, (String) hint);
+        for (String hint : values) {
+          List<Integer> hintIndices = getHintIndices(sentence, hint);
           if (hintIndices != null) {
             if (result == null) {
               result = hintIndices;
@@ -244,8 +259,8 @@ public abstract class AbstractTokenBasedRule extends AbstractPatternRule {
     private boolean canBeIgnoredFor(AnalyzedSentence sentence) {
       Set<String> sentenceValues = inflected ? sentence.getLemmaSet() : sentence.getTokenSet();
       if (size() <= sentenceValues.size()) {
-        for (Object hint : rawArray()) {
-          if (hint != null && getHintIndices(sentence, (String) hint) != null) {
+        for (String hint : values) {
+          if (getHintIndices(sentence, hint) != null) {
             return false;
           }
         }
