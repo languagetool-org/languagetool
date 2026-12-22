@@ -35,7 +35,6 @@ import java.io.*;
 import java.util.*;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
-import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
@@ -50,43 +49,6 @@ import static org.languagetool.JLanguageTool.getDataBroker;
  */
 public class MorfologikMultiSpeller {
 
-  private static final LoadingCache<BufferedReaderWithSource, List<byte[]>> dictCache = CacheBuilder.newBuilder()
-    // .maximumSize(0)
-    .expireAfterWrite(10, TimeUnit.MINUTES)
-    .build(new CacheLoader<BufferedReaderWithSource, List<byte[]>>() {
-      @Override
-      public List<byte[]> load(@NotNull BufferedReaderWithSource reader) throws IOException {
-        List<byte[]> lines = getLines(reader.reader, reader.readerPath, reader.language);
-        if (reader.languageVariantReader != null) {
-          lines.addAll(getLines(reader.languageVariantReader, reader.readerPath, reader.language));
-          lines.add(SpellingCheckRule.LANGUAGETOOL.getBytes()); // adding here so it's also used for suggestions
-        }
-        return lines;
-      }
-
-      private List<byte[]> getLines(BufferedReader br, String path, Language lang) throws IOException {
-        List<byte[]> lines = new ArrayList<>();
-        String originalLine;
-        while ((originalLine = br.readLine()) != null) {
-          List<String> lineList;
-          if (lang != null) {
-            lineList = lang.prepareLineForSpeller(originalLine);
-          } else {
-            lineList = Arrays.asList(originalLine);
-          }
-          for (String line : lineList) {
-            if (line.startsWith("#") || line.isEmpty()) {
-              continue;
-            }
-            line = line.split("#")[0].trim();
-            if (!line.isEmpty()) {
-              lines.add(line.getBytes(UTF_8));
-            }
-          }
-        }
-        return lines;
-      }
-    });
   private static final Map<String, Dictionary> dicPathToDict = new HashMap<>();
   private static final Map<UserDictCacheKey, Cache<String, Dictionary>> userDictCaches = new HashMap<>();
   private static final Map<UserDictCacheKey, Map<String, Integer>> userDictSizes = new HashMap<>();
@@ -232,7 +194,7 @@ public class MorfologikMultiSpeller {
     if (userConfig.getAcceptedWords().isEmpty()) {
       return null;
     }
-    Supplier<List<byte[]>> byteLinesSupplier = () -> {
+    DictionaryLineSupplier byteLinesSupplier = () -> {
       List<byte[]> byteLines = new ArrayList<>();
       for (String line : userConfig.getAcceptedWords()) {
         byteLines.add(line.getBytes(UTF_8));
@@ -259,15 +221,11 @@ public class MorfologikMultiSpeller {
                                                           List<String> plainTextReaderPaths,
                                                           BufferedReader languageVariantPlainTextReader, String languageVariantPlainTextPath, String dictPath,
                                                           int maxEditDistance) throws IOException {
-    Supplier<List<byte[]>> lineSupplier = () -> {
-      List<byte[]> lines = new ArrayList<>();
-      for (String plainTextReaderPath : plainTextReaderPaths) {
-        List<byte[]> l = dictCache.getUnchecked(new BufferedReaderWithSource(plainTextReader, plainTextReaderPath,
-          languageVariantPlainTextReader, languageVariantPlainTextPath, language));
-        lines.addAll(l);
-      }
-      if (lines.isEmpty()) {
-        return null;
+    DictionaryLineSupplier lineSupplier = () -> {
+      List<byte[]> lines = getLines(plainTextReader, language);
+      if (languageVariantPlainTextReader != null) {
+        lines.addAll(getLines(languageVariantPlainTextReader, language));
+        lines.add(SpellingCheckRule.LANGUAGETOOL.getBytes()); // adding here so it's also used for suggestions
       }
       return lines;
     };
@@ -279,7 +237,30 @@ public class MorfologikMultiSpeller {
     return new MorfologikSpeller(dictionary, maxEditDistance);
   }
 
-  private Dictionary getDictionary(Supplier<List<byte[]>> lines, String dictPath, String infoPath, boolean isUserDict,
+  private static List<byte[]> getLines(BufferedReader reader, Language language) throws IOException {
+    List<byte[]> lines = new ArrayList<>();
+    String originalLine;
+    while ((originalLine = reader.readLine()) != null) {
+      List<String> lineList;
+      if (language != null) {
+        lineList = language.prepareLineForSpeller(originalLine);
+      } else {
+        lineList = Collections.singletonList(originalLine);
+      }
+      for (String line : lineList) {
+        if (line.startsWith("#") || line.isEmpty()) {
+          continue;
+        }
+        line = line.split("#")[0].trim();
+        if (!line.isEmpty()) {
+          lines.add(line.getBytes(UTF_8));
+        }
+      }
+    }
+    return lines;
+  }
+
+  private Dictionary getDictionary(DictionaryLineSupplier lines, String dictPath, String infoPath, boolean isUserDict,
                                    int userDictSize)
     throws IOException {
     // avoid reading data for dictionaries when we can just use the cached one
@@ -331,6 +312,10 @@ public class MorfologikMultiSpeller {
       }
       return dict;
     }
+  }
+
+  private interface DictionaryLineSupplier {
+    List<byte[]> get() throws IOException;
   }
 
   /**
@@ -463,37 +448,4 @@ public class MorfologikMultiSpeller {
     }
   }
 
-  static class BufferedReaderWithSource {
-    private final BufferedReader reader;
-    private final String readerPath;
-    private final BufferedReader languageVariantReader;
-    private final String languageVariantPath;
-    private final Language language;
-
-    BufferedReaderWithSource(BufferedReader reader, String readerPath, BufferedReader languageVariantReader,
-                             String languageVariantPath, Language language) {
-      this.reader = Objects.requireNonNull(reader);
-      this.readerPath = Objects.requireNonNull(readerPath);
-      this.languageVariantReader = languageVariantReader;
-      this.languageVariantPath = languageVariantPath;
-      this.language = language;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-      if (this == o) {
-        return true;
-      } else if (o == null || getClass() != o.getClass()) {
-        return false;
-      }
-      BufferedReaderWithSource that = (BufferedReaderWithSource) o;
-      return Objects.equals(readerPath, that.readerPath)
-        && Objects.equals(languageVariantPath, that.languageVariantPath);
-    }
-
-    @Override
-    public int hashCode() {
-      return Objects.hash(readerPath, languageVariantPath);
-    }
-  }
 }

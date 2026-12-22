@@ -19,8 +19,13 @@
 package org.languagetool.rules.spelling.morfologik;
 
 import org.junit.Test;
+import org.languagetool.UserConfig;
 
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.StringReader;
+import java.util.Arrays;
+import java.util.List;
 
 import static java.util.Collections.*;
 import static org.hamcrest.core.Is.is;
@@ -70,6 +75,53 @@ public class MorfologikMultiSpellerTest {
   @Test(expected = RuntimeException.class)
   public void testInvalidFile() throws IOException {
     new MorfologikMultiSpeller("/xx/spelling/no-such-file", singletonList("/xx/spelling/test2.txt"), null, 1);
+  }
+
+  @Test
+  public void testFinalDictionaryCacheAvoidsReadingPlainTextAgain() throws IOException {
+    List<String> sourcePaths = Arrays.asList("/virtual/first.txt", "/virtual/second.txt");
+    MorfologikMultiSpeller firstSpeller = new MorfologikMultiSpeller(
+      "/xx/spelling/test.dict",
+      new BufferedReader(new StringReader("firstcustomword\nsecondcustomword\n")),
+      sourcePaths, null, null, null, 1, null);
+    assertFalse(firstSpeller.isMisspelled("firstcustomword"));
+    assertFalse(firstSpeller.isMisspelled("secondcustomword"));
+
+    BufferedReader unreadableReader = new BufferedReader(new StringReader("")) {
+      @Override
+      public String readLine() {
+        throw new AssertionError("plain text should not be read when the final dictionary is cached");
+      }
+    };
+    MorfologikMultiSpeller secondSpeller = new MorfologikMultiSpeller(
+      "/xx/spelling/test.dict", unreadableReader, sourcePaths,
+      null, null, null, 2, null);
+
+    assertFalse(secondSpeller.isMisspelled("firstcustomword"));
+    assertFalse(secondSpeller.isMisspelled("secondcustomword"));
+  }
+
+  @Test
+  public void testUserDictionaryCacheRemainsIsolatedByUser() throws IOException {
+    MorfologikMultiSpeller.clearUserDictCache();
+    try {
+      MorfologikMultiSpeller firstSpeller = getUserSpeller(1L, "firstpersonalword");
+      MorfologikMultiSpeller secondSpeller = getUserSpeller(2L, "secondpersonalword");
+
+      assertFalse(firstSpeller.isMisspelled("firstpersonalword"));
+      assertTrue(firstSpeller.isMisspelled("secondpersonalword"));
+      assertFalse(secondSpeller.isMisspelled("secondpersonalword"));
+      assertTrue(secondSpeller.isMisspelled("firstpersonalword"));
+    } finally {
+      MorfologikMultiSpeller.clearUserDictCache();
+    }
+  }
+
+  private MorfologikMultiSpeller getUserSpeller(long userId, String word) throws IOException {
+    UserConfig userConfig = new UserConfig(singletonList(word), emptyMap(), 0,
+      userId, "default", 100L, null);
+    return new MorfologikMultiSpeller("/xx/spelling/test.dict", null, emptyList(),
+      null, null, userConfig, 1, null);
   }
 
   private MorfologikMultiSpeller getSpeller() throws IOException {
