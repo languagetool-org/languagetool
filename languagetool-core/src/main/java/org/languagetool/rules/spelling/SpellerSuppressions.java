@@ -97,6 +97,7 @@ public class SpellerSuppressions {
     AnalyzedTokenReadings[] tokens = suppressedSentence.getTokensWithoutWhitespace();
     for (MultitokenMatch match : matches) {
       for (int i = Math.max(match.start(), 1); i < match.start() + match.length(); i++) {
+        tokens[i].immunize(-1);
         tokens[i].ignoreSpelling();
       }
     }

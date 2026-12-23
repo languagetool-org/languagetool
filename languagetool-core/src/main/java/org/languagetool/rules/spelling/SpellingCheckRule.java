@@ -581,7 +581,7 @@ public abstract class SpellingCheckRule extends Rule {
 
   @Override
   protected AnalyzedSentence getSentenceWithImmunization(AnalyzedSentence sentence) {
-    return suppressions.getSentenceWithImmunization(sentence);
+    return suppressions.getSentenceWithImmunization(super.getSentenceWithImmunization(sentence));
   }
 
   /**
