@@ -17898,6 +17898,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
         <rule id='FOI_SOU_UM-UMA' name="Verbo Ser + sou + um/uma/uns/umas → Verbo Ser + só + um/uma/uns/umas">
+            <!-- Rewritten with ChatGPT 6 and the new disambiguator for 2026+ -->
+
             <pattern>
                 <token inflected='yes'>ser</token>
                 <marker>
@@ -17918,17 +17920,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
         <rulegroup id='FORMAS_INOVADORES' name="Concordância: forma inovadora / formas inovadoras">
-            <!-- Created by Marco A.G.Pinto, Portuguese rule -->
             <!-- Rewritten with ChatGPT 6 and the new disambiguator for 2026+ -->
 
             <!-- Singular -->
             <rule>
                 <pattern>
-                    <or>
-                        <token postag='D.+' postag_regexp='yes'/>
-                        <token regexp='yes' inflected='yes'>ser|existir|haver</token>
-                    </or>
-                    <token>forma</token>
+                    <token postag='NCFS000'>forma
+                        <exception postag='V.+' postag_regexp='yes'/>
+                    </token>
                     <marker>
                         <token regexp='yes'>inovador|inovadores|inovadoras</token>
                     </marker>
@@ -17944,11 +17943,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- Plural -->
             <rule>
                 <pattern>
-                    <or>
-                        <token postag='D.+' postag_regexp='yes'/>
-                        <token regexp='yes' inflected='yes'>ser|existir|haver</token>
-                    </or>
-                    <token>formas</token>
+                    <token postag='NCFP000'>formas
+                        <exception postag='V.+' postag_regexp='yes'/>
+                    </token>
                     <marker>
                         <token regexp='yes'>inovador|inovadores|inovadora</token>
                     </marker>
