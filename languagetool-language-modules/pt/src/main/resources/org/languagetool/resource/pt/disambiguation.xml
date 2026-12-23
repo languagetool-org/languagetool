@@ -4456,6 +4456,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     -->
   </rule>
 
+  <rule id="VERB_PLURAL_VMIP2S0_NC_NCP_AQP_20261223" name="It is not VMIP2S0">
+    <pattern>
+      <token postag='VM...P.+' postag_regexp='yes'/>
+      <marker>
+        <and>
+          <token postag='VMIP2S0'/>
+          <token postag='NC.+|AQ.+' postag_regexp='yes'/>
+        </and>
+      </marker>
+      <token postag='AQ..P.+|NC.P.+' postag_regexp='yes'/>
+    </pattern>
+    <disambig action="remove" postag="VMIP2S0"/>
+    <!--
+    Examples:
+             - essas são perguntas corriqueiras da nossa vida.
+             As mariposas, em sua maioria, são borboletas noturnas.
+             A , que são raposas benevolentes, celestiais associadas ao Deus Inari; elas são chamadas às vezes simplesmente de rapos...
+             Do ponto de vista geológico as Órcades são ilhas continentais separadas da Europa e das restantes Ilhas Britânicas.
+             E o melhor: são botas baratas que cabem no seu bolso!
+    -->
+  </rule>
+
   <rule id="NP_UNKNOWN_VMIP3S0_VMM02S0_20251127" name="It is VMIP3S0">
     <!-- ChatGPT 5 -->
     <pattern>
