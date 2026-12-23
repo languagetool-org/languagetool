@@ -17917,15 +17917,51 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='FORMAS_INOVADORES' name="Formas inovadoras">
-            <!-- Created by Marco A.G.Pinto -->
-            <pattern>
-                <token regexp='yes'>formas?</token>
-                <token regexp='yes'>inovadores?</token>
-            </pattern>
-            <message>Substitua por <suggestion>\1 inovadora<match no='1' regexp_match='(forma)(s?)' regexp_replace='$2'/></suggestion>.</message>
-            <example correction="formas inovadoras">Tudo são <marker>formas inovadores</marker>.</example>
-        </rule>
+        <rulegroup id='FORMAS_INOVADORES' name="Concordância: forma inovadora / formas inovadoras">
+            <!-- Created by Marco A.G.Pinto, Portuguese rule -->
+            <!-- Rewritten with ChatGPT 6 and the new disambiguator for 2026+ -->
+
+            <!-- Singular -->
+            <rule>
+                <pattern>
+                    <or>
+                        <token postag='D.+' postag_regexp='yes'/>
+                        <token regexp='yes' inflected='yes'>ser|existir|haver</token>
+                    </or>
+                    <token>forma</token>
+                    <marker>
+                        <token regexp='yes'>inovador|inovadores|inovadoras</token>
+                    </marker>
+                </pattern>
+                <message>O adjetivo deve concordar em género e número com o substantivo &quot;forma&quot;.</message>
+                <suggestion>inovadora</suggestion>
+                <example correction="inovadora">É uma forma <marker>inovador</marker> de trabalhar.</example>
+                <example correction="inovadora">É uma forma <marker>inovadoras</marker> de ensinar.</example>
+                <example>É uma forma inovadora de trabalhar.</example>
+                <example>A universidade forma inovadores.</example>
+            </rule>
+
+            <!-- Plural -->
+            <rule>
+                <pattern>
+                    <or>
+                        <token postag='D.+' postag_regexp='yes'/>
+                        <token regexp='yes' inflected='yes'>ser|existir|haver</token>
+                    </or>
+                    <token>formas</token>
+                    <marker>
+                        <token regexp='yes'>inovador|inovadores|inovadora</token>
+                    </marker>
+                </pattern>
+                <message>O adjetivo deve concordar em género e número com o substantivo &quot;formas&quot;.</message>
+                <suggestion>inovadoras</suggestion>
+                <example correction="inovadoras">Tudo são formas <marker>inovadores</marker>.</example>
+                <example correction="inovadoras">Existem formas <marker>inovadora</marker> de ensino.</example>
+                <example>Existem formas inovadoras de ensino.</example>
+                <example>Tu formas inovadores.</example>
+            </rule>
+        </rulegroup>
+
 
         <rule id='GUARDAS-CHUVAS' name="Guarda-chuvas">
             <!-- Created by Marco A.G.Pinto -->
