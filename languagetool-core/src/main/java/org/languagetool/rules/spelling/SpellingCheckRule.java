@@ -561,6 +561,8 @@ public abstract class SpellingCheckRule extends Rule {
     List<String[]> multitokenExclusions = new ArrayList<>();
     for (String phrase : phrases) {
       String[] parts = phrase.split(" ");
+      if (parts.length == 0) continue;
+
       multitokenExclusions.add(parts);
       if (!parts[0].equals(StringTools.uppercaseFirstChar(parts[0]))) {
         multitokenExclusions.add(getTokensForSentenceStart(parts));
