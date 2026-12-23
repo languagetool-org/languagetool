@@ -17897,16 +17897,25 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='FOI_SOU_UM-UMA' name="Foi só um/uma">
-            <!-- Created by Marco A.G.Pinto -->
+        <rule id='FOI_SOU_UM-UMA' name="Verbo Ser + sou + um/uma/uns/umas → Verbo Ser + só + um/uma/uns/umas">
             <pattern>
                 <token inflected='yes'>ser</token>
-                <token>sou</token>
-                <token regexp="yes">uma?</token>
+                <marker>
+                    <token>sou</token>
+                </marker>
+                <token regexp='yes'>um|uma|uns|umas</token>
             </pattern>
-            <message>Substitua por <suggestion>\1 só \3</suggestion>.</message>
-            <example correction="foi só um">Na realidade <marker>foi sou um</marker> esquecimento.</example>
+            <message>Substitua por <suggestion>só</suggestion>.</message>
+            <example correction="só">Na realidade foi <marker>sou</marker> um esquecimento.</example>
+            <example correction="só">Era <marker>sou</marker> uma brincadeira.</example>
+            <example correction="só">São <marker>sou</marker> uns amigos.</example>
+            <example correction="só">Eram <marker>sou</marker> umas crianças.</example>
+            <example>Eu sou um investigador.</example>
+            <example>Foi só um esquecimento.</example>
+            <example>Eu sou uma pessoa responsável.</example>
+            <example>São só uns amigos.</example>
         </rule>
+
 
         <rule id='FORMAS_INOVADORES' name="Formas inovadoras">
             <!-- Created by Marco A.G.Pinto -->
