@@ -6337,26 +6337,85 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='QUE_VEM_PROXIMA' name="✂️ Substantivo + que vem → próxim(ao)(s) + substantivo" type='style' tone_tags='formal'>
+        <rulegroup id='QUE_VEM_PROXIMA' name="🤵✂️ Substantivo temporal + que vem/vêm → próximo/a/os/as + substantivo" type='style' tone_tags='formal'>
             <!--IDEA shorten_it-->
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
 
-            <pattern>
-                <token postag='SPS00:DA.+' postag_regexp='yes'/>
-                <marker>
-                    <token postag='N.+|AQ.+' postag_regexp='yes'/>
-                    <token>que</token>
-                    <token regexp='no'>vem</token>
-                </marker>
-                <token postag='V.+|_PUNCT|CC' postag_regexp='yes'/>
-            </pattern>
-            <message>&simplify_msg;</message>
-            <suggestion><match no='1' postag='SPS00:DA0(..)0' postag_replace='AQ0$10'>próximo</match> \2</suggestion>
-            <example correction="próxima semana">A licença acaba na sexta-feira da <marker>semana que vem</marker>.</example>
-            <example correction="próximo natal">A licença acaba na noite do <marker>natal que vem</marker>.</example>
-        </rule>
+            <!-- Masculine singular -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>o|do|no|ao|pelo</token>
+                    <marker>
+                        <token regexp='yes'>dia|mês|ano|trimestre|semestre|verão|outono|inverno|natal</token>
+                        <token>que</token>
+                        <token>vem</token>
+                    </marker>
+                    <token postag='V[MAS][ISCM].+|_PUNCT' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion><match no='2' regexp_match='^.+$' regexp_replace='próximo' case_conversion='alllower'/> \2</suggestion>
+                <example correction="próximo Natal">A licença acaba na noite do <marker>Natal que vem</marker>.</example>
+                <example correction="próximo ano">O <marker>ano que vem</marker> será decisivo.</example>
+                <example>O mês que vem depois de março é abril.</example>
+                <example>O assunto que vem sendo discutido é importante.</example>
+            </rule>
+
+            <!-- Feminine singular -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>a|da|na|à|pela</token>
+                    <marker>
+                        <token regexp='yes'>semana|primavera|páscoa</token>
+                        <token>que</token>
+                        <token>vem</token>
+                    </marker>
+                    <token postag='V[MAS][ISCM].+|_PUNCT' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion><match no='2' regexp_match='^.+$' regexp_replace='próxima' case_conversion='alllower'/> \2</suggestion>
+                <example correction="próxima semana">A licença acaba na sexta-feira da <marker>semana que vem</marker>.</example>
+                <example correction="próxima primavera">Na <marker>primavera que vem</marker>, faremos uma viagem.</example>
+                <example>A pessoa que vem amanhã é minha amiga.</example>
+            </rule>
+
+            <!-- Masculine plural -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>os|dos|nos|aos|pelos</token>
+                    <marker>
+                        <token regexp='yes'>dias|meses|anos|trimestres|semestres|verões|outonos|invernos</token>
+                        <token>que</token>
+                        <token>vêm</token>
+                    </marker>
+                    <token postag='V[MAS][ISCM].+|_PUNCT' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion><match no='2' regexp_match='^.+$' regexp_replace='próximos' case_conversion='alllower'/> \2</suggestion>
+                <example correction="próximos meses">Nos <marker>meses que vêm</marker>, haverá grandes mudanças.</example>
+                <example>Os anos que vêm depois de uma crise podem ser difíceis.</example>
+                <example>Os dias que vêm e vão deixam saudades.</example>
+            </rule>
+
+            <!-- Feminine plural -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>as|das|nas|às|pelas</token>
+                    <marker>
+                        <token regexp='yes'>semanas|primaveras|páscoas</token>
+                        <token>que</token>
+                        <token>vêm</token>
+                    </marker>
+                    <token postag='V[MAS][ISCM].+|_PUNCT' postag_regexp='yes'/>
+                </pattern>
+                <message>&simplify_msg;</message>
+                <suggestion><match no='2' regexp_match='^.+$' regexp_replace='próximas' case_conversion='alllower'/> \2</suggestion>
+                <example correction="próximas semanas">Nas <marker>semanas que vêm</marker>, concluiremos o projeto.</example>
+                <example>As semanas que vêm depois das férias são difíceis.</example>
+            </rule>
+        </rulegroup>
 
 
-        <rulegroup id='ATRAVES_DE_POR_VIA' name="✂️ Através de → por/via/com" type='style' tone_tags='formal'>
+        <rulegroup id='ATRAVES_DE_POR_VIA' name="🤵✂️ Através de → por/via/com" type='style' tone_tags='formal'>
             <!--IDEA shorten_it-->
             <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions -->
             <!-- Revised with ChatGPT 6 and the new disambiguator for 2026+ -->
