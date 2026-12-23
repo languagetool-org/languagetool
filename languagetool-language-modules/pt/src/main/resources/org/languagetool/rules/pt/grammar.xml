@@ -18147,19 +18147,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="ocupar">Fotografa na vertical para <marker>ficar a ocupar</marker> a imagem toda.</example>
         </rule>
 
-        <rule id='PERFILHAR_DA_DOUTRINA_DE' name="Perfilhar a doutrina de">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
+
+        <rule id='PERFILHAR_DA_DOUTRINA_DE' name="Perfilhar + artigo definido">
+            <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
             <pattern>
                 <token inflected='yes'>perfilhar</token>
                 <marker>
-                    <token>da</token>
+                    <token regexp='yes'>d[oa]s?</token>
                 </marker>
-                <token>doutrina</token>
-                <token>de</token>
+                <token regexp='yes' inflected='yes'>doutrina|ideia|opinião|tese|teoria|ideologia|filosofia|crença|convicção|posição|perspetiva|perspectiva|visão|interpretação|princípio|conceito|pensamento|entendimento|ideal|argumento</token>
             </pattern>
-            <message>Substitua por <suggestion>a</suggestion>.</message>
+            <message>O verbo &quot;perfilhar&quot;, no sentido de adotar ou defender, é transitivo direto e não rege a preposição &quot;de&quot;. Substitua por <suggestion><match no='2' regexp_match='(?i)d([oa]s?)' regexp_replace='$1'/></suggestion>.</message>
             <example correction="a">O Rui perfilha <marker>da</marker> doutrina de Buda.</example>
+            <example correction="o">O professor perfilha <marker>do</marker> pensamento de Platão.</example>
+            <example correction="as">Eles perfilham <marker>das</marker> ideias do autor.</example>
+            <example correction="os">Nós perfilhamos <marker>dos</marker> princípios democráticos.</example>
+            <example correction="a">O tribunal perfilhou <marker>da</marker> interpretação apresentada.</example>
+            <example>O Rui perfilha a doutrina de Buda.</example>
+            <example>O professor perfilha os princípios democráticos.</example>
+            <example>O investigador perfilha de forma inequívoca esta teoria.</example>
+            <example correction="A">O Rui perfilha <marker>DA</marker> doutrina de Buda.</example>
         </rule>
+
 
         <!-- PIOR EDUCADO mais mal-educado -->
         <rule id='PIOR_EDUCADO' name="Mais mal-educado">
