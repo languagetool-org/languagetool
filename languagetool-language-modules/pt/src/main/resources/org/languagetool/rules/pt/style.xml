@@ -6373,7 +6373,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>de</token>
                     </marker>
                     <token>
-                        <exception postag_regexp='yes' postag='VMN0000|(SPS00:)?P[DPR].+|SPS00|CC|CS|RG'/>
+                        <exception postag_regexp='yes' postag='VMN0000|(SPS00:)?DP.+|(SPS00:)?P[DPR].+|SPS00|CC|CS|RG'/>
                         <exception regexp='yes'>mim|ti|si|ele|ela|eles|elas|nós|vós|vocês?</exception>
                         <exception regexp='yes'>algum|alguns|algumas?|muit[ao]s?|qualquer|quaisquer|tant[ao]s?|vári[ao]s|pouc[ao]s?</exception>
                     </token>
@@ -6389,6 +6389,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example>Agora também exige de mim que traduza livros para ganhar dinheiro através de mim?</example>
                 <example>Conseguiu contactar o responsável através de ti.</example>
                 <example>Recebeu a informação através de nós.</example>
+                <example>Olhou através de suas janelas.</example>
                 <example>Continua a treinar as suas capacidades através de colorir desenhos.</example>
                 <example>Levado através de muitos mares e nações, cheguei ao meu destino.</example>
                 <example>A tradição sobreviveu através de tantos séculos.</example>
@@ -6398,23 +6399,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- com -->
             <rule>
                 <pattern>
+                    <token postag='CC|RM|Z0.+|CS|(SPS00:)?P[DP].+|NC.+|AQ.+|NP.+|V.+|SENT_START' postag_regexp='yes'>
+                        <exception scope='previous'>como</exception>
+                    </token>
+                    <token min='0' max='1' postag='_PUNCT'/>
                     <marker>
                         <token>através</token>
                         <token>de</token>
                     </marker>
                     <token regexp='yes'>algum|alguns|algumas?|muit[ao]s?|qualquer|quaisquer|tant[ao]s?|vári[ao]s|pouc[ao]s?</token>
+                    <token min='0' max='2' postag='AQ.+' postag_regexp='yes'/>
                     <token postag='NC.+' postag_regexp='yes'>
-                        <exception regexp='yes'>anos?|meses|mês|semanas?|dias?|horas?|séculos?|décadas?|milénios?|milênios?|gerações|geração</exception>
-                        <exception regexp='yes'>mares?|oceanos?|rios?|países|país|nações|nação|territórios?|florestas?|montanhas?|regiões|região|túneis|túnel</exception>
+                        <!-- Temporal nouns -->
+                        <exception regexp='yes'>anos?|meses|mês|semanas?|dias?|horas?|minutos?|segundos?|instantes?|momentos?|séculos?|décadas?|milénios?|milênios?|gerações|geração</exception>
+                        <!-- Geographical nouns -->
+                        <exception regexp='yes'>mares?|oceanos?|rios?|países|país|nações|nação|territórios?|florestas?|montanhas?|vales?|regiões|região|cidades?|bairros?|aldeias?|vilas?</exception>
+                        <!-- Spatial nouns -->
+                        <exception regexp='yes'>ruas?|estradas?|avenidas?|caminhos?|trilhos?|casas?|edifícios?|salas?|corredores?|túneis|túnel|pontes?|passagens?|janelas?|portas?|vidros?|paredes?|muros?|orifícios?|aberturas?|buracos?</exception>
                     </token>
                 </pattern>
                 <message>&simplify_msg;</message>
                 <suggestion>com</suggestion>
                 <example correction="com">Isto permite <marker>através de</marker> alguns cliques fazê-lo.</example>
                 <example correction="com">Conseguiu resolver o problema <marker>através de</marker> várias técnicas.</example>
+                <example correction="com">Conseguiu resolver o problema <marker>através de</marker> algumas eficazes técnicas.</example>
                 <example>Levado através de muitos mares e nações, cheguei ao meu destino.</example>
                 <example>A tradição sobreviveu através de tantos séculos.</example>
                 <example>Viajou através de várias regiões.</example>
+                <example>Viajou através de várias ruas.</example>
+                <example>Viajou através de algumas estreitas ruas.</example>
+                <example>Passou através de muitas cidades.</example>
+                <example>Olhava, como se através de alguns vidros transparentes, para o interior da sala.</example>
             </rule>
 
         </rulegroup>
