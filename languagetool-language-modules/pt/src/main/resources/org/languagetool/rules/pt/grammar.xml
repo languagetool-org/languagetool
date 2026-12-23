@@ -18098,29 +18098,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- PALAVRAS DE ORDENS palavras de ordem -->
-        <rule id='PALAVRAS_DE_ORDENS' name="Palavras de ordem">
+        <rule id='PALAVRAS_DE_ORDENS' name="Palavra(s) de ordem">
+            <!-- ChatGPT 6 and new disambiguator for 2026+ -->
             <pattern>
-                <token>palavras</token>
+                <token regexp='yes'>palavras?</token>
                 <token>de</token>
-                <token>ordens</token>
+                <marker>
+                    <token>ordens</token>
+                </marker>
             </pattern>
-            <message>Substitua por <suggestion>palavras de ordem</suggestion>.</message>
-            <example correction="palavras de ordem">Manifestantes gritam <marker>palavras de ordens</marker>.</example>
+            <message>Na expressão &quot;palavra(s) de ordem&quot;, utiliza-se &quot;ordem&quot; no singular. Substitua por <suggestion>ordem</suggestion>.</message>
+            <example correction="ordem">Os manifestantes gritam palavras de <marker>ordens</marker>.</example>
+            <example correction="ordem">Esta é a nossa palavra de <marker>ordens</marker>.</example>
+            <example>Os manifestantes gritam palavras de ordem.</example>
+            <example>Esta é a nossa palavra de ordem.</example>
         </rule>
 
-        <rule id='PREFERIR_ANTES' name="Preferir">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
-            <pattern>
-                <marker>
-                    <token inflected='yes'>preferir</token>
-                    <token>antes</token>
-                </marker>
-                <token negate='yes' regexp='yes'>d[eoa]s?</token>
-            </pattern>
-            <message>Substitua por <suggestion>\1</suggestion>.</message>
-            <example correction="prefere">A Ana <marker>prefere antes</marker> a Matemática.</example>
-        </rule>
 
         <!-- O MAIS/MENOS + ADJ-PLURAL + POSSÍVEIS - o mais/menos adj/subst-plural possível -->
         <!--      Created and improved by Marco A.G.Pinto, Portuguese rule 2020-10-27 (21-OCT-2020+)     -->
