@@ -49,8 +49,9 @@ public class SentenceAnnotator {
     if (args.length == 1) {
       String configurationFilename = args[0];
       Properties prop = new Properties();
-      FileInputStream fis = new FileInputStream(configurationFilename);
-      prop.load(new InputStreamReader(fis, Charset.forName("UTF-8")));
+      try (FileInputStream fis = new FileInputStream(configurationFilename)) {
+        prop.load(new InputStreamReader(fis, Charset.forName("UTF-8")));
+      }
       AnnotatorConfig cfg = new AnnotatorConfig();
       cfg.remoteServer = prop.getProperty("remoteServer", "http://localhost:8081").trim();
       cfg.userName = prop.getProperty("userName", "").trim();
