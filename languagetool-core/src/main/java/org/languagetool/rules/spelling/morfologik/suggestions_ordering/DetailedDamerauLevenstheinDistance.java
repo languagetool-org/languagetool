@@ -22,6 +22,7 @@
 package org.languagetool.rules.spelling.morfologik.suggestions_ordering;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.Arrays;
@@ -195,6 +196,16 @@ public final class DetailedDamerauLevenstheinDistance {
         .append(deletes, other.deletes)
         .append(replaces, other.replaces)
         .append(transposes, other.transposes)
+        .build();
+    }
+
+    @Override
+    public int hashCode() {
+      return new HashCodeBuilder()
+        .append(inserts)
+        .append(deletes)
+        .append(replaces)
+        .append(transposes)
         .build();
     }
 
