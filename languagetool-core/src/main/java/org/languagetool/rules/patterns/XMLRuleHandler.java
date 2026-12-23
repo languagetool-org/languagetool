@@ -644,8 +644,8 @@ public class XMLRuleHandler extends DefaultHandler {
       // tokens with min="n">1 are added n times at the very end of this method, once all
       // attributes have been set, so that the copies carry them (see addWithRepetitions)
       repetitions = Math.max(1, minOccurrence);
-      minOccurrence = 1;
     }
+    minOccurrence = 1; // reset for every token, also in OR groups, so it's not applied to the next token
     if (inAndGroup) {
       andGroupCounter++;
     }

@@ -20,10 +20,12 @@ package org.languagetool.rules.patterns;
 
 import org.junit.Ignore;
 import org.junit.Test;
+import org.languagetool.AnalyzedSentence;
 import org.languagetool.JLanguageTool;
 import org.languagetool.Tag;
 import org.languagetool.ToneTag;
 import org.languagetool.chunking.ChunkTag;
+import org.languagetool.language.Demo;
 import org.languagetool.rules.ITSIssueType;
 import org.languagetool.rules.IncorrectExample;
 import org.languagetool.rules.Rule;
@@ -241,6 +243,70 @@ public class PatternRuleLoaderTest {
     assertEquals(0, rulePrio0_0.getPriority());
     Rule rulePrio0_1 = getRuleById("CAT-PRIO-0-R-PRIO-0", xmlPrioRules);
     assertEquals(0, rulePrio0_1.getPriority());
+  }
+
+  // see https://github.com/languagetool-org/languagetool/issues/7008
+  @Test
+  public void testMinOfOrGroupIsNotAppliedToNextToken() throws IOException {
+    String optionalInBoth = "<or><token min='0'>my</token><token min='0'>the</token></or>";
+    String optionalInFirst = "<or><token min='0'>my</token><token>the</token></or>";
+    String optionalInSecond = "<or><token>my</token><token min='0'>the</token></or>";
+    for (String orGroup : Arrays.asList(optionalInBoth, optionalInFirst, optionalInSecond)) {
+      List<AbstractPatternRule> rules = loadRules(
+        "<rule id='R1' name='x'><pattern>" +
+        "  <token>design</token>" + orGroup + "<token>standard</token><token>for</token>" +
+        "</pattern><message>x</message></rule>");
+      assertEquals(orGroup, 2, rules.size());
+      for (AbstractPatternRule rule : rules) {
+        assertEquals(orGroup, 1, rule.getPatternTokens().get(2).getMinOccurrence());
+      }
+      assertFalse(orGroup, matches(rules, "They design for us."));
+      assertTrue(orGroup, matches(rules, "They design the standard for us."));
+      assertTrue(orGroup, matches(rules, "They design standard for us."));
+    }
+  }
+
+  @Test
+  public void testMinOfOrGroupIsNotAppliedToNextOrGroupToken() throws IOException {
+    List<AbstractPatternRule> rules = loadRules(
+      "<rule id='R1' name='x'><pattern>" +
+      "  <token>a</token><or><token>b</token><token min='0'>c</token><token>d</token></or>" +
+      "</pattern><message>x</message></rule>");
+    List<Integer> minValues = new ArrayList<>();
+    for (AbstractPatternRule rule : rules) {
+      minValues.add(rule.getPatternTokens().get(1).getMinOccurrence());
+    }
+    Collections.sort(minValues);
+    assertEquals(Arrays.asList(0, 1, 1), minValues);
+  }
+
+  // see https://github.com/languagetool-org/languagetool/issues/10214
+  @Test
+  public void testMinOfOrGroupIsNotAppliedToNextRule() throws IOException {
+    List<AbstractPatternRule> rules = loadRules(
+      "<rule id='R1' name='x'><pattern>" +
+      "  <token>a</token><or><token>b</token><token min='0'>c</token></or>" +
+      "</pattern><message>x</message></rule>" +
+      "<rule id='R2' name='x'><pattern><token>d</token><token>e</token></pattern><message>x</message></rule>");
+    AbstractPatternRule nextRule = (AbstractPatternRule) getRuleById("R2", rules);
+    assertEquals(1, nextRule.getPatternTokens().get(0).getMinOccurrence());
+    assertFalse(matches(Collections.singletonList(nextRule), "e"));
+    assertTrue(matches(Collections.singletonList(nextRule), "d e"));
+  }
+
+  private List<AbstractPatternRule> loadRules(String rulesXml) throws IOException {
+    String xml = "<rules lang='xx'><category id='C' name='C'>" + rulesXml + "</category></rules>";
+    return new PatternRuleLoader().getRules(new ByteArrayInputStream(xml.getBytes(StandardCharsets.UTF_8)), "test.xml", new Demo());
+  }
+
+  private boolean matches(List<AbstractPatternRule> rules, String text) throws IOException {
+    AnalyzedSentence sentence = new JLanguageTool(new Demo()).getAnalyzedSentence(text);
+    for (AbstractPatternRule rule : rules) {
+      if (rule.match(sentence).length > 0) {
+        return true;
+      }
+    }
+    return false;
   }
 
   private Set<String> getCategoryNames(List<AbstractPatternRule> rules) {
