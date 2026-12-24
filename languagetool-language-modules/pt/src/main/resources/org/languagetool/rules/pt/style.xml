@@ -14622,6 +14622,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
   <category id='OBJECTIVE' name='Linguagem objetiva' type='style' tone_tags='objective'>
 
 
+        <rulegroup id='PÔR_PERGUNTAS' name="Pôr perguntas → Fazer perguntas" type='style' tags='picky'>
+            <!-- Rewritten with ChatGPT 6 and the new disambiguator for 2026+ -->
+
+            <rule>
+                <pattern>
+                    <token inflected='yes'>pôr</token>
+                    <token regexp='yes'>perguntas?</token>
+                </pattern>
+                <message>Em vez de &quot;pôr perguntas&quot;, prefira a construção mais usual &quot;fazer perguntas&quot;.</message>
+                <suggestion><match no='1' postag='V.+' postag_regexp='yes'>fazer</match> \2</suggestion>
+                <example correction="fazer perguntas">Os alunos podem <marker>pôr perguntas</marker> ao professor.</example>
+                <example correction="fez perguntas">O jornalista <marker>pôs perguntas</marker> ao ministro.</example>
+                <example>Os alunos podem <marker>fazer perguntas</marker> ao professor.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <token inflected='yes'>pôr</token>
+                    <token postag='D.+' postag_regexp='yes'/>
+                    <token regexp='yes'>perguntas?</token>
+                </pattern>
+                <message>Em vez de &quot;pôr perguntas&quot;, prefira a construção mais usual &quot;fazer perguntas&quot;.</message>
+                <suggestion><match no='1' postag='V.+' postag_regexp='yes'>fazer</match> \2 \3</suggestion>
+                <example correction="fazer uma pergunta">Vou <marker>pôr uma pergunta</marker> pertinente.</example>
+                <example correction="fez várias perguntas">O jornalista <marker>pôs várias perguntas</marker> ao ministro.</example>
+                <example correction="fizeram as perguntas">Os alunos <marker>puseram as perguntas</marker> ao professor.</example>
+                <example>Vou <marker>fazer uma pergunta</marker> pertinente.</example>
+            </rule>
+        </rulegroup>
+
+
         <rulegroup id='MAGOADO_RESSENTIDO' name="Magoado → ressentido (mágoa persistente)" type='style' tags='picky'>
             <!-- Originally developed with ChatGPT 4.5 -->
             <!-- Redesigned with ChatGPT 6.2 for 2026+ -->
