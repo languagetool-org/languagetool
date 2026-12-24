@@ -30,8 +30,7 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
-
-import static org.languagetool.tools.StringInterner.intern;
+import java.util.function.Function;
 
 /**
  * A tagger that reads the POS information from a plain (UTF-8) text file. This
@@ -77,14 +76,15 @@ public class ManualTagger implements WordTagger {
       }
       map.put(entry.getKey(), ((index / ENTRY_SIZE) << OFFSET_SHIFT) | value.size());
       for (TaggedWord tw : value) {
-        data[index++] = intern(tw.getLemma());
-        data[index++] = intern(tw.getPosTag());
+        data[index++] = tw.getLemma();
+        data[index++] = tw.getPosTag();
       }
     }
   }
 
   private static Map<String, List<TaggedWord>> loadMapping(InputStream inputStream, boolean internTags) throws IOException {
     Map<String, List<TaggedWord>> map = new HashMap<>();
+    Map<String, String> interned = new HashMap<>();
     try (
       InputStreamReader reader = new InputStreamReader(inputStream, StandardCharsets.UTF_8);
       BufferedReader br = new BufferedReader(reader)
@@ -114,10 +114,10 @@ public class ManualTagger implements WordTagger {
 
         String lemma = parts[1];
         if (lemma.equals(form)) lemma = form;
-        lemma = intern(lemma);
+        lemma = interned.computeIfAbsent(lemma, Function.identity());
 
         String tag = parts[2].trim();
-        String internedTag = internTags ? tag.intern() : intern(tag);
+        String internedTag = internTags ? tag.intern() : interned.computeIfAbsent(tag, Function.identity());
         map.computeIfAbsent(form, __ -> new ArrayList<>()).add(new TaggedWord(lemma, internedTag));
       }
     }

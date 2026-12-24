@@ -24,7 +24,6 @@ import org.languagetool.Languages;
 import org.languagetool.RuleEntityResolver;
 import org.languagetool.rules.patterns.Match;
 import org.languagetool.rules.patterns.XMLRuleHandler;
-import org.languagetool.tools.StringInterner;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -302,7 +301,7 @@ class DisambiguationRuleHandler extends XMLRuleHandler {
           startPos = 0;
           endPos = tokenCountForMarker;
         }
-        rule.setSubId(inRuleGroup ? StringInterner.intern(Integer.toString(subId)) : "1");
+        rule.setSubId(inRuleGroup ? internString(Integer.toString(subId)) : "1");
 
         int matchedTokenCount = endPos - startPos;
         if (newWdList != null) {
@@ -465,7 +464,10 @@ class DisambiguationRuleHandler extends XMLRuleHandler {
   }
 
   private void addNewWord(String word, String lemma, String pos) {
-    AnalyzedToken newWd = new AnalyzedToken(word, pos, lemma);
+    AnalyzedToken newWd = new AnalyzedToken(
+      internString(word),
+      pos == null ? null : internString(pos),
+      lemma == null ? null : internString(lemma));
     if (newWdList == null) {
       newWdList = new ArrayList<>();
     }

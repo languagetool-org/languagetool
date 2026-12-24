@@ -25,7 +25,6 @@ import org.languagetool.ResourceBundleTools;
 import org.languagetool.RuleEntityResolver;
 import org.languagetool.rules.*;
 import org.languagetool.tagging.disambiguation.rules.DisambiguationPatternRule;
-import org.languagetool.tools.StringInterner;
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
@@ -768,8 +767,8 @@ public class PatternRuleHandler extends XMLRuleHandler {
       AbstractPatternRule rule;
       if (tmpPatternTokens.size() > 0) {
         rule = new PatternRule(id, language, tmpPatternTokens, name,
-          StringInterner.intern(message.toString()), StringInterner.intern(shortMessage),
-          StringInterner.intern(suggestionsOutMsg.toString()), phrasePatternTokens.size() > 1, interpretPosTagsPreDisambiguation);
+          internString(message.toString()), internString(shortMessage),
+          internString(suggestionsOutMsg.toString()), phrasePatternTokens.size() > 1, interpretPosTagsPreDisambiguation);
         rule.addTags(ruleTags);
         rule.addTags(ruleGroupTags);
         rule.addTags(categoryTags);
@@ -886,7 +885,7 @@ public class PatternRuleHandler extends XMLRuleHandler {
     rule.addToneTags(categoryToneTags);
     rule.setGoalSpecific(isGoalSpecific);
     if (inRuleGroup) {
-      rule.setSubId(StringInterner.intern(Integer.toString(subId)));
+      rule.setSubId(internString(Integer.toString(subId)));
     } else {
       rule.setSubId("1");
     }

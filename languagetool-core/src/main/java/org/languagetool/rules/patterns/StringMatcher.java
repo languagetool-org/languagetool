@@ -23,7 +23,6 @@ import com.google.common.collect.Sets;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.languagetool.tools.InterruptibleCharSequence;
-import org.languagetool.tools.StringInterner;
 
 import java.util.*;
 import java.util.function.Function;
@@ -33,8 +32,6 @@ import java.util.stream.Stream;
 import java.util.function.IntPredicate;
 import java.util.function.Supplier;
 import java.util.regex.PatternSyntaxException;
-
-import static org.languagetool.tools.StringInterner.intern;
 
 /**
  * An object encapsulating a text pattern and the way it's matched (case-sensitivity / regular expression),
@@ -61,7 +58,7 @@ public abstract class StringMatcher {
   }
 
   private StringMatcher(String pattern, boolean isRegExp, boolean caseSensitive) {
-    this.pattern = intern(pattern);
+    this.pattern = pattern;
     this.caseSensitive = caseSensitive;
     this.isRegExp = isRegExp;
   }
@@ -87,6 +84,11 @@ public abstract class StringMatcher {
   }
 
   public static StringMatcher create(String pattern, boolean isRegExp, boolean caseSensitive) {
+    return create(pattern, isRegExp, caseSensitive, Function.identity());
+  }
+
+  static StringMatcher create(String pattern, boolean isRegExp, boolean caseSensitive,
+                              Function<String, String> internString) {
     if (!isRegExp || "\\0".equals(pattern)) {
       return stringEquals(pattern, isRegExp, caseSensitive);
     }
@@ -100,7 +102,7 @@ public abstract class StringMatcher {
 
     Set<String> possibleRegexpValues = getPossibleRegexpValues(pattern);
     if (possibleRegexpValues != null) {
-      Set<String> set = possibleRegexpValues.stream().map(StringInterner::intern).collect(Collectors.toSet());
+      Set<String> set = possibleRegexpValues.stream().map(internString).collect(Collectors.toSet());
       if (set.size() == 1) {
         return stringEquals(set.iterator().next(), true, caseSensitive);
       }
@@ -984,7 +986,8 @@ public abstract class StringMatcher {
 
   @Nullable
   private static StringMatcher tryCreateHybridPostagMatcher(String pattern, boolean caseSensitive,
-                                                            @Nullable Supplier<Set<String>> universeSupplier) {
+                                                            @Nullable Supplier<Set<String>> universeSupplier,
+                                                            Function<String, String> internString) {
     if (pattern.indexOf('(') >= 0 || pattern.indexOf(')') >= 0) {
       return null; // grups de captura: fora d'abast, com ja vam acordar
     }
@@ -1016,7 +1019,7 @@ public abstract class StringMatcher {
       return null;
     }
 
-    Set<String> internedLiterals = literals.stream().map(StringInterner::intern).collect(Collectors.toSet());
+    Set<String> internedLiterals = literals.stream().map(internString).collect(Collectors.toSet());
     PostagTemplate[] templateArray = templates.toArray(new PostagTemplate[0]);
     String unresolvedJoined = unresolved.isEmpty() ? null : String.join("|", unresolved);
 
@@ -1090,7 +1093,7 @@ public abstract class StringMatcher {
         if (universe != null && !universe.isEmpty()) {
           Set<String> intersected = intersectWithUniverse(unresolvedRegexp, caseSensitive, universe);
           if (intersected != null) {
-            return intersected.stream().map(StringInterner::intern).collect(Collectors.toSet());
+            return intersected;
           }
         }
       }
@@ -1309,6 +1312,13 @@ public abstract class StringMatcher {
    */
   public static StringMatcher createWithKnownValues(String pattern, boolean isRegExp, boolean caseSensitive,
                                                      @Nullable Supplier<Set<String>> possibleValuesUniverseSupplier) {
+    return createWithKnownValues(
+      pattern, isRegExp, caseSensitive, possibleValuesUniverseSupplier, Function.identity());
+  }
+
+  static StringMatcher createWithKnownValues(String pattern, boolean isRegExp, boolean caseSensitive,
+                                              @Nullable Supplier<Set<String>> possibleValuesUniverseSupplier,
+                                              Function<String, String> internString) {
     if (isRegExp) {
       // Enumerating the regexp against the known universe of postags, when it stays small enough, gives the
       // fastest possible matcher (a set lookup) and - unlike the specialized matchers below - one whose
@@ -1318,7 +1328,7 @@ public abstract class StringMatcher {
         if (universe != null && !universe.isEmpty()) {
           Set<String> matching = intersectWithUniverse(pattern, caseSensitive, universe);
           if (matching != null) {
-            return enumeratedSetMatcher(pattern, caseSensitive, matching);
+            return enumeratedSetMatcher(pattern, caseSensitive, matching, internString);
           }
         }
       }
@@ -1326,18 +1336,20 @@ public abstract class StringMatcher {
       if (postagTemplateMatcher != null) {
         return postagTemplateMatcher;
       }
-      StringMatcher hybrid = tryCreateHybridPostagMatcher(pattern, caseSensitive, possibleValuesUniverseSupplier);
+      StringMatcher hybrid = tryCreateHybridPostagMatcher(
+        pattern, caseSensitive, possibleValuesUniverseSupplier, internString);
       if (hybrid != null) {
         return hybrid;
       }
     }
-    return create(pattern, isRegExp, caseSensitive);
+    return create(pattern, isRegExp, caseSensitive, internString);
   }
 
-  private static StringMatcher enumeratedSetMatcher(String pattern, boolean caseSensitive, Set<String> set) {
+  private static StringMatcher enumeratedSetMatcher(String pattern, boolean caseSensitive, Set<String> set,
+                                                    Function<String, String> internString) {
     Set<String> interned = new HashSet<>(set.size());
     for (String s : set) {
-      interned.add(intern(s));
+      interned.add(internString.apply(s));
     }
     return new StringMatcher(pattern, true, caseSensitive) {
       @Override

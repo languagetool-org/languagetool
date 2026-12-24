@@ -36,8 +36,7 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.function.Consumer;
-
-import static org.languagetool.tools.StringInterner.intern;
+import java.util.function.Function;
 
 /**
  * A synthesizer that reads the inflected form and POS information from a plain (UTF-8) text file.
@@ -89,9 +88,9 @@ public final class ManualSynthesizer {
         }
         map.put(hash, ((index / ENTRY_SIZE) << OFFSET_SHIFT) | value.size());
         for (Triple<String, String, String> triple : value) {
-          data[index++] = intern(triple.getLeft());
-          data[index++] = intern(triple.getMiddle());
-          data[index++] = intern(triple.getRight());
+          data[index++] = triple.getLeft();
+          data[index++] = triple.getMiddle();
+          data[index++] = triple.getRight();
         }
       }
     });
@@ -101,6 +100,7 @@ public final class ManualSynthesizer {
 
   private static Int2ObjectOpenHashMap<List<Triple<String, String, String>>> groupByHash(Map<TaggedWord, List<String>> mapping) {
     Int2ObjectOpenHashMap<List<Triple<String, String, String>>> byHash = new Int2ObjectOpenHashMap<>(mapping.size());
+    Map<String, String> internedForms = new HashMap<>();
     for (Map.Entry<TaggedWord, List<String>> entry : mapping.entrySet()) {
       TaggedWord tw = entry.getKey();
       String lemma = tw.getLemma();
@@ -113,7 +113,7 @@ public final class ManualSynthesizer {
         if (word.startsWith(SUFFIX_MARKER)) {
           throw new UnsupportedOperationException("Words can't start with " + SUFFIX_MARKER);
         }
-        String value = intern(encodeForm(lemma, word));
+        String value = internedForms.computeIfAbsent(encodeForm(lemma, word), Function.identity());
         list.add(new ImmutableTriple<>(lemma, tw.getPosTag(), value));
       }
     }
@@ -143,7 +143,7 @@ public final class ManualSynthesizer {
   private static ObjectOpenHashSet<String> collectTags(Map<TaggedWord, List<String>> mapping) {
     ObjectOpenHashSet<String> tags = new ObjectOpenHashSet<>();
     for (TaggedWord tw : mapping.keySet()) {
-      tags.add(intern(tw.getPosTag()));
+      tags.add(tw.getPosTag());
     }
     tags.trim();
     return tags;
@@ -190,6 +190,8 @@ public final class ManualSynthesizer {
   }
 
   private static Map<TaggedWord, List<String>> loadMapping(InputStream inputStream) throws IOException {
+    Map<String, String> internedLemmas = new HashMap<>();
+    Map<String, String> internedPosTags = new HashMap<>();
     Map<TaggedWord, List<String>> mapping = new HashMap<>();
     try (Scanner scanner = new Scanner(inputStream, StandardCharsets.UTF_8)) {
       String separator = DEFAULT_SEPARATOR;
@@ -213,8 +215,8 @@ public final class ManualSynthesizer {
         if (form.equals(lemma)) {
           form = lemma;
         }
-        lemma = intern(lemma);
-        String posTag = intern(parts[2]);
+        lemma = internedLemmas.computeIfAbsent(lemma, Function.identity());
+        String posTag = internedPosTags.computeIfAbsent(parts[2], Function.identity());
         mapping.computeIfAbsent(new TaggedWord(lemma, posTag), __ -> new ArrayList<>()).add(form);
       }
     }
