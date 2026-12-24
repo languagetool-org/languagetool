@@ -22,7 +22,6 @@ import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.Nullable;
 import org.languagetool.AnalyzedSentence;
 import org.languagetool.Language;
-import org.languagetool.tools.StringInterner;
 
 import java.util.*;
 
@@ -177,10 +176,6 @@ public abstract class AbstractTokenBasedRule extends AbstractPatternRule {
       int valueCount = 0;
       for (String possibleValue : possibleValues) {
         String low = possibleValue.toLowerCase();
-        //noinspection StringEquality: lowercase values are already interned
-        if (low != possibleValue) {
-          low = StringInterner.intern(low);
-        }
         values[valueCount++] = low;
         if (low.length() < minValueLength) {
           minValueLength = (byte) low.length();

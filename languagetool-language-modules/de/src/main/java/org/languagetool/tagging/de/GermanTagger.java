@@ -37,13 +37,13 @@ import org.languagetool.tools.StringTools;
 
 import java.io.IOException;
 import java.util.*;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 import static java.util.Arrays.asList;
 import static java.util.regex.Pattern.compile;
-import static org.languagetool.tools.StringInterner.intern;
 import static org.languagetool.tools.StringTools.uppercaseFirstChar;
 
 /**
@@ -140,6 +140,9 @@ public class GermanTagger extends BaseTagger {
   }
 
   private static ExpansionInfos initExpansionInfos() {
+    Map<String, String> internedStrings = new HashMap<>();
+    Function<String, String> interner = value ->
+      internedStrings.computeIfAbsent(value, Function.identity());
     Map<String, PrefixInfixVerb> verbInfos = new Object2ObjectOpenHashMap<>();
     Map<String, NominalizedVerb> nominalizedVerbInfos = new Object2ObjectOpenHashMap<>();
     Map<String, NominalizedGenitiveVerb> nominalizedGenVerbInfos = new Object2ObjectOpenHashMap<>();
@@ -163,23 +166,25 @@ public class GermanTagger extends BaseTagger {
         adjs.add(word);
       } else if (line.contains("_") && !line.endsWith("_in")) {
         String[] parts = line.replace("#.*", "").trim().split("_");
-        String prefix = parts[0];
-        String verbBaseform = parts[1];
+        String prefix = interner.apply(parts[0]);
+        String verbBaseform = interner.apply(parts[1]);
         try {
           String[] forms = GermanSynthesizer.INSTANCE.synthesizeForPosTags(verbBaseform, s -> s.startsWith("VER:"));
           for (String form : forms) {
             if (!form.contains("ß")) {  // skip these, it's too risky to introduce old spellings like "gewußt" from the synthesizer
-              verbInfos.put(prefix + form, new PrefixInfixVerb(prefix, "", verbBaseform));
+              verbInfos.put(interner.apply(prefix + form), new PrefixInfixVerb(prefix, "", verbBaseform));
             }
           }
         } catch (IOException e) {
           throw new RuntimeException(e);
         }
-        verbInfos.put(prefix + "zu" + verbBaseform, new PrefixInfixVerb(prefix, "zu", verbBaseform));  //  "zu<verb>" is not part of forms from synthesizer
-        nominalizedVerbInfos.put(uppercaseFirstChar(prefix) + verbBaseform,
-          new NominalizedVerb(uppercaseFirstChar(prefix), verbBaseform));
-        nominalizedGenVerbInfos.put(uppercaseFirstChar(prefix) + verbBaseform + "s",
-          new NominalizedGenitiveVerb(uppercaseFirstChar(prefix), verbBaseform));
+        verbInfos.put(interner.apply(prefix + "zu" + verbBaseform),
+          new PrefixInfixVerb(prefix, "zu", verbBaseform));  //  "zu<verb>" is not part of forms from synthesizer
+        String uppercasePrefix = interner.apply(uppercaseFirstChar(prefix));
+        String nominalizedVerb = interner.apply(uppercasePrefix + verbBaseform);
+        nominalizedVerbInfos.put(nominalizedVerb, new NominalizedVerb(uppercasePrefix, verbBaseform));
+        nominalizedGenVerbInfos.put(interner.apply(nominalizedVerb + "s"),
+          new NominalizedGenitiveVerb(uppercasePrefix, verbBaseform));
       }
     }
     return new ExpansionInfos(verbInfos, nominalizedVerbInfos, nominalizedGenVerbInfos, adjs, pa2s);
@@ -813,9 +818,9 @@ public class GermanTagger extends BaseTagger {
     String infix;
     String verbBaseform;
     PrefixInfixVerb(String prefix, String infix, String verbBaseform) {
-      this.prefix = intern(prefix);
-      this.infix = intern(infix);
-      this.verbBaseform = intern(verbBaseform);
+      this.prefix = prefix;
+      this.infix = infix;
+      this.verbBaseform = verbBaseform;
     }
   }
 
@@ -838,8 +843,8 @@ public class GermanTagger extends BaseTagger {
     String prefix;
     String verbBaseform;
     NominalizedVerb(String prefix, String verbBaseform) {
-      this.prefix = intern(prefix);
-      this.verbBaseform = intern(verbBaseform);
+      this.prefix = prefix;
+      this.verbBaseform = verbBaseform;
     }
   }
 
@@ -847,8 +852,8 @@ public class GermanTagger extends BaseTagger {
     String prefix;
     String verbBaseform;
     NominalizedGenitiveVerb(String prefix, String verbBaseform) {
-      this.prefix = intern(prefix);
-      this.verbBaseform = intern(verbBaseform);
+      this.prefix = prefix;
+      this.verbBaseform = verbBaseform;
     }
   }
 

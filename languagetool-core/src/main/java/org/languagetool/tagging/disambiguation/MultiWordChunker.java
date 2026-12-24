@@ -37,9 +37,8 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
 import java.util.regex.Pattern;
-
-import static org.languagetool.tools.StringInterner.intern;
 
 /**
  * Multiword tagger-chunker.
@@ -90,6 +89,7 @@ public class MultiWordChunker extends AbstractDisambiguator {
   }
 
   private void fillMaps() {
+    Map<String, String> interned = new HashMap<>();
     try (InputStream stream = JLanguageTool.getDataBroker().getFromResourceDirAsStream(settings.filename)) {
       List<String> lines = loadWords(stream);
       for (String line : lines) {
@@ -102,10 +102,11 @@ public class MultiWordChunker extends AbstractDisambiguator {
           throw new RuntimeException(
             "Invalid format in " + settings.filename + ": '" + line + "', expected one element with no separator");
         }
-        String originalString = intern(stringAndTag[0]);
+        String originalString = interned.computeIfAbsent(stringAndTag[0], Function.identity());
         assert NormalizedStringMaps.supportsNormalization(originalString)
           : "Unsupported length-changing uppercase mapping in " + settings.filename + ": " + originalString;
-        String tag = intern((settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]).trim());
+        String tag = interned.computeIfAbsent(
+          (settings.defaultTag != null ? settings.defaultTag : stringAndTag[1]).trim(), Function.identity());
         boolean containsSpace = originalString.indexOf(' ') > 0;
         if (!containsSpace) {
           char firstChar = originalString.charAt(0);
