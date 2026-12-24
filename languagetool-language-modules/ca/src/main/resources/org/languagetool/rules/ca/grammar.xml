@@ -53476,6 +53476,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rule>
         <rulegroup id="DES_DE" name="des de/que">
             <antipattern>
+                <token>des</token>
+                <token spacebefore="no">.</token>
+                <token min="0" max="2" regexp="yes">de|el|l</token>
+                <token regexp="yes">\d+</token>
+            </antipattern>
+            <antipattern>
+                <token regexp="yes">\d+</token>
+                <token min="0">de</token>
+                <token>des</token>
+                <token spacebefore="no">.</token>
+            </antipattern>
+            <antipattern>
                 <token regexp="yes">.*ts</token>
                 <token>/</token>
                 <token>des</token>
