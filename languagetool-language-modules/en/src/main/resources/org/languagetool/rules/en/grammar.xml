@@ -134018,12 +134018,24 @@ The accident victim died from her injuries.
                 <example>Please let me know when you're free tomorrow AM, so we can discuss this with her.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token>if</token>
+                    <token>you</token>
+                    <token>'re</token>
+                    <token postag="JJ"/>
+                    <token>do</token>
+                    <token regexp="yes">n't|not</token>
+                    <example>If you're drunk don't drive.</example>
+                </antipattern>
                 <pattern>
                     <marker>
                         <token>you</token>
                         <token>'re</token>
                     </marker>
-                    <token postag="NN.*" postag_regexp="yes"/>
+                    <token postag="NN.*" postag_regexp="yes">
+                        <exception postag="CD|IN" postag_regexp="yes"/>
+                        <exception regexp="yes">(some|every|any|no)(body|one|thing)</exception>
+                    </token>
                     <token postag="VBZ|VBP|VBD|MD" postag_regexp="yes"/>
                 </pattern>
                 <message>Did you mean <suggestion>your</suggestion>?</message>
@@ -134031,6 +134043,10 @@ The accident victim died from her injuries.
                 <example correction="your">Let me know when <marker>you're</marker> package arrives.</example>
                 <example>You're home.</example>
                 <example>You're trouble.</example>
+                <example>You're ten minutes late.</example>
+                <example>You're in better shape than I am.</example>
+                <example correction="your">Let me know when <marker>you're</marker> run finishes.</example>
+                <example>If you're anything like me, you prefer tea.</example>
             </rule>
         </rulegroup>
         <rule id="IN_YOU_RE_NN" name="you're (your)">
