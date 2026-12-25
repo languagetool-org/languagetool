@@ -2426,18 +2426,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <rule>
                 <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
                 <pattern>
-                    <token>de</token>
-                    <token>forma</token>
-                    <token>a</token>
-                    <token>que</token>
-                </pattern>
-                <message>&simplify_msg;</message>
-                <suggestion>para que</suggestion>
-                <example correction="para que">Isto é feito <marker>de forma a que</marker> os cidadãos possam ser livres.</example>
-            </rule>
-            <rule>
-                <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
-                <pattern>
                     <token regexp='yes'>preços?</token>
                     <token postag="R." postag_regexp='yes' min='0'/>
                     <token regexp='yes'>económicos?</token>
@@ -2448,6 +2436,33 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction="preços bastante baixos">Temos <marker>preços bastante económicos</marker> na loja.</example>
             </rule>
         </rulegroup>
+
+
+        <rule id='DE_FORMA_A_QUE_PARA_QUE' name="✂️ De forma a que → Para que" type='style'>
+            <!-- Improved with ChatGPT 6, 2026-12-25 -->
+
+            <!-- Preserve adversative constructions -->
+            <antipattern>
+                <token>mas</token>
+                <token min='0'>,</token>
+                <token>de</token>
+                <token>forma</token>
+                <token>a</token>
+                <token>que</token>
+            </antipattern>
+            <pattern>
+                <token>de</token>
+                <token>forma</token>
+                <token>a</token>
+                <token>que</token>
+            </pattern>
+            <message>&simplify_msg;</message>
+            <suggestion>para que</suggestion>
+            <example correction="para que">Isto é feito <marker>de forma a que</marker> os cidadãos possam ser livres.</example>
+            <example correction="para que">O documento foi redigido <marker>de forma a que</marker> todos o compreendessem.</example>
+            <example>Talvez eu devesse incluir algo assim, mas de forma a que tranquilize os utilizadores/leitores dos meus projetos.</example>
+        </rule>
+
 
         <rulegroup id='POTENTIAL_WORDINESS' name='Expressões potencialmente prolixas' type='style' tags="picky">
             <!--IDEA shorten_it-->
