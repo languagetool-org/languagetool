@@ -617,8 +617,8 @@ public class JLanguageTool {
       ResourceBundle messages = getMessageBundle(language);
       List<Rule> rules = language.getRelevantLanguageModelRules(messages, languageModel, userConfig);
       userRules.addAll(rules);
-      updateOptionalLanguageModelRules(languageModel);
     }
+    updateOptionalLanguageModelRules(languageModel);
   }
 
   private void transformRules(Function<Rule, Rule> mapper, List<Rule> rules) {
