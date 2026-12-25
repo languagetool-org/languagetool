@@ -18296,7 +18296,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
         <rulegroup id='SE_CASO-CASO' name="Redundância: Se caso → Se/Caso">
-            <!-- Created by Marco A.G.Pinto, Portuguese rule. -->
             <!-- Improved by ChatGPT 6 (2026). -->
 
             <!-- Future subjunctive -->
@@ -18304,20 +18303,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <pattern>
                     <marker>
                         <token>se</token>
-                        <token>caso</token>
+                        <token case_sensitive='yes'>caso</token>
                     </marker>
                     <token regexp='yes' min='0' max='2'>[\p{L}\p{N}]+
                         <exception>com</exception>
                         <exception postag='V.+' postag_regexp='yes'/>
                     </token>
-                    <token postag='VMSF.+|VMN0000' postag_regexp='yes'/>
+                    <token postag='V[MAS]SF.+|V[MAS]N0000' postag_regexp='yes'/>
                 </pattern>
                 <message>Evite a redundância das conjunções condicionais &quot;se&quot; e &quot;caso&quot;. Utilize apenas <suggestion>\1</suggestion>.</message>
                 <example correction="Se"><marker>Se caso</marker> eles vierem, não os atenda.</example>
                 <example correction="Se"><marker>Se caso</marker> chover, ficaremos em casa.</example>
+                <example correction="Se"><marker>Se caso</marker> 2 pessoas vierem, avise.</example>
+                <example correction="Se"><marker>Se caso</marker> ele estiver disponível, avise.</example>
+                <example correction="Se"><marker>Se caso</marker> houver problemas, telefone-me.</example>
                 <example>Se caso com ela, serei feliz.</example>
                 <example>Não sei se caso amanhã.</example>
-                <example correction="Se"><marker>Se caso</marker> 2 pessoas vierem, avise.</example>
+                <example>Se Caso 1 falhar, avise.</example>
+                <example>Se Caso A apresentar erros, avise.</example>
             </rule>
 
             <!-- Present or imperfect subjunctive -->
@@ -18325,19 +18328,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <pattern>
                     <marker>
                         <token>se</token>
-                        <token>caso</token>
+                        <token case_sensitive='yes'>caso</token>
                     </marker>
                     <token regexp='yes' min='0' max='2'>[\p{L}\p{N}]+
                         <exception>com</exception>
                         <exception postag='V.+' postag_regexp='yes'/>
                     </token>
-                    <token postag='VMS[PI].+' postag_regexp='yes'/>
+                    <token postag='V[MAS]S[PI].+' postag_regexp='yes'/>
                 </pattern>
                 <message>Evite a redundância das conjunções condicionais &quot;se&quot; e &quot;caso&quot;. Utilize apenas <suggestion>\2</suggestion>.</message>
                 <example correction="Caso"><marker>Se caso</marker> eles venham, não os atenda.</example>
                 <example correction="Caso"><marker>Se caso</marker> chova, ficaremos em casa.</example>
                 <example correction="Caso"><marker>Se caso</marker> ele viesse, seria bem recebido.</example>
                 <example correction="Caso"><marker>Se caso</marker> 2 pessoas venham, avise.</example>
+                <example correction="Caso"><marker>Se caso</marker> ele seja selecionado, avise.</example>
+                <example correction="Caso"><marker>Se caso</marker> haja problemas, telefone-me.</example>
             </rule>
         </rulegroup>
 
