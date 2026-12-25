@@ -18210,18 +18210,66 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction="puder">Avise quando <marker>possa</marker> ser a melhor altura.</example>
         </rule>
 
-        <rule id='RECOMENDÁVEL_DE' name="recomendável">
-            <!--      Created by Marco A.G.Pinto, 2017-07-XX      -->
-            <pattern>
-                <token inflected='yes'>ser</token>
-                <marker>
-                    <token inflected='yes' regexp='yes'>recomendável|recomendar</token>
-                    <token>de</token>
-                </marker>
-            </pattern>
-            <message>Substitua por <suggestion>recomendável</suggestion>.</message>
-            <example correction="recomendável">É <marker>recomendável de</marker> fazer um backup mensal.</example>
-        </rule>
+
+        <rulegroup id='RECOMENDÁVEL_DE' name="Regência: recomendável/recomendado + infinitivo">
+            <!--      Improved by ChatGPT 6, 2026-12-25          -->
+            <rule>
+                <pattern>
+                    <token inflected='yes' regexp='yes'>ser|parecer</token>
+                    <token regexp='yes' min='0'>muito|mais|menos|sempre|geralmente|especialmente|particularmente|altamente|bastante|pouco</token>
+                    <marker>
+                        <token regexp='yes'>recomendável|recomendado</token>
+                        <token>de</token>
+                    </marker>
+                    <token min='0'>não</token>
+                    <token postag='R.+' postag_regexp='yes' min='0'>
+                        <exception regexp='yes'>não|novo</exception>
+                    </token>
+                    <token min='0'>se</token>
+                    <token postag='V.N.+|VMSF[13]S0' postag_regexp='yes'/>
+                </pattern>
+                <message>Nesta construção, a preposição &quot;de&quot; é desnecessária antes do infinitivo. Substitua por <suggestion>\3</suggestion>.</message>
+                <example correction="recomendável">É <marker>recomendável de</marker> fazer um backup mensal.</example>
+                <example correction="recomendado">É <marker>recomendado de</marker> consultar um especialista.</example>
+                <example correction="recomendável">Seria muito <marker>recomendável de</marker> atualizar o programa.</example>
+                <example correction="recomendável">Parece bastante <marker>recomendável de</marker> guardar uma cópia.</example>
+                <example correction="recomendável">É <marker>recomendável de</marker> não divulgar informações pessoais.</example>
+                <example correction="recomendável">É <marker>recomendável de</marker> se fazer um backup mensal.</example>
+                <example correction="recomendável">É <marker>recomendável de</marker> não se divulgar informação confidencial.</example>
+                <example correction="recomendável">É <marker>recomendável de</marker> sempre fazer um backup.</example>
+                <example>É recomendável fazer um backup mensal.</example>
+                <example>É recomendável fazer-se um backup mensal.</example>
+                <example>É recomendável não se divulgar informação confidencial.</example>
+                <example>É recomendado de manhã.</example>
+                <example>É recomendado de acordo com as instruções.</example>
+                <example>É recomendável de facto.</example>
+                <example>Parece recomendável de novo fazer uma cópia.</example>
+                <example>É recomendável de novo consultar um especialista.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token inflected='yes' regexp='yes'>ser|parecer</token>
+                    <token regexp='yes'>muito|mais|menos|sempre|geralmente|especialmente|particularmente|altamente|bastante|pouco</token>
+                    <token regexp='yes'>muito|mais|menos|sempre|geralmente|especialmente|particularmente|altamente|bastante|pouco</token>
+                    <marker>
+                        <token regexp='yes'>recomendável|recomendado</token>
+                        <token>de</token>
+                    </marker>
+                    <token min='0'>não</token>
+                    <token postag='R.+' postag_regexp='yes' min='0'>
+                        <exception regexp='yes'>não|novo</exception>
+                    </token>
+                    <token min='0'>se</token>
+                    <token postag='V.N.+|VMSF[13]S0' postag_regexp='yes'/>
+                </pattern>
+                <message>Nesta construção, a preposição &quot;de&quot; é desnecessária antes do infinitivo. Substitua por <suggestion>\4</suggestion>.</message>
+                <example correction="recomendável">É muito mais <marker>recomendável de</marker> fazer</example>
+                <example correction="recomendável">É muito mais <marker>recomendável de</marker> sempre fazer um backup.</example>
+                <example correction="recomendado">É muito mais <marker>recomendado de</marker> não se divulgar informação confidencial.</example>
+                <example>É muito mais recomendável fazer</example>
+                <example>É muito mais recomendável de novo fazer uma cópia.</example>
+            </rule>
+        </rulegroup>
 
 
         <!-- REFORMAR PARA SEMPRE reformar de vez	-->
