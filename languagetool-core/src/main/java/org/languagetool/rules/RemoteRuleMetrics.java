@@ -30,6 +30,7 @@ import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Locale;
 import java.util.concurrent.Callable;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.TimeUnit;
@@ -86,8 +87,8 @@ public final class RemoteRuleMetrics {
 
   public static void request(String rule, long startNanos, long characters, RequestResult result) {
     long delta = System.nanoTime() - startNanos;
-    requestLatency.labels(rule, result.name().toLowerCase()).observe((double) delta / 1e9);
-    requestThroughput.labels(rule, result.name().toLowerCase()).observe(characters);
+    requestLatency.labels(rule, result.name().toLowerCase(Locale.ROOT)).observe((double) delta / 1e9);
+    requestThroughput.labels(rule, result.name().toLowerCase(Locale.ROOT)).observe(characters);
   }
 
   public static void wait(String langCode, long milliseconds) {
