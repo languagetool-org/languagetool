@@ -18524,12 +18524,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
         <rulegroup id='VISANDO_A_EM_CONSEGUIR' name="Regência do verbo visar antes de um infinitivo">
-            <!-- Enhanced with ChatGPT (2026-12-26) -->
+
+            <!-- Enhanced with ChatGPT 6.2 (2026-12-26) -->
             <rule type='grammar'>
                 <antipattern>
                     <token inflected='yes'>visar</token>
                     <token>em</token>
                     <token>termos</token>
+                    <token regexp='yes'>de|gerais</token>
                 </antipattern>
                 <pattern>
                     <token inflected='yes'>visar</token>
@@ -18542,6 +18544,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='visa melhorar'>O projeto <marker>visa em melhorar</marker> os resultados.</example>
                 <example correction='visam reduzir'>As medidas <marker>visam em reduzir</marker> os custos.</example>
                 <example>O que a proposta visa em termos de resultados é ambicioso.</example>
+                <example>O projeto visa em termos gerais a melhoria das condições de vida.</example>
                 <example>O projeto visa melhorar os resultados.</example>
                 <example>O projeto visa a melhorar os resultados.</example>
             </rule>
@@ -18564,6 +18567,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='visavam promover'>As iniciativas <marker>visavam a promover</marker> a investigação.</example>
                 <example>O projeto visa melhorar os resultados.</example>
                 <example>É este o documento que a entidade visa a partir de janeiro.</example>
+            </rule>
+            <rule type='grammar'>
+                <!-- Workaround for the missing infinitive reading of "termos" in this context -->
+                <pattern>
+                    <marker>
+                        <token inflected='yes'>visar</token>
+                        <token>em</token>
+                        <token>termos</token>
+                    </marker>
+                    <token regexp='yes'>melhores|piores</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                </pattern>
+                <message>O verbo &quot;visar&quot;, quando significa &quot;ter por objetivo&quot;, não rege a preposição &quot;em&quot; antes de um infinitivo.</message>
+                <suggestion>\1 \3</suggestion>
+                <example correction='visando termos'>Estamos trabalhando <marker>visando em termos</marker> melhores resultados.</example>
+                <example>O que a proposta visa em termos de resultados é ambicioso.</example>
+                <example>O projeto visa em termos gerais a melhoria das condições de vida.</example>
             </rule>
         </rulegroup>
 
