@@ -18523,22 +18523,49 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='VISANDO_A_EM_CONSEGUIR' name="Visando a/em conseguir → Visando conseguir">
-            <!-- Created by Marco A.G.Pinto, Portuguese rule 2023-01-18 (Checked/Enhanced) (25-JUL-2022+) -->
-            <!--
-      Ele assinou um documento visando a conseguir dividendos. → Ele assinou um documento visando conseguir dividendos.
-      Ele assinou um documento visando em conseguir dividendos. → Ele assinou um documento visando conseguir dividendos.
-      -->
-            <pattern>
-                <token inflected='yes'>visar</token>
-                <token regexp='yes'>a|em</token>
-                <token inflected='yes'>conseguir</token>
-            </pattern>
-            <message>Neste caso deverá omitir a preposição 'a'/'em'.</message>
-            <suggestion>\1 \3</suggestion>
-            <example correction="visando conseguir">Ele assinou um documento <marker>visando a conseguir</marker> dividendos.</example>
-            <example correction="visando conseguir">Ele assinou um documento <marker>visando em conseguir</marker> dividendos.</example>
-        </rule>
+        <rulegroup id='VISANDO_A_EM_CONSEGUIR' name="Regência do verbo visar antes de um infinitivo">
+            <!-- Enhanced with ChatGPT (2026-12-26) -->
+            <rule type='grammar'>
+                <antipattern>
+                    <token inflected='yes'>visar</token>
+                    <token>em</token>
+                    <token>termos</token>
+                </antipattern>
+                <pattern>
+                    <token inflected='yes'>visar</token>
+                    <token>em</token>
+                    <token postag='VMN0.+' postag_regexp='yes'/>
+                </pattern>
+                <message>O verbo &quot;visar&quot;, quando significa &quot;ter por objetivo&quot;, não rege a preposição &quot;em&quot; antes de um infinitivo.</message>
+                <suggestion>\1 \3</suggestion>
+                <example correction='visando conseguir'>Ele assinou um documento <marker>visando em conseguir</marker> dividendos.</example>
+                <example correction='visa melhorar'>O projeto <marker>visa em melhorar</marker> os resultados.</example>
+                <example correction='visam reduzir'>As medidas <marker>visam em reduzir</marker> os custos.</example>
+                <example>O que a proposta visa em termos de resultados é ambicioso.</example>
+                <example>O projeto visa melhorar os resultados.</example>
+                <example>O projeto visa a melhorar os resultados.</example>
+            </rule>
+            <rule type='style' tags='picky'>
+                <antipattern>
+                    <token inflected='yes'>visar</token>
+                    <token>a</token>
+                    <token regexp='yes'>partir|contar</token>
+                    <token>de</token>
+                </antipattern>
+                <pattern>
+                    <token inflected='yes'>visar</token>
+                    <token>a</token>
+                    <token postag='VMN0.+' postag_regexp='yes'/>
+                </pattern>
+                <message>Por concisão, pode omitir a preposição facultativa &quot;a&quot; antes do infinitivo.</message>
+                <suggestion>\1 \3</suggestion>
+                <example correction='visando conseguir'>Ele assinou um documento <marker>visando a conseguir</marker> dividendos.</example>
+                <example correction='visa melhorar'>O projeto <marker>visa a melhorar</marker> os resultados.</example>
+                <example correction='visavam promover'>As iniciativas <marker>visavam a promover</marker> a investigação.</example>
+                <example>O projeto visa melhorar os resultados.</example>
+                <example>É este o documento que a entidade visa a partir de janeiro.</example>
+            </rule>
+        </rulegroup>
 
 
         <!-- RULES TU/TI → EU/MIM *START* -->
