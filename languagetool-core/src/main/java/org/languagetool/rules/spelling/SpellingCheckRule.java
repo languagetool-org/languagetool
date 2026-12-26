@@ -242,6 +242,14 @@ public abstract class SpellingCheckRule extends Rule {
   public void addIgnoreTokens(List<String> tokens) {
     addSuppressions(new SpellerSuppressions(tokens, new String[0][]));
   }
+  
+    /**
+     * Remove the given words from the list of words to be ignored.
+     */
+    public void removeIgnoreTokens(List<String> tokens) {
+        wordsToBeIgnored.removeAll(tokens);
+        updateIgnoredWordDictionary();
+    }
 
   private void updateIgnoredWordDictionary() {
     wordsToBeIgnoredDictionaryIgnoreCase = null;
