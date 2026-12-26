@@ -18377,71 +18377,101 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction='sobremesa'>Vai comer a <marker>sobre mesa</marker>.</example>
         </rule>
 
-        <!-- A. C. D. C. A. D. a.C. d.C. A.D. -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2021-08-05 (25-JUN-2021+)      -->
-        <rulegroup id='ANTES_DEPOIS_CRISTO' name="Abreviações 'antes/depois de Cristo' e 'Anno Domini'">
-            <!--
-      Faleceu aos oitenta anos de idade, em 483 a. C., em Kushinagar, na Índia. → Faleceu aos oitenta anos de idade, em 483 a.C., em Kushinagar, na Índia.
-      Por volta de 950 d.c. esses assentamentos foram amplamente eslavizados. → Por volta de 950 d.C. esses assentamentos foram amplamente eslavizados.
-      Isto aconteceu em 10 a.D. uma vez. → Isto aconteceu em 10 A.D. uma vez.
-      -->
+
+        <rulegroup id='ANTES_DEPOIS_CRISTO' name='Abreviaturas cronológicas: a.C., d.C. e A.D.'>
+            <!-- Created by Marco A.G.Pinto, Portuguese rule -->
+            <!-- Improved with the assistance of ChatGPT (GPT-6.2) -->
+
             <rule>
-                <!--
-        4 a.C.
-        4 d.C.
-        -->
                 <antipattern>
                     <token postag='Z0.+' postag_regexp='yes'/>
-                    <token regexp='yes'>a|d</token>
-                    <token spacebefore='no' regexp='yes'>[.]</token>
+                    <token regexp='yes' case_sensitive='yes'>a|d</token>
+                    <token spacebefore='no'>.</token>
                     <token spacebefore='no' case_sensitive='yes'>C</token>
-                    <token spacebefore='no' regexp='yes'>[.]</token>
+                    <token spacebefore='no'>.</token>
                 </antipattern>
                 <pattern>
                     <token postag='Z0.+' postag_regexp='yes'/>
                     <marker>
-                        <token regexp="yes">a|d</token>
-                        <token regexp="yes">[.]</token>
-                        <token regexp="yes">c</token>
-                        <token min="0" regexp="yes">[.]</token>
+                        <token regexp='yes'>a|d</token>
+                        <token>.</token>
+                        <token>c</token>
+                        <token>.</token>
                     </marker>
                 </pattern>
-                <message>Capitalize sem espaços as abreviações 'antes/depois de Cristo' e 'Anno Domini'.</message>
-                <suggestion><match no='2' case_conversion='startlower'/>.<match no='4' case_conversion='startupper'/>.</suggestion>
-                <example correction="a.C.">Isto aconteceu no ano 500 <marker>a.c.</marker>.</example>
-                <example>Faleceu aos oitenta anos de idade, em 483 a.C., em Kushinagar, na Índia.</example>
+                <message>Escreva a abreviatura sem espaços, com a primeira letra minúscula, a segunda maiúscula e os respetivos pontos.</message>
+                <suggestion><match no='2' case_conversion='startlower'/>.C.</suggestion>
+                <example correction='a.C.'>O acontecimento ocorreu em 500 <marker>a.c.</marker>, segundo os historiadores.</example>
+                <example correction='a.C.'>Faleceu em 483 <marker>a. C.</marker>, na Índia.</example>
+                <example correction='a.C.'>A cidade foi fundada em 300 <marker>A.C.</marker>, segundo a tradição.</example>
+                <example correction='d.C.'>Por volta de 950 <marker>d.c.</marker>, esses assentamentos foram amplamente eslavizados.</example>
+                <example correction='d.C.'>O acontecimento ocorreu em 200 <marker>D. C.</marker>, durante o Império Romano.</example>
+                <example>Faleceu em 483 a.C., na Índia.</example>
                 <example>Por volta de 950 d.C. esses assentamentos foram amplamente eslavizados.</example>
             </rule>
 
             <rule>
-                <!--
-        10 A.D.
-        -->
+                <pattern>
+                    <token postag='Z0.+' postag_regexp='yes'/>
+                    <marker>
+                        <token regexp='yes'>a|d</token>
+                        <token>.</token>
+                        <token>c</token>
+                    </marker>
+                    <token negate='yes'>.</token>
+                </pattern>
+                <message>Escreva a abreviatura sem espaços, com a primeira letra minúscula, a segunda maiúscula e os respetivos pontos.</message>
+                <suggestion><match no='2' case_conversion='startlower'/>.C.</suggestion>
+                <example correction='d.C.'>O acontecimento ocorreu em 200 <marker>d.C</marker>, durante o Império Romano.</example>
+                <example correction='a.C.'>A cidade foi fundada em 300 <marker>a.C</marker>, segundo a tradição.</example>
+                <example correction='a.C.'>Faleceu em 483 <marker>A. c</marker>, na Índia.</example>
+                <example>O acontecimento ocorreu em 200 d.C., durante o Império Romano.</example>
+                <example>Faleceu em 483 a.C., na Índia.</example>
+            </rule>
+
+            <rule>
                 <antipattern>
                     <token postag='Z0.+' postag_regexp='yes'/>
                     <token case_sensitive='yes'>A</token>
-                    <token spacebefore='no' regexp='yes'>[.]</token>
+                    <token spacebefore='no'>.</token>
                     <token spacebefore='no' case_sensitive='yes'>D</token>
-                    <token spacebefore='no' regexp='yes'>[.]</token>
+                    <token spacebefore='no'>.</token>
                 </antipattern>
                 <pattern>
                     <token postag='Z0.+' postag_regexp='yes'/>
                     <marker>
-                        <token regexp="yes">a</token>
-                        <token regexp="yes">[.]</token>
-                        <token regexp="yes">d</token>
-                        <token min="0" regexp="yes">[.]</token>
+                        <token>a</token>
+                        <token>.</token>
+                        <token>d</token>
+                        <token>.</token>
                     </marker>
                 </pattern>
-                <message>Capitalize sem espaços as abreviações 'antes/depois de Cristo' e 'Anno Domini'.</message>
-                <suggestion><match no='2' case_conversion='startupper'/>.<match no='4' case_conversion='startupper'/>.</suggestion>
-                <example correction="A.D.">Isto aconteceu no ano 500 <marker>a.d.</marker>.</example>
-                <example>Isto aconteceu em 10 A.D. uma vez.</example>
+                <message>Escreva a abreviatura latina de &quot;Anno Domini&quot; com letras maiúsculas, sem espaços e com os respetivos pontos.</message>
+                <suggestion>A.D.</suggestion>
+                <example correction='A.D.'>O acontecimento ocorreu em 500 <marker>a.d.</marker>, segundo os historiadores.</example>
+                <example correction='A.D.'>O acontecimento ocorreu em 500 <marker>a.D.</marker>, segundo os historiadores.</example>
+                <example correction='A.D.'>O documento data de 500 <marker>A. D.</marker>, segundo os especialistas.</example>
+                <example>O acontecimento ocorreu em 500 A.D., segundo os historiadores.</example>
             </rule>
 
+            <rule>
+                <pattern>
+                    <token postag='Z0.+' postag_regexp='yes'/>
+                    <marker>
+                        <token>a</token>
+                        <token>.</token>
+                        <token>d</token>
+                    </marker>
+                    <token negate='yes'>.</token>
+                </pattern>
+                <message>Escreva a abreviatura latina de &quot;Anno Domini&quot; com letras maiúsculas, sem espaços e com os respetivos pontos.</message>
+                <suggestion>A.D.</suggestion>
+                <example correction='A.D.'>O documento data de 500 <marker>A.D</marker>, segundo os especialistas.</example>
+                <example correction='A.D.'>O documento data de 500 <marker>a.d</marker>, segundo os especialistas.</example>
+                <example correction='A.D.'>O documento data de 500 <marker>A. D</marker>, segundo os especialistas.</example>
+                <example>O documento data de 500 A.D., segundo os especialistas.</example>
+            </rule>
         </rulegroup>
-
-
 
 
         <!-- VÍDEO CONFERÊNCIA videoconferência -->
