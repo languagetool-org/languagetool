@@ -18379,7 +18379,6 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
         <rulegroup id='ANTES_DEPOIS_CRISTO' name='Abreviaturas cronológicas: a.C., d.C. e A.D.'>
-            <!-- Created by Marco A.G.Pinto, Portuguese rule -->
             <!-- Improved with the assistance of ChatGPT (GPT-6.2) -->
 
             <rule>
@@ -18492,25 +18491,34 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- VÍDEO CONFERÊNCIA videoconferência -->
-        <!--      Created by Marco A.G.Pinto, Portuguese rule 2020-10-24 (21-OCT-2020+)     -->
-        <rulegroup id='VÍDEO_CONFERÊNCIA' name="Videoconferência">
+        <rulegroup id='VÍDEO_CONFERÊNCIA' name='Videoconferência'>
+            <!-- Improved with the assistance of ChatGPT (GPT-6.2) -->
             <rule>
                 <pattern>
                     <token>vídeo</token>
+                    <token regexp='yes' min='0'>&hifen;</token>
                     <token regexp='yes'>conferências?</token>
                 </pattern>
-                <message>Substitua por <suggestion>video\2</suggestion>.</message>
-                <example correction="videoconferência">Vou realizar uma <marker>vídeo conferência</marker> no Skype.</example>
+                <message>O elemento &quot;video-&quot; aglutina-se à palavra seguinte, sem acento gráfico.</message>
+                <suggestion>video\3</suggestion>
+                <example correction='videoconferência'>Uma <marker>vídeo conferência</marker>.</example>
+                <example correction='videoconferência'>Uma <marker>vídeo-conferência</marker>.</example>
+                <example correction='videoconferências'>Várias <marker>vídeo-conferências</marker>.</example>
+                <example>Uma videoconferência.</example>
             </rule>
-            <rule>
+            <rule tone_tags='formal'>
                 <pattern>
                     <token regexp='yes'>conferências?</token>
-                    <token regexp='yes'>de|com|por|via</token>
+                    <token regexp='yes'>de|por|via</token>
                     <token>vídeo</token>
                 </pattern>
-                <message>Substitua por <suggestion>video\1</suggestion>.</message>
-                <example correction="videoconferência">Vou realizar uma <marker>conferência de vídeo</marker> no Skype.</example>
+                <message>🤵 Em linguagem formal, considere utilizar uma construção mais concisa.</message>
+                <suggestion>video\1</suggestion>
+                <example correction='videoconferência'>Vou realizar uma <marker>conferência de vídeo</marker> no Skype.</example>
+                <example correction='videoconferências'>Organizamos várias <marker>conferências por vídeo</marker>.</example>
+                <example correction='videoconferência'>Realizámos uma <marker>conferência via vídeo</marker>.</example>
+                <example>Organizamos várias videoconferências.</example>
+                <example>Foi uma conferência com vídeo e áudio.</example>
             </rule>
         </rulegroup>
 
