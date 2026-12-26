@@ -18411,6 +18411,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
             <rule>
+                <antipattern>
+                    <token postag='Z0.+' postag_regexp='yes'/>
+                    <token regexp='yes'>a|d</token>
+                    <token>.</token>
+                    <token>c</token>
+                    <token>.</token>
+                </antipattern>
                 <pattern>
                     <token postag='Z0.+' postag_regexp='yes'/>
                     <marker>
@@ -18418,15 +18425,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>.</token>
                         <token>c</token>
                     </marker>
-                    <token negate='yes'>.</token>
                 </pattern>
                 <message>Escreva a abreviatura sem espaços, com a primeira letra minúscula, a segunda maiúscula e os respetivos pontos.</message>
                 <suggestion><match no='2' case_conversion='startlower'/>.C.</suggestion>
                 <example correction='d.C.'>O acontecimento ocorreu em 200 <marker>d.C</marker>, durante o Império Romano.</example>
                 <example correction='a.C.'>A cidade foi fundada em 300 <marker>a.C</marker>, segundo a tradição.</example>
                 <example correction='a.C.'>Faleceu em 483 <marker>A. c</marker>, na Índia.</example>
+                <example correction='d.C.'>O acontecimento ocorreu em 200 <marker>d.C</marker></example>
+                <example correction='a.C.'>A cidade foi fundada em 300 <marker>a.C</marker></example>
                 <example>O acontecimento ocorreu em 200 d.C., durante o Império Romano.</example>
                 <example>Faleceu em 483 a.C., na Índia.</example>
+                <example>O acontecimento ocorreu em 200 d.C.</example>
+                <example>A cidade foi fundada em 300 a.C.</example>
             </rule>
 
             <rule>
@@ -18455,6 +18465,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             </rule>
 
             <rule>
+                <antipattern>
+                    <token postag='Z0.+' postag_regexp='yes'/>
+                    <token>a</token>
+                    <token>.</token>
+                    <token>d</token>
+                    <token>.</token>
+                </antipattern>
                 <pattern>
                     <token postag='Z0.+' postag_regexp='yes'/>
                     <marker>
@@ -18462,14 +18479,15 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                         <token>.</token>
                         <token>d</token>
                     </marker>
-                    <token negate='yes'>.</token>
                 </pattern>
                 <message>Escreva a abreviatura latina de &quot;Anno Domini&quot; com letras maiúsculas, sem espaços e com os respetivos pontos.</message>
                 <suggestion>A.D.</suggestion>
                 <example correction='A.D.'>O documento data de 500 <marker>A.D</marker>, segundo os especialistas.</example>
                 <example correction='A.D.'>O documento data de 500 <marker>a.d</marker>, segundo os especialistas.</example>
                 <example correction='A.D.'>O documento data de 500 <marker>A. D</marker>, segundo os especialistas.</example>
+                <example correction='A.D.'>O documento data de 500 <marker>A.D</marker></example>
                 <example>O documento data de 500 A.D., segundo os especialistas.</example>
+                <example>O documento data de 500 A.D.</example>
             </rule>
         </rulegroup>
 
