@@ -4748,7 +4748,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
         <rule id='CURRENCY_PLACEMENT_PT_FOREIGN' name='🇵🇹🪙 Posição dos símbolos das moedas estrangeiras' type='locale-violation'>
             <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
-            <regexp type='exact' case_sensitive='yes'>(?&lt;!\p{L})(?!(?&lt;=\d\h{0,8})(?:&currency_symbols;)\h+(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)\h+(?i:vez(?:es)?)\b)(?!\p{Lu}*€)(&currency_symbols;)\h*(\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?!\d)</regexp>
+            <regexp type='exact' case_sensitive='yes'>(?&lt;!\p{L})(?!(?&lt;=\d\h{0,8})(?:&currency_symbols;)\h+(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?\h+(?i:vez(?:es)?)\b)(?!\p{Lu}*€)(&currency_symbols;)\h*((?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?)(?!\d)</regexp>
             <message>Em português europeu, prefira colocar o símbolo da moeda depois do montante, separado por um espaço.</message>
             <suggestion>\2&nbsp;\1</suggestion>
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
@@ -4760,10 +4760,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction='1 000&nbsp;£'>Custa <marker>£1 000</marker>.</example>
             <example correction='1 000&nbsp;£'>Custa <marker>£ 1 000</marker>.</example>
             <example correction='10&nbsp;£'>Em 2025 <marker>£ 10</marker> bastavam.</example>
+            <example correction='10–20&nbsp;£'>Custa <marker>£10–20</marker>.</example>
+            <example correction='10-20&nbsp;£'>Custa <marker>£10-20</marker>.</example>
+            <example correction='1 000–2 000&nbsp;£'>Custa <marker>£ 1 000–2 000</marker>.</example>
+            <example correction='10,50–20,75&nbsp;£'>Custa <marker>£10,50–20,75</marker>.</example>
             <example>Custa 100 £.</example>
+            <example>Custa 10–20 £.</example>
             <example>Pagou 100 £ 20 vezes.</example>
             <example>Pagou 100 £ 1000 vezes.</example>
             <example>Pagou 100 £ 1 000 vezes.</example>
+            <example>Pagou 100 £ 10–20 vezes.</example>
             <example>Preciso de €400.</example>
         </rule>
 
@@ -4787,9 +4793,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>Preciso de 400€.</example>
         </rule>
 
+
         <rule id='CURRENCY_PLACEMENT_EUR' name='🇵🇹🪙 Posição do símbolo do euro' type='locale-violation'>
             <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
-            <regexp type='exact'>(?!(?&lt;=\d\h{0,8})€\h+\d+(?:[,.]\d+)*\h+vez(?:es)?\b)€\h*(\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?!\d)</regexp>
+            <regexp type='exact'>(?!(?&lt;=\d\h{0,8})€\h+(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?\h+vez(?:es)?\b)€\h*((?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?)(?!\d)</regexp>
             <message>Em português europeu, o símbolo do euro (&quot;€&quot;) deve ser colocado depois do montante, separado por um espaço.</message>
             <suggestion>\1&nbsp;€</suggestion>
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
@@ -4801,9 +4808,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction='1 000&nbsp;€'>Custa <marker>€1 000</marker>.</example>
             <example correction='1 000&nbsp;€'>Custa <marker>€ 1 000</marker>.</example>
             <example correction='1 234 567,89&nbsp;€'>O valor é <marker>€1 234 567,89</marker>.</example>
+            <example correction='10–20&nbsp;€'>Custa <marker>€10–20</marker>.</example>
+            <example correction='10-20&nbsp;€'>Custa <marker>€10-20</marker>.</example>
+            <example correction='1 000–2 000&nbsp;€'>Custa <marker>€ 1 000–2 000</marker>.</example>
             <example>O livro custa 19,99 €.</example>
             <example>Custa 1 000 €.</example>
+            <example>Custa 10–20 €.</example>
             <example>Pagou 100 € 20 vezes.</example>
+            <example>Pagou 100 € 1000 vezes.</example>
+            <example>Pagou 100 € 1 000 vezes.</example>
+            <example>Pagou 100 € 10–20 vezes.</example>
         </rule>
 
 
