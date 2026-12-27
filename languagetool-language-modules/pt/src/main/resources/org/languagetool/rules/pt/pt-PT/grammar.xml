@@ -4741,7 +4741,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-  <category id="TYPOGRAPHY" name="🇵🇹 Tipografia">
+  <category id="TYPOGRAPHY" name="🇵🇹€£$ Tipografia">
 
 
       <rule type="locale-violation" id='CURRENCY_PLACEMENT_PT_FOREIGN' name="🇵🇹$ Posição dos símbolos de moeda: '100£ (£100)">
@@ -4778,7 +4778,9 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <rule>
                 <antipattern>
                     <token regexp='yes'>\d+(?:[,.]\d+)*</token>
-                    <token>€</token>
+                    <marker>
+                        <token>€</token>
+                    </marker>
                     <token regexp='yes' spacebefore='yes'>\d+(?:[,.]\d+)*</token>
                 </antipattern>
                 <antipattern>
@@ -4796,6 +4798,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='100&nbsp;€'>Deve <marker>€100</marker>.</example>
                 <example correction='25&nbsp;€'>Custa <marker>€ 25</marker>.</example>
                 <example correction='19,99&nbsp;€'>O livro custa <marker>€19,99</marker>.</example>
+                <example correction='10&nbsp;€'>Os preços são <marker>€ 10</marker> e 20 €.</example>
                 <example>O livro custa 19,99 €.</example>
                 <example>Pagou 100 € 20 vezes.</example>
             </rule>
