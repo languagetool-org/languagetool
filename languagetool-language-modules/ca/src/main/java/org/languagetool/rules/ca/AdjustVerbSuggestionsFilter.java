@@ -68,6 +68,7 @@ public class AdjustVerbSuggestionsFilter extends RuleFilter {
     for (String originalSuggestion : match.getSuggestedReplacements()) {
       originalSuggestion = originalSuggestion.toLowerCase();
       boolean makeIntrasitive = false;
+      boolean hasNoParticle = false;
       String desiredNumber = "";
       String desiredPersona = "";
       String action = actions.get(0);
@@ -83,6 +84,10 @@ public class AdjustVerbSuggestionsFilter extends RuleFilter {
       if (originalSuggestion.startsWith("[datiu] ")) {
         originalSuggestion = originalSuggestion.substring(8);
         action = "addPronounDative";
+      }
+      if (originalSuggestion.startsWith("no ")) {
+        originalSuggestion = originalSuggestion.substring(3);
+        hasNoParticle = true;
       }
       int firstSpaceIndex = originalSuggestion.indexOf(" ");
       String newLemma = originalSuggestion;
@@ -239,6 +244,9 @@ public class AdjustVerbSuggestionsFilter extends RuleFilter {
           replacement = convertPronounsForIntransitiveVerb(replacement);
         }
         replacement = fixApostrophes(replacement);
+        if (hasNoParticle) {
+          replacement = "no " + replacement;
+        }
         replacement = (replacement + " " + afterLemma).trim();
         replacements.add(StringTools.preserveCase(replacement, verbSynthesizer.getCasingModel()));
       }

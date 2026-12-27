@@ -89657,6 +89657,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
     </category>
     <category id="INCORRECT_EXPRESSIONS" name="Expressions incorrectes" type="grammar">
+        <rule id="CALLADA_PER_RESPOSTA" name="donar la callada per resposta -> no tornar resposta">
+            <pattern>
+                <token inflected="yes" regexp="yes">donar|dar</token>
+                <token>la</token>
+                <token>callada</token>
+                <token>per</token>
+                <token>resposta</token>
+            </pattern>
+            <filter class="org.languagetool.rules.ca.AdjustVerbSuggestionsFilter" args="actions:None"/>
+            <message>Expressió incorrecta.</message>
+            <suggestion>no tornar resposta</suggestion>
+            <suggestion>no tornar mot</suggestion>
+            <example correction="no tornava resposta|no tornava mot">Sempre <marker>donava la callada per resposta</marker>.</example>
+        </rule>
         <rule id="POSAR_ASSENTAR_CATEDRA" name="Calc de «poner/sentar cátedra»">
             <pattern>
                 <token regexp="yes" inflected="yes">posar|sentar|assentar|sentir</token>
@@ -107879,14 +107893,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <suggestion>tancar la \3 \4</suggestion>
             <suggestion>mossegar-se la llengua</suggestion>
             <suggestion>fer mutis</suggestion>
-            <!-- TODO: falta afegir al filter -->
             <suggestion>no dir ni piu</suggestion>
             <suggestion>no badar boca</suggestion>
             <suggestion>fer moixoni</suggestion>
             <suggestion>muts i a la gàbia</suggestion>
-            <example correction="Calles|Tanques la boca|Et mossegues la llengua|Fas mutis|Fas moixoni"><marker>Et calles la boca</marker>.</example>
-            <example correction="Calleu|Tanqueu la boca|Us mossegueu la llengua|Feu mutis|Feu moixoni"><marker>Calleu la boca</marker>.</example>
-            <example correction="callessin|tanquessin la boca|es mosseguessin la llengua|fessin mutis|fessin moixoni">Els va dir que <marker>callessin la boca</marker>.</example>
+            <example correction="Calles|Tanques la boca|Et mossegues la llengua|Fas mutis|No dius ni piu|No bades boca|Fas moixoni"><marker>Et calles la boca</marker>.</example>
+            <example correction="Calleu|Tanqueu la boca|Us mossegueu la llengua|Feu mutis|No dieu ni piu|No badeu boca|Feu moixoni"><marker>Calleu la boca</marker>.</example>
+            <example correction="callessin|tanquessin la boca|es mosseguessin la llengua|fessin mutis|no diguessin ni piu|no badessin boca|fessin moixoni">Els va dir que <marker>callessin la boca</marker>.</example>
         </rule>
         <rulegroup id="CALLAR_LOS_LA_BOCA" name="*callar-los la boca/fer-los callar/tapar-los la boca">
             <rule>
