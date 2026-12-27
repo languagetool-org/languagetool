@@ -6,7 +6,7 @@
 Portuguese (Portugal) - Grammar and Typo Rules for LanguageTool.
 
 See tagset.txt for the meaning of the POS tags.
-Copyright © 2001-2026 Daniel Naber (https://www.danielnaber.de),
+Copyright © 2001-2027 Daniel Naber (https://www.danielnaber.de),
 Marcin Miłkowski, and the LanguageTool contributors.
 
 This library is free software; you can redistribute it and/or
@@ -112,7 +112,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-    <category id="EUROPEAN_PORTUGUESE_PT_PT" name="🇵🇹 Português de Portugal">
+  <category id="EUROPEAN_PORTUGUESE_PT_PT" name="🇵🇹 Português de Portugal">
 
 
         <rule id='A_APRENDIZ' name="🇵🇹 Concordância: Variação (p.ex. juiz/juíza)">
@@ -3229,11 +3229,11 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rulegroup>
 
 
-</category>
+  </category>
 
 
 
-<category id="CONTRACTIONS_PT_PT" name="🇵🇹 Contrações">
+  <category id="CONTRACTIONS_PT_PT" name="🇵🇹 Contrações">
 
 
       <rule id='CONTRAÇÃO_DOUTREM_PT_PT' name='🇵🇹[Contração] De outro/outrem → doutro/doutrem' default='off'>
@@ -4502,10 +4502,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rule>
 
 
-</category>
+  </category>
 
 
-<category id="AO45_RULES_PT_PT" name="🇵🇹 Regras do Acordo Ortográfico de 45 (pré-AO90)" type="misspelling" default='off'>
+
+  <category id="AO45_RULES_PT_PT" name="🇵🇹 Regras do Acordo Ortográfico de 45 (pré-AO90)" type="misspelling" default='off'>
+
 
     <rule id='AO45_MONTHS_CASING' type='grammar' name='🇵🇹[AO45] Capitalização de Meses e Estações do Ano'>
         <!-- Created by Tiago F. Santos , Portuguese rule, 2017-01-26 -->
@@ -4630,7 +4632,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
     </rule>
 
 
-</category>
+  </category>
 
 
 
@@ -4741,40 +4743,60 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-  <category id="TYPOGRAPHY" name="🇵🇹€£$ Tipografia">
+  <category id='TYPOGRAPHY' name="🇵🇹🪙 Tipografia">
 
 
-      <rule type="locale-violation" id='CURRENCY_PLACEMENT_PT_FOREIGN' name="🇵🇹$ Posição dos símbolos de moeda: '100£ (£100)">
-          <pattern>
-              <token regexp="yes">\d+([,.]\d+)*</token>
-              <token regexp="yes">&currency_symbols;<exception>€</exception></token>
-          </pattern>
-          <message>Símbolos de moeda internacionais se escrevem, via de regra, antes do valor.</message>
-          <suggestion>\2\1</suggestion>
-          <url>https://pt.wikipedia.org/wiki/Euro#Conven.C3.A7.C3.B5es_de_escrita</url>
-          <short>Mova o símbolo da moeda para antes do valor</short>
-          <example correction="£100">Deve <marker>100£</marker>.</example>
-          <example correction="£100.00">Deve <marker>100.00£</marker>.</example>
-          <example>Preciso de 400€.</example>
-      </rule>
-
-
-      <rule type="locale-violation" id='CURRENCY_SPACE_PT_FOREIGN' name="🇵🇹$ Espaçamento entre símbolos e valores monetários: '$ 100' ($100)">
-          <pattern>
-              <token regexp="yes">&currency_symbols;<exception>€</exception></token>
-              <token regexp="yes" spacebefore="yes">\d+([,.]\d+)*</token>
-          </pattern>
-          <message>Os símbolos monetários internacionais não se separam do valor por um espaço.</message>
-          <suggestion>\1\2</suggestion>
-          <url>https://pt.wikipedia.org/wiki/Euro#Conven.C3.A7.C3.B5es_de_escrita</url>
-          <short>Remover o espaço</short>
-          <example correction="R$100">Custa <marker>R$ 100</marker>.</example>
-      </rule>
-
-
-        <rule id='CURRENCY_PLACEMENT_EUR' name='🇵🇹€ Posição do símbolo do euro' type='locale-violation'>
+        <rule id='CURRENCY_PLACEMENT_PT_FOREIGN' name='🇵🇹🪙 Posição dos símbolos das moedas estrangeiras' type='locale-violation'>
             <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
-            <regexp type='exact'>(?!(?&lt;=\d\h{0,8})€\h+\d+(?:[,.]\d+)*\h+vez(?:es)?\b)€\h*(\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?!\d)</regexp>
+            <regexp type='exact' case_sensitive='yes'>(?&lt;!\p{L})(?!(?&lt;=\d\h{0,8})(?:&currency_symbols;)\h+(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?\h+(?i:vez(?:es)?)\b)(?!\p{Lu}*€)(&currency_symbols;)\h*((?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?)(?!\d)</regexp>
+            <message>Em português europeu, prefira colocar o símbolo da moeda depois do montante, separado por um espaço.</message>
+            <suggestion>\2&nbsp;\1</suggestion>
+            <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
+            <short>Posição do símbolo monetário</short>
+            <example correction='100&nbsp;£'>Deve <marker>£100</marker>.</example>
+            <example correction='25&nbsp;$'>Paguei <marker>$ 25</marker>.</example>
+            <example correction='19,99&nbsp;US$'>Custa <marker>US$19,99</marker>.</example>
+            <example correction='100&nbsp;R$'>Custa <marker>R$ 100</marker>.</example>
+            <example correction='1 000&nbsp;£'>Custa <marker>£1 000</marker>.</example>
+            <example correction='1 000&nbsp;£'>Custa <marker>£ 1 000</marker>.</example>
+            <example correction='10&nbsp;£'>Em 2025 <marker>£ 10</marker> bastavam.</example>
+            <example correction='10–20&nbsp;£'>Custa <marker>£10–20</marker>.</example>
+            <example correction='10-20&nbsp;£'>Custa <marker>£10-20</marker>.</example>
+            <example correction='1 000–2 000&nbsp;£'>Custa <marker>£ 1 000–2 000</marker>.</example>
+            <example correction='10,50–20,75&nbsp;£'>Custa <marker>£10,50–20,75</marker>.</example>
+            <example>Custa 100 £.</example>
+            <example>Custa 10–20 £.</example>
+            <example>Pagou 100 £ 20 vezes.</example>
+            <example>Pagou 100 £ 1000 vezes.</example>
+            <example>Pagou 100 £ 1 000 vezes.</example>
+            <example>Pagou 100 £ 10–20 vezes.</example>
+            <example>Preciso de €400.</example>
+        </rule>
+
+
+        <rule id='CURRENCY_SPACE_PT_FOREIGN' name='🇵🇹🪙 Espaçamento dos símbolos das moedas estrangeiras' type='locale-violation'>
+            <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
+            <pattern case_sensitive='yes'>
+                <token regexp='yes'>\d+(?:[,.]\d+)*</token>
+                <token regexp='yes' spacebefore='no'>&currency_symbols;
+                    <exception regexp='yes'>\p{Lu}*€</exception>
+                </token>
+            </pattern>
+            <message>O símbolo monetário deve ser separado do montante por um espaço.</message>
+            <suggestion>\1&nbsp;\2</suggestion>
+            <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
+            <short>Espaçamento do símbolo monetário</short>
+            <example correction='100&nbsp;£'>Custa <marker>100£</marker>.</example>
+            <example correction='19,99&nbsp;$'>Paguei <marker>19,99$</marker>.</example>
+            <example correction='100&nbsp;R$'>Custa <marker>100R$</marker>.</example>
+            <example>Custa 100 £.</example>
+            <example>Preciso de 400€.</example>
+        </rule>
+
+
+        <rule id='CURRENCY_PLACEMENT_EUR' name='🇵🇹🪙 Posição do símbolo do euro' type='locale-violation'>
+            <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
+            <regexp type='exact'>(?!(?&lt;=\d\h{0,8})€\h+(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?\h+vez(?:es)?\b)€\h*((?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?:\h*[-–]\h*(?:\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*))?)(?!\d)</regexp>
             <message>Em português europeu, o símbolo do euro (&quot;€&quot;) deve ser colocado depois do montante, separado por um espaço.</message>
             <suggestion>\1&nbsp;€</suggestion>
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
@@ -4786,12 +4808,20 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction='1 000&nbsp;€'>Custa <marker>€1 000</marker>.</example>
             <example correction='1 000&nbsp;€'>Custa <marker>€ 1 000</marker>.</example>
             <example correction='1 234 567,89&nbsp;€'>O valor é <marker>€1 234 567,89</marker>.</example>
+            <example correction='10–20&nbsp;€'>Custa <marker>€10–20</marker>.</example>
+            <example correction='10-20&nbsp;€'>Custa <marker>€10-20</marker>.</example>
+            <example correction='1 000–2 000&nbsp;€'>Custa <marker>€ 1 000–2 000</marker>.</example>
             <example>O livro custa 19,99 €.</example>
             <example>Custa 1 000 €.</example>
+            <example>Custa 10–20 €.</example>
             <example>Pagou 100 € 20 vezes.</example>
+            <example>Pagou 100 € 1000 vezes.</example>
+            <example>Pagou 100 € 1 000 vezes.</example>
+            <example>Pagou 100 € 10–20 vezes.</example>
         </rule>
 
-        <rule id='CURRENCY_SPACE_EUR' name='🇵🇹€ Espaçamento do símbolo do euro' type='locale-violation'>
+
+        <rule id='CURRENCY_SPACE_EUR' name='🇵🇹🪙 Espaçamento do símbolo do euro' type='locale-violation'>
             <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
             <pattern>
                 <token regexp='yes'>\d+(?:[,.]\d+)*</token>
@@ -4806,6 +4836,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example>Custa 100 €.</example>
             <example>Paguei 19,99&nbsp;€.</example>
         </rule>
+
 
   </category>
 
