@@ -61,6 +61,7 @@ public class PortugueseUnitConversionRuleTest {
     assertMatches("A via tem 10 km (6,21 milhas) de comprimento.", 0, null, rule, lt);
     assertMatches("A via tem 100 milhas (160,93 quilômetros) de comprimento.", 0, null, rule, lt);
     assertMatches("A carga é de 10.000 libras.", 1, "4,54 toneladas", rule, lt);
+    assertMatches("O bife pesa 8 onças.", 1, "226,8 g", rule, lt);
     assertMatches("Isto tem 5'6\" de altura.", 1, "1,68 m", rule, lt);
     assertMatches("O meu novo apartamento tem 500 sq ft de área.", 1, "46,45 metros quadrados", rule, lt);
     assertMatches("Sendo a latitude 8º 32' 00\" e a longitude 39º 22' 49\".", 0, null, rule, lt);
