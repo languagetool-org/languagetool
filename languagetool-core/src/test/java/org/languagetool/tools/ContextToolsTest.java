@@ -61,6 +61,37 @@ public class ContextToolsTest {
   }
 
   @Test
+  public void testPlainTextContextSurrogatePairs() {
+    ContextTools contextTools = new ContextTools();
+    contextTools.setContextSize(1);
+    assertEquals("...x\n   ^", contextTools.getPlainTextContext(2, 3, "\uD83D\uDE00x"));
+    assertEquals("x...\n^", contextTools.getPlainTextContext(0, 1, "x\uD83D\uDE00"));
+    assertEquals("...x...\n   ^", contextTools.getPlainTextContext(2, 3, "\uD83D\uDE00x\uD83D\uDE00"));
+  }
+
+  @Test
+  public void testContextSurrogatePairs() {
+    ContextTools contextTools = new ContextTools();
+    contextTools.setContextSize(1);
+    contextTools.setErrorMarker("<X>", "</X>");
+    assertEquals("...<X>x</X>", contextTools.getContext(2, 3, "\uD83D\uDE00x"));
+    assertEquals("<X>x</X>...", contextTools.getContext(0, 1, "x\uD83D\uDE00"));
+    assertEquals("...<X>x</X>...", contextTools.getContext(2, 3, "\uD83D\uDE00x\uD83D\uDE00"));
+  }
+
+  @Test
+  public void testCompleteSurrogatePairsInContext() {
+    ContextTools contextTools = new ContextTools();
+    contextTools.setContextSize(2);
+    contextTools.setErrorMarker("<X>", "</X>");
+    String input = "a\uD83D\uDE00x\uD83D\uDE00b";
+    assertEquals("...\uD83D\uDE00x\uD83D\uDE00...\n     ^  ", contextTools.getPlainTextContext(3, 4, input));
+    assertEquals("...\uD83D\uDE00<X>x</X>\uD83D\uDE00...", contextTools.getContext(3, 4, input));
+    assertEquals("...abxcz...\n     ^  ", contextTools.getPlainTextContext(3, 4, "0abxcz1"));
+    assertEquals("...ab<X>x</X>cz...", contextTools.getContext(3, 4, "0abxcz1"));
+  }
+
+  @Test
   public void testLargerContext() throws Exception {
     ContextTools contextTools = new ContextTools();
     contextTools.setContextSize(100);

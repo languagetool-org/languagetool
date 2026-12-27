@@ -48,6 +48,8 @@ public class ContextTools {
       postfix = "";
       endContent = textLength;
     }
+    startContent = adjustStart(contents, startContent, fromPos);
+    endContent = adjustEnd(contents, endContent, toPos);
     // now build context string plus marker:
     StringBuilder sb = new StringBuilder();
     sb.append(prefix);
@@ -91,6 +93,8 @@ public class ContextTools {
       postfix = "";
       endContent = contents.length();
     }
+    startContent = adjustStart(contents, startContent, fromPos);
+    endContent = adjustEnd(contents, endContent, toPos);
     return prefix +
            contents.substring(startContent, endContent).replace('\n', ' ').replace('\r', ' ').replace('\t', ' ') +
            postfix + '\n' +
@@ -133,6 +137,20 @@ public class ContextTools {
    */
   public void setEscapeHtml(boolean escapeHtml) {
     this.escapeHtml = escapeHtml;
+  }
+
+  private static int adjustStart(String contents, int start, int fromPos) {
+    if (start > 0 && start < fromPos && Character.isSurrogatePair(contents.charAt(start - 1), contents.charAt(start))) {
+      return start + 1;
+    }
+    return start;
+  }
+
+  private static int adjustEnd(String contents, int end, int toPos) {
+    if (end > toPos && end < contents.length() && Character.isSurrogatePair(contents.charAt(end - 1), contents.charAt(end))) {
+      return end - 1;
+    }
+    return end;
   }
 
   private static String getMarker(int fromPos, int toPos, int startContent, int endContent, String prefix) {
