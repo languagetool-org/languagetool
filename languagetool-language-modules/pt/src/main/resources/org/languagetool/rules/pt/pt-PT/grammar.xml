@@ -4772,51 +4772,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
       </rule>
 
 
-        <rulegroup id='CURRENCY_EUR_PT_PT' name='🇵🇹€ Posição e espaçamento do símbolo do euro' type='locale-violation'>
+        <rule id='CURRENCY_PLACEMENT_EUR' name='🇵🇹€ Posição do símbolo do euro' type='locale-violation'>
             <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
+            <regexp type='exact'>(?!(?&lt;=\d\h{0,8})€\h+\d+(?:[,.]\d+)*\h+vez(?:es)?\b)€\h*(\d{1,3}(?:\h+\d{3})+(?:[,.]\d+)*|\d+(?:[,.]\d+)*)(?!\d)</regexp>
+            <message>Em português europeu, o símbolo do euro (&quot;€&quot;) deve ser colocado depois do montante, separado por um espaço.</message>
+            <suggestion>\1&nbsp;€</suggestion>
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
-            <rule>
-                <antipattern>
-                    <token regexp='yes'>\d+(?:[,.]\d+)*</token>
-                    <marker>
-                        <token>€</token>
-                    </marker>
-                    <token regexp='yes' spacebefore='yes'>\d+(?:[,.]\d+)*</token>
-                </antipattern>
-                <antipattern>
-                    <token>€</token>
-                    <token regexp='yes'>\d{1,3}</token>
-                    <token regexp='yes' spacebefore='yes'>\d{3}(?:[,.]\d+)*</token>
-                </antipattern>
-                <pattern>
-                    <token>€</token>
-                    <token regexp='yes'>\d+(?:[,.]\d+)*</token>
-                </pattern>
-                <message>Em português europeu, o símbolo do euro (&quot;€&quot;) deve ser colocado depois do montante, separado por um espaço.</message>
-                <suggestion>\2&nbsp;\1</suggestion>
-                <short>Posição do símbolo do euro</short>
-                <example correction='100&nbsp;€'>Deve <marker>€100</marker>.</example>
-                <example correction='25&nbsp;€'>Custa <marker>€ 25</marker>.</example>
-                <example correction='19,99&nbsp;€'>O livro custa <marker>€19,99</marker>.</example>
-                <example correction='10&nbsp;€'>Os preços são <marker>€ 10</marker> e 20 €.</example>
-                <example>O livro custa 19,99 €.</example>
-                <example>Pagou 100 € 20 vezes.</example>
-            </rule>
-            <rule>
-                <pattern>
-                    <token regexp='yes'>\d+(?:[,.]\d+)*</token>
-                    <token spacebefore='no'>€</token>
-                </pattern>
-                <message>O símbolo do euro (&quot;€&quot;) deve ser separado do montante por um espaço.</message>
-                <suggestion>\1&nbsp;\2</suggestion>
-                <short>Espaçamento do símbolo do euro</short>
-                <example correction='100&nbsp;€'>Custa <marker>100€</marker>.</example>
-                <example correction='19,99&nbsp;€'>Paguei <marker>19,99€</marker>.</example>
-                <example>Custa 100 €.</example>
-                <example>Paguei 19,99&nbsp;€.</example>
-            </rule>
-        </rulegroup>
+            <short>Posição do símbolo do euro</short>
+            <example correction='100&nbsp;€'>Deve <marker>€100</marker>.</example>
+            <example correction='25&nbsp;€'>Custa <marker>€ 25</marker>.</example>
+            <example correction='19,99&nbsp;€'>O livro custa <marker>€19,99</marker>.</example>
+            <example correction='10&nbsp;€'>Em 2025 <marker>€ 10</marker> bastavam.</example>
+            <example correction='1 000&nbsp;€'>Custa <marker>€1 000</marker>.</example>
+            <example correction='1 000&nbsp;€'>Custa <marker>€ 1 000</marker>.</example>
+            <example correction='1 234 567,89&nbsp;€'>O valor é <marker>€1 234 567,89</marker>.</example>
+            <example>O livro custa 19,99 €.</example>
+            <example>Custa 1 000 €.</example>
+            <example>Pagou 100 € 20 vezes.</example>
+        </rule>
 
+        <rule id='CURRENCY_SPACE_EUR' name='🇵🇹€ Espaçamento do símbolo do euro' type='locale-violation'>
+            <!--      Revised by Marco A.G.Pinto and ChatGPT 6.2 (OpenAI)      -->
+            <pattern>
+                <token regexp='yes'>\d+(?:[,.]\d+)*</token>
+                <token spacebefore='no'>€</token>
+            </pattern>
+            <message>O símbolo do euro (&quot;€&quot;) deve ser separado do montante por um espaço.</message>
+            <suggestion>\1&nbsp;\2</suggestion>
+            <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/simbolos-de-referencias-monetarias/34990</url>
+            <short>Espaçamento do símbolo do euro</short>
+            <example correction='100&nbsp;€'>Custa <marker>100€</marker>.</example>
+            <example correction='19,99&nbsp;€'>Paguei <marker>19,99€</marker>.</example>
+            <example>Custa 100 €.</example>
+            <example>Paguei 19,99&nbsp;€.</example>
+        </rule>
 
   </category>
 
