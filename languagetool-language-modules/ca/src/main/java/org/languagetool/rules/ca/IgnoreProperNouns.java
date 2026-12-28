@@ -26,8 +26,10 @@ import org.languagetool.rules.TextLevelRule;
 
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 public class IgnoreProperNouns extends TextLevelRule {
 
@@ -41,7 +43,7 @@ public class IgnoreProperNouns extends TextLevelRule {
   public RuleMatch[] match(List<AnalyzedSentence> sentences) throws IOException {
     List<RuleMatch> ruleMatches = new ArrayList<>();
     int pos = 0;
-    List<String> seenProperNouns = new ArrayList<>();
+    Set<String> seenProperNouns = new HashSet<>();
     for (AnalyzedSentence sentence : sentences) {
       AnalyzedTokenReadings[] tokens = sentence.getTokens();
       for (AnalyzedTokenReadings token : tokens) {
