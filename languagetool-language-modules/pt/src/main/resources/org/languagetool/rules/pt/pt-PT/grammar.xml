@@ -4712,12 +4712,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
 
 
-  <category id='TRANSLATION_ERRORS_PT_PT' name="🇵🇹🇺🇸 Erros de Tradução" type="mistranslation" tone_tags="academic">
+  <category id='TRANSLATION_ERRORS_PT_PT' name="🇵🇹🇺🇸 Erros de Tradução" type='mistranslation' tone_tags='academic'>
         <!-- IDEA foreign_terms -->
 
 
-      <rule id='ERRO_TRADUÇÃO_ESTIMAÇÃO_MÁXIMA_SEMELHANÇA_PT_PT' name="🇵🇹🇺🇸 Erro de tradução: estimação máxima 'semelhança' → 'verosimilhança'">
-          <!-- ChatGPT 5.6 and new disambiguator for 2026+ -->
+      <rule id='ERRO_TRADUÇÃO_ESTIMAÇÃO_MÁXIMA_SEMELHANÇA_PT_PT' name='🇵🇹🇺🇸 Erro de tradução: máxima semelhança → máxima verosimilhança'>
+          <!-- ChatGPT 6.2 and new disambiguator for 2026+ -->
 
           <!--
               In pt_PT: verosimilhança
@@ -4725,17 +4725,23 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
           -->
           <pattern>
               <token regexp='yes' inflected='yes'>estimativa|estimação|estimador</token>
-              <token regexp='yes'>da|de|por</token>
+              <token regexp='yes'>de|da|por|pela</token>
               <token>máxima</token>
               <marker>
                   <token>semelhança</token>
               </marker>
           </pattern>
-          <message>Em Estatística, o inglês &quot;likelihood&quot; corresponde a &quot;verosimilhança&quot;, não a &quot;semelhança&quot;.</message>
+          <message>Em estatística, o termo inglês &quot;maximum likelihood&quot; corresponde a &quot;máxima verosimilhança&quot;, e não a &quot;máxima semelhança&quot;.</message>
           <suggestion>verosimilhança</suggestion>
-          <example correction='verosimilhança'>A estimativa de máxima <marker>semelhança</marker> é usada em Estatística.</example>
+          <example correction='verosimilhança'>A estimativa de máxima <marker>semelhança</marker> é usada em estatística.</example>
           <example correction='verosimilhança'>Foi utilizado um estimador de máxima <marker>semelhança</marker>.</example>
           <example correction='verosimilhança'>O método de estimação por máxima <marker>semelhança</marker> foi aplicado aos dados.</example>
+          <example correction='verosimilhança'>Recorreu-se à estimação pela máxima <marker>semelhança</marker>.</example>
+          <example correction='verosimilhança'>Foram utilizados estimadores de máxima <marker>semelhança</marker>.</example>
+          <example correction='verosimilhança'>As estimativas de máxima <marker>semelhança</marker> foram calculadas.</example>
+          <example>Foi utilizado um estimador de máxima verosimilhança.</example>
+          <example>O algoritmo procura a máxima semelhança entre duas imagens.</example>
+          <example>Existe uma grande semelhança entre os resultados.</example>
       </rule>
 
 
