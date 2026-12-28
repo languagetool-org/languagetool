@@ -20,6 +20,7 @@ package org.languagetool.rules;
 
 import org.junit.Test;
 import org.languagetool.AnalyzedSentence;
+import org.languagetool.AnalyzedTokenReadings;
 import org.languagetool.JLanguageTool;
 import org.languagetool.TestTools;
 
@@ -78,6 +79,21 @@ public class UppercaseSentenceStartRuleTest {
     assertEquals(1, matches9.length);
   }
   
+  @Test
+  public void testSentencesAfterExceptionAreChecked() throws IOException {
+    UppercaseSentenceStartRule ruleWithException = new UppercaseSentenceStartRule(TestTools.getEnglishMessages(),
+            TestTools.getDemoLanguage(), null, null) {
+      @Override
+      protected boolean isException(AnalyzedTokenReadings[] tokens, int tokenIdx) {
+        return tokens[tokenIdx].getToken().equals("x");
+      }
+    };
+    RuleMatch[] matches = ruleWithException.match(lt.analyzeText("x is an exception. this is wrong."));
+    assertEquals(1, matches.length);
+    assertEquals(19, matches[0].getFromPos());
+    assertEquals(23, matches[0].getToPos());
+  }
+
   private void assertGood(String  s) throws IOException {
     List<AnalyzedSentence> analyzedSentences = lt.analyzeText(s);
     RuleMatch[] matches = rule.match(analyzedSentences);

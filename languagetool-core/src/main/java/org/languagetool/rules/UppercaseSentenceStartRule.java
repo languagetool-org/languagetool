@@ -116,7 +116,8 @@ public class UppercaseSentenceStartRule extends TextLevelRule {
     for (AnalyzedSentence sentence : sentences) {
       AnalyzedTokenReadings[] tokens = getSentenceWithImmunization(sentence).getTokensWithoutWhitespace();
       if (tokens.length < 2) {
-        return toRuleMatchArray(ruleMatches);
+        pos += sentence.getCorrectedTextLength();
+        continue;
       }
       int matchTokenPos = 1; // 0 = SENT_START
       AnalyzedTokenReadings firstTokenObj = tokens[matchTokenPos];
@@ -135,7 +136,8 @@ public class UppercaseSentenceStartRule extends TextLevelRule {
       }
 
       if (isException(tokens, matchTokenPos)) {
-        return toRuleMatchArray(ruleMatches);
+        pos += sentence.getCorrectedTextLength();
+        continue;
       }
 
       String checkToken = firstToken;
