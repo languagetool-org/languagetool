@@ -141,11 +141,9 @@ public class PunctuationMarkAtParagraphEnd extends TextLevelRule {
               continue;
             }
             String lastToken = tokens[lastNWToken].getToken();
-            if (lastToken.length() > MAX_URL_LENGTH && lastToken.toLowerCase().startsWith("http") || lastToken.toLowerCase().startsWith("ftp")) {
-              continue;
-            }
-            if (isWord(tokens[lastNWToken]) 
-                || (isQuotationMark(tokens[lastNWToken]) && isWord(tokens[lastNWToken-1]))) {
+            boolean endsWithUrl = lastToken.length() > MAX_URL_LENGTH && lastToken.toLowerCase().startsWith("http") || lastToken.toLowerCase().startsWith("ftp");
+            if (!endsWithUrl && (isWord(tokens[lastNWToken])
+                || (isQuotationMark(tokens[lastNWToken]) && isWord(tokens[lastNWToken-1])))) {
               int fromPos = pos + tokens[lastNWToken].getStartPos();
               int toPos = pos + tokens[lastNWToken].getEndPos();
               RuleMatch ruleMatch = new RuleMatch(this, sentence, fromPos, toPos, 

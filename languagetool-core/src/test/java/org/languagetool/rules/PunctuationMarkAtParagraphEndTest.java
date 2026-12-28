@@ -64,6 +64,18 @@ public class PunctuationMarkAtParagraphEndTest {
         lt.check("This is a sentence. Another one: https://languagetool.org/foo\n\nAnother sentence\n").size());
   }
 
+  @Test
+  public void testPositionAfterParagraphEndingWithLongUrl() throws IOException {
+    JLanguageTool lt = new JLanguageTool(TestTools.getDemoLanguage());
+    PunctuationMarkAtParagraphEnd rule = new PunctuationMarkAtParagraphEnd(TestTools.getEnglishMessages(), TestTools.getDemoLanguage());
+    String text = "This is a sentence. Download it from https://example.com/a/very/long/path\n\n" +
+      "This is a test sentence. Here is a dot missing";
+    RuleMatch[] matches = rule.match(lt.analyzeText(text));
+    assertEquals(1, matches.length);
+    assertEquals(text.indexOf("missing"), matches[0].getFromPos());
+    assertEquals(text.length(), matches[0].getToPos());
+  }
+
   private void setUpRule(JLanguageTool lt) {
     for (Rule rule : lt.getAllRules()) {
       lt.disableRule(rule.getId());
