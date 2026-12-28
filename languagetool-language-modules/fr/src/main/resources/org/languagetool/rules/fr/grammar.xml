@@ -10988,6 +10988,35 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
         <rulegroup id="AGREEMENT_POSTPONED_ADJ" name="concordance adjectif après les noms">
             <antipattern>
+                <!-- verb, not adjective: Le bras de fer dure. -->
+                <token postag="SENT_START"/>
+                <token postag="D.* s" postag_regexp="yes"/>
+                <token min="0" postag="J.*" postag_regexp="yes"/>
+                <token postag="N.* sp?" postag_regexp="yes"/>
+                <token postag="P|P\+D.*" postag_regexp="yes"/>
+                <token min="0" postag="D.*" postag_regexp="yes"/>
+                <token postag="N.*" postag_regexp="yes"/>
+                <token postag="V.* ind pres 3 s" postag_regexp="yes"/>
+                <token regexp="yes">[.!?…]</token>
+                <example>Le bras de fer dure.</example>
+            </antipattern>
+            <antipattern>
+                <!-- verb, not adjective: Le conflit entre le syndicat et le patron dure. -->
+                <token postag="SENT_START"/>
+                <token postag="D.* s" postag_regexp="yes"/>
+                <token min="0" postag="J.*" postag_regexp="yes"/>
+                <token postag="N.* sp?|UNKNOWN" postag_regexp="yes" skip="2"/>
+                <token>entre</token>
+                <token min="0" postag="D.*" postag_regexp="yes"/>
+                <token postag="[NZ].*" postag_regexp="yes"/>
+                <token>et</token>
+                <token min="0" postag="D.*" postag_regexp="yes"/>
+                <token postag="[NZ].*" postag_regexp="yes"/>
+                <token postag="V.* ind pres 3 s" postag_regexp="yes"/>
+                <token regexp="yes">[.!?…]</token>
+                <example>Le conflit entre le syndicat et le patron dure.</example>
+            </antipattern>
+            <antipattern>
                 <token regexp="yes">triple|faites|arrivé|haute|sainte?s?</token>
                 <token spacebefore="no">-</token>
                 <token spacebefore="no"/>
@@ -23341,7 +23370,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <antipattern>
                     <token regexp="yes">petit|très|trop|un|de|quelque|pour|à|depuis|sous|avec|le</token>
                     <token regexp="yes" case_sensitive="yes">peu[tx]</token>
-                    <token regexp="yes">-il-|-elle|-on</token>
+                    <token regexp="yes">-il-?|-elle|-on</token>
+                    <example>Le peut-il encore ?</example>
                 </antipattern>
                 <antipattern>
                     <token regexp="yes" case_sensitive="yes">peu[tx]</token>
@@ -59148,6 +59178,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <antipattern>
+                    <!-- verbs often used without object: Ils ont signé. -->
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">signer|frapper|trancher|plaider|attaquer|contrer|égaliser|encaisser|dominer|transformer|dribbler|centrer|plaquer|témoigner|nier|contester|condamner|juger|publier|diffuser|filmer|manifester|négocier|klaxonner|braquer|couper|enregistrer|parier|miser|bluffer|percuter|confirmer|valider|célébrer|savourer|observer|tuer|regretter|pardonner</token>
+                    <token>.</token>
+                    <example>Ils ont signé.</example>
+                </antipattern>
+                <antipattern>
                     <token postag="V avoir.*" postag_regexp="yes"/>
                     <token inflected="yes" regexp="yes">abandonner|abdiquer|aboyer|abréger|accaparer|accepter|accoster|accoucher|accélérer|adorer|aider|aimer|allaiter|annuler|anticiper|appeler|applaudir|approcher|apprécier|arroser|arrêter|aspirer|assumer|assurer|attendre|augmenter|avancer|aveugler|avorter|avouer|bailler|baiss?er|balancer|bander|bloquer|boire|bouger|bricoler|brûler|bégayer|calculer|cartonner|cesser|changer|chanter|chavirer|chercher|chier|chuchoter|commander|commencer|compter|conduire|confesser|confiancer|continuer|couler|courir|cracher|cramer|craquer|crever|crier|croire|cuisiner|cuver|céder|danser|demander|deviner|diminuer|discuter|disjoncter|doubler|décider|décliner|décrocher|dégueuler|démarrer|déménager|détester|empirer|emprunter|entrer|essayer|exagérer|expirer|explorer|farfouiller|fermer|filer|filtrer|finir|flancher|flotter|foncer|fourcher|freiner|fumer|gagner|geler|glisser|gonfler|grandir|griller|grossir|gérer|halluciner|hurler|importer|improviser|inverser|jouer|jurer|lister|manger|manquer|marquer|monter|morfler|moucharder|muer|mélanger|nager|oser|oublier|paniquer|parler|passer|payer|penser|piger|pleurer|pleuvoir|plonger|poivrer|postuler|pousser|prier|proposer|protester|puer|péter|raccrocher|ralentir|rappeler|recommencer|reculer|redoubler|refuser|regarder|remarquer|renoncer|reprendre|respirer|restreindre|retarder|riposter|rouiller|récolter|rédiger|répliquer|répéter|réserver|réviser|saler|sauter|siffler|sonner|souffler|soupirer|sucer|suivre|supposer|sécher|tenter|terminer|tester|tirer|tourner|transpirer|travailler|traverser|tripler|trouver|trébucher|téléphoner|vieillir|voiler|voir|voler|voter|échouer|éclater|écouter|écrire|éructer|étudier|évaluer</token>
                 </antipattern>
@@ -59167,16 +59204,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                     <token>.</token>
                 </antipattern>
                 <pattern>
-                    <token postag="V avoir.*" postag_regexp="yes">
-                        <exception case_sensitive="yes">A</exception>
-                        <exception scope="previous" postag="R pers obj.*" postag_regexp="yes"/></token>
-                    <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                    <marker>
+                        <token postag="V avoir.*" postag_regexp="yes">
+                            <exception case_sensitive="yes">A</exception>
+                            <exception scope="previous" postag="R pers obj.*" postag_regexp="yes"/>
+                            <exception scope="previous" regexp="yes">elles?|ils|nous</exception></token>
+                        <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                    </marker>
                     <token>.</token>
                 </pattern>
                 <message>Un autre auxiliaire semble plus approprié, car ce verbe n'est pas suivi par un objet.</message>
-                <suggestion>\1 \2</suggestion>
-                <suggestion><match no="1" postag="V avoir (.*)" postag_regexp="yes" postag_replace="V etre $1">être</match> \2\3</suggestion>
-                <example correction="a abîmé|est abîmé.">Il <marker>a abîmé.</marker></example>
+                <suggestion><match no="1" postag="V avoir (.*)" postag_regexp="yes" postag_replace="V etre $1">être</match> \2</suggestion>
+                <example correction="est abîmé">Il <marker>a abîmé</marker>.</example>
                 <example>Stéphanie, mets la bouilloire a chauffé.</example>
             </rule>
             <rule>
@@ -59401,6 +59440,96 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <message>Un autre auxiliaire semble plus approprié.</message>
                 <suggestion>combien <match no="2" postag="V etre (.*)" postag_regexp="yes" postag_replace="V $1">représenter</match></suggestion>
                 <example correction="Combien représente"><marker>Quel est</marker> 10 euros.</example>
+            </rule>
+            <rule>
+                <!-- agreement with elle -->
+                <antipattern>
+                    <!-- verbs often used without object: Ils ont signé. -->
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">signer|frapper|trancher|plaider|attaquer|contrer|égaliser|encaisser|dominer|transformer|dribbler|centrer|plaquer|témoigner|nier|contester|condamner|juger|publier|diffuser|filmer|manifester|négocier|klaxonner|braquer|couper|enregistrer|parier|miser|bluffer|percuter|confirmer|valider|célébrer|savourer|observer|tuer|regretter|pardonner</token>
+                    <token>.</token>
+                </antipattern>
+                <antipattern>
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">abandonner|abdiquer|aboyer|abréger|accaparer|accepter|accoster|accoucher|accélérer|adorer|aider|aimer|allaiter|annuler|anticiper|appeler|applaudir|approcher|apprécier|arroser|arrêter|aspirer|assumer|assurer|attendre|augmenter|avancer|aveugler|avorter|avouer|bailler|baiss?er|balancer|bander|bloquer|boire|bouger|bricoler|brûler|bégayer|calculer|cartonner|cesser|changer|chanter|chavirer|chercher|chier|chuchoter|commander|commencer|compter|conduire|confesser|confiancer|continuer|couler|courir|cracher|cramer|craquer|crever|crier|croire|cuisiner|cuver|céder|danser|demander|deviner|diminuer|discuter|disjoncter|doubler|décider|décliner|décrocher|dégueuler|démarrer|déménager|détester|empirer|emprunter|entrer|essayer|exagérer|expirer|explorer|farfouiller|fermer|filer|filtrer|finir|flancher|flotter|foncer|fourcher|freiner|fumer|gagner|geler|glisser|gonfler|grandir|griller|grossir|gérer|halluciner|hurler|importer|improviser|inverser|jouer|jurer|lister|manger|manquer|marquer|monter|morfler|moucharder|muer|mélanger|nager|oser|oublier|paniquer|parler|passer|payer|penser|piger|pleurer|pleuvoir|plonger|poivrer|postuler|pousser|prier|proposer|protester|puer|péter|raccrocher|ralentir|rappeler|recommencer|reculer|redoubler|refuser|regarder|remarquer|renoncer|reprendre|respirer|restreindre|retarder|riposter|rouiller|récolter|rédiger|répliquer|répéter|réserver|réviser|saler|sauter|siffler|sonner|souffler|soupirer|sucer|suivre|supposer|sécher|tenter|terminer|tester|tirer|tourner|transpirer|travailler|traverser|tripler|trouver|trébucher|téléphoner|vieillir|voiler|voir|voler|voter|échouer|éclater|écouter|écrire|éructer|étudier|évaluer</token>
+                </antipattern>
+                <antipattern>
+                    <token regexp="yes" skip="-1">duquel|dont|où|que|qui|qu'|combien|quoi|quand|pourquoi|lorsque|laquelle|lequel|lesquel(le)s?|auxquel(le)?s?|auquel</token>
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                </antipattern>
+                <pattern>
+                    <token>elle</token>
+                    <marker>
+                        <token postag="V avoir.* [13] s" postag_regexp="yes"/>
+                        <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                    </marker>
+                    <token>.</token>
+                </pattern>
+                <message>Un autre auxiliaire semble plus approprié, car ce verbe n'est pas suivi par un objet.</message>
+                <suggestion><match no="2" postag="V avoir (.*)" postag_regexp="yes" postag_replace="V etre $1">être</match> <match no="3" postag="V ppa.*" postag_regexp="yes" postag_replace="V ppa f s"/></suggestion>
+                <example correction="est abîmée">Elle <marker>a abîmé</marker>.</example>
+                <example>Elle a abîmé la table.</example>
+            </rule>
+            <rule>
+                <!-- agreement with ils, nous -->
+                <antipattern>
+                    <!-- verbs often used without object: Ils ont signé. -->
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">signer|frapper|trancher|plaider|attaquer|contrer|égaliser|encaisser|dominer|transformer|dribbler|centrer|plaquer|témoigner|nier|contester|condamner|juger|publier|diffuser|filmer|manifester|négocier|klaxonner|braquer|couper|enregistrer|parier|miser|bluffer|percuter|confirmer|valider|célébrer|savourer|observer|tuer|regretter|pardonner</token>
+                    <token>.</token>
+                </antipattern>
+                <antipattern>
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">abandonner|abdiquer|aboyer|abréger|accaparer|accepter|accoster|accoucher|accélérer|adorer|aider|aimer|allaiter|annuler|anticiper|appeler|applaudir|approcher|apprécier|arroser|arrêter|aspirer|assumer|assurer|attendre|augmenter|avancer|aveugler|avorter|avouer|bailler|baiss?er|balancer|bander|bloquer|boire|bouger|bricoler|brûler|bégayer|calculer|cartonner|cesser|changer|chanter|chavirer|chercher|chier|chuchoter|commander|commencer|compter|conduire|confesser|confiancer|continuer|couler|courir|cracher|cramer|craquer|crever|crier|croire|cuisiner|cuver|céder|danser|demander|deviner|diminuer|discuter|disjoncter|doubler|décider|décliner|décrocher|dégueuler|démarrer|déménager|détester|empirer|emprunter|entrer|essayer|exagérer|expirer|explorer|farfouiller|fermer|filer|filtrer|finir|flancher|flotter|foncer|fourcher|freiner|fumer|gagner|geler|glisser|gonfler|grandir|griller|grossir|gérer|halluciner|hurler|importer|improviser|inverser|jouer|jurer|lister|manger|manquer|marquer|monter|morfler|moucharder|muer|mélanger|nager|oser|oublier|paniquer|parler|passer|payer|penser|piger|pleurer|pleuvoir|plonger|poivrer|postuler|pousser|prier|proposer|protester|puer|péter|raccrocher|ralentir|rappeler|recommencer|reculer|redoubler|refuser|regarder|remarquer|renoncer|reprendre|respirer|restreindre|retarder|riposter|rouiller|récolter|rédiger|répliquer|répéter|réserver|réviser|saler|sauter|siffler|sonner|souffler|soupirer|sucer|suivre|supposer|sécher|tenter|terminer|tester|tirer|tourner|transpirer|travailler|traverser|tripler|trouver|trébucher|téléphoner|vieillir|voiler|voir|voler|voter|échouer|éclater|écouter|écrire|éructer|étudier|évaluer</token>
+                </antipattern>
+                <antipattern>
+                    <token regexp="yes" skip="-1">duquel|dont|où|que|qui|qu'|combien|quoi|quand|pourquoi|lorsque|laquelle|lequel|lesquel(le)s?|auxquel(le)?s?|auquel</token>
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                </antipattern>
+                <pattern>
+                    <token regexp="yes">ils|nous</token>
+                    <marker>
+                        <token postag="V avoir.* [13] p" postag_regexp="yes"/>
+                        <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                    </marker>
+                    <token>.</token>
+                </pattern>
+                <message>Un autre auxiliaire semble plus approprié, car ce verbe n'est pas suivi par un objet.</message>
+                <suggestion><match no="2" postag="V avoir (.*)" postag_regexp="yes" postag_replace="V etre $1">être</match> <match no="3" postag="V ppa.*" postag_regexp="yes" postag_replace="V ppa m p"/></suggestion>
+                <example correction="sont abîmés">Ils <marker>ont abîmé</marker>.</example>
+                <example>Ils ont signé.</example>
+            </rule>
+            <rule>
+                <!-- agreement with elles -->
+                <antipattern>
+                    <!-- verbs often used without object: Ils ont signé. -->
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">signer|frapper|trancher|plaider|attaquer|contrer|égaliser|encaisser|dominer|transformer|dribbler|centrer|plaquer|témoigner|nier|contester|condamner|juger|publier|diffuser|filmer|manifester|négocier|klaxonner|braquer|couper|enregistrer|parier|miser|bluffer|percuter|confirmer|valider|célébrer|savourer|observer|tuer|regretter|pardonner</token>
+                    <token>.</token>
+                </antipattern>
+                <antipattern>
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token inflected="yes" regexp="yes">abandonner|abdiquer|aboyer|abréger|accaparer|accepter|accoster|accoucher|accélérer|adorer|aider|aimer|allaiter|annuler|anticiper|appeler|applaudir|approcher|apprécier|arroser|arrêter|aspirer|assumer|assurer|attendre|augmenter|avancer|aveugler|avorter|avouer|bailler|baiss?er|balancer|bander|bloquer|boire|bouger|bricoler|brûler|bégayer|calculer|cartonner|cesser|changer|chanter|chavirer|chercher|chier|chuchoter|commander|commencer|compter|conduire|confesser|confiancer|continuer|couler|courir|cracher|cramer|craquer|crever|crier|croire|cuisiner|cuver|céder|danser|demander|deviner|diminuer|discuter|disjoncter|doubler|décider|décliner|décrocher|dégueuler|démarrer|déménager|détester|empirer|emprunter|entrer|essayer|exagérer|expirer|explorer|farfouiller|fermer|filer|filtrer|finir|flancher|flotter|foncer|fourcher|freiner|fumer|gagner|geler|glisser|gonfler|grandir|griller|grossir|gérer|halluciner|hurler|importer|improviser|inverser|jouer|jurer|lister|manger|manquer|marquer|monter|morfler|moucharder|muer|mélanger|nager|oser|oublier|paniquer|parler|passer|payer|penser|piger|pleurer|pleuvoir|plonger|poivrer|postuler|pousser|prier|proposer|protester|puer|péter|raccrocher|ralentir|rappeler|recommencer|reculer|redoubler|refuser|regarder|remarquer|renoncer|reprendre|respirer|restreindre|retarder|riposter|rouiller|récolter|rédiger|répliquer|répéter|réserver|réviser|saler|sauter|siffler|sonner|souffler|soupirer|sucer|suivre|supposer|sécher|tenter|terminer|tester|tirer|tourner|transpirer|travailler|traverser|tripler|trouver|trébucher|téléphoner|vieillir|voiler|voir|voler|voter|échouer|éclater|écouter|écrire|éructer|étudier|évaluer</token>
+                </antipattern>
+                <antipattern>
+                    <token regexp="yes" skip="-1">duquel|dont|où|que|qui|qu'|combien|quoi|quand|pourquoi|lorsque|laquelle|lequel|lesquel(le)s?|auxquel(le)?s?|auquel</token>
+                    <token postag="V avoir.*" postag_regexp="yes"/>
+                    <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                </antipattern>
+                <pattern>
+                    <token>elles</token>
+                    <marker>
+                        <token postag="V avoir.* [13] p" postag_regexp="yes"/>
+                        <token postag="V ppa.*" postag_regexp="yes" regexp="yes" inflected="yes">&verbestransitifsdirects_gpe1;</token>
+                    </marker>
+                    <token>.</token>
+                </pattern>
+                <message>Un autre auxiliaire semble plus approprié, car ce verbe n'est pas suivi par un objet.</message>
+                <suggestion><match no="2" postag="V avoir (.*)" postag_regexp="yes" postag_replace="V etre $1">être</match> <match no="3" postag="V ppa.*" postag_regexp="yes" postag_replace="V ppa f p"/></suggestion>
+                <example correction="sont abîmées">Elles <marker>ont abîmé</marker>.</example>
+                <example>Elles ont abîmé la table.</example>
             </rule>
         </rulegroup>
         <rulegroup id="INFINITIFS_DE_SUITE" name="deux/trois infinitifs de suite">
@@ -68091,6 +68220,14 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example correction="sommes">Dans ce cas-là eux et moi <marker>sont</marker> d'accord.</example>
         </rule>
         <rulegroup id="D_N_QUE_R_AVOIR_PPA" name="Relative avec erreur d'accord">
+            <antipattern>
+                <!-- pronoun, not participle of luire -->
+                <token regexp="yes">qu[e']</token>
+                <token min="0" postag_regexp="yes" postag="R.*suj.*|Z.*"/>
+                <token inflected="yes">avoir</token>
+                <token>lui</token>
+                <example>La maison qu'il a lui a coûté cher.</example>
+            </antipattern>
             <rule>
                 <!-- f s -->
                 <antipattern>
@@ -96090,6 +96227,13 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
         <rulegroup id="QUE_AVOIR" name="accord que + verbe avoir">
             <antipattern>
+                <!-- pronoun, not participle of luire -->
+                <token regexp="yes" skip="2">que|qu'</token>
+                <token postag="V avoir.*" postag_regexp="yes"/>
+                <token>lui</token>
+                <example>La maison qu'il a lui a coûté cher.</example>
+            </antipattern>
+            <antipattern>
                 <token regexp="yes" skip="3">&monnaies;|&sigles;|&unites_de_mesure;</token>
                 <token regexp="yes" skip="5">que|qu'</token>
                 <token inflected="yes" min="0" max="1">ne</token>
@@ -98302,7 +98446,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <token>a</token>
             </antipattern>
             <antipattern>
-                <token regexp="yes">allez|puis|hélas|ailles</token>
+                <token regexp="yes">allez|hélas|ailles</token>
+            </antipattern>
+            <antipattern>
+                <!-- puis + determiner introduces another subject: la mère, puis la fille -->
+                <token>puis</token>
+                <token><exception postag="D.*" postag_regexp="yes"/></token>
             </antipattern>
             <antipattern>
                 <token>y</token>
@@ -105492,6 +105641,215 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <message>Le verbe devrait être à la 3ᵉ personne du singulier.</message>
                 <suggestion><match no="3" regexp_match="(?iu)er$" regexp_replace="ait"/></suggestion>
                 <example correction="fonctionnait">Ainsi, ma moto <marker>fonctionner</marker> très bien.</example>
+            </rule>
+            <!-- coordinated subjects followed by complements -->
+            <rule>
+                <!-- one complement: Le prix et la qualité de ce produit est -->
+                <antipattern>
+                    <token regexp="yes">l'|le|la</token>
+                    <token regexp="yes">une?</token>
+                    <token>et</token>
+                    <token>l'</token>
+                    <token>autre</token>
+                </antipattern>
+                <antipattern>
+                    <!-- Un clic et la page du site est fermée. -->
+                    <token regexp="yes">une?|encore|quelques</token>
+                    <token min="0" regexp="yes">une?|petite?|simple|seule?|dernier|dernière</token>
+                    <token postag="N.*" postag_regexp="yes"/>
+                    <token>et</token>
+                    <token regexp="yes">le|la|l'|mon|ma|son|sa|ton|ta|votre|notre|leur</token>
+                    <example>Un clic et la page du site est fermée.</example>
+                </antipattern>
+                <antipattern>
+                    <!-- comparison: de même niveau que le lycée et le collège de la ville -->
+                    <token skip="3" regexp="yes">aussi|autant|mêmes?|plus|moins|davantage|autres?|tel(le)?s?|meilleure?s?|pires?|mieux|plutôt</token>
+                    <token>que</token>
+                    <example>Cette école, de même niveau que le lycée et le collège de la ville, est ouverte à tous.</example>
+                </antipattern>
+                <pattern>
+                    <token regexp="yes">(dont|puis|que|car|si|quand|lorsque|puisque|or|donc)?</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token min="0" postag="P|P\+D.*" postag_regexp="yes"><exception>entre</exception></token>
+                    <token min="0" regexp="yes">(?-i)\p{Lu}.*</token>
+                    <token>et</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                    <token min="0" postag="D.*" postag_regexp="yes"/>
+                    <token min="0" postag="J.*" postag_regexp="yes"/>
+                    <token postag="[NZ].*|UNKNOWN" postag_regexp="yes"/>
+                    <token min="0" postag="J.*|Z.*" postag_regexp="yes"/>
+                    <token min="0">,</token>
+                    <marker>
+                        <token postag="V.* (ind|con|sub).* 3 s" postag_regexp="yes" regexp="yes">\p{Ll}.*<exception postag="[NJAPDRC].*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token><exception regexp="yes">-.*</exception></token>
+                </pattern>
+                <message>Le verbe devrait être à la 3ᵉ personne du pluriel.</message>
+                <suggestion><match no="17" postag="(V.*) 3 s" postag_regexp="yes" postag_replace="$1 3 p"/></suggestion>
+                <example correction="sont">Le prix et la qualité de ce produit <marker>est</marker> à revoir.</example>
+                <example correction="ont">Un club dont le président et la directrice du centre <marker>a</marker> démissionné.</example>
+                <example correction="sont">Je pense que le père et le frère de Paul <marker>est</marker> absents.</example>
+                <example correction="sont">Le père de Paul et le frère de Marie <marker>est</marker> absents.</example>
+                <example correction="ont">Le film de Truffaut et le roman de Roché <marker>a</marker> marqué leur époque.</example>
+                <example>Le prix et la qualité de ce produit sont à revoir.</example>
+                <example>Le prix de ce produit est à revoir.</example>
+                <example>Le soleil brille et la chaleur de l'été est là.</example>
+                <example>Le rapport entre Paul et le frère de Marie est tendu.</example>
+            </rule>
+            <rule>
+                <!-- two complements: le rythme et la tension dans la scène finale du livre est -->
+                <antipattern>
+                    <token regexp="yes">l'|le|la</token>
+                    <token regexp="yes">une?</token>
+                    <token>et</token>
+                    <token>l'</token>
+                    <token>autre</token>
+                </antipattern>
+                <antipattern>
+                    <!-- Un clic et la page du site est fermée. -->
+                    <token regexp="yes">une?|encore|quelques</token>
+                    <token min="0" regexp="yes">une?|petite?|simple|seule?|dernier|dernière</token>
+                    <token postag="N.*" postag_regexp="yes"/>
+                    <token>et</token>
+                    <token regexp="yes">le|la|l'|mon|ma|son|sa|ton|ta|votre|notre|leur</token>
+                    <example>Un clic et la page du site est fermée.</example>
+                </antipattern>
+                <antipattern>
+                    <!-- comparison: de même niveau que le lycée et le collège de la ville -->
+                    <token skip="3" regexp="yes">aussi|autant|mêmes?|plus|moins|davantage|autres?|tel(le)?s?|meilleure?s?|pires?|mieux|plutôt</token>
+                    <token>que</token>
+                    <example>Cette école, de même niveau que le lycée et le collège de la ville, est ouverte à tous.</example>
+                </antipattern>
+                <pattern>
+                    <token regexp="yes">(dont|puis|que|car|si|quand|lorsque|puisque|or|donc)?</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token min="0" postag="P|P\+D.*" postag_regexp="yes"><exception>entre</exception></token>
+                    <token min="0" regexp="yes">(?-i)\p{Lu}.*</token>
+                    <token>et</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                    <token min="0" postag="D.*" postag_regexp="yes"/>
+                    <token min="0" postag="J.*" postag_regexp="yes"/>
+                    <token postag="[NZ].*|UNKNOWN" postag_regexp="yes"/>
+                    <token min="0" postag="J.*|Z.*" postag_regexp="yes"/>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                    <token min="0" postag="D.*" postag_regexp="yes"/>
+                    <token min="0" postag="J.*" postag_regexp="yes"/>
+                    <token postag="[NZ].*|UNKNOWN" postag_regexp="yes"/>
+                    <token min="0" postag="J.*|Z.*" postag_regexp="yes"/>
+                    <token min="0">,</token>
+                    <marker>
+                        <token postag="V.* (ind|con|sub).* 3 s" postag_regexp="yes" regexp="yes">\p{Ll}.*<exception postag="[NJAPDRC].*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token><exception regexp="yes">-.*</exception></token>
+                </pattern>
+                <message>Le verbe devrait être à la 3ᵉ personne du pluriel.</message>
+                <suggestion><match no="22" postag="(V.*) 3 s" postag_regexp="yes" postag_replace="$1 3 p"/></suggestion>
+                <example correction="ont">Le ministre et la présidente du conseil de la région <marker>a</marker> signé l'accord.</example>
+                <example correction="sont">Un roman dont le début, à mon avis, puis le rythme et la tension dans le dernier chapitre du livre, <marker>est</marker> à revoir.</example>
+                <example correction="sont">Un roman dont le rythme et la tension dans la scène finale du livre <marker>est</marker> à revoir.</example>
+                <example>Un roman dont le début, puis le rythme dans le dernier chapitre du livre, est à revoir.</example>
+            </rule>
+            <rule>
+                <!-- two subjects joined by puis: Le capitaine puis son adjoint a -->
+                <antipattern>
+                    <token regexp="yes">l'|le|la</token>
+                    <token regexp="yes">une?</token>
+                    <token>et</token>
+                    <token>l'</token>
+                    <token>autre</token>
+                </antipattern>
+                <antipattern>
+                    <!-- Un clic et la page du site est fermée. -->
+                    <token regexp="yes">une?|encore|quelques</token>
+                    <token min="0" regexp="yes">une?|petite?|simple|seule?|dernier|dernière</token>
+                    <token postag="N.*" postag_regexp="yes"/>
+                    <token>et</token>
+                    <token regexp="yes">le|la|l'|mon|ma|son|sa|ton|ta|votre|notre|leur</token>
+                    <example>Un clic et la page du site est fermée.</example>
+                </antipattern>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token postag="D . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes" skip="6"><exception scope="next" postag="V.* (ind|con|sub|imp).*|R rel.*" postag_regexp="yes"/><exception scope="next" regexp="yes">[:;()]|et|ou|mais|que|qu'</exception></token>
+                    <token>puis</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token min="0" postag="P|P\+D.*" postag_regexp="yes"/>
+                    <token min="0" postag="D.*" postag_regexp="yes"/>
+                    <token min="0" postag="J.*" postag_regexp="yes"/>
+                    <token min="0" postag="[NZ].*|UNKNOWN" postag_regexp="yes"/>
+                    <token min="0" postag="J.*|Z.*" postag_regexp="yes"/>
+                    <marker>
+                        <token postag="V.* (ind|con|sub).* 3 s" postag_regexp="yes" regexp="yes">\p{Ll}.*<exception postag="[NJAPDRC].*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token><exception regexp="yes">-.*</exception></token>
+                </pattern>
+                <message>Le verbe devrait être à la 3ᵉ personne du pluriel.</message>
+                <suggestion><match no="13" postag="(V.*) 3 s" postag_regexp="yes" postag_replace="$1 3 p"/></suggestion>
+                <example correction="font">La vitesse, d'abord, puis la précision du geste <marker>fait</marker> la différence.</example>
+                <example correction="ont">Le capitaine puis son adjoint <marker>a</marker> quitté la salle.</example>
+                <example>Le capitaine, puis son adjoint, a quitté la salle.</example>
+                <example>Le joueur attaque, puis la défense du club recule.</example>
+            </rule>
+            <rule>
+                <!-- introduction or first subject with comma: Samedi, le père et le frère de Paul est / Le père, la mère et le frère de Paul est -->
+                <antipattern>
+                    <token regexp="yes">l'|le|la</token>
+                    <token regexp="yes">une?</token>
+                    <token>et</token>
+                    <token>l'</token>
+                    <token>autre</token>
+                </antipattern>
+                <antipattern>
+                    <!-- Un clic et la page du site est fermée. -->
+                    <token regexp="yes">une?|encore|quelques</token>
+                    <token min="0" regexp="yes">une?|petite?|simple|seule?|dernier|dernière</token>
+                    <token postag="N.*" postag_regexp="yes"/>
+                    <token>et</token>
+                    <token regexp="yes">le|la|l'|mon|ma|son|sa|ton|ta|votre|notre|leur</token>
+                    <example>Un clic et la page du site est fermée.</example>
+                </antipattern>
+                <pattern>
+                    <token postag="SENT_START" skip="6"><exception scope="next" postag="V.*(ind|con|sub|imp).*" postag_regexp="yes"/></token>
+                    <token>,</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token min="0" postag="P|P\+D.*" postag_regexp="yes"><exception>entre</exception></token>
+                    <token min="0" regexp="yes">(?-i)\p{Lu}.*</token>
+                    <token>et</token>
+                    <token postag="D . s" postag_regexp="yes"><exception regexp="yes">chaque|aucune?|nulle?|quelque|tel(le)?</exception></token>
+                    <token min="0" postag="J . s" postag_regexp="yes"/>
+                    <token postag="N . s" postag_regexp="yes"><exception regexp="yes">plupart|majorité|reste|un|une|autre</exception></token>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                    <token min="0" postag="D.*" postag_regexp="yes"/>
+                    <token min="0" postag="J.*" postag_regexp="yes"/>
+                    <token postag="[NZ].*|UNKNOWN" postag_regexp="yes"/>
+                    <token min="0" postag="J.*|Z.*" postag_regexp="yes"/>
+                    <token min="0">,</token>
+                    <marker>
+                        <token postag="V.* (ind|con|sub).* 3 s" postag_regexp="yes" regexp="yes">\p{Ll}.*<exception postag="[NJAPDRC].*" postag_regexp="yes"/></token>
+                    </marker>
+                    <token><exception regexp="yes">-.*</exception></token>
+                </pattern>
+                <message>Le verbe devrait être à la 3ᵉ personne du pluriel.</message>
+                <suggestion><match no="18" postag="(V.*) 3 s" postag_regexp="yes" postag_replace="$1 3 p"/></suggestion>
+                <example correction="sont">Samedi, le père et le frère de Paul <marker>est</marker> absents.</example>
+                <example correction="sont">Le père, la mère et le frère de Paul <marker>est</marker> absents.</example>
+                <example>Samedi, le père et le frère de Paul sont absents.</example>
+                <example>Samedi, le père de Paul est absent.</example>
+                <example>Le père, la mère et le frère de Paul sont absents.</example>
             </rule>
         </rulegroup>
         <rulegroup id="ACCORD_LA_PLUPART" name="Accord avec la plupart">
@@ -114961,7 +115319,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                         <exception postag="V.*" postag_regexp="yes" regexp="yes">.*ent\b</exception>
                         <exception postag="[JAMZ].*|V ppa.*|UNKNOWN" postag_regexp="yes"/>
                         <exception postag="V.* inf" postag_regexp="yes" regexp="yes">.*er\b</exception>
-                        <exception regexp="yes">joueurs?|pessimiste|joueuses?|pr[ée]cise|utopique|gourmets?|tendances?|biens?|cher|à|au|en|attention|classe|envie|faim|limite|peur|plaisir|près|proche|soif|sommeil|demandeur|dommage|Cloîtres</exception></token>
+                        <exception regexp="yes">après|joueurs?|pessimiste|joueuses?|pr[ée]cise|utopique|gourmets?|tendances?|biens?|cher|à|au|en|attention|classe|envie|faim|limite|peur|plaisir|près|proche|soif|sommeil|demandeur|dommage|Cloîtres</exception></token>
                 </pattern>
                 <message>Le mot « très » doit être remplacé, car il ne se place que devant un adjectif, adverbe ou participe passé.</message>
                 <suggestion>vraiment</suggestion>
@@ -117349,6 +117707,727 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example correction="socialiste">un parti <marker>socialisme</marker> qualifié de révolutionnaire.</example>
             <example>Le mouvement ouvrier se développe.</example>
         </rule>
+        <rulegroup id="CONFUSION_APRES_APRE" name="après → âpre(s)">
+            <antipattern>
+                <token inflected="yes">être</token>
+                <token skip="6">après</token>
+                <token>avant</token>
+                <example>Le concert est après et le repas avant.</example>
+            </antipattern>
+            <rule>
+                <!-- les débats sont après et longs / ils sont après jusqu'au bout -->
+                <antipattern>
+                    <token regexp="yes">c'|ce|ça|cela|ceci</token>
+                    <token min="0" regexp="yes">n'|ne</token>
+                    <token inflected="yes" regexp="yes">être|avoir|sembler|paraître</token>
+                </antipattern>
+                <pattern>
+                    <token postag="V.* 3 p" postag_regexp="yes" inflected="yes" regexp="yes">être|étayer|avoir|devenir|sembler|paraître</token>
+                    <token min="0" regexp="yes">été|devenus|devenues|paru|semblé</token>
+                    <token min="0" max="2" postag="A"><exception regexp="yes">peu|bien|juste|longtemps|aussitôt|immédiatement|directement|seulement</exception></token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token regexp="yes">jusqu'|jusque|et|mais</token>
+                    <token><exception regexp="yes">avant|pendant|après|non|pas|d'|puis</exception><exception postag="[DRPZ].*|V.* (ind|con|sub|imp).*" postag_regexp="yes" regexp="yes">(?!(à|au|aux|en)$).*</exception></token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpres</suggestion>
+                <example correction="âpres">Des négociations qui sont <marker>après</marker> jusqu'au bout.</example>
+                <example correction="âpres">Les discussions ont été <marker>après</marker> et interminables.</example>
+                <example>Les invités sont arrivés après et repartis avant minuit.</example>
+                <example>Les joueurs sont après et avant tout des hommes.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <token regexp="yes">c'|ce|ça|cela|ceci</token>
+                    <token min="0" regexp="yes">n'|ne</token>
+                    <token inflected="yes" regexp="yes">être|avoir|sembler|paraître</token>
+                </antipattern>
+                <pattern>
+                    <token postag="V.* 3 s" postag_regexp="yes" inflected="yes" regexp="yes">être|avoir|devenir|sembler|paraître</token>
+                    <token min="0" regexp="yes">été|devenue?|paru|semblé</token>
+                    <token min="0" max="2" postag="A"><exception regexp="yes">peu|bien|juste|longtemps|aussitôt|immédiatement|directement|seulement</exception></token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token regexp="yes">jusqu'|jusque|et|mais</token>
+                    <token><exception regexp="yes">avant|pendant|après|non|pas|d'|puis</exception><exception postag="[DRPZ].*|V.* (ind|con|sub|imp).*" postag_regexp="yes" regexp="yes">(?!(à|au|aux|en)$).*</exception></token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpre</suggestion>
+                <example correction="âpre">La lutte a été <marker>après</marker> et longue.</example>
+                <example>La lutte a été âpre et longue.</example>
+                <example>C'était après et loin de la ville.</example>
+            </rule>
+            <rule>
+                <!-- une après bataille -->
+                <pattern>
+                    <token regexp="yes">une?|cette|cet|ce|la|leur|notre|cette|quelle|aucune|chaque</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token regexp="yes">bataille|lutte|négociation|discussion|dispute|concurrence|rivalité|polémique|controverse|querelle|compétition|résistance|combat|débat|marchandage|affrontement|bras</token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpre</suggestion>
+                <example correction="âpre">Ce fut une <marker>après</marker> bataille.</example>
+                <example>Après une âpre bataille, il a gagné.</example>
+                <example>Un après-midi de bataille.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp="yes">d'|des|les|ces|leurs|nos|ses|vos|quelques|plusieurs</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token regexp="yes">batailles|luttes|négociations|discussions|disputes|rivalités|polémiques|controverses|querelles|résistances|combats|débats|marchandages|affrontements</token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpres</suggestion>
+                <example correction="âpres">L'accord a été signé au terme d'<marker>après</marker> négociations.</example>
+                <example>D'après les négociations en cours, un accord est possible.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp="yes">être|sont|est|furent|fut|était|étaient|été|semblent?|paraissent|paraît|annoncent|annonce|montrent|montre</token>
+                    <token regexp="yes">extrêmement|particulièrement|tellement|très</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token postag="M.*" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpre</suggestion>
+                <suggestion>âpres</suggestion>
+                <example correction="âpre|âpres">Les négociations s'annoncent particulièrement <marker>après</marker>.</example>
+                <example>Les négociations reprendront peu après.</example>
+                <example>Les enfants sont arrivés très peu après.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp="yes">batailles?|luttes?|négociations?|discussions?|disputes?|rivalités?|polémiques?|controverses?|querelles?|échanges|marchandages</token>
+                    <token regexp="yes">ont|avaient|a|avait|auront|aura</token>
+                    <token>été</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token postag="M.*" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpre</suggestion>
+                <suggestion>âpres</suggestion>
+                <example correction="âpre|âpres">Les discussions ont été <marker>après</marker>.</example>
+                <example>Les discussions ont eu lieu après.</example>
+            </rule>
+            <rule>
+                <!-- âpre au gain -->
+                <pattern>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token>au</token>
+                    <token>gain</token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié dans cette expression.</message>
+                <suggestion>âpre</suggestion>
+                <suggestion>âpres</suggestion>
+                <example correction="âpre|âpres">Ce négociateur est <marker>après</marker> au gain.</example>
+                <example>Après le gain du premier set, il a faibli.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="V.* 3 s" postag_regexp="yes" inflected="yes" regexp="yes">être|avoir|devenir|sembler|paraître</token>
+                    <token min="0">été</token>
+                    <token regexp="yes">si|tellement</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token regexp="yes">que|qu'</token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpre</suggestion>
+                <example correction="âpre">La lutte fut si <marker>après</marker> que tous abandonnèrent.</example>
+                <example>Il est arrivé si longtemps après que tout était fini.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="V.* 3 p" postag_regexp="yes" inflected="yes" regexp="yes">être|étayer|avoir|devenir|sembler|paraître</token>
+                    <token min="0">été</token>
+                    <token regexp="yes">si|tellement</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token regexp="yes">que|qu'</token>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpres</suggestion>
+                <example correction="âpres">Les débats étaient tellement <marker>après</marker> que le vote fut reporté.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>de</token>
+                    <token>plus</token>
+                    <token>en</token>
+                    <token>plus</token>
+                    <marker>
+                        <token>après</token>
+                    </marker>
+                    <token postag="M.*|C coor" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif « âpre » semble plus approprié.</message>
+                <suggestion>âpre</suggestion>
+                <suggestion>âpres</suggestion>
+                <example correction="âpre|âpres">La concurrence est de plus en plus <marker>après</marker>.</example>
+                <example>Il y a de plus en plus de monde après.</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="A_LA_FOIS_MAIS_AUSSI" name="à la fois… mais aussi → à la fois… et" prio="10">
+            <url>https://www.dictionnaire-academie.fr/article/DNP0883</url>
+            <rule>
+                <antipattern>
+                    <!-- at a time: deux comprimés à la fois le matin -->
+                    <token postag="[KY]" postag_regexp="yes"/>
+                    <token min="0" postag="N.*" postag_regexp="yes"/>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token postag="P.*|D.*|M.*|A" postag_regexp="yes"/>
+                </antipattern>
+                <pattern>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token skip="11"><exception regexp="yes">,|mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <marker>
+                        <token>,</token>
+                        <token>mais</token>
+                        <token regexp="yes">aussi|également|encore</token>
+                    </marker>
+                    <token><exception regexp="yes">[,.;]</exception><exception postag="R pers suj.*" postag_regexp="yes"/></token>
+                </pattern>
+                <message>La conjonction « et » semble plus appropriée après « à la fois ».</message>
+                <suggestion> et</suggestion>
+                <example correction=" et">Cette solution est à la fois la plus simple<marker>, mais aussi</marker> la moins chère.</example>
+                <example>Il est à la fois drôle et émouvant, mais aussi très engagé.</example>
+                <example>Elle est non seulement la plus simple, mais aussi la moins chère.</example>
+                <example>Prenez deux comprimés à la fois, mais aussi un verre d'eau.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <!-- at a time: deux comprimés à la fois le matin -->
+                    <token postag="[KY]" postag_regexp="yes"/>
+                    <token min="0" postag="N.*" postag_regexp="yes"/>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token postag="P.*|D.*|M.*|A" postag_regexp="yes"/>
+                </antipattern>
+                <pattern>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token skip="11"><exception regexp="yes">,|mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <marker>
+                        <token>mais<exception scope="previous">,</exception></token>
+                        <token regexp="yes">aussi|également|encore</token>
+                    </marker>
+                    <token><exception regexp="yes">[,.;]</exception><exception postag="R pers suj.*" postag_regexp="yes"/></token>
+                </pattern>
+                <message>La conjonction « et » semble plus appropriée après « à la fois ».</message>
+                <suggestion>et</suggestion>
+                <example correction="et">Ce rôle est à la fois exigeant <marker>mais également</marker> gratifiant.</example>
+                <example>Ce rôle est à la fois exigeant et gratifiant.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <!-- at a time: deux comprimés à la fois le matin -->
+                    <token postag="[KY]" postag_regexp="yes"/>
+                    <token min="0" postag="N.*" postag_regexp="yes"/>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token postag="P.*|D.*|M.*|A" postag_regexp="yes"/>
+                </antipattern>
+                <pattern>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token skip="6"><exception regexp="yes">,|mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <token>,</token>
+                    <token skip="6"><exception regexp="yes">mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <marker>
+                        <token>,</token>
+                        <token>mais</token>
+                        <token regexp="yes">aussi|également|encore</token>
+                    </marker>
+                    <token><exception regexp="yes">[,.;]</exception><exception postag="R pers suj.*" postag_regexp="yes"/></token>
+                </pattern>
+                <message>La conjonction « et » semble plus appropriée après « à la fois ».</message>
+                <suggestion> et</suggestion>
+                <example correction=" et">Il est à la fois acteur, réalisateur<marker>, mais aussi</marker> producteur.</example>
+                <example>Il est à la fois acteur, réalisateur et producteur, mais aussi père.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <!-- at a time: deux comprimés à la fois le matin -->
+                    <token postag="[KY]" postag_regexp="yes"/>
+                    <token min="0" postag="N.*" postag_regexp="yes"/>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token postag="P.*|D.*|M.*|A" postag_regexp="yes"/>
+                </antipattern>
+                <pattern>
+                    <token>à</token>
+                    <token>la</token>
+                    <token>fois</token>
+                    <token skip="6"><exception regexp="yes">,|mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <token>,</token>
+                    <token skip="6"><exception regexp="yes">mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <token>,</token>
+                    <token skip="6"><exception regexp="yes">mais|et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception><exception scope="next" regexp="yes">et|ou|ni|seulement|uniquement|simplement|juste|qu'|que|[;:()–—]</exception></token>
+                    <marker>
+                        <token>,</token>
+                        <token>mais</token>
+                        <token regexp="yes">aussi|également|encore</token>
+                    </marker>
+                    <token><exception regexp="yes">[,.;]</exception><exception postag="R pers suj.*" postag_regexp="yes"/></token>
+                </pattern>
+                <message>La conjonction « et » semble plus appropriée après « à la fois ».</message>
+                <suggestion> et</suggestion>
+                <example correction=" et">Il est à la fois acteur, auteur, réalisateur<marker>, mais aussi</marker> producteur.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>à</token>
+                    <token>la</token>
+                    <token skip="8">fois<exception scope="next" regexp="yes">[,.;:()]|mais|ou</exception></token>
+                    <token>et</token>
+                    <marker>
+                        <token>à</token>
+                        <token>la</token>
+                        <token>fois</token>
+                        <token/>
+                    </marker>
+                </pattern>
+                <message>La locution « à la fois » ne doit pas être répétée.</message>
+                <suggestion>\8</suggestion>
+                <example correction="paresseux">Il est à la fois menteur et <marker>à la fois paresseux</marker>.</example>
+                <example>Il est à la fois menteur et paresseux.</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="CORRELATION_AUSSI_BIEN_QUE" name="aussi bien… et → aussi bien… que">
+            <antipattern>
+                <!-- complete pair: aussi bien de lui et de ses amis que de ses ennemis -->
+                <token regexp="yes" skip="6">bien|tant<exception scope="next" regexp="yes">[,;:]</exception></token>
+                <token skip="8">et<exception scope="next" regexp="yes">[,;:]</exception></token>
+                <token regexp="yes">que|qu'</token>
+                <example>Il parle aussi bien de lui et de ses amis que de ses ennemis.</example>
+                <example>Il brille tant en France et en Italie qu'en Espagne.</example>
+            </antipattern>
+            <antipattern>
+                <!-- comparison: Elle n'a jamais chanté aussi bien en France et en Italie. -->
+                <token regexp="yes" skip="4">jamais|pas|rarement|toujours|plus</token>
+                <token>aussi</token>
+                <token>bien</token>
+                <example>Elle n'a jamais chanté aussi bien en France et en Italie.</example>
+            </antipattern>
+            <rule>
+                <pattern>
+                    <token>aussi<exception scope="previous" postag="V.*(ind|con|sub|inf|imp|ppr).*" postag_regexp="yes"/></token>
+                    <token>bien</token>
+                    <token regexp="yes" skip="5">sur|dans|chez|pour|par|contre<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token><match no="2"/></token>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « aussi bien ».</message>
+                <suggestion>que</suggestion>
+                <example correction="que">Le produit est vendu aussi bien dans les villes <marker>et</marker> dans les campagnes.</example>
+                <example>Le produit est vendu aussi bien dans les villes que dans les campagnes.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>aussi<exception scope="previous" postag="V.*(ind|con|sub|inf|imp|ppr).*" postag_regexp="yes"/></token>
+                    <token>bien</token>
+                    <token regexp="yes" skip="5">en|avec<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                        <token><match no="2"/></token>
+                    </marker>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « aussi bien ».</message>
+                <suggestion>qu'\5</suggestion>
+                <example correction="qu'en">Elle est connue aussi bien en France <marker>et en</marker> Belgique.</example>
+                <example>Il brille aussi bien en attaque qu'en défense.</example>
+                <example>Il brille en attaque et en défense.</example>
+                <example>Elle chante aussi bien en italien et en français.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>aussi<exception scope="previous" postag="V.*(ind|con|sub|inf|imp|ppr).*" postag_regexp="yes"/></token>
+                    <token>bien</token>
+                    <token regexp="yes" skip="5">à|au|aux<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                        <token regexp="yes">à|au|aux</token>
+                    </marker>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « aussi bien ».</message>
+                <suggestion>qu'\5</suggestion>
+                <example correction="qu'aux">Il est destiné aussi bien aux enfants <marker>et aux</marker> adultes.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>aussi<exception scope="previous" postag="V.*(ind|con|sub|inf|imp|ppr).*" postag_regexp="yes"/></token>
+                    <token>bien</token>
+                    <token regexp="yes" skip="5">de|du|des|d'<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token regexp="yes">de|du|des|d'</token>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « aussi bien ».</message>
+                <suggestion>que</suggestion>
+                <example correction="que">Il est question aussi bien de musique <marker>et</marker> de cinéma.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>tant<exception scope="previous" postag="V.*(ind|con|sub|inf|imp|ppr).*" postag_regexp="yes"/><exception scope="previous" regexp="yes">en|un|pas</exception></token>
+                    <token regexp="yes" skip="5">sur|dans|chez|par<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token><match no="1"/></token>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « tant ».</message>
+                <suggestion>que</suggestion>
+                <example correction="que">Ils ont progressé tant sur le plan physique <marker>et</marker> sur le plan mental.</example>
+                <example correction="que">Il est apprécié tant par ses joueurs <marker>et</marker> par ses rivaux.</example>
+                <example>Ils ont progressé tant sur le plan physique que sur le plan mental.</example>
+                <example>Il aime tant la mer et la montagne.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>tant<exception scope="previous" postag="V.*(ind|con|sub|inf|imp|ppr).*" postag_regexp="yes"/><exception scope="previous" regexp="yes">en|un|pas</exception></token>
+                    <token regexp="yes" skip="5">en<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                        <token><match no="1"/></token>
+                    </marker>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « tant ».</message>
+                <suggestion>qu'\4</suggestion>
+                <example correction="qu'en">Il est connu tant en France <marker>et en</marker> Belgique.</example>
+                <example>Il est connu tant en France qu'en Belgique.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>tant<exception scope="previous" postag="V.*(ind|con|sub|inf|imp).*" postag_regexp="yes"/><exception scope="previous" regexp="yes">en|un|pas</exception></token>
+                    <token regexp="yes" skip="5">à|au|aux<exception scope="next" regexp="yes">que|qu'|[,;:()]|ou</exception></token>
+                    <marker>
+                        <token>et</token>
+                        <token regexp="yes">à|au|aux</token>
+                    </marker>
+                </pattern>
+                <message>La conjonction « que » semble plus appropriée après « tant ».</message>
+                <suggestion>qu'\4</suggestion>
+                <example correction="qu'aux">Ce manuel est utile tant aux élèves <marker>et aux</marker> professeurs.</example>
+                <example>Il tient tant à sa famille et à son travail.</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="ENTRE_NOMBRE_A_NOMBRE" name="entre dix à quinze → entre dix et quinze">
+            <rule>
+                <pattern>
+                    <token>entre</token>
+                    <token postag="[YK]" postag_regexp="yes"/>
+                    <marker>
+                        <token>à</token>
+                    </marker>
+                    <token postag="[YK]" postag_regexp="yes"/>
+                    <token><exception>et</exception></token>
+                </pattern>
+                <message>La conjonction « et » semble plus appropriée après « entre ».</message>
+                <suggestion>et</suggestion>
+                <example correction="et">Il reste entre dix <marker>à</marker> quinze matchs.</example>
+                <example correction="et">Ils étaient entre 20 <marker>à</marker> 30 joueurs.</example>
+                <example>Il reste de dix à quinze matchs.</example>
+                <example>Il reste entre dix et quinze matchs.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token>entre</token>
+                    <token postag="[YK]" postag_regexp="yes"/>
+                    <token regexp="yes">€|%|\$|£|°|h|km|m|cm|mm|kg|g|euros?|dollars?|heures?|minutes?|secondes?|jours?|semaines?|mois|ans?|années?|mètres?|kilomètres?|kilos?|litres?|degrés?|points?|millions?|milliards?</token>
+                    <marker>
+                        <token>à</token>
+                    </marker>
+                    <token postag="[YK]" postag_regexp="yes"/>
+                    <token><exception>et</exception></token>
+                </pattern>
+                <message>La conjonction « et » semble plus appropriée après « entre ».</message>
+                <suggestion>et</suggestion>
+                <example correction="et">Le billet coûte entre 100 € <marker>à</marker> 200 €.</example>
+                <example>Le billet coûte entre 100 € et 200 €.</example>
+                <example>Il a couru entre 5 km à pied et 10 km à vélo.</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="QUE_CE_SOIT_ET" name="que ce soit X et Y → que ce soit X ou Y">
+            <antipattern>
+                <!-- wish: Que ce soit une surprise et un plaisir ! -->
+                <token postag="SENT_START"/>
+                <token>que</token>
+                <token>ce</token>
+                <token skip="-1">soit</token>
+                <token>!</token>
+            </antipattern>
+            <antipattern>
+                <token>que</token>
+                <token>ce</token>
+                <token skip="-1">soit</token>
+                <token>et</token>
+                <token skip="-1"/>
+                <token regexp="yes">ou|soit</token>
+            </antipattern>
+            <antipattern>
+                <token regexp="yes">bien|pour|afin|avant|veux|veut|faut|sorte|façon|sans|condition|peur|crainte</token>
+                <token min="0">,</token>
+                <token>que</token>
+                <token>ce</token>
+                <token>soit</token>
+            </antipattern>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START|M nonfin" postag_regexp="yes"/>
+                    <token>que</token>
+                    <token>ce</token>
+                    <token>soit</token>
+                    <token postag="D.*" postag_regexp="yes" skip="4"><exception regexp="yes">du|des|d'|de</exception><exception postag="P.*" postag_regexp="yes"/><exception scope="next" regexp="yes">ou|soit|qui|que|qu'|dont|[,;:().]</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token postag="D.*" postag_regexp="yes"/>
+                    <token postag="[NJZ].*" postag_regexp="yes"/>
+                </pattern>
+                <message>La conjonction « ou » semble plus appropriée après « que ce soit ».</message>
+                <suggestion>ou</suggestion>
+                <example correction="ou">Tout a augmenté, que ce soit le loyer <marker>et</marker> les charges.</example>
+                <example>Tout a augmenté, que ce soit le loyer ou les charges.</example>
+                <example>Je veux que ce soit la France et l'Italie qui gagnent.</example>
+                <example>Que ce soit le pain et le beurre ou la confiture, tout est bon.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START|M nonfin" postag_regexp="yes"/>
+                    <token>que</token>
+                    <token>ce</token>
+                    <token>soit</token>
+                    <token postag="P.*" postag_regexp="yes" skip="4"><exception regexp="yes">entre|à|au|aux|en|dans|chez|sur|de|du|des|d'</exception><exception scope="next" regexp="yes">ou|soit|qui|que|qu'|dont|[,;:().]</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token postag="P.*" postag_regexp="yes"><match no="4"/></token>
+                </pattern>
+                <message>La conjonction « ou » semble plus appropriée après « que ce soit ».</message>
+                <suggestion>ou</suggestion>
+                <example correction="ou">Que ce soit pour lui <marker>et</marker> pour elle, rien ne change.</example>
+                <example>Que ce soit entre amis et entre collègues.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START|M nonfin" postag_regexp="yes"/>
+                    <token>que</token>
+                    <token>ce</token>
+                    <token>soit</token>
+                    <token regexp="yes" skip="4">à|au|aux|en|dans|chez|sur<exception scope="next" regexp="yes">ou|soit|qui|que|qu'|dont|[,;:().]</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token regexp="yes">à|au|aux|en|dans|chez|sur</token>
+                </pattern>
+                <message>La conjonction « ou » semble plus appropriée après « que ce soit ».</message>
+                <suggestion>ou</suggestion>
+                <example correction="ou">Que ce soit au printemps <marker>et</marker> en été, on y mange bien.</example>
+                <example correction="ou">Que ce soit au bureau <marker>et</marker> à la maison, il est ponctuel.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START|M nonfin" postag_regexp="yes"/>
+                    <token>que</token>
+                    <token>ce</token>
+                    <token>soit</token>
+                    <token regexp="yes" skip="4">de|du|des|d'<exception scope="next" regexp="yes">ou|soit|qui|que|qu'|dont|[,;:().]</exception></token>
+                    <marker>
+                        <token>et</token>
+                    </marker>
+                    <token regexp="yes">de|du|des|d'</token>
+                </pattern>
+                <message>La conjonction « ou » semble plus appropriée après « que ce soit ».</message>
+                <suggestion>ou</suggestion>
+                <example correction="ou">Que ce soit du vin <marker>et</marker> de la bière, tout est vendu.</example>
+            </rule>
+        </rulegroup>
+        <rule id="EN_CHEFS" name="en chefs → en chef">
+            <antipattern>
+                <token inflected="yes" regexp="yes" skip="6">transformer|diviser|ériger|muer|changer|déguiser|promouvoir|répartir</token>
+                <token>en</token>
+                <token>chefs</token>
+            </antipattern>
+            <pattern>
+                <token postag="[NJ].*" postag_regexp="yes"/>
+                <marker>
+                    <token>en</token>
+                    <token>chefs</token>
+                </marker>
+                <token><exception regexp="yes">d'|de|des|du</exception><exception postag="J . p" postag_regexp="yes"/></token>
+            </pattern>
+            <message>Cette expression est invariable.</message>
+            <suggestion>\2 chef</suggestion>
+            <example correction="en chef">Les rédacteurs <marker>en chefs</marker> se réunissent.</example>
+            <example correction="en chef">Ce sont des semeurs de trouble <marker>en chefs</marker>.</example>
+            <example>Les rédacteurs en chef se réunissent.</example>
+            <example>Il a transformé ses salariés en chefs.</example>
+        </rule>
+        <rulegroup id="VERBE_REPETE_PRONOM" name="qui fait vous fait → qui vous fait" prio="10">
+            <antipattern>
+                <token regexp="yes" skip="5">que|qu'|dont|où|quand|si|ce|celui|celle|ceux|celles|comme|quoi|tout</token>
+                <token inflected="yes" regexp="yes">faire|avoir|mettre|rendre|permettre|obliger|forcer|empêcher|contraindre|donner|montrer|prendre|dire</token>
+                <token regexp="yes">me|te|se|nous|vous|le|la|les|lui|leur</token>
+            </antipattern>
+            <rule>
+                <pattern>
+                    <token regexp="yes">qui|il|elle|on|ils|elles|ne|cela|ça|ceci</token>
+                    <marker>
+                        <token postag="V.* 3 [sp]" postag_regexp="yes" inflected="yes" regexp="yes">faire|avoir|mettre|rendre|permettre|obliger|forcer|empêcher|contraindre</token>
+                        <token regexp="yes">me|te|se|nous|vous|le|la|les|lui|leur</token>
+                        <token><match no="1"/></token>
+                    </marker>
+                </pattern>
+                <message>Le verbe « \2 » semble être répété.</message>
+                <suggestion>\3 \4</suggestion>
+                <example>Un homme qui donne nous donne l'exemple.</example>
+                <example correction="vous fait">Une nouvelle qui <marker>fait vous fait</marker> plaisir.</example>
+                <example correction="nous fait">Cela <marker>fait nous fait</marker> peur.</example>
+                <example>Ce qu'il fait nous fait rire.</example>
+                <example>Cette nouvelle nous fait plaisir.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp="yes">il|elle|on|ils|elles|cela|ça|ceci<exception scope="previous" regexp="yes">qu'|que|dont|où|quand|si|s'|comme|lorsqu'|puisqu'|ce|-</exception></token>
+                    <marker>
+                        <token postag="V.* (ind|con).* 3 [sp]" postag_regexp="yes"><exception inflected="yes" regexp="yes">être|faire|avoir|mettre|rendre|permettre|obliger|forcer|empêcher|contraindre</exception></token>
+                        <token regexp="yes">me|te|se|nous|vous|lui|leur</token>
+                        <token><match no="1"/></token>
+                    </marker>
+                </pattern>
+                <message>Le verbe « \2 » semble être répété.</message>
+                <suggestion>\3 \4</suggestion>
+                <example correction="nous chante">Elle <marker>chante nous chante</marker> une chanson.</example>
+                <example>Quand elle chante nous chantons.</example>
+                <example>Il ferme la ferme.</example>
+            </rule>
+        </rulegroup>
+        <rulegroup id="ACCORD_APPOSITION" name="accord de l'adjectif ou du participe en apposition">
+            <antipattern>
+                <token postag="SENT_START"/>
+                <token postag="D.*" postag_regexp="yes" skip="4"/>
+                <token skip="12">,</token>
+                <token>,</token>
+                <token postag="Z.*" postag_regexp="yes"/>
+                <example>La porte fermée, soulagé par ce silence, Paul soupire.</example>
+            </antipattern>
+            <antipattern>
+                <!-- agreement with the following subject: La tête haute, fier de lui, il sort. -->
+                <token postag="SENT_START"/>
+                <token postag="D.*" postag_regexp="yes" skip="4"/>
+                <token skip="12">,</token>
+                <token>,</token>
+                <token regexp="yes">ils?|elles?|je|j'|tu|nous|vous|on|le|la|les|l'|un|une|mon|son|ce|cet|cette</token>
+                <example>La tête haute, fier de son but, il sort.</example>
+            </antipattern>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">la|l'|cette|notre|votre|sa|ma|leur|une</token>
+                    <token postag="[NZ] f s" postag_regexp="yes"><exception postag="[NZ] [me] .*" postag_regexp="yes"/><exception regexp="yes">fois|nuit|matinée|soirée|année|semaine|journée|saison|veille|minute|seconde|heure|époque|période|suite|fin|preuve|vérité|réalité|tête|mine|main|voix|mort|bouche|larme|peur|chance|personne|gorge|jambe|porte|fenêtre|valise|arme</exception></token>
+                    <token min="0" max="2" postag="J [fe] s" postag_regexp="yes"/>
+                    <token>,</token>
+                    <token min="0" postag="A"/>
+                    <marker>
+                        <token postag="V.* ppa m s" postag_regexp="yes"><exception regexp="yes">vu|dit|étant|compris|excepté|passé|attendu|donné|supposé|mis|été|eu|fait|entendu|inclus|joint|sauf|plein|hormis|ouï|censé|bas|haut|fin|court|net|droit|bon|seul|dû|pris|tenant</exception></token>
+                    </marker>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif ou le participe s'accorde avec « \3 ».</message>
+                <suggestion><match no="7" postag="(V.* ppa) m s" postag_regexp="yes" postag_replace="$1 f s"/></suggestion>
+                <example correction="prévue">La réunion, <marker>prévu</marker> à midi, est annulée.</example>
+                <example correction="éliminée">L'Italie, <marker>éliminé</marker> en quart de finale, rentre au pays.</example>
+                <example>La réunion, prévue à midi, est annulée.</example>
+                <example>Le Brésil, éliminé en quart de finale, rentre au pays.</example>
+                <example>La semaine, passé le lundi, est calme.</example>
+                <example>La porte fermée, installé dans son fauteuil, il lit.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">la|l'|cette|notre|votre|sa|ma|leur|une</token>
+                    <token postag="[NZ] f s" postag_regexp="yes"><exception postag="[NZ] [me] .*" postag_regexp="yes"/><exception regexp="yes">fois|nuit|matinée|soirée|année|semaine|journée|saison|veille|minute|seconde|heure|époque|période|suite|fin|preuve|vérité|réalité|tête|mine|main|voix|mort|bouche|larme|peur|chance|personne|gorge|jambe|porte|fenêtre|valise|arme</exception></token>
+                    <token min="0" max="2" postag="J [fe] s" postag_regexp="yes"/>
+                    <token>,</token>
+                    <token min="0" postag="A"/>
+                    <marker>
+                        <token postag="J m sp?" postag_regexp="yes"><exception postag="V.*(ind|con|sub|imp|ppa).*|P|A|C.*|J . p" postag_regexp="yes"/><exception regexp="yes">vu|dit|étant|compris|excepté|passé|attendu|donné|supposé|mis|été|eu|fait|entendu|inclus|joint|sauf|plein|hormis|ouï|censé|bas|haut|fin|court|net|droit|bon|seul|dû|pris|tenant|.*(teur|eur)|voisin|allié|candidat|favori|gardien|premier|dernier|patron</exception></token>
+                    </marker>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif ou le participe s'accorde avec « \3 ».</message>
+                <suggestion><match no="7" postag="J m sp?" postag_regexp="yes" postag_replace="J f s"/></suggestion>
+                <example correction="présente">L'entreprise, <marker>présent</marker> dans dix pays, recrute.</example>
+                <example correction="fière">La ville, <marker>fier</marker> de son passé, attire les touristes.</example>
+                <example>L'entreprise, présente dans dix pays, recrute.</example>
+                <example>La France, premier exportateur de vin, recule.</example>
+                <example>L'Allemagne, membre de l'Union, proteste.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">les|ces|nos|vos|ses|mes|leurs|des</token>
+                    <token postag="[NZ] m p" postag_regexp="yes"><exception postag="[NZ] [fe] .*" postag_regexp="yes"/><exception regexp="yes">fois|nuits|soirées|années|semaines|journées|heures|minutes|jours|mois|ans|siècles|matins|soirs|yeux|mains|bras|jambes|cheveux|poings|pieds|dents|larmes|lèvres|épaules|portes|valises|armes|mots|gens</exception></token>
+                    <token min="0" max="2" postag="J [me] p" postag_regexp="yes"/>
+                    <token>,</token>
+                    <token min="0" postag="A"/>
+                    <marker>
+                        <token postag="V.* ppa m s" postag_regexp="yes"><exception regexp="yes">vu|dit|étant|compris|excepté|passé|attendu|donné|supposé|mis|été|eu|fait|entendu|inclus|joint|sauf|plein|hormis|ouï|censé|bas|haut|fin|court|net|droit|bon|seul|dû|pris|tenant</exception></token>
+                    </marker>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif ou le participe s'accorde avec « \3 ».</message>
+                <suggestion><match no="7" postag="(V.* ppa) m s" postag_regexp="yes" postag_replace="$1 m p"/></suggestion>
+                <example correction="battus">Les joueurs, <marker>battu</marker> en finale, rentrent au pays.</example>
+                <example>Les joueurs, battus en finale, rentrent au pays.</example>
+                <example>Les yeux fermés, allongé sur le lit, il rêve.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token postag="SENT_START"/>
+                    <token regexp="yes">les|ces|nos|vos|ses|mes|leurs|des</token>
+                    <token postag="[NZ] f p" postag_regexp="yes"><exception postag="[NZ] [me] .*" postag_regexp="yes"/><exception regexp="yes">fois|nuits|soirées|années|semaines|journées|heures|minutes|jours|mois|ans|siècles|matins|soirs|yeux|mains|bras|jambes|cheveux|poings|pieds|dents|larmes|lèvres|épaules|portes|valises|armes|mots|gens</exception></token>
+                    <token min="0" max="2" postag="J [fe] p" postag_regexp="yes"/>
+                    <token>,</token>
+                    <token min="0" postag="A"/>
+                    <marker>
+                        <token postag="V.* ppa m s" postag_regexp="yes"><exception regexp="yes">vu|dit|étant|compris|excepté|passé|attendu|donné|supposé|mis|été|eu|fait|entendu|inclus|joint|sauf|plein|hormis|ouï|censé|bas|haut|fin|court|net|droit|bon|seul|dû|pris|tenant</exception></token>
+                    </marker>
+                    <token postag="P|P\+D.*" postag_regexp="yes"/>
+                </pattern>
+                <message>L'adjectif ou le participe s'accorde avec « \3 ».</message>
+                <suggestion><match no="7" postag="(V.* ppa) m s" postag_regexp="yes" postag_replace="$1 f p"/></suggestion>
+                <example correction="élues">Les conseillères, <marker>élu</marker> en mars, protestent.</example>
+                <example>Les conseillères, élues en mars, protestent.</example>
+            </rule>
+        </rulegroup>
     </category>
     <category id="CAT_TYPOGRAPHIE" name="Typographie" type="typographical">
         <rule id="QUART_DHEURE" name="quart d'heure">
@@ -120299,6 +121378,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <message>Ces deux mots sont unifiés pour former ce mot.</message>
                 <suggestion>entr\3</suggestion>
                 <example correction="entraide">Ils favorisent l'<marker>entre-aide</marker>.</example>
+            </rule>
+            <!-- no hyphen: coup franc, bras de fer, mise à jour -->
+            <rule>
+                <regexp>(?&lt;![-\p{L}])(rouleaux?(?=-compresseurs?\b)|coups?(?=-francs?\b)|cartons?(?=-(?:rouge|jaune)s?\b)|premi(?:er|ère)s?(?=-ministres?\b)|buts?(?=-contre\b)|points?(?=-faibles?\b|-forts?\b)|matchs?(?=-nuls?\b)|tirs?(?=-cadrés?\b))-(\p{L}+)(?![-\p{L}])</regexp>
+                <message>Cette expression s'écrit sans trait d'union.</message>
+                <suggestion>\1 \2</suggestion>
+                <example correction="rouleau compresseur">Le <marker>rouleau-compresseur</marker> est en panne.</example>
+                <example correction="coup franc">Il a tiré un <marker>coup-franc</marker>.</example>
+                <example correction="Premier ministre">Le <marker>Premier-ministre</marker> a parlé.</example>
+                <example>Le rouleau compresseur est en panne.</example>
+            </rule>
+            <rule>
+                <regexp>(?&lt;![-\p{L}])(bras(?=-de-fer\b)|mises?(?=-(?:à-jour|en-place|en-scène|en-œuvre|en-oeuvre)\b)|prises?(?=-de-(?:risques?|conscience|position|parole)\b)|points?(?=-de-vue\b)|passes?(?=-en-retrait\b))-(\p{L}+)-(\p{L}+)(?![-\p{L}])</regexp>
+                <message>Cette expression s'écrit sans trait d'union.</message>
+                <suggestion>\1 \2 \3</suggestion>
+                <example correction="bras de fer">Le <marker>bras-de-fer</marker> continue.</example>
+                <example correction="mise à jour">Une <marker>mise-à-jour</marker> est prévue.</example>
+                <example>Le bras de fer continue.</example>
             </rule>
         </rulegroup>
         <rule id="CEST_A_DIRE" name="c'est à dire">
@@ -124819,6 +125916,69 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             <example correction="…">Il viendra<marker>...</marker></example>
             <example correction="…">Il viendra<marker>...</marker> peut-être demain.</example>
         </rule>
+        <!-- French quotation marks -->
+        <rulegroup id="GUILLEMETS_FRANCAIS" name="guillemets droits ou anglais → guillemets français" default="off">
+            <rule>
+                <regexp mark="1">(?&lt;!«[^»]{0,400})(?&lt;![^\s(\[’'—–-])("[ \u00a0\u202f]*)(?=[^"«»]*[^"«»\s][ \u00a0\u202f]*"(?!\p{L}))</regexp>
+                <message>Le guillemet français ouvrant « semble plus approprié.</message>
+                <suggestion>«&#x00A0;</suggestion>
+                <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné."</example>
+                <example correction="«&#x00A0;">Il a dit : <marker>" </marker>Nous avons gagné "</example>
+                <example>Un écran de 15" et un autre de 17" sont en vente.</example>
+                <example>Il a dit : « Nous avons gagné. »</example>
+                <example>« Il a dit "non" », raconte-t-elle.</example>
+            </rule>
+            <rule>
+                <regexp mark="1">(?&lt;!«[^»]{0,400})(?&lt;![^\s(\[’'—–-])"[ \u00a0\u202f]*[^"«»\s](?:[^"«»]*?[^"«»\s])?([ \u00a0\u202f]*")(?!\p{L})</regexp>
+                <message>Le guillemet français fermant » semble plus approprié.</message>
+                <suggestion>&#x00A0;»</suggestion>
+                <example correction="&#x00A0;»">Il a dit : "Nous avons gagné.<marker>"</marker></example>
+                <example correction="&#x00A0;»">Il a dit : " Nous avons gagné<marker> "</marker>.</example>
+            </rule>
+            <rule>
+                <!-- quotation over several sentences: only one mark in the sentence -->
+                <regexp mark="1">^[^"«»]*(?&lt;![^\s(\[’'—–-])("[ \u00a0\u202f]*)(?=\p{L})[^"«»]*$</regexp>
+                <message>Le guillemet français ouvrant « semble plus approprié.</message>
+                <suggestion>«&#x00A0;</suggestion>
+                <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné.</example>
+            </rule>
+            <rule>
+                <regexp mark="1">^[^"«»]*[\p{L}.!?…]("(?=[\s.,;:!?)]|$)|[ \u00a0\u202f]+"(?=\s*(?:[.,;:!?)]|$)))[^"«»]*$</regexp>
+                <message>Le guillemet français fermant » semble plus approprié.</message>
+                <suggestion>&#x00A0;»</suggestion>
+                <example correction="&#x00A0;»">Et nous sommes fiers<marker>"</marker>, a-t-il ajouté.</example>
+                <example correction="&#x00A0;»">Et nous sommes fiers<marker> "</marker>, a-t-il ajouté.</example>
+                <example>Le principe est de " s'ingérer dans la lutte.</example>
+            </rule>
+            <rule>
+                <!-- “…” outside a quotation opened by « -->
+                <regexp mark="1">^[^«»]*?(“[ \u00a0\u202f]*)[^«»]*$</regexp>
+                <message>Les guillemets français « » semblent plus appropriés.</message>
+                <suggestion>«&#x00A0;</suggestion>
+                <example correction="«&#x00A0;">Il a dit <marker>“</marker>bonjour” à tous.</example>
+                <example>« Il m'a dit “bonjour” hier. »</example>
+            </rule>
+            <rule>
+                <regexp mark="1">^[^«»]*?“[^”«»]*?([ \u00a0\u202f]*”)[^«»]*$</regexp>
+                <message>Les guillemets français « » semblent plus appropriés.</message>
+                <suggestion>&#x00A0;»</suggestion>
+                <example correction="&#x00A0;»">Il a dit “bonjour<marker>”</marker> à tous.</example>
+            </rule>
+            <rule>
+                <!-- « opening, " closing -->
+                <regexp mark="1">«[^«»"]*[^«»"\s]([ \u00a0\u202f]*")(?=[\s.,;:!?)]|$)[^"»]*$</regexp>
+                <message>Le guillemet français fermant » semble plus approprié.</message>
+                <suggestion>&#x00A0;»</suggestion>
+                <example correction="&#x00A0;»">Il a dit : « Nous avons gagné<marker>"</marker>.</example>
+            </rule>
+            <rule>
+                <!-- " opening, » closing -->
+                <regexp mark="1">^[^"«»]*(?&lt;![^\s(\[])("[ \u00a0\u202f]*)(?=\p{L})[^"«»]*»</regexp>
+                <message>Le guillemet français ouvrant « semble plus approprié.</message>
+                <suggestion>«&#x00A0;</suggestion>
+                <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné ».</example>
+            </rule>
+        </rulegroup>
     </category>
     <category id="CAT_TOURS_CRITIQUES" name="Tours critiqués divers (barbarismes, impropriétés, solécismes, etc.)">
         <rule id="DONT_ACTE" name="donc-dont acte">
@@ -146888,6 +148048,12 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         </rulegroup>
         <rule id="VIRG_NON_TROUVEE" name="virgule non trouvée">
             <antipattern>
+                <token>mais</token>
+                <token>aussi</token>
+                <token postag="R pers suj.*|R pers obj 2 p" postag_regexp="yes"/>
+                <example>Il était fatigué, mais aussi il avait faim.</example>
+            </antipattern>
+            <antipattern>
                 <token>pronom</token>
                 <token>personnel</token>
                 <token postag="R.*" postag_regexp="yes"/>
@@ -149767,6 +150933,62 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <message>La virgule doit être omise.</message>
                 <suggestion>si</suggestion>
                 <example correction="Si"><marker>Si,</marker> tu viens, je viendrai aussi.</example>
+            </rule>
+            <!-- single comma after que -->
+            <rule>
+                <pattern>
+                    <token regexp="yes">que|qu'<exception scope="previous" regexp="yes">plus|moins|autre|autres|mieux|tel|telle|tels|telles|ainsi|même</exception></token>
+                    <marker>
+                        <token>,</token>
+                        <token regexp="yes">celle-ci|celui-ci|ceux-ci|celles-ci|celui-là|celle-là|ceux-là|celles-là|cela|ceci|ça</token>
+                    </marker>
+                    <token>,</token>
+                </pattern>
+                <message>La virgule doit être omise.</message>
+                <suggestion> \3</suggestion>
+                <example correction=" ceux-ci">Il est certain que<marker>, ceux-ci</marker>, personne ne les a vus.</example>
+                <example>Il est certain que ceux-ci, personne ne les a vus.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <token>que</token>
+                    <token skip="-1">,</token>
+                    <token regexp="yes">[,–—:]|-</token>
+                </antipattern>
+                <pattern>
+                    <token postag="V.*|J.*|C.*" postag_regexp="yes"><exception regexp="yes">plus|moins|autres?|mieux|tel(le)?s?|même</exception></token>
+                    <token>que</token>
+                    <marker>
+                        <token>,</token>
+                        <token regexp="yes">le|la|les|ce|cet|cette|ces|mon|ma|mes|ton|ta|tes|son|sa|ses|nos|notre|vos|votre|leurs?|je|tu|nous|vous</token>
+                    </marker>
+                    <token/>
+                </pattern>
+                <message>La virgule doit être omise après « que ».</message>
+                <suggestion> \4</suggestion>
+                <example correction=" le">Je pense que<marker>, le</marker> match est terminé.</example>
+                <example>Je pense que, le dimanche, les magasins sont fermés.</example>
+                <example>Je pense que le match est terminé.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <token>que</token>
+                    <token skip="-1">,</token>
+                    <token regexp="yes">[,–—:]|-</token>
+                </antipattern>
+                <pattern>
+                    <token postag="V.*|J.*|C.*" postag_regexp="yes"><exception regexp="yes">plus|moins|autres?|mieux|tel(le)?s?|même</exception></token>
+                    <marker>
+                        <token>que</token>
+                        <token>,</token>
+                        <token regexp="yes">ils?|elles?|on|une?</token>
+                    </marker>
+                    <token/>
+                </pattern>
+                <message>La virgule doit être omise après « que ».</message>
+                <suggestion>qu'\4</suggestion>
+                <example correction="qu'il">Je crois <marker>que, il</marker> va gagner.</example>
+                <example>Je crois que, s'il joue, il va gagner.</example>
             </rule>
         </rulegroup>
         <rulegroup id="VIRGULE_DEBUT_DE_PHRASE" name="virgule début de phrase">
