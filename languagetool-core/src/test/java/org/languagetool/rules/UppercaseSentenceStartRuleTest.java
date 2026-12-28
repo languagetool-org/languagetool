@@ -79,21 +79,28 @@ public class UppercaseSentenceStartRuleTest {
     assertEquals(1, matches9.length);
   }
   
+  // a rule for which sentences starting with "x" are exceptions
+  private final UppercaseSentenceStartRule ruleWithException = new UppercaseSentenceStartRule(TestTools.getEnglishMessages(),
+          TestTools.getDemoLanguage(), null, null) {
+    @Override
+    protected boolean isException(AnalyzedTokenReadings[] tokens, int tokenIdx) {
+      return tokens[tokenIdx].getToken().equals("x");
+    }
+  };
+
   @Test
   public void testSentencesAfterExceptionAreChecked() throws IOException {
-    UppercaseSentenceStartRule ruleWithException = new UppercaseSentenceStartRule(TestTools.getEnglishMessages(),
-            TestTools.getDemoLanguage(), null, null) {
-      @Override
-      protected boolean isException(AnalyzedTokenReadings[] tokens, int tokenIdx) {
-        return tokens[tokenIdx].getToken().equals("x");
-      }
-    };
     RuleMatch[] matches = ruleWithException.match(lt.analyzeText("x is an exception. this is wrong."));
     assertEquals(1, matches.length);
     assertEquals(19, matches[0].getFromPos());
     assertEquals(23, matches[0].getToPos());
-    // the exception sentence still counts as the previous one, e.g. when it ends with ";":
-    assertEquals(0, ruleWithException.match(lt.analyzeText("x is an exception;\n\nthis continues it.")).length);
+  }
+
+  @Test
+  public void testExceptionSentenceKeepsPreviousPunctuation() throws IOException {
+    // the exception sentence still counts as the previous one: after ";" a lowercase start is fine
+    RuleMatch[] matches = ruleWithException.match(lt.analyzeText("x is an exception;\n\nthis continues it."));
+    assertEquals(0, matches.length);
   }
 
   private void assertGood(String  s) throws IOException {
