@@ -135,11 +135,6 @@ public class UppercaseSentenceStartRule extends TextLevelRule {
         matchTokenPos = 3;
       }
 
-      if (isException(tokens, matchTokenPos)) {
-        pos += sentence.getCorrectedTextLength();
-        continue;
-      }
-
       String checkToken = firstToken;
       if (thirdToken != null) {
         checkToken = thirdToken;
@@ -153,7 +148,7 @@ public class UppercaseSentenceStartRule extends TextLevelRule {
         lastToken = tokens[tokens.length - 2].getToken();
       }
 
-      boolean preventError = false;
+      boolean preventError = isException(tokens, matchTokenPos);
       if (lastParagraphString.equals(",") || lastParagraphString.equals(";")) {
         preventError = true;
       }

@@ -92,6 +92,8 @@ public class UppercaseSentenceStartRuleTest {
     assertEquals(1, matches.length);
     assertEquals(19, matches[0].getFromPos());
     assertEquals(23, matches[0].getToPos());
+    // the exception sentence still counts as the previous one, e.g. when it ends with ";":
+    assertEquals(0, ruleWithException.match(lt.analyzeText("x is an exception;\n\nthis continues it.")).length);
   }
 
   private void assertGood(String  s) throws IOException {
