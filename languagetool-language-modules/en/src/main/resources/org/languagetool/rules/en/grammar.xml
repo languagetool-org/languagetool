@@ -14256,6 +14256,13 @@ USA
             </rule>
             <rule><!-- [2] -->
                 <antipattern>
+                    <token postag="SENT_START|VB.*" postag_regexp="yes"/>
+                    <token regexp="yes">the|an?|this|that|my|your|his|her|its|our|their</token>
+                    <token regexp="yes" min="0">new|current|existing|proposed</token>
+                    <token>systems</token>
+                    <token>architecture</token>
+                </antipattern>
+                <antipattern>
                     <token regexp="yes" inflected="yes">include|use</token>
                     <token postag="P?DT" postag_regexp="yes" />
                     <token postag="NNS" />
@@ -14298,6 +14305,11 @@ USA
                 <url>https://languagetool.org/insights/post/possessive-apostrophe/</url>
                 <short>Possible typo</short>
                 <example correction="presidents'|president's">This is a transcript of the <marker>presidents</marker> speech.</example>
+                <example>We reviewed the systems architecture.</example>
+                <example>The engineers are testing the new systems architecture.</example>
+                <example>We reviewed our systems architecture.</example>
+                <example type="incorrect">We checked both <marker>systems</marker> architecture.</example>
+                <example type="incorrect">We checked the numerous <marker>systems</marker> architecture.</example>
                 <example correction="add-ons'|add-on's">Some users were confused about the <marker>add-ons</marker> functionality.</example><!-- (\p{Ll} does not include the hyphen character -->
                 <example correction="days'|day's">In the old <marker>days</marker> friendship, we had some fun, but it's all gone now.</example><!-- https://forum.languagetool.org/t/en-possible-false-positive-2020-02-11/5368 -->
                 <example correction="players'|player's">The caddie then gets the <marker>players</marker> yardage (either with a laser, course kn...</example>
