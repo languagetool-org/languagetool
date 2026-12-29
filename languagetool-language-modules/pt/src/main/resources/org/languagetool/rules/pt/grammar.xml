@@ -36311,26 +36311,39 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <token postag='AQ.+' postag_regexp='yes' min='0' max='2'/>
                 <token regexp='yes'>destaque|relevo|honra|prestígio</token>
             </antipattern>
+            <antipattern>
+                <token inflected='yes'>tomar</token>
+                <token>lugar</token>
+                <token>de</token>
+                <token regexp='yes'>primeiro|segundo</token>
+                <token>plano</token>
+            </antipattern>
             <pattern>
-                <token regexp='yes' inflected='yes'>acontecimento|assembleia|cerimónia|cerimônia|competição|concerto|conferência|congresso|debate|encontro|espetáculo|evento|exposição|festival|manifestação|reunião|seminário|sessão|torneio</token>
+                <token regexp='yes' inflected='yes'>acontecimento|assembleia|batizado|casamento|celebração|cerimónia|cerimônia|competição|concerto|conferência|congresso|convenção|debate|eleição|encontro|entrevista|espetáculo|evento|exposição|feira|festival|festa|inauguração|jogo|manifestação|palestra|reunião|seminário|sessão|torneio|votação</token>
                 <token postag='AQ.+' postag_regexp='yes' min='0' max='2'/>
+                <token regexp='yes' inflected='yes' min='0'>ir|poder|dever</token>
                 <marker>
                     <token inflected='yes'>tomar</token>
                 </marker>
                 <token>lugar</token>
             </pattern>
             <message>Quando se refere à realização de um acontecimento, prefira a expressão &quot;ter lugar&quot;.</message>
-            <suggestion><match no='3' postag='V.+' postag_regexp='yes'>ter</match></suggestion>
+            <suggestion><match no='4' postag='V.+' postag_regexp='yes'>ter</match></suggestion>
             <example correction="terá">O evento <marker>tomará</marker> lugar em Lisboa.</example>
             <example correction="teve">A conferência <marker>tomou</marker> lugar ontem.</example>
             <example correction="terão">Os concertos <marker>tomarão</marker> lugar em janeiro.</example>
             <example correction="terá">A reunião <marker>tomará</marker> lugar de manhã.</example>
             <example correction="terá">O evento anual <marker>tomará</marker> lugar em Lisboa.</example>
             <example correction="terá">O congresso científico internacional <marker>tomará</marker> lugar em Lisboa.</example>
+            <example correction="terá">O casamento <marker>tomará</marker> lugar em Lisboa.</example>
+            <example correction="ter">O evento vai <marker>tomar</marker> lugar em Lisboa.</example>
+            <example correction="ter">A reunião poderá <marker>tomar</marker> lugar amanhã.</example>
+            <example correction="ter">O congresso anual deverá <marker>tomar</marker> lugar no Porto.</example>
             <example>O presidente tomou lugar à mesa.</example>
             <example>Os convidados tomaram lugar na sala.</example>
             <example>O festival tomou lugar de destaque na programação cultural.</example>
             <example>O festival tomou lugar de grande destaque na programação cultural.</example>
+            <example>O festival tomou lugar de primeiro plano na cultura local.</example>
             <example>O evento terá lugar em Lisboa.</example>
         </rule>
 
