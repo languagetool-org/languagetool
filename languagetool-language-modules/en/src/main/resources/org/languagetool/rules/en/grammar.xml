@@ -85769,6 +85769,11 @@ USA
                 <example correction="prioritize|prioritise">I would <marker>priorities</marker> this task.</example>
             </rule>
             <rule>
+                <antipattern>
+                    <token inflected="yes" regexp="yes">make|let|have|help|hear|see|watch</token>
+                    <token>her</token>
+                    <token regexp="yes">apologi[sz]e|prioriti[sz]e|categori[sz]e</token>
+                </antipattern>
                 <pattern>
                     <token regexp="yes">the|an?|my|his|her|y?our|their|no</token>
                     <marker>
@@ -85777,6 +85782,11 @@ USA
                 </pattern>
                 <message>The word "\2" is a noun. Did you mean <suggestion><match no="2" regexp_match="(?i)i[sz]e$" regexp_replace="y" /></suggestion>?</message>
                 <example correction="apology">I owe you an <marker>apologize</marker>.</example>
+                <example correction="apology">I accepted her <marker>apologise</marker>.</example>
+                <example>The teacher made her apologise.</example>
+                <example>They let her apologize before the meeting started.</example>
+                <example>We heard her apologise to the whole class.</example>
+                <example>Please help her prioritise her tasks.</example>
             </rule>
         </rulegroup>
         <rulegroup id="BENTS_BENDS" name="She bents (bends)">
