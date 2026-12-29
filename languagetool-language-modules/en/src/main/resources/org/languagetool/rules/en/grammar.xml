@@ -59115,6 +59115,14 @@ USA
         </rule>
         <rule id="THE_NN_AND_THE_NN" name="the ... and the ... is (are)">
             <antipattern>
+                <token postag="SENT_START"/>
+                <token chunk="B-NP-singular"/>
+                <token chunk="I-NP-singular" min="0"/>
+                <token chunk="E-NP-singular"/>
+                <token>between</token>
+                <token>the</token>
+            </antipattern>
+            <antipattern>
                 <token postag="VBG"/>
                 <token chunk_re="B-NP-.*"/>
                 <token chunk_re="I-NP-.*" min="0"/>
@@ -59148,6 +59156,9 @@ USA
             </pattern>
             <message>Did you mean <suggestion>are</suggestion>?</message>
             <example correction='are'>The plane and the train <marker>is</marker> fast.</example>
+            <example>The gap between the door and the wall is tiny.</example>
+            <example>That path between the hill and the lake is dangerous.</example>
+            <example correction="are">The gaps in the fence between the door and the wall <marker>is</marker> tiny.</example>
             <example>The main character of the animated cartoon The Ant and the Aardvark is a blue aardvark voiced by John Byner.</example>
             <example>...the circle is the former and the latter is called a disk.</example><!-- Regression 2020-07-02 -->
         </rule>
