@@ -125919,7 +125919,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- French quotation marks -->
         <rulegroup id="GUILLEMETS_FRANCAIS" name="guillemets droits ou anglais → guillemets français" default="off">
             <rule>
-                <regexp mark="1">(?&lt;!«[^»]{0,400})(?&lt;![^\s(\[’'—–-])("[ \u00a0\u202f]*)(?=[^"«»]*[^"«»\s][ \u00a0\u202f]*"(?!\p{L}))</regexp>
+                <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;![^\s(\[’'—–-])("[ \u00a0\u202f]*)(?=[^"«»]*[^"«»\s][ \u00a0\u202f]*"(?!\p{L}))</regexp>
                 <message>Le guillemet français ouvrant « semble plus approprié.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné."</example>
@@ -125929,7 +125929,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>« Il a dit "non" », raconte-t-elle.</example>
             </rule>
             <rule>
-                <regexp mark="1">(?&lt;!«[^»]{0,400})(?&lt;![^\s(\[’'—–-])"[ \u00a0\u202f]*[^"«»\s](?:[^"«»]*?[^"«»\s])?([ \u00a0\u202f]*")(?!\p{L})</regexp>
+                <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;![^\s(\[’'—–-])"[ \u00a0\u202f]*[^"«»\s](?:[^"«»]*?[^"«»\s])?([ \u00a0\u202f]*")(?!\p{L})</regexp>
                 <message>Le guillemet français fermant » semble plus approprié.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit : "Nous avons gagné.<marker>"</marker></example>
@@ -125952,7 +125952,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <!-- “…” outside a quotation opened by « -->
-                <regexp mark="1">(?&lt;!«[^»]{0,400})(“[ \u00a0\u202f]*)(?![^«»]*»)</regexp>
+                <regexp mark="1">(?=“)(?&lt;!«[^»]{0,2000})(“[ \u00a0\u202f]*)(?![^«»]*»)</regexp>
                 <message>Les guillemets français « » semblent plus appropriés.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit <marker>“</marker>bonjour” à tous.</example>
@@ -125960,7 +125960,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
                 <example>« Il m'a dit “bonjour” hier. »</example>
             </rule>
             <rule>
-                <regexp mark="1">(?:(?&lt;!«[^»]{0,400})“[^“”«»]*?|^[^“”«»]*[^“”«»\d\s](?=[ \u00a0\u202f]*”(?:[\s.,;:!?)]|$)))([ \u00a0\u202f]*”)(?![^«»]*»)</regexp>
+                <regexp mark="1">(?:(?=“)(?&lt;!«[^»]{0,2000})“[^“”«»]*?|^[^“”«»]*[^“”«»\d\s](?=[ \u00a0\u202f]*”(?:[\s.,;:!?)]|$)))([ \u00a0\u202f]*”)(?![^«»]*»)</regexp>
                 <message>Les guillemets français « » semblent plus appropriés.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit “bonjour<marker>”</marker> à tous.</example>
@@ -125970,19 +125970,22 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <!-- « opening, " or ” closing -->
-                <regexp mark="1">«[^«»"“”]*[^«»"“”\s]([ \u00a0\u202f]*["”])(?=[\s.,;:!?)]|$)[^"“”»]*$</regexp>
+                <regexp mark="1">«[^"“”«»]*(?:“[^"“”«»]*”[^"“”«»]*)*(?&lt;![\s\u00a0\u202f«])([ \u00a0\u202f]*["”])(?=[\s.,;:!?)]|$)[^"“”»]*(?:“[^"“”»]*”[^"“”»]*)*$</regexp>
                 <message>Le guillemet français fermant » semble plus approprié.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit : « Nous avons gagné<marker>"</marker>.</example>
                 <example correction="&#x00A0;»">Il a dit : « Nous avons gagné<marker>”</marker>.</example>
+                <example correction="&#x00A0;»">« Il dit “oui” hier<marker>"</marker>.</example>
             </rule>
             <rule>
                 <!-- " or “ opening, » closing -->
-                <regexp mark="1">^[^"“”«»]*(?&lt;![^\s(\[])(["“][ \u00a0\u202f]*)(?=\p{L})[^"“”«»]*»</regexp>
+                <regexp mark="1">^[^"“”«»]*(?:“[^"“”«»]*”[^"“”«»]*)*(?&lt;![^\s(\[])(["“][ \u00a0\u202f]*)(?=[\p{L}\p{N}])[^"“”«»]*(?:“[^"“”«»]*”[^"“”«»]*)*»</regexp>
                 <message>Le guillemet français ouvrant « semble plus approprié.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné ».</example>
                 <example correction="«&#x00A0;">Il a dit : <marker>“</marker>Nous avons gagné ».</example>
+                <example correction="«&#x00A0;">Il a dit : <marker>“</marker>3 jours ».</example>
+                <example correction="«&#x00A0;"><marker>"</marker>Il dit “oui” hier ».</example>
             </rule>
         </rulegroup>
     </category>
