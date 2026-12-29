@@ -36321,24 +36321,24 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='TRADUZIR_EM_PARA' name="❓ Traduzir em/para">
-            <!-- Created by Marco A.G.Pinto, Portuguese rule 2023-01-18 (Checked/Enhanced) (25-JUL-2022+) -->
-            <!--
-      Temos de traduzir em inglês. → Temos de traduzir para inglês.
-      -->
+        <rule id='TRADUZIR_EM_PARA' name="🤵 Regência verbal: 'traduzir em' → 'traduzir para'" tone_tags='formal'>
+            <!-- Revised by ChatGPT 6.2 -->
             <pattern>
                 <token inflected='yes'>traduzir</token>
                 <marker>
                     <token>em</token>
                 </marker>
-                <and>
-                    <token postag='AQ0MS0|NCMS000' postag_regexp='yes'/>
-                    <token regexp="yes">&languages;</token>
-                </and>
+                <token postag='AQ0MS0|NCMS000' postag_regexp='yes' regexp='yes'>&languages;</token>
             </pattern>
-            <message>Possível confusão de termos.</message>
+            <message>Para indicar a língua de destino de uma tradução, prefira a preposição &quot;para&quot;.</message>
             <suggestion>para</suggestion>
             <example correction="para">Temos de traduzir <marker>em</marker> inglês.</example>
+            <example correction="para">O documento foi traduzido <marker>em</marker> português.</example>
+            <example correction="para">Traduziram <marker>em</marker> francês.</example>
+            <example>Temos de traduzir para inglês.</example>
+            <example>O documento foi traduzido do inglês para português.</example>
+            <example>Temos de traduzir em simultâneo.</example>
+            <example>O documento foi traduzido em Lisboa.</example>
         </rule>
 
 
