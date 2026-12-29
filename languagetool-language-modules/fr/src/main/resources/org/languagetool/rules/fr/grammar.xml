@@ -95,10 +95,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
     <!ENTITY quot_start "(?&#38;lt;![^\s(\[’'“«—–-])">
     <!ENTITY quot_curly_flat "“&quot_text;”">
     <!ENTITY quot_straight_flat "&quot_start;&#34;&quot_text;&#34;">
-    <!ENTITY quot_curly "“&quot_text;(?:(?:&quot_straight_flat;)&quot_text;)*”">
-    <!ENTITY quot_straight "&quot_start;&#34;&quot_text;(?:(?:&quot_curly_flat;)&quot_text;)*&#34;">
-    <!ENTITY quot_french "«&quot_text;(?:(?:&quot_curly_flat;|&quot_straight_flat;)&quot_text;)*»">
-    <!ENTITY quot_any "(?:&quot_start;&#34;|[“«])&quot_text;(?:(?:&quot_curly_flat;)&quot_text;)*[&#34;”»]|[“«]&quot_text;(?:&quot_straight_flat;&quot_text;)+[”»]">
+    <!ENTITY quot_curly "“&quot_text;(?:(?:&quot_straight_flat;|(?&#38;lt;=\d)&#34;)&quot_text;)*”">
+    <!ENTITY quot_straight "&quot_start;&#34;&quot_text;(?:(?:&quot_curly_flat;|(?&#38;lt;=\d)”)&quot_text;)*&#34;">
+    <!ENTITY quot_french "«&quot_text;(?:(?:&quot_curly_flat;|&quot_straight_flat;|(?&#38;lt;=\d)”|(?&#38;lt;=\d)&#34;)&quot_text;)*»">
+    <!ENTITY quot_any "&quot_start;&#34;&quot_text;(?:(?:&quot_curly_flat;|(?&#38;lt;=\d)”)&quot_text;)*[&#34;»]|“&quot_text;(?:(?:&quot_straight_flat;|(?&#38;lt;=\d)&#34;)&quot_text;)*[”»]|«(?:&quot_text;(?:(?:&quot_curly_flat;|(?&#38;lt;=\d)”)&quot_text;)*&#34;|&quot_text;(?:(?:&quot_curly_flat;|&quot_straight_flat;|(?&#38;lt;=\d)&#34;)&quot_text;)*”|&quot_text;(?:(?:&quot_curly_flat;|&quot_straight_flat;|(?&#38;lt;=\d)”|(?&#38;lt;=\d)&#34;)&quot_text;)*»)">
     <!ENTITY presidents "Washington|Adams|Jefferson|Madison|Monroe|Jackson|Buren|Harrison|Tyler|Polk|Eisenhower|Kennedy|Johnson|Nixon|Ford|Carter|Reagan|Bush|Clinton|Obama|Trump|Biden">
     ]>
 <rules lang="fr" xsi:noNamespaceSchemaLocation="../../../../../../../../../languagetool-core/src/main/resources/org/languagetool/rules/rules.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xs="http://www.w3.org/2001/XMLSchema">
@@ -125929,17 +125929,18 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
         <!-- French quotation marks -->
         <rulegroup id="GUILLEMETS_FRANCAIS" name="guillemets droits ou anglais → guillemets français" default="off">
             <rule>
-                <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;!“[^”]{0,2000})&quot_start;("&quot_sp;)&quot_text;(?:(?:&quot_curly;|&quot_french;)&quot_text;)*(?&lt;=[^\s"\u00a0\u202f])&quot_sp;"(?!\p{L})(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*»)</regexp>
+                <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;!“[^”]{0,2000})&quot_start;("&quot_sp;)&quot_text;(?:(?:&quot_curly;|&quot_french;|(?&lt;=\d)”)&quot_text;)*(?&lt;=[^\s"\u00a0\u202f])&quot_sp;"(?!\p{L})(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)”|(?&lt;=\d)")&quot_text;)*»)</regexp>
                 <message>Le guillemet français ouvrant « semble plus approprié.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné."</example>
                 <example correction="«&#x00A0;">Il a dit : <marker>" </marker>Nous avons gagné "</example>
+                <example correction="«&#x00A0;">Il dit : <marker>"</marker>Un écran de 15” est en vente."</example>
                 <example>Un écran de 15" et un autre de 17" sont en vente.</example>
                 <example>Il a dit : « Nous avons gagné. »</example>
                 <example>« Il a dit "non" », raconte-t-elle.</example>
             </rule>
             <rule>
-                <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;!“[^”]{0,2000})&quot_start;"&quot_text;(?:(?:&quot_curly;|&quot_french;)&quot_text;)*(?&lt;=[^\s"\u00a0\u202f])(&quot_sp;")(?!\p{L})(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*»)</regexp>
+                <regexp mark="1">(?=")(?&lt;!«[^»]{0,2000})(?&lt;!“[^”]{0,2000})&quot_start;"&quot_text;(?:(?:&quot_curly;|&quot_french;|(?&lt;=\d)”)&quot_text;)*(?&lt;=[^\s"\u00a0\u202f])(&quot_sp;")(?!\p{L})(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)”|(?&lt;=\d)")&quot_text;)*»)</regexp>
                 <message>Le guillemet français fermant » semble plus approprié.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit : "Nous avons gagné.<marker>"</marker></example>
@@ -125962,15 +125963,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <!-- “…” outside a quotation opened by « -->
-                <regexp mark="1">(?=“)(?&lt;!«[^»]{0,2000})(?&lt;!(?:^|[\s(\[’'—–-])"[^"]{0,2000})(“&quot_sp;)(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*»|&quot_text;(?:(?:&quot_straight;)&quot_text;)*”&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*»)</regexp>
+                <regexp mark="1">(?:^|\G)[^"“«]*(?:(?:«[^»]*»|&quot_start;"[^"«»]*(?:«[^»]*»[^"«»]*)*["»]|(?&lt;=[^\s(\[’'“«—–-])"|“)[^"“«]*){0,300}?(“&quot_sp;)(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)”|(?&lt;=\d)")&quot_text;)*»|&quot_text;(?:(?:&quot_straight;|(?&lt;=\d)")&quot_text;)*”&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)”|(?&lt;=\d)")&quot_text;)*»)</regexp>
                 <message>Les guillemets français « » semblent plus appropriés.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit <marker>“</marker>bonjour” à tous.</example>
                 <example correction="«&#x00A0;">Il a dit « oui » et <marker>“</marker>non”.</example>
+                <example correction="«&#x00A0;">Il a dit "oui " puis <marker>“</marker>non”.</example>
                 <example>« Il m'a dit “bonjour” hier. »</example>
             </rule>
             <rule>
-                <regexp mark="1">(?:(?=“)(?&lt;!«[^»]{0,2000})(?&lt;!(?:^|[\s(\[’'—–-])"[^"]{0,2000})“&quot_text;(?:(?:&quot_french;|&quot_straight;)&quot_text;)*|^&quot_text;(?:(?:&quot_curly;|&quot_french;|&quot_straight;)&quot_text;)*(?&lt;=[^\d“])(?=&quot_sp;”(?=[\s.,;:!?)\]…—–-]|$)))(?&lt;![\s\u00a0\u202f])(&quot_sp;”)(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*»)</regexp>
+                <regexp mark="1">(?:(?:^|\G)[^"“«]*(?:(?:«[^»]*»|&quot_start;"[^"«»]*(?:«[^»]*»[^"«»]*)*["»]|(?&lt;=[^\s(\[’'“«—–-])"|“)[^"“«]*){0,300}?“&quot_text;(?:(?:&quot_french;|&quot_straight;|(?&lt;=\d)")&quot_text;)*|^&quot_text;(?:(?:&quot_curly;|&quot_french;|&quot_straight;)&quot_text;)*(?&lt;=[^\d“])(?=&quot_sp;”(?=[\s.,;:!?)\]…—–-]|$)))(?&lt;![\s\u00a0\u202f])(&quot_sp;”)(?!&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)”|(?&lt;=\d)")&quot_text;)*»)</regexp>
                 <message>Les guillemets français « » semblent plus appropriés.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit “bonjour<marker>”</marker> à tous.</example>
@@ -125980,7 +125982,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <!-- « opening, " or ” closing -->
-                <regexp mark="1">«(?:&quot_text;(?:(?:&quot_curly;)&quot_text;)*(?=&quot_sp;")|&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*(?=&quot_sp;”))(?&lt;![\s\u00a0\u202f«])(&quot_sp;["”])(?=[\s.,;:!?)\]…—–-]|$)(?=&quot_text;(?:(?:&quot_any;)&quot_text;)*$)</regexp>
+                <regexp mark="1">«(?:&quot_text;(?:(?:&quot_curly;|(?&lt;=\d)”)&quot_text;)*(?=&quot_sp;")|&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)")&quot_text;)*(?=&quot_sp;”))(?&lt;![\s\u00a0\u202f«])(&quot_sp;["”])(?=[\s.,;:!?)\]…—–-]|$)(?&lt;!\d["”](?=\s))(?=&quot_text;(?:(?:&quot_any;)&quot_text;)*$)</regexp>
                 <message>Le guillemet français fermant » semble plus approprié.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit : « Nous avons gagné<marker>"</marker>.</example>
@@ -125989,7 +125991,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <!-- " or “ opening, » closing -->
-                <regexp mark="1">(?:^|\G)&quot_text;(?:(?:&quot_any;)&quot_text;)*?&quot_start;(["“]&quot_sp;)(?=[\p{L}\p{N}“"«…(])(?:(?&lt;=“[ \u00a0\u202f]{0,5})&quot_text;(?:(?:&quot_curly;|&quot_straight;)&quot_text;)*|&quot_text;(?:(?:&quot_curly;)&quot_text;)*)»</regexp>
+                <regexp mark="1">(?:^|\G)&quot_text;(?:(?:&quot_any;)&quot_text;)*?&quot_start;(["“]&quot_sp;)(?=[\p{L}\p{N}“"«…(])(?:(?&lt;=“[ \u00a0\u202f]{0,5})&quot_text;(?:(?:&quot_curly;|&quot_straight;|(?&lt;=\d)")&quot_text;)*|&quot_text;(?:(?:&quot_curly;|(?&lt;=\d)”)&quot_text;)*)»</regexp>
                 <message>Le guillemet français ouvrant « semble plus approprié.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné ».</example>
