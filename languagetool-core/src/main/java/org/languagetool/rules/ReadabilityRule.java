@@ -293,9 +293,7 @@ public class ReadabilityRule extends TextLevelRule {
         nSentences++;
         if (startPos < 0 && tokens.length > 1) {
           startPos = pos + tokens[1].getStartPos();
-        }
-        if (endPos < 0 && tokens.length > MARK_WORDS) {
-          endPos = pos + tokens[MARK_WORDS].getEndPos();
+          endPos = pos + tokens[Math.min(MARK_WORDS, tokens.length - 1)].getEndPos();
         }
       }
       if (Tools.isParagraphEnd(sentences, n, lang)) {

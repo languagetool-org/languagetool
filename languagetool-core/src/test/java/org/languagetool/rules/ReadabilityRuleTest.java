@@ -74,4 +74,15 @@ public class ReadabilityRuleTest {
     assertEquals(10, rule.getAllWords());
     assertEquals(1, rule.getAllSentences());
   }
+
+  @Test
+  public void testShortSentencesAfterUrls() throws IOException {
+    String links = "https://example.org/a https://example.org/b https://example.org/c. ";
+    String sentence = "Disproportionately.";
+    String text = links + (sentence + " ").repeat(10).trim();
+    RuleMatch[] matches = rule.match(lt.analyzeText(text));
+    assertEquals(1, matches.length);
+    assertEquals(links.length(), matches[0].getFromPos());
+    assertEquals(links.length() + sentence.length(), matches[0].getToPos());
+  }
 }
