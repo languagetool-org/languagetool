@@ -125952,31 +125952,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
             </rule>
             <rule>
                 <!-- “…” outside a quotation opened by « -->
-                <regexp mark="1">^[^«»]*?(“[ \u00a0\u202f]*)[^«»]*$</regexp>
+                <regexp mark="1">(?&lt;!«[^»]{0,400})(“[ \u00a0\u202f]*)(?![^«»]*»)</regexp>
                 <message>Les guillemets français « » semblent plus appropriés.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit <marker>“</marker>bonjour” à tous.</example>
+                <example correction="«&#x00A0;">Il a dit « oui » et <marker>“</marker>non”.</example>
                 <example>« Il m'a dit “bonjour” hier. »</example>
             </rule>
             <rule>
-                <regexp mark="1">^[^«»]*?“[^”«»]*?([ \u00a0\u202f]*”)[^«»]*$</regexp>
+                <regexp mark="1">(?:(?&lt;!«[^»]{0,400})“[^“”«»]*?|^[^“”«»]*[^“”«»\d\s](?=[ \u00a0\u202f]*”(?:[\s.,;:!?)]|$)))([ \u00a0\u202f]*”)(?![^«»]*»)</regexp>
                 <message>Les guillemets français « » semblent plus appropriés.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit “bonjour<marker>”</marker> à tous.</example>
+                <example correction="&#x00A0;»">Il a dit « oui » et “non<marker>”</marker>.</example>
+                <example correction="&#x00A0;»">Et nous sommes fiers<marker>”</marker>, a-t-il ajouté.</example>
+                <example>Un écran de 15” est en vente.</example>
             </rule>
             <rule>
-                <!-- « opening, " closing -->
-                <regexp mark="1">«[^«»"]*[^«»"\s]([ \u00a0\u202f]*")(?=[\s.,;:!?)]|$)[^"»]*$</regexp>
+                <!-- « opening, " or ” closing -->
+                <regexp mark="1">«[^«»"“”]*[^«»"“”\s]([ \u00a0\u202f]*["”])(?=[\s.,;:!?)]|$)[^"“”»]*$</regexp>
                 <message>Le guillemet français fermant » semble plus approprié.</message>
                 <suggestion>&#x00A0;»</suggestion>
                 <example correction="&#x00A0;»">Il a dit : « Nous avons gagné<marker>"</marker>.</example>
+                <example correction="&#x00A0;»">Il a dit : « Nous avons gagné<marker>”</marker>.</example>
             </rule>
             <rule>
-                <!-- " opening, » closing -->
-                <regexp mark="1">^[^"«»]*(?&lt;![^\s(\[])("[ \u00a0\u202f]*)(?=\p{L})[^"«»]*»</regexp>
+                <!-- " or “ opening, » closing -->
+                <regexp mark="1">^[^"“”«»]*(?&lt;![^\s(\[])(["“][ \u00a0\u202f]*)(?=\p{L})[^"“”«»]*»</regexp>
                 <message>Le guillemet français ouvrant « semble plus approprié.</message>
                 <suggestion>«&#x00A0;</suggestion>
                 <example correction="«&#x00A0;">Il a dit : <marker>"</marker>Nous avons gagné ».</example>
+                <example correction="«&#x00A0;">Il a dit : <marker>“</marker>Nous avons gagné ».</example>
             </rule>
         </rulegroup>
     </category>
