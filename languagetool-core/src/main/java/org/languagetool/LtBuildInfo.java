@@ -29,6 +29,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.time.OffsetDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Properties;
 
 public enum LtBuildInfo {
@@ -49,7 +50,7 @@ public enum LtBuildInfo {
   private final String version;
 
   LtBuildInfo(String gitPropertiesFilePath) {
-    InputStream in = JLanguageTool.getDataBroker().getAsStream(gitPropertiesFilePath);
+    InputStream in = LtBuildInfo.class.getResourceAsStream(gitPropertiesFilePath);
     Properties gitProperties = null;
     if (in != null) {
       gitProperties = new Properties();
@@ -60,15 +61,37 @@ public enum LtBuildInfo {
       }
     }
 
-    if (gitProperties != null) {
-      OffsetDateTime offsetDateTime = OffsetDateTime.parse(gitProperties.getProperty("git.build.time"), DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXX"));
-      this.buildDate = offsetDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss Z"));
+    String buildTime = gitProperties != null ? gitProperties.getProperty("git.build.time") : null;
+    String buildDate = formatBuildTime(buildTime);
+    if (gitProperties != null && buildDate != null) {
+      this.buildDate = buildDate;
       this.shortGitId = gitProperties.getProperty("git.commit.id.abbrev");
       this.version = gitProperties.getProperty("git.build.version");
     } else {
+      if (gitProperties != null) {
+        logger.warn("Ignoring {}: no parsable git.build.time ('{}'), the file may belong to another library on the classpath",
+          gitPropertiesFilePath, buildTime);
+      }
       this.buildDate = null;
       this.shortGitId = null;
       this.version = null;
+    }
+  }
+
+  /**
+   * @return the build time as {@code yyyy-MM-dd HH:mm:ss Z}, or {@code null} if it is missing or can't be parsed
+   * @since 6.9
+   */
+  @Nullable
+  static String formatBuildTime(@Nullable String buildTime) {
+    if (buildTime == null) {
+      return null;
+    }
+    try {
+      OffsetDateTime offsetDateTime = OffsetDateTime.parse(buildTime, DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXX"));
+      return offsetDateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss Z"));
+    } catch (DateTimeParseException e) {
+      return null;
     }
   }
 }
