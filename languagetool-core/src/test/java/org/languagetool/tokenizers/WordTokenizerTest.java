@@ -78,6 +78,16 @@ public class WordTokenizerTest {
   }
 
   @Test
+  public void testEMailTokenize() {
+    assertEquals("Mail| |info@example.com| |or| |a.b@example.org|.", tokenize("Mail info@example.com or a.b@example.org."));
+    // e-mail starts or ends inside a token:
+    assertEquals("\u2709|info@example.com| |now", tokenize("\u2709info@example.com now"));
+    assertEquals("-|info@example.com| |now", tokenize("-info@example.com now"));
+    assertEquals("The| |info@example.com|-address| |is| |new", tokenize("The info@example.com-address is new"));
+    assertEquals("a@example.com|\u20ac|b@example.com|\u20ac", tokenize("a@example.com\u20acb@example.com\u20ac"));
+  }
+
+  @Test
   public void testUrlTokenize() {
     assertEquals("\"|This| |http://foo.org|.|\"", tokenize("\"This http://foo.org.\""));
     assertEquals("«|This| |http://foo.org|.|»", tokenize("«This http://foo.org.»"));
