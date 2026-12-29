@@ -36280,26 +36280,46 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- TERA terá -->
-        <rule id='CONFUSÃO_TERA_TERÁ' name="❓ tera/terá">
-            <!--      Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-03-10 (1-JAN-2022+)      -->
-            <!--
-      Ele tera problemas com isso. → Ele terá problemas com isso.
-      O Rui tera muitos problemas com o exame. → O Rui terá muitos problemas com o exame.
-      A Ana tera um sonho. → A Ana terá um sonho.
-      -->
-            <pattern>
-                <token min="0" max="1" postag='PP3.S.+' postag_regexp='yes'/>
-                <marker>
-                    <token>tera</token>
-                </marker>
-                <token min="1" max="2" postag='NC.+|AQ.+|DI.+' postag_regexp='yes'/>
-                <token postag='SPS.+|CS|CC|_PUNCT' postag_regexp='yes'/>
-            </pattern>
-            <message>Sem o acento, essa palavra é o substantivo 'tera'. Se pretende referir-se ao verbo ter no futuro, deve utilizar a forma acentuada.</message>
-            <suggestion>terá</suggestion>
-            <example correction="terá">Ele <marker>tera</marker> problemas com isso.</example>
-        </rule>
+        <rulegroup id='CONFUSÃO_TERA_TERÁ' name='❓ Confusão de formas: tera → terá' default='on'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>tera</token>
+                    </marker>
+                    <token min='0' max='2' postag='D.+|AQ.+|Z.+|CS|SPS.+' postag_regexp='yes'/>
+                    <token postag='NC.+|VMN0.+' postag_regexp='yes'/>
+                </pattern>
+                <message>Na terceira pessoa do singular do futuro do indicativo, o verbo &quot;ter&quot; escreve-se com acento agudo: &quot;terá&quot;.</message>
+                <suggestion>terá</suggestion>
+                <example correction='terá'>Ele <marker>tera</marker> problemas com isso.</example>
+                <example correction='terá'>O Rui <marker>tera</marker> muitos problemas com o exame.</example>
+                <example correction='terá'>A Ana <marker>tera</marker> um sonho.</example>
+                <example correction='terá'>Ela <marker>tera</marker> uma nova oportunidade.</example>
+                <example correction='terá'>Ele <marker>tera</marker> dificuldades financeiras.</example>
+                <example correction='terá'>Ele <marker>tera</marker> que estudar.</example>
+                <example correction='terá'>Ele <marker>tera</marker> de estudar.</example>
+                <example correction='Terá'><marker>Tera</marker> problemas com isso.</example>
+                <example correction='Terá'><marker>Tera</marker> de estudar mais.</example>
+                <example correction='Terá'><marker>Tera</marker> que trabalhar amanhã.</example>
+                <example>Ele terá problemas com isso.</example>
+                <example>Terá problemas com isso.</example>
+                <example>O prefixo tera representa um fator de um bilião.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <marker>
+                        <token>tera</token>
+                    </marker>
+                    <token postag='DI.+' postag_regexp='yes'/>
+                    <token postag='_PUNCT'/>
+                </pattern>
+                <message>Na terceira pessoa do singular do futuro do indicativo, o verbo &quot;ter&quot; escreve-se com acento agudo: &quot;terá&quot;.</message>
+                <suggestion>terá</suggestion>
+                <example correction='terá'>Ela <marker>tera</marker> uma.</example>
+                <example>Ela terá uma.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='TOMAR_TER_LUGAR' name="❓ Tomar/ter lugar">
