@@ -35754,13 +35754,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
 
             <antipattern>
-                <token skip='-1'>tanto</token>
+                <token>tanto</token>
+                <token postag='D.*|NC.*|P.*|AQ.*|SP.*|Z.*' postag_regexp='yes' skip='5'>
+                    <exception>que</exception>
+                    <exception scope='next' regexp='yes'>[,;:.!?]|mas|porém|contudo|todavia|porque</exception>
+                </token>
                 <token>quanto</token>
                 <token>muito</token>
                 <token postag='NCMS000'/>
             </antipattern>
             <antipattern>
-                <token skip='-1'>tanto</token>
+                <token>tanto</token>
+                <token postag='D.*|NC.*|P.*|AQ.*|SP.*|Z.*' postag_regexp='yes' skip='5'>
+                    <exception>que</exception>
+                    <exception scope='next' regexp='yes'>[,;:.!?]|mas|porém|contudo|todavia|porque</exception>
+                </token>
                 <token>quanto</token>
                 <token>muito</token>
                 <token regexp='yes'>de|do|da|dos|das|mais</token>
@@ -35778,6 +35786,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction='quando'>Não posso ir, <marker>quanto</marker> muito vou noutro dia.</example>
             <example correction='Quando'><marker>Quanto</marker> muito, demoraremos duas horas.</example>
             <example correction='quando'>Isso custará, <marker>quanto</marker> muito, dez euros.</example>
+            <example correction='quando'>Já esperei tanto que esperarei <marker>quanto</marker> muito mais cinco minutos.</example>
             <example>Quando muito, chegaremos amanhã.</example>
             <example>O arquivo guarda tanto documentos antigos quanto muito material recente.</example>
             <example>O projeto inclui tanto o que foi anunciado quanto muito mais.</example>
