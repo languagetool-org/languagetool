@@ -36143,43 +36143,45 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- TANTO tão -->
-        <rule id='CONFUSÃO_TANTO_TÃO_' name="❓ tanto/tão">
-            <!--      Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-05-04 (1-JAN-2022+)      -->
-            <!--
-      O que aconteceu para andares tanto carregado? → O que aconteceu para andares tão carregado?
-      -->
+        <rule id='CONFUSÃO_TANTO_TÃO_' name='❓ Confusão de termos: tanto → tão'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
             <antipattern>
-                <token inflected='yes' regexp="yes">andar|estar|ficar|ser</token>
+                <token inflected='yes' regexp='yes'>andar|estar|ficar|ser</token>
                 <marker>
                     <token>tanto</token>
                 </marker>
                 <token postag='VMP00.+' postag_regexp='yes' skip='-1'/>
                 <token>quanto</token>
-                <example>podiam ser tanto isoladas quanto agrupadas em pequenas aldeias</example>
             </antipattern>
             <antipattern>
-                <token inflected='yes' regexp="yes">andar|estar|ficar|ser</token>
+                <token inflected='yes' regexp='yes'>andar|estar|ficar|ser</token>
                 <marker>
                     <token>tanto</token>
                 </marker>
-                <token postag='VMP00.+' postag_regexp='yes' skip='-1'>
-                    <exception inflected='yes'>comparado</exception></token>
-                <token regexp='yes'>quanto|como</token>
-                <token postag_regexp='yes' postag='A.+'/>
-                <example>A propriedade pode ser tanto real como pessoal</example>
+                <token postag='VMP00.+' postag_regexp='yes' skip='-1'/>
+                <token>como</token>
+                <token min='0'>também</token>
+                <token postag='A.+|VMP00.+' postag_regexp='yes'/>
             </antipattern>
             <pattern>
-                <token inflected='yes' regexp="yes">andar|estar|ficar|ser</token>
+                <token inflected='yes' regexp='yes'>andar|estar|ficar|ser</token>
                 <marker>
                     <token>tanto</token>
                 </marker>
                 <token postag='VMP00.+' postag_regexp='yes'>
-                    <exception inflected='yes'>comparado</exception></token>
+                    <exception inflected='yes' regexp='yes'>comparar|comparad[oa]s?</exception>
+                </token>
             </pattern>
-            <message>Possível confusão de termos.</message>
+            <message>Para intensificar a característica ou o estado expresso pelo particípio seguinte, deve utilizar-se o advérbio &quot;tão&quot; em vez de &quot;tanto&quot;.</message>
             <suggestion>tão</suggestion>
-            <example correction="tão">O que aconteceu para andares <marker>tanto</marker> carregado?</example>
+            <example correction='tão'>O que aconteceu para andares <marker>tanto</marker> carregado?</example>
+            <example correction='tão'>A encomenda estava <marker>tanto</marker> danificada que foi devolvida.</example>
+            <example>O que aconteceu para andares tão carregado?</example>
+            <example>Podiam ser tanto isoladas quanto agrupadas em pequenas aldeias.</example>
+            <example>Podiam ser tanto isoladas como agrupadas em pequenas aldeias.</example>
+            <example>A proposta foi tanto discutida como também aprovada.</example>
+            <example>A propriedade pode ser tanto real como pessoal.</example>
         </rule>
 
 
