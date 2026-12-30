@@ -35763,16 +35763,36 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='QUE_QUÊ' name="❓ que/quê">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule - 2020-07-02 (2-JUL-2020+) -->
+        <rule id='QUE_QUÊ' name='❓ que/quê' default='on'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
+            <antipattern>
+                <token regexp='yes'>que|quem|como|quando|onde|qual|quais|quanto|quanta|quantos|quantas|porque</token>
+                <token>é</token>
+                <marker>
+                    <token>que</token>
+                </marker>
+                <token regexp='yes'>[!?]</token>
+            </antipattern>
+
             <pattern>
                 <marker>
                     <token>que</token>
                 </marker>
                 <token regexp='yes'>[!?]</token>
             </pattern>
-            <message>Substitua por <suggestion>quê</suggestion>.</message>
-            <example correction="quê">Mas o <marker>que</marker>?</example>
+            <message>Quando é tónico e ocorre no final de uma pergunta ou exclamação, &quot;que&quot; escreve-se com acento circunflexo.</message>
+            <suggestion>quê</suggestion>
+            <example correction='quê'>Mas o <marker>que</marker>?</example>
+            <example correction='quê'>Estás a falar de <marker>que</marker>?</example>
+            <example correction='quê'>Ele disse o <marker>que</marker>?</example>
+            <example correction='quê'>Mas <marker>que</marker>!</example>
+            <example>Mas o quê?</example>
+            <example>Estás a falar de quê?</example>
+            <example>O que aconteceu?</example>
+            <example>Quem é que?</example>
+            <example>Como é que?</example>
+            <example>O que é que?</example>
         </rule>
 
 
