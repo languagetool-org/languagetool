@@ -35750,16 +35750,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- QUANTO MUITO quando muito -->
-        <rule id='QUANTO_MUITO' name="❓ quanto/quando">
-            <!--      Created by Marco A.G.Pinto      -->
-            <pattern>
+        <rule id='QUANTO_MUITO' name='❓ quanto muito/quando muito'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
+            <antipattern>
+                <token skip='-1'>tanto</token>
                 <token>quanto</token>
                 <token>muito</token>
+                <token postag='NCMS000'/>
+            </antipattern>
+            <antipattern>
+                <token skip='-1'>tanto</token>
+                <token>quanto</token>
+                <token>muito</token>
+                <token regexp='yes'>de|do|da|dos|das|mais</token>
+            </antipattern>
+
+            <pattern>
+                <marker>
+                    <token>quanto</token>
+                </marker>
+                <token>muito</token>
             </pattern>
-            <message>Substitua por <suggestion>quando muito</suggestion>.</message>
+            <message>A locução adverbial &quot;quando muito&quot;, que significa &quot;no máximo&quot; ou &quot;na melhor das hipóteses&quot;, escreve-se com &quot;quando&quot;, não com &quot;quanto&quot;.</message>
+            <suggestion>quando</suggestion>
             <url>https://ciberduvidas.iscte-iul.pt/consultorio/perguntas/quando-muito-e-nao-quanto-muito/87</url>
-            <example correction="quando muito">Não posso ir, <marker>quanto muito</marker> vou noutro dia.</example>
+            <example correction='quando'>Não posso ir, <marker>quanto</marker> muito vou noutro dia.</example>
+            <example correction='Quando'><marker>Quanto</marker> muito, demoraremos duas horas.</example>
+            <example correction='quando'>Isso custará, <marker>quanto</marker> muito, dez euros.</example>
+            <example>Quando muito, chegaremos amanhã.</example>
+            <example>O arquivo guarda tanto documentos antigos quanto muito material recente.</example>
+            <example>O projeto inclui tanto o que foi anunciado quanto muito mais.</example>
         </rule>
 
 
