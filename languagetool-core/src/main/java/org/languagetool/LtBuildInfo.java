@@ -50,15 +50,15 @@ public enum LtBuildInfo {
   private final String version;
 
   LtBuildInfo(String gitPropertiesFilePath) {
-    InputStream in = LtBuildInfo.class.getResourceAsStream(gitPropertiesFilePath);
     Properties gitProperties = null;
-    if (in != null) {
-      gitProperties = new Properties();
-      try {
+    try (InputStream in = LtBuildInfo.class.getResourceAsStream(gitPropertiesFilePath)) {
+      if (in != null) {
+        gitProperties = new Properties();
         gitProperties.load(in);
-      } catch (IOException e) {
-        logger.warn("Failed to read {}", gitPropertiesFilePath, e);
       }
+    } catch (IOException | IllegalArgumentException e) {
+      logger.warn("Failed to read {}", gitPropertiesFilePath, e);
+      gitProperties = null;
     }
 
     String buildTime = gitProperties != null ? gitProperties.getProperty("git.build.time") : null;
