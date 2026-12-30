@@ -35909,13 +35909,87 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='RIU-ME' name="❓ riu-me/rio-me">
-            <pattern>
-                <token>riu-me</token>
-            </pattern>
-            <message>Substitua por <suggestion>rio-me</suggestion>.</message>
-            <example correction="rio-me">Eu <marker>riu-me</marker> das tuas piadas.</example>
-        </rule>
+        <rulegroup id='RIU-ME' name="❓ Conjugação verbal: riu-me/rio-me/ri-me" default='on'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 (2026-12-30) -->
+
+            <rule>
+                <pattern>
+                    <token>eu</token>
+                    <marker>
+                        <token>riu-me</token>
+                    </marker>
+                </pattern>
+                <message>Na primeira pessoa do singular, utilize &quot;rio-me&quot; no presente do indicativo ou &quot;ri-me&quot; no pretérito perfeito do indicativo.</message>
+                <suggestion>rio-me</suggestion>
+                <suggestion>ri-me</suggestion>
+                <example correction='rio-me|ri-me'>Eu <marker>riu-me</marker> das tuas piadas.</example>
+                <example>Eu rio-me das tuas piadas.</example>
+                <example>Eu ri-me das tuas piadas.</example>
+                <example>Ele riu-se das tuas piadas.</example>
+            </rule>
+
+            <rule>
+                <pattern>
+                    <token>eu</token>
+                    <token min='0'>não</token>
+                    <token>me</token>
+                    <marker>
+                        <token>riu</token>
+                    </marker>
+                </pattern>
+                <message>Na primeira pessoa do singular, utilize &quot;rio&quot; no presente do indicativo ou &quot;ri&quot; no pretérito perfeito do indicativo.</message>
+                <suggestion>rio</suggestion>
+                <suggestion>ri</suggestion>
+                <example correction='rio|ri'>Eu não me <marker>riu</marker> dessas piadas.</example>
+                <example correction='rio|ri'>Eu me <marker>riu</marker> dessas piadas.</example>
+                <example>Eu não me rio dessas piadas.</example>
+                <example>Eu não me ri dessas piadas.</example>
+                <example>Ele não se riu dessas piadas.</example>
+            </rule>
+
+            <!-- Enclisis with a bounded parenthetical expression -->
+            <rule>
+                <pattern>
+                    <token>eu</token>
+                    <token>,</token>
+                    <token regexp='yes' min='1' max='5'>\p{L}+(?:-\p{L}+)*<exception regexp='yes'>e|ou|nem|mas</exception></token>
+                    <token>,</token>
+                    <marker>
+                        <token>riu-me</token>
+                    </marker>
+                </pattern>
+                <message>Na primeira pessoa do singular, utilize &quot;rio-me&quot; no presente do indicativo ou &quot;ri-me&quot; no pretérito perfeito do indicativo.</message>
+                <suggestion>rio-me</suggestion>
+                <suggestion>ri-me</suggestion>
+                <example correction='rio-me|ri-me'>Eu, por exemplo, <marker>riu-me</marker> das tuas piadas.</example>
+                <example correction='rio-me|ri-me'>Eu, como sabes, <marker>riu-me</marker> dessas histórias.</example>
+                <example>Eu, por exemplo, rio-me das tuas piadas.</example>
+                <example>Eu, por exemplo, ri-me das tuas piadas.</example>
+                <example>Ele, por exemplo, riu-se das tuas piadas.</example>
+            </rule>
+
+            <!-- Proclisis with a bounded parenthetical expression -->
+            <rule>
+                <pattern>
+                    <token>eu</token>
+                    <token>,</token>
+                    <token regexp='yes' min='1' max='5'>\p{L}+(?:-\p{L}+)*<exception regexp='yes'>e|ou|nem|mas</exception></token>
+                    <token>,</token>
+                    <token min='0'>não</token>
+                    <token>me</token>
+                    <marker>
+                        <token>riu</token>
+                    </marker>
+                </pattern>
+                <message>Na primeira pessoa do singular, utilize &quot;rio&quot; no presente do indicativo ou &quot;ri&quot; no pretérito perfeito do indicativo.</message>
+                <suggestion>rio</suggestion>
+                <suggestion>ri</suggestion>
+                <example correction='rio|ri'>Eu, por exemplo, não me <marker>riu</marker> dessas piadas.</example>
+                <example correction='rio|ri'>Eu, por exemplo, me <marker>riu</marker> dessas piadas.</example>
+                <example>Eu, por exemplo, não me rio dessas piadas.</example>
+                <example>Eu, por exemplo, não me ri dessas piadas.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='SE_SI' name='❓ Se/Si'>
