@@ -35809,104 +35809,86 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <!-- COM MAIS REALIDADE com mais realismo -->
-        <rule id='CONFUSÃO_REALIDADE_REALISMO' name="❓ realidade/realismo">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-10-31 + 2022-11-01 (25-JUL-2022+) -->
-            <!--
-      A equação dá mais realidade aos modelos. → A equação dá mais realismo aos modelos.
-      Isto permite modelar com enorme realidade. → Isto permite modelar com enorme realismo.
-      A equação para mais realidade é esta. → A equação para mais realismo é esta.
-      A equação para maior realidade é esta. → A equação para maior realismo é esta.
+        <rulegroup id='CONFUSÃO_REALIDADE_REALISMO' name='❓ realidade/realismo'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
 
-      Added in V2 commit:
-      As equações aumentam o grau de realidade dos modelos. → As equações aumentam o grau de realismo dos modelos.
-      Há diferentes graus de realidade nos modelos. → Há diferentes graus de realismo nos modelos.
-      -->
-
-            <!-- Fix for V2 commit, antipatterns as it would generate tons of false positives. -->
-            <antipattern>
-                <token postag_regexp='yes' postag='V.+'/>
-                <token min="0" max="1" postag_regexp='no' postag='SPS00'/>
-                <token>realidade</token>
-                <example>Neblina turva e brilhante os veus que encobrem a realidade.</example>
-                <example>Eu não sei por que, mas por alguma razão ele se recusa a enxergar a realidade e a tirar conclusões lógicas.</example>
-                <example>É triste mas é a realidade.</example>
-            </antipattern>
-
-            <antipattern>
-                <token postag_regexp='no' postag='SPS00'/>
-                <token>realidade</token>
-                <token postag_regexp='yes' postag='V.+|NC.+|AQ.+'/>
-                <example>Recentemente, lançou a campanha “Menos Preconceito, Mais Índio” e o primeiro documentário em realidade virtual numa aldeia indígena: “Fogo na Floresta”.</example>
-                <example>Com 17 unidades, atualmente, a franquia levará para a feira óculos de realidade aumentada para que a pessoa se sinta dentro de um Bar do Urso já existente.</example>
-                <example>...de Realidade Estruturada, Melhor Direção de Reality Show e Melhor Edição de Imagem para Programa de Realidade Estruturada ou Competição.</example>
-            </antipattern>
-
-            <antipattern>
-                <token regexp='yes'>a|em</token>
-                <token>realidade</token>
-                <example>Olhe uma parte do filme Garota Infernal, vocês vão ver como é quase igual a realidade com a cena do filme.</example>
-                <example>Aceitamos facilmente a realidade, talvez porque intuímos que nada é real.</example>
-                <example>Aquela era a realidade.</example>
-                <example>Inspire-se e transforme seu sonho em realidade conosco.</example>
-            </antipattern>
-
-            <!-- Antipattern to fix the three sentences that Ricardo Joseh Lima said to be valid in pt-BR. -->
-            <antipattern>
-                <token postag_regexp='yes' postag='DI.+'/>
-                <token postag_regexp='yes' postag='NC.+|AQ.+|UNKNOWN'/> <!-- "UNKNOWN" because "choquezinho" doesn't have a POS -->
-                <token>de</token>
-                <token>realidade</token>
-                <example>Todos com muitas frases feitas na cabeça e nenhum senso de realidade.</example>
-                <example>...italismo FDP foi o maior feito do Lula não escreveria tanas críticas , precisa de um choquezinho de realidade das favelas!</example>
-                <example>Desejo lhe um choque de realidade.</example>
-            </antipattern>
-            <antipattern>
-                <token>não</token>
-                <token postag='V.+' postag_regexp='yes'/>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <token>realidade</token>
-                <example>Isso não é mais realidade.</example>
-            </antipattern>
-            <antipattern>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <token postag='N.+' postag_regexp='yes'/>
-                <token>e</token>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <token>realidade</token>
-                <example>Deve haver menos ficção e mais realidade.</example>
-            </antipattern>
-            <antipattern>
-                <token postag='_PUNCT|SENT_START' postag_regexp='yes'/>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <token>realidade</token>
-                <example>Mais realidade.</example>
-            </antipattern>
-            <antipattern>
-                <token regexp='yes' inflected='yes'>ter|haver|querer|oferecer|vez|ver</token>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <token>realidade</token>
+            <!-- Dar mais realismo aos modelos. -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>dar|conferir|proporcionar|atribuir</token>
+                    <token regexp='yes'>mais|menos|maior|menor</token>
+                    <marker>
+                        <token>realidade</token>
+                    </marker>
+                    <token regexp='yes'>a|ao|aos|à|às</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                </pattern>
+                <message>Neste contexto, &quot;realismo&quot; poderá ser mais adequado do que &quot;realidade&quot;.</message>
+                <suggestion>realismo</suggestion>
+                <example correction='realismo'>A equação dá mais <marker>realidade</marker> aos modelos.</example>
+                <example correction='realismo'>Esta técnica confere maior <marker>realidade</marker> às animações.</example>
                 <example>Isso tem mais realidade.</example>
-            </antipattern>
-            <antipattern>
-                <token postag='D..F.+|AQ.F.+|SPS00:D..F.+' postag_regexp='yes'/>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <token>realidade</token>
+                <example>Deve haver menos ficção e mais realidade.</example>
+            </rule>
+
+            <!-- Modelar com enorme realismo. -->
+            <rule>
+                <pattern>
+                    <token regexp='yes' inflected='yes'>modelar|simular|representar|reproduzir|recriar</token>
+                    <token postag='D.+' postag_regexp='yes' min='0' max='1'/>
+                    <token postag='NC.+' postag_regexp='yes' min='0' max='1'/>
+                    <token>com</token>
+                    <token regexp='yes'>mais|menos|maior|menor|grande|enorme|bastante</token>
+                    <marker>
+                        <token>realidade</token>
+                    </marker>
+                </pattern>
+                <message>Neste contexto, &quot;realismo&quot; poderá ser mais adequado do que &quot;realidade&quot;.</message>
+                <suggestion>realismo</suggestion>
+                <example correction='realismo'>Isto permite modelar com enorme <marker>realidade</marker>.</example>
+                <example correction='realismo'>Podemos recriar o cenário com maior <marker>realidade</marker>.</example>
+                <example correction='realismo'>Podemos simular batalhas com grande <marker>realidade</marker>.</example>
+                <example>Inspire-se e transforme seu sonho em realidade conosco.</example>
+            </rule>
+
+            <!-- Equação para maior realismo. -->
+            <rule>
+                <pattern>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                    <token>para</token>
+                    <token regexp='yes'>mais|menos|maior|menor</token>
+                    <marker>
+                        <token>realidade</token>
+                    </marker>
+                </pattern>
+                <message>Neste contexto, &quot;realismo&quot; poderá ser mais adequado do que &quot;realidade&quot;.</message>
+                <suggestion>realismo</suggestion>
+                <example correction='realismo'>A equação para mais <marker>realidade</marker> é esta.</example>
+                <example correction='realismo'>A equação para maior <marker>realidade</marker> é esta.</example>
                 <example>A maior realidade é essa.</example>
-            </antipattern>
-            <pattern>
-                <token negate='yes' regexp='yes'>quanto|e</token>
-                <token regexp='yes'>mais|menos|maior|menor</token>
-                <marker>
-                    <token>realidade</token>
-                </marker>
-            </pattern>
-            <message>Possível confusão de termos.</message>
-            <suggestion>realismo</suggestion>
-            <example correction="realismo">A equação dá mais <marker>realidade</marker> aos modelos.</example>
-            <example correction="realismo">A equação para mais <marker>realidade</marker> é esta.</example>
-            <example correction="realismo">A equação para maior <marker>realidade</marker> é esta.</example>
-        </rule>
+                <example>Isso não é mais realidade.</example>
+            </rule>
+
+            <!-- Grau de realismo dos modelos. -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>grau|graus</token>
+                    <token>de</token>
+                    <marker>
+                        <token>realidade</token>
+                    </marker>
+                    <token regexp='yes'>de|do|da|dos|das|em|no|na|nos|nas</token>
+                    <token postag='NC.+' postag_regexp='yes'/>
+                </pattern>
+                <message>Neste contexto, &quot;realismo&quot; poderá ser mais adequado do que &quot;realidade&quot;.</message>
+                <suggestion>realismo</suggestion>
+                <example correction='realismo'>As equações aumentam o grau de <marker>realidade</marker> dos modelos.</example>
+                <example correction='realismo'>Há diferentes graus de <marker>realidade</marker> nos modelos.</example>
+                <example>Desejo lhe um choque de realidade.</example>
+                <example>Ele não tem nenhum senso de realidade.</example>
+                <example>Os óculos de realidade aumentada são recentes.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='RIU-ME' name="❓ Conjugação verbal: riu-me/rio-me/ri-me" default='on'>
