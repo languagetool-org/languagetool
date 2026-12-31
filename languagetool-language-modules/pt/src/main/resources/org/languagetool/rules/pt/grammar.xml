@@ -34812,24 +34812,28 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <!-- aonde/donde → onde -->
             <rule>
                 <antipattern>
-                    <!-- Progressive construction: estar a + infinitive -->
+                    <!-- Progressive construction with motion verbs: estar a + infinitive -->
                     <token regexp='yes'>aonde|donde</token>
                     <token min='0' max='1' negate_pos='yes' postag_regexp='yes' postag='V.+'/>
                     <token inflected='yes'>estar</token>
                     <token min='0' max='1' negate_pos='yes' postag_regexp='yes' postag='V.+'/>
                     <token>a</token>
-                    <token postag_regexp='yes' postag='V.N.+'/>
+                    <token regexp='yes' inflected='yes' postag_regexp='yes' postag='V.N.+'>ir|vir|chegar|partir|sair|entrar|voltar|regressar|retornar|dirigir|deslocar|levar|trazer|seguir|viajar|voar|navegar</token>
                     <example>Aonde estás a ir?</example>
+                    <example>Donde estás a vir?</example>
                 </antipattern>
+
                 <antipattern>
-                    <!-- Progressive construction: estar + gerund -->
+                    <!-- Progressive construction with motion verbs: estar + gerund -->
                     <token regexp='yes'>aonde|donde</token>
                     <token min='0' max='1' negate_pos='yes' postag_regexp='yes' postag='V.+'/>
                     <token inflected='yes'>estar</token>
                     <token min='0' max='1' negate_pos='yes' postag_regexp='yes' postag='V.+'/>
-                    <token postag_regexp='yes' postag='V.G.+'/>
+                    <token regexp='yes' inflected='yes' postag_regexp='yes' postag='V.G.+'>ir|vir|chegar|partir|sair|entrar|voltar|regressar|retornar|dirigir|deslocar|levar|trazer|seguir|viajar|voar|navegar</token>
                     <example>Não conte para o Tom aonde estamos indo.</example>
+                    <example>Não sei donde ele está vindo.</example>
                 </antipattern>
+
                 <antipattern>
                     <!-- Origin or point of observation -->
                     <token>donde</token>
@@ -34838,6 +34842,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                     <token>,</token>
                     <example>Donde estás, consegues ver o mar?</example>
                 </antipattern>
+
                 <pattern>
                     <marker>
                         <token regexp='yes'>aonde|donde</token>
@@ -34851,6 +34856,10 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='Onde'><marker>Donde</marker> vives?</example>
                 <example correction='onde'>Não sei <marker>aonde</marker> ele mora.</example>
                 <example correction='Onde'><marker>Aonde</marker> estás?</example>
+                <example correction='onde'>Não sei <marker>aonde</marker> ele está a trabalhar.</example>
+                <example correction='onde'>Não sei <marker>aonde</marker> ele está morando.</example>
+                <example correction='Onde'><marker>Aonde</marker> estás a estudar?</example>
+                <example correction='Onde'><marker>Aonde</marker> você está dormindo?</example>
                 <example>Onde trabalhas?</example>
                 <example>De onde vens?</example>
             </rule>
