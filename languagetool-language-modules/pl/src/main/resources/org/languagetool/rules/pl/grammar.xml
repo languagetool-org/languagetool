@@ -13820,6 +13820,131 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
 						<example>Im większa, tym lepiej, o ile mi wiadomo.</example>
 						<example correction="tym">Im większa, <marker>o tyle</marker> lepiej.</example>
 				</rule>
+            <rulegroup id="JECHAC_SAMOCHOD" name="„jadę samochód” (jadę samochodem)">
+                <rule>
+                    <pattern>
+                        <token regexp="yes" inflected="yes">jechać|pojechać|przyjechać|dojechać|jeździć<exception negate_pos="yes" postag="verb:.*:(?:pri|sec):.*" postag_regexp="yes"/></token>
+                        <token min="0">do</token>
+                        <token min="0" postag="subst:sg:gen.*" postag_regexp="yes"/>
+                        <marker>
+                            <token regexp="yes" inflected="yes" postag="subst:sg:acc.*" postag_regexp="yes">samochód|autobus|pociąg|tramwaj|rower|motocykl|motor|skuter|autokar|trolejbus|taksówka|hulajnoga</token>
+                        </marker>
+                        <token><exception postag="verb:(?:inf|fin|praet|impt).*" postag_regexp="yes"/><exception regexp="yes">mi|ci|mu|jej|nam|wam|im|się|za|w|przy|po</exception></token>
+                    </pattern>
+                    <message>Nazwa środka transportu powinna być w narzędniku. Czy chodziło o <suggestion><match no="4" postag="subst:sg:inst.*" postag_regexp="yes"/></suggestion>?</message>
+                    <short>Błąd składniowy</short>
+                    <example correction="autobusem">Jadę do pracy <marker>autobus</marker>.</example>
+                    <example>Jadę do pracy autobusem.</example>
+                    <example>Jechaliśmy samochód za samochodem.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <token regexp="yes">on|ona|ono|oni|one</token>
+                        <token regexp="yes" inflected="yes">jechać|pojechać|przyjechać|dojechać|jeździć<exception negate_pos="yes" postag="verb:.*:ter:.*" postag_regexp="yes"/></token>
+                        <token min="0">do</token>
+                        <token min="0" postag="subst:sg:gen.*" postag_regexp="yes"/>
+                        <marker>
+                            <token regexp="yes" inflected="yes" postag="subst:sg:acc.*" postag_regexp="yes">samochód|autobus|pociąg|tramwaj|rower|motocykl|motor|skuter|autokar|trolejbus|taksówka|hulajnoga</token>
+                        </marker>
+                        <token><exception postag="verb:(?:inf|fin|praet|impt).*" postag_regexp="yes"/><exception regexp="yes">mi|ci|mu|jej|nam|wam|im|się|za|w|przy|po</exception></token>
+                    </pattern>
+                    <message>Nazwa środka transportu powinna być w narzędniku. Czy chodziło o <suggestion><match no="5" postag="subst:sg:inst.*" postag_regexp="yes"/></suggestion>?</message>
+                    <short>Błąd składniowy</short>
+                    <example correction="samochodem">Ona jedzie <marker>samochód</marker>.</example>
+                    <example>Ona jedzie samochodem.</example>
+                    <example>Ulicą jedzie samochód.</example>
+                </rule>
+            </rulegroup>
+            <rulegroup id="ZALOZYC_SIE_KIMS" name="„założyć się kimś” (z kimś)">
+                <rule>
+                    <pattern>
+                        <token regexp="yes" inflected="yes">założyć|zakładać</token>
+                        <marker>
+                            <token>się</token>
+                            <token postag="subst:(?:sg|pl):inst:m1.*" postag_regexp="yes" regexp="yes">(?!(?:sz|[sśzźż])[bcćdfghjklłmnńprstw]|wsp).*<exception postag="prep.*|adv.*|subst:.*:(?:nom|gen|dat|acc).*" postag_regexp="yes"/></token>
+                        </marker>
+                    </pattern>
+                    <message>Zakładamy się „z” kimś. Czy chodziło o <suggestion>\2 z \3</suggestion>?</message>
+                    <short>Brak przyimka</short>
+                    <example correction="się z kumplami">Założyłem <marker>się kumplami</marker>, że wygram.</example>
+                    <example>Założyłem się z kumplami, że wygram.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <token regexp="yes" inflected="yes">założyć|zakładać</token>
+                        <marker>
+                            <token>się</token>
+                            <token postag="subst:(?:sg|pl):inst:m1.*" postag_regexp="yes" regexp="yes">(?:(?:sz|[sśzźż])[bcćdfghjklłmnńprstw]|wsp).*<exception postag="prep.*|adv.*|subst:.*:(?:nom|gen|dat|acc).*" postag_regexp="yes"/></token>
+                        </marker>
+                    </pattern>
+                    <message>Zakładamy się „z” kimś. Czy chodziło o <suggestion>\2 ze \3</suggestion>?</message>
+                    <short>Brak przyimka</short>
+                    <example correction="się ze szwagrem">Założył <marker>się szwagrem</marker> o piwo.</example>
+                    <example>Założył się ze szwagrem o piwo.</example>
+                </rule>
+            </rulegroup>
+            <rule id="ADEKWATNY_Z" name="„adekwatny z czymś” (do czegoś)">
+                <pattern>
+                    <token regexp="yes" inflected="yes">(?:nie)?adekwatny</token>
+                    <marker>
+                        <token regexp="yes">ze?</token>
+                        <token postag="subst:(?:sg|pl):inst.*" postag_regexp="yes"><exception postag="subst:.*:gen.*" postag_regexp="yes"/><exception regexp="yes">czasem|wiekiem</exception></token>
+                    </marker>
+                </pattern>
+                <message>Przymiotnik „adekwatny” łączy się z przyimkiem „do”. Czy chodziło o <suggestion>do <match no="3" postag="subst:(sg|pl):inst(.*)" postag_regexp="yes" postag_replace="subst:$1:gen$2"/></suggestion>?</message>
+                <short>Błędny przyimek</short>
+                <example correction="do rzeczywistości">Ten opis nie jest adekwatny <marker>z rzeczywistością</marker>.</example>
+                <example>Ten opis nie jest adekwatny do rzeczywistości.</example>
+            </rule>
+            <rule id="LICZBA_POWTORZONY_RZECZOWNIK" name="„skarg było 120 skarg” (skarg było 120)">
+                <pattern>
+                    <marker>
+                        <token postag="subst:pl:gen.*" postag_regexp="yes"><exception scope="previous" postag="num:.*|adj:pl:gen.*|ppas:pl:gen.*" postag_regexp="yes"/><exception scope="previous" regexp="yes">\d{1,3}</exception></token>
+                        <token regexp="yes">jest|było|będzie</token>
+                        <token regexp="yes">\d+</token>
+                        <token><match no="0"/></token>
+                    </marker>
+                    <token regexp="yes">[.,;:!?)]|i|a|oraz</token>
+                </pattern>
+                <message>Powtórzony rzeczownik. Czy chodziło o <suggestion>\1 \2 \3</suggestion>?</message>
+                <short>Powtórzenie</short>
+                <example correction="skarg było 120">W roku 1994 <marker>skarg było 120 skarg</marker>.</example>
+                <example>W roku 1994 skarg było 120.</example>
+                <example>Wśród 100 osób było 20 osób z Polski.</example>
+            </rule>
+            <rulegroup id="TAKI_SA" name="„taki są” (takie są)">
+                <rule>
+                    <pattern>
+                        <token postag="SENT_START"/>
+                        <marker>
+                            <token>taki</token>
+                        </marker>
+                        <token regexp="yes">są|były|będą</token>
+                        <token min="0" postag="adj:pl:nom.*" postag_regexp="yes"/>
+                        <token postag="subst:pl:nom:(?!m1).*" postag_regexp="yes"/>
+                    </pattern>
+                    <message>Czasownik jest w liczbie mnogiej. Czy chodziło o <suggestion>takie</suggestion>?</message>
+                    <short>Niezgodność liczby</short>
+                    <example correction="Takie"><marker>Taki</marker> są fakty.</example>
+                    <example>Takie są fakty.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <token postag="SENT_START"/>
+                        <marker>
+                            <token>jaki</token>
+                        </marker>
+                        <token regexp="yes">są|były|będą</token>
+                        <token min="0" postag="adj:pl:nom.*" postag_regexp="yes"/>
+                        <token postag="subst:pl:nom:(?!m1).*" postag_regexp="yes"/>
+                    </pattern>
+                    <message>Czasownik jest w liczbie mnogiej. Czy chodziło o <suggestion>jakie</suggestion>?</message>
+                    <short>Niezgodność liczby</short>
+                    <example correction="Jakie"><marker>Jaki</marker> są ceny?</example>
+                    <example>Jakie są ceny?</example>
+                    <example>Jaki będą mieli udział w zyskach?</example>
+                </rule>
+            </rulegroup>
 		</category>
 		<category id="STYLE" name="Błędy leksykalne" type="style">
 		<rule id="DO_NA_DZIEN_DZISIEJSZY" name="„do na dzień obecny” (do dziś, nadal)">
@@ -17938,6 +18063,185 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
 						<example correction="wiórki kokosowe">Oferujemy znakomite <marker>wiórka kokosowe</marker> produkcji gruzińskiej.</example>
 						<example>Nie uronił ani jednego wiórka z całego opakowania.</example>
 				</rule>
+            <rulegroup id="JEDEN_Z_NIEZGODNY_RODZAJ" name="„jeden z najlepszych książek” (jedna z najlepszych książek)">
+                <rule>
+                    <antipattern> <!-- „jako jeden z pierwszych liczb używał” -->
+                        <token>jako</token>
+                        <token>jeden</token>
+                        <token>z</token>
+                        <token regexp="yes">pierwszych|nielicznych</token>
+                    </antipattern>
+                    <pattern>
+                        <marker>
+                            <token>jeden<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:f.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|tam|gaduł|niezdar|sierot|kalek|włóczęg|łazęg|ciamajd|ciap|oferm|beks|płaks|niedojd|fajtłap|łamag|niemot|paskud|marud|gap</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju żeńskiego. Czy chodziło o <suggestion>jedna</suggestion> lub <suggestion>jedną</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jedna|jedną">To <marker>jeden</marker> z najlepszych książek, jakie czytałem.</example>
+                    <example>To jedna z najlepszych książek, jakie czytałem.</example>
+                    <example>To numer jeden z najlepszych książek roku.</example>
+                    <example>Marek to jeden z największych gaduł w klasie.</example>
+                    <example correction="jedna|jedną">To <marker>jeden</marker> z najbardziej znanych książek tego autora.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jednym<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:f.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|tam|gaduł|niezdar|sierot|kalek|włóczęg|łazęg|ciamajd|ciap|oferm|beks|płaks|niedojd|fajtłap|łamag|niemot|paskud|marud|gap</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju żeńskiego. Czy chodziło o <suggestion>jedną</suggestion> lub <suggestion>jednej</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jedną|jednej">Rudolf Carnap był <marker>jednym</marker> z czołowych postaci filozofii analitycznej.</example>
+                    <example>Rudolf Carnap był jedną z czołowych postaci filozofii analitycznej.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jednego<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:f.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|tam|gaduł|niezdar|sierot|kalek|włóczęg|łazęg|ciamajd|ciap|oferm|beks|płaks|niedojd|fajtłap|łamag|niemot|paskud|marud|gap</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju żeńskiego. Czy chodziło o <suggestion>jednej</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jednej">Użył <marker>jednego</marker> z nowych metod.</example>
+                    <example>Użył jednej z nowych metod.</example>
+                </rule>
+                <rule>
+                    <antipattern> <!-- „jako jeden z pierwszych liczb używał” -->
+                        <token>jako</token>
+                        <token>jeden</token>
+                        <token>z</token>
+                        <token regexp="yes">pierwszych|nielicznych</token>
+                    </antipattern>
+                    <pattern>
+                        <marker>
+                            <token>jeden<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:n2.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|f|n1|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju nijakiego. Czy chodziło o <suggestion>jedno</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jedno">To <marker>jeden</marker> z największych miast w Polsce.</example>
+                    <example>To jedno z największych miast w Polsce.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jedna<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:n2.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|f|n1|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju nijakiego. Czy chodziło o <suggestion>jedno</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jedno">Jest to <marker>jedna</marker> z największych miast w Polsce.</example>
+                    <example>Jest to jedno z największych miast w Polsce.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jedną<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:n2.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|f|n1|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju nijakiego. Czy chodziło o <suggestion>jednym</suggestion> lub <suggestion>jedno</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jednym|jedno">Jest <marker>jedną</marker> z największych miast w Polsce.</example>
+                    <example>Jest jednym z największych miast w Polsce.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jedna<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:m[23].*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m1|f|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|charakterów</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju męskiego. Czy chodziło o <suggestion>jeden</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jeden">To <marker>jedna</marker> z najlepszych filmów tego roku.</example>
+                    <example>To jeden z najlepszych filmów tego roku.</example>
+                    <example>Anna to jedna z najmłodszych członków zespołu.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jedną<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:m[23].*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m1|f|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|charakterów</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju męskiego. Czy chodziło o <suggestion>jednym</suggestion> lub <suggestion>jeden</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jednym|jeden">Był to <marker>jedną</marker> z najlepszych filmów tego roku.</example>
+                    <example>Był to jeden z najlepszych filmów tego roku.</example>
+                    <example>Była jedną z najmłodszych członków zespołu.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jedno<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:f.*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m[123]|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|tam</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju żeńskiego. Czy chodziło o <suggestion>jedna</suggestion> lub <suggestion>jedną</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jedna|jedną">To <marker>jedno</marker> z najlepszych książek roku.</example>
+                    <example>To jedna z najlepszych książek roku.</example>
+                </rule>
+                <rule>
+                    <pattern>
+                        <marker>
+                            <token>jedno<exception scope="previous" regexp="yes">nr|numer|wszystko|etap|faza|część|tom|rozdział|oddział|punkt|pokój|pozycja|liczba|\d+</exception><exception scope="previous" postag="num:.*" postag_regexp="yes"/></token>
+                        </marker>
+                        <token regexp="yes">ze?|spośród</token>
+                        <token min="0" regexp="yes">\d+|dwóch|trzech|czterech|pięciu|sześciu|siedmiu|ośmiu|dziewięciu|dziesięciu|kilku|wielu</token>
+                        <token min="0" regexp="yes">najbardziej|najmniej|bardziej|mniej</token>
+                        <token max="3" postag="(?:adj|ppas):pl:gen.*" postag_regexp="yes"><exception postag="(?:subst|pact):pl:gen.*" postag_regexp="yes"/></token>
+                        <token postag="subst:pl:gen:m[23].*" postag_regexp="yes"><exception postag="(?:subst|ger|adj|pact|ppas):.*[:.](?:m1|f|n[12]|p[123])\b.*" postag_regexp="yes"/><exception postag="subst:sg:gen.*" postag_regexp="yes"/><exception regexp="yes">.*[iy]ch|charakterów</exception><exception scope="next">-</exception><exception case_sensitive="yes" regexp="yes">\p{Lu}.*</exception></token>
+                    </pattern>
+                    <message>Rzeczownik „\6” jest rodzaju męskiego. Czy chodziło o <suggestion>jeden</suggestion>?</message>
+                    <short>Niezgodność rodzaju gramatycznego</short>
+                    <example correction="jeden">To <marker>jedno</marker> z najlepszych filmów roku.</example>
+                    <example>To jeden z najlepszych filmów roku.</example>
+                </rule>
+            </rulegroup>
 		</category>
 		<category id="SEMANTICS" name="Wyrazy modne i nadużywane" type="style">
                 <rulegroup id="VS" name="„vs” (kontra)">
@@ -24240,6 +24544,27 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
 						<example correction="w tę i nazad">Józek chodził po spacerniaku <marker>w te i na zad</marker>.</example>
 						<example>Józek upadł na zad.</example>
 				</rule>
+        <rule id="NIE_CO_NIECO" name="„nie co lepiej” (nieco)">
+            <antipattern> <!-- „nie co lepsze, lecz co tańsze” -->
+                <token>nie</token>
+                <token skip="8">co</token>
+                <token regexp="yes">ale|lecz|tylko</token>
+                <token>co</token>
+            </antipattern>
+            <pattern>
+                <marker>
+                    <token>nie</token>
+                    <token>co</token>
+                </marker>
+                <token postag="(?:adj|adv).*:com.*" postag_regexp="yes"/>
+            </pattern>
+            <message>Czy chodziło o <suggestion>nieco</suggestion> (= trochę)?</message>
+            <short>Pisownia łączna</short>
+            <example correction="nieco">Było <marker>nie co</marker> chłodniej niż wczoraj.</example>
+            <example>Było nieco chłodniej niż wczoraj.</example>
+            <example>Ważne jest nie co lepsze, lecz co tańsze.</example>
+            <example>Kupuję gazetę nie co dzień.</example>
+        </rule>
 		</category>
     <category id="TYPOS" name="Prawdopodobne literówki" type="misspelling">
         <rule id="CHCE_MI_SIE" name="Chcę mi się (chce mi się)">
@@ -30717,6 +31042,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
 					<example correction="Do widzenia"><marker>Do wodzenia</marker>!</example>
 					<example>Ten przyrząd służy do wodzenia kursora po ekranie.</example>
 				</rule>
+        <rule id="WSYPY_WYSPY" name="„Wsypy Brytyjskie” (Wyspy)">
+            <pattern>
+                <marker>
+                    <token regexp="yes">wsyp(?:y|om|ami|ach)?<exception case_sensitive="yes" regexp="yes">WS.*</exception></token>
+                </marker>
+                <token regexp="yes" inflected="yes">brytyjski|kanaryjski|owczy|normandzki|japoński|grecki|alandzki|dziewiczy|marshall|salomon|cook|kokosowy|liparyjski|egejski|joński</token>
+            </pattern>
+            <message>Czy chodziło o <suggestion><match no="1" regexp_match="(?iu)(w)sy(p.*)" regexp_replace="$1ys$2"/></suggestion>?</message>
+            <short>Prawdopodobna literówka</short>
+            <example correction="Wyspy"><marker>Wsypy</marker> Brytyjskie leżą w Europie.</example>
+            <example>Wyspy Brytyjskie leżą w Europie.</example>
+        </rule>
+        <rule id="ZA_CZASEM_Z_CZASEM" name="„Za czasem” na początku zdania (Z czasem)">
+            <antipattern> <!-- „Za czasem nikt nie nadąży” -->
+                <token>za</token>
+                <token skip="4">czasem</token>
+                <token inflected="yes" regexp="yes">nadążać|nadążyć|tęsknić|gonić</token>
+            </antipattern>
+            <pattern>
+                <token postag="SENT_START"/>
+                <marker>
+                    <token>za</token>
+                    <token>czasem</token>
+                </marker>
+                <token postag="(?:subst|adj|ppron3):.*nom.*|qub|prep.*|verb:(?:praet|fin).*" postag_regexp="yes"><exception inflected="yes" regexp="yes">tęsknić|stać|być|iść|biec|podążać|gonić</exception></token>
+            </pattern>
+            <message>Czy chodziło o <suggestion>Z czasem</suggestion>?</message>
+            <short>Prawdopodobna literówka</short>
+            <example correction="Z czasem"><marker>Za czasem</marker> Kołakowski odszuka w myśli Spinozy kolejne antynomie.</example>
+            <example>Z czasem Kołakowski odszuka w myśli Spinozy kolejne antynomie.</example>
+        </rule>
 		</category>
 		<category id="CONFUSED_WORDS" name="Błędy frazeologiczne" type="style">
             <rule id="OBNOSI_SIE_Z_ZAMIAREM_NOSI_SIE_Z_ZAMIAREM" name="„obnosić się z zamiarem” (nosić się z zamiarem)">
