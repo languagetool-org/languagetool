@@ -34867,20 +34867,45 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='ORA_DE_REFEIÇÃO' name="❓ ora/hora">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
-            <pattern>
-                <token regexp="yes">a|na|da</token>
-                <token min="0" regexp="yes">minha|tua|sua|nossa|vossa|curta|longa</token>
-                <marker>
-                    <token>ora</token>
-                </marker>
-                <token>de</token>
-                <token>refeição</token>
-            </pattern>
-            <message>Substitua por <suggestion>hora</suggestion>.</message>
-            <example correction="hora">Está na minha <marker>ora</marker> de refeição.</example>
-        </rule>
+        <rulegroup id='ORA_DE_REFEIÇÃO' name='❓ ora/hora, oras/horas'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+            <rule>
+                <pattern>
+                    <token regexp='yes'>a|à|na|da|pela</token>
+                    <token min='0' regexp='yes'>minha|tua|sua|nossa|vossa|curta|longa</token>
+                    <marker>
+                        <token>ora</token>
+                    </marker>
+                    <token regexp='yes'>da|das|de|do|dos</token>
+                    <token regexp='yes'>refeiç(?:ão|ões)|almoços?|lanches?|jantar(?:es)?</token>
+                </pattern>
+                <message>Quando se refere a um momento ou período do dia, escreve-se &quot;hora&quot;, com &quot;h&quot;.</message>
+                <suggestion>hora</suggestion>
+                <short>Possível confusão de termos</short>
+                <example correction='hora'>Está na minha <marker>ora</marker> de refeição.</example>
+                <example correction='hora'>Telefonou-me à <marker>ora</marker> do almoço.</example>
+                <example correction='hora'>Devemos respeitar a <marker>ora</marker> das refeições.</example>
+                <example>Está na minha hora de refeição.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token regexp='yes'>as|às|nas|das|pelas</token>
+                    <token min='0' regexp='yes'>minhas|tuas|suas|nossas|vossas|curtas|longas</token>
+                    <marker>
+                        <token>oras</token>
+                    </marker>
+                    <token regexp='yes'>da|das|de|do|dos</token>
+                    <token regexp='yes'>refeiç(?:ão|ões)|almoços?|lanches?|jantar(?:es)?</token>
+                </pattern>
+                <message>Quando se refere a momentos ou períodos do dia, escreve-se &quot;horas&quot;, com &quot;h&quot;.</message>
+                <suggestion>horas</suggestion>
+                <short>Possível confusão de termos</short>
+                <example correction='horas'>As <marker>oras</marker> das refeições variam.</example>
+                <example correction='horas'>Nas nossas <marker>oras</marker> de almoço, conversamos.</example>
+                <example correction='horas'>Evita telefonar às <marker>oras</marker> das refeições.</example>
+                <example>As horas das refeições variam.</example>
+            </rule>
+        </rulegroup>
 
 
         <rulegroup id='PARCEIRA_PARCERIA' name="❓ parceira/parceria">
