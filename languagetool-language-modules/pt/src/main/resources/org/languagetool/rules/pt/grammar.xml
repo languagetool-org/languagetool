@@ -34906,28 +34906,36 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rulegroup id="PECO_PECSO" name="❓ peco/peço">
+        <rulegroup id='PECO_PECSO' name='❓ Confusão entre pecar e pedir: peco/peço'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
             <rule>
                 <pattern>
                     <token regexp='yes'>&pronomes_nao_ambiguos;</token>
-                    <token regexp='yes'>pec(?:o|a(?:s?|mos|is|m))</token>
+                    <marker>
+                        <token regexp='yes'>pec(?:o|a(?:s|mos|is|m)?)</token>
+                    </marker>
                 </pattern>
-                <message>'\1' refere-se ao verbo pecar com significado religioso. A forma do verbo pedir escreve-se com 'ç'.</message>
-                <suggestion>\1 <match no='2' regexp_match='ec' regexp_replace='eç'/></suggestion>
-                <short>Possível confusão de termos</short>
-                <example correction="te peço">Não, não te pergunto nada, só <marker>te peco</marker> para me dizeres.</example>
+                <message>Neste contexto, parece tratar-se de uma forma do verbo &quot;pedir&quot;, que se escreve com cedilha. A forma sem cedilha pertence ao verbo &quot;pecar&quot;.</message>
+                <suggestion><match no='2' regexp_match='ec' regexp_replace='eç'/></suggestion>
+                <short>Confusão entre pecar e pedir</short>
+                <example correction='peço'>Não, não te pergunto nada, só te <marker>peco</marker> para me dizeres.</example>
+                <example correction='peças'>Espero que não me <marker>pecas</marker> dinheiro.</example>
+                <example>Não te peço nada.</example>
+                <example>Eu peco quando minto.</example>
+                <example>Ele peca por excesso de confiança.</example>
             </rule>
             <rule>
                 <pattern>
                     <and>
-                        <token postag_regexp="yes" postag="VM.+:PP.+" inflected="yes">pecar</token>
-                        <token regexp='yes'>pec(?:o|a(?:s?|mos|is|m))(-.+)?</token>
+                        <token postag_regexp='yes' postag='VM.+:PP.+' inflected='yes'>pecar</token>
+                        <token regexp='yes'>pec(?:o|a(?:s|mos|is|m)?)(?:-.+)?</token>
                     </and>
                 </pattern>
-                <message>'\1' refere-se ao verbo pecar com significado religioso. A forma do verbo pedir escreve-se com 'ç'.</message>
+                <message>Neste contexto, parece tratar-se de uma forma do verbo &quot;pedir&quot;, que se escreve com cedilha. A forma sem cedilha pertence ao verbo &quot;pecar&quot;.</message>
                 <suggestion><match no='1' regexp_match='ec' regexp_replace='eç'/></suggestion>
-                <short>Possível confusão de termos</short>
-                <example correction="peço-te">Não, não te pergunto nada, só <marker>peco-te</marker> para me dizeres.</example>
+                <short>Confusão entre pecar e pedir</short>
+                <example correction='peço-te'>Não, não te pergunto nada, só <marker>peco-te</marker> para me dizeres.</example>
+                <example>Peço-te que me digas a verdade.</example>
             </rule>
         </rulegroup>
 
