@@ -34752,18 +34752,39 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='O_AO' name="❓ o/ao" >
-            <!--      Created by Marco A.G.Pinto, Portuguese rule - 2020-07-04 (2-JUL-2020+) -->
-            <pattern>
+        <rule id='O_AO' name='❓ o máximo/mínimo → ao máximo/mínimo'>
+
+            <antipattern>
                 <token postag='V.+' postag_regexp='yes'/>
+                <token>o</token>
+                <token regexp='yes'>máximo|mínimo</token>
+                <token regexp='yes'>[ao]s?</token>
+                <token regexp='yes'>dias?|semanas?|mês|meses|anos?|décadas?|séculos?</token>
+                <token regexp='yes'>passad[oa]s?|seguintes?|anteriores?</token>
+            </antipattern>
+
+            <pattern>
+                <token regexp='yes' inflected='yes'>aproveitar|explorar|usar|utilizar|potenciar|rentabilizar|aumentar|diminuir|reduzir|limitar|restringir|intensificar|desenvolver|elevar</token>
                 <marker>
                     <token>o</token>
                 </marker>
                 <token regexp='yes'>máximo|mínimo</token>
-                <token regexp='yes'>as?|os?</token>
+                <token regexp='yes'>[ao]s?</token>
+                <token min='0' regexp='yes'>meus?|minhas?|teus?|tuas?|seus?|suas?|noss[oa]s?|voss[oa]s?</token>
+                <token postag='NC.+' postag_regexp='yes'/>
             </pattern>
-            <message>Substitua por <suggestion>ao</suggestion>.</message>
-            <example correction="ao">Aproveitámos <marker>o</marker> máximo a oportunidade.</example>
+            <message>Neste contexto, deve utilizar a locução adverbial com a contração &quot;ao&quot;.</message>
+            <suggestion>ao</suggestion>
+            <short>Possível confusão de termos</short>
+            <example correction='ao'>Aproveitámos <marker>o</marker> máximo a oportunidade.</example>
+            <example correction='ao'>Devemos reduzir <marker>o</marker> mínimo os riscos.</example>
+            <example correction='ao'>Explorámos <marker>o</marker> máximo as nossas capacidades.</example>
+            <example correction='ao'>Utilizou <marker>o</marker> máximo os recursos disponíveis.</example>
+            <example correction='ao'>Devemos limitar <marker>o</marker> mínimo as despesas.</example>
+            <example>Aproveitámos ao máximo a oportunidade.</example>
+            <example>Atingiu o máximo a que podia aspirar.</example>
+            <example>A empresa reduziu o mínimo a pagar.</example>
+            <example>A empresa reduziu o máximo o ano passado.</example>
         </rule>
 
 
