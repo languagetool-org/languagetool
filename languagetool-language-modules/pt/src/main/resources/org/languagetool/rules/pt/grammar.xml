@@ -34575,30 +34575,45 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- MEIA CHEIA meio cheio -->
-        <rule id='CONFUSÃO_MEIA_MEIO_ADJETIVO' name="❓ meia/meio">
-            <!-- Created by Marco A.G.Pinto with Ricardo Joseh Lima suggestions, Portuguese rule 2022-11-10 (25-JUL-2022+) -->
-            <!--
-      A garrafa está meia cheia. → A garrafa está meio cheia.
-      A garrafa está meia-cheia. → A garrafa está meio-cheia.
-      -->
+        <rule id='CONFUSÃO_MEIA_MEIO_ADJETIVO' name="❓ meia/meio (advérbio)">
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
+            <antipattern>
+                <token regexp='yes' inflected='yes'>calçar|comprar|vender|vestir|usar</token>
+                <token>meia</token>
+                <token regexp='yes'>amarela|branca|castanha|cinzenta|dourada|laranja|preta|prateada|rosa|roxa|vermelha</token>
+                <example>A loja vende meia preta.</example>
+            </antipattern>
+
             <pattern>
                 <token postag='V.+|NC.+|AQ.+|RG' postag_regexp='yes'>
-                    <exception postag_regexp='yes' postag='SPS00|SPS00:.+'/>
+                    <exception postag='SPS00|SPS00:.+' postag_regexp='yes'/>
                 </token>
                 <marker>
                     <token>meia</token>
                 </marker>
-                <token min="0" max="1" regexp='yes' spacebefore='no'>&tracos_de_separacao;</token>
+                <token min='0' max='1' regexp='yes' spacebefore='no'>&tracos_de_separacao;</token>
                 <token postag='AQ.F.+' postag_regexp='yes'>
                     <exception regexp='yes'>entrada|irmã</exception>
                     <exception regexp='yes' inflected='yes'>&unidades_de_medida_por_extenso;</exception>
                 </token>
             </pattern>
-            <message>Neste caso, empregar 'meio' que é um advérbio por modificar um adjetivo e não varia.</message>
+            <message>Quando modifica um adjetivo, &quot;meio&quot; é um advérbio e, por isso, é invariável.</message>
             <suggestion>meio</suggestion>
+            <short>Advérbio invariável</short>
             <example correction="meio">A garrafa está <marker>meia</marker> cheia.</example>
             <example correction="meio">A garrafa está <marker>meia</marker>-cheia.</example>
+            <example correction="meio">A Maria ficou <marker>meia</marker> preocupada.</example>
+            <example correction="meio">A criança parecia <marker>meia</marker> adormecida.</example>
+            <example correction="meio">A sala estava <marker>meia</marker> escura.</example>
+            <example correction="meio">Ela se veste <marker>meia</marker> preocupada.</example>
+            <example>A loja vende meia preta.</example>
+            <example>Ela comprou meia branca.</example>
+            <example>Ela é meia-irmã do João.</example>
+            <example>Pagou meia entrada.</example>
+            <example>Comi meia maçã.</example>
+            <example>Esperei meia hora.</example>
+            <example>A Maria ficou meio preocupada.</example>
         </rule>
 
 
