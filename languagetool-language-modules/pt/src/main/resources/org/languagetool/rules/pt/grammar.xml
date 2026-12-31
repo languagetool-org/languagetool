@@ -34934,16 +34934,36 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
         <rule id='PERCA_PERDA' name='❓ perca/perda'>
             <!-- Created by Tiago F. Santos, 2017-04-21, based on LightProof rule -->
-            <pattern>
-                <token regexp='yes'>percas?</token>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
+            <antipattern>
+                <token regexp='yes'>eu|tu|ele|ela|você|que|não</token>
+                <marker>
+                    <token regexp='yes'>percas?</token>
+                </marker>
                 <token>de</token>
-                <token regexp='yes'>(?:[0-9,\.]+?%|alguém|aparelho|conexão|dados|gordura|mandato|memória|peso|potência|safra|senha|sina(l|is)|tempo|vaga|volume)s?</token>
+                <token>alguém</token>
+            </antipattern>
+
+            <pattern>
+                <marker>
+                    <token regexp='yes'>percas?</token>
+                </marker>
+                <token>de</token>
+                <token regexp='yes'>[0-9]+(?:[.,][0-9]+)*%|alguém|aparelhos?|conex(?:ão|ões)|dados|gorduras?|mandatos?|memórias?|pesos?|potências?|safras?|senhas?|sinal|sinais|tempos?|vagas?|volumes?</token>
             </pattern>
-            <message>Possível confusão de termos. 'Perca' é utilizado para se referir a um peixe ou a uma forma verbal do verbo perder.</message>
-            <suggestion><match no='1' regexp_match='perca(s?)' regexp_replace='perda$1' include_skipped='all'/> \2 \3</suggestion>
+            <message>Neste contexto, deve utilizar &quot;perda&quot; ou &quot;perdas&quot; para designar o ato ou efeito de perder. &quot;Perca&quot; pode designar um peixe ou corresponder a uma forma do verbo &quot;perder&quot;.</message>
+            <suggestion><match no='1' regexp_match='perca(s?)' regexp_replace='perda$1'/></suggestion>
             <url>https://pt.wiktionary.org/wiki/perca</url>
             <short>Possível confusão de termos</short>
-            <example correction='perdas de 0,5%'>Certo tipo de depósitos tem <marker>percas de 0,5%</marker> ao ano.</example>
+            <example correction='perdas'>Certo tipo de depósitos tem <marker>percas</marker> de 0,5% ao ano.</example>
+            <example correction='perda'>O sistema sofreu uma <marker>perca</marker> de dados.</example>
+            <example correction='perda'>O medicamento provocou uma <marker>perca</marker> de peso.</example>
+            <example correction='perdas'>Foram registadas várias <marker>percas</marker> de conexões.</example>
+            <example>Espero que ele perca de alguém menos experiente.</example>
+            <example>Não perca tempo com isso.</example>
+            <example>A perca é um peixe de água doce.</example>
+            <example>A perda de memória pode ter várias causas.</example>
         </rule>
 
 
