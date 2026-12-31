@@ -35566,14 +35566,36 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- QUANDO PODER quando puder -->
-        <rule id='QUANDO_PODER' name="❓ poder/puder">
-            <pattern>
+        <rule id='QUANDO_PODER' name='❓ quando poder → quando puder'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
+            <antipattern>
                 <token>quando</token>
                 <token>poder</token>
+                <token postag='AQ.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <antipattern>
+                <token>quando</token>
+                <token>poder</token>
+                <token regexp='yes'>e|ou</token>
+                <token postag='NC.+' postag_regexp='yes'/>
+            </antipattern>
+
+            <pattern>
+                <token>quando</token>
+                <marker>
+                    <token>poder</token>
+                </marker>
             </pattern>
-            <message>Substitua por <suggestion>quando puder</suggestion>.</message>
-            <example correction="quando puder">Irei lanchar <marker>quando poder</marker>.</example>
+            <message>Numa oração temporal referente a uma ação futura, empregue o futuro do conjuntivo (subjuntivo) do verbo &quot;poder&quot;.</message>
+            <suggestion>puder</suggestion>
+            <example correction='puder'>Irei lanchar quando <marker>poder</marker>.</example>
+            <example correction='puder'>Avise-me quando <marker>poder</marker> sair.</example>
+            <example correction='puder'>Quando <marker>poder</marker>, telefonarei.</example>
+            <example>Irei lanchar quando puder.</example>
+            <example>Quando poder político e poder económico se confundem, surgem problemas.</example>
+            <example>Quando poder e dinheiro se juntam, tudo muda.</example>
         </rule>
 
 
