@@ -34438,27 +34438,37 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
         <rule id='O_MAS' name='❓ mas/mais'>
             <!-- Revised by Marco A.G.Pinto and ChatGPT, 2027-01-01 -->
+            <antipattern>
+                <token>o</token>
+                <marker>
+                    <token>mas</token>
+                </marker>
+                <token>só</token>
+                <token inflected='yes' regexp='yes'>aparecer|ocorrer|funcionar</token>
+            </antipattern>
             <pattern>
                 <token>o</token>
                 <marker>
                     <token>mas</token>
                 </marker>
                 <token postag='R.|AQ.[CM]S.' postag_regexp='yes'>
-                    <exception regexp='yes'>também|ainda|já|só|apenas|até|não</exception>
+                    <exception regexp='yes'>também|ainda|já|apenas|até|não</exception>
                 </token>
             </pattern>
-            <message>Possível confusão entre a conjunção «mas» e o advérbio «mais».</message>
+            <message>Possível confusão entre a conjunção &quot;mas&quot; e o advérbio &quot;mais&quot;.</message>
             <suggestion>mais</suggestion>
             <short>Possível confusão de termos</short>
             <example correction='mais'>Quero resultados o <marker>mas</marker> rapidamente possível.</example>
             <example correction='mais'>Pretendo chegar o <marker>mas</marker> cedo possível.</example>
             <example correction='mais'>Escolheu o <marker>mas</marker> adequado.</example>
             <example correction='mais'>Devemos tornar o sistema o <marker>mas</marker> eficiente possível.</example>
+            <example correction='mais'>Ele é o <marker>mas</marker> só de todos.</example>
             <example>Quero resultados o mais rapidamente possível.</example>
             <example>Escolheu o mais adequado.</example>
+            <example>Ele é o mais só de todos.</example>
             <example>O mas também pode funcionar como conjunção adversativa.</example>
+            <example>O mas só aparece nesta frase.</example>
         </rule>
-
 
         <!-- MAS mais -->
         <rule id='CONFUSÃO_MAS_MAIS' name="❓ mas/mais">
