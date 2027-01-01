@@ -34443,7 +34443,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <marker>
                     <token>mas</token>
                 </marker>
-                <token>só</token>
+                <token regexp='yes'>também|ainda|já|só|apenas|até|não</token>
+                <token min='0' inflected='yes' regexp='yes'>poder|dever</token>
                 <token inflected='yes' regexp='yes'>aparecer|ocorrer|funcionar</token>
             </antipattern>
             <pattern>
@@ -34451,9 +34452,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <marker>
                     <token>mas</token>
                 </marker>
-                <token postag='R.|AQ.[CM]S.' postag_regexp='yes'>
-                    <exception regexp='yes'>também|ainda|já|apenas|até|não</exception>
-                </token>
+                <token postag='R.|A..[CM]S.+' postag_regexp='yes'/>
             </pattern>
             <message>Possível confusão entre a conjunção &quot;mas&quot; e o advérbio &quot;mais&quot;.</message>
             <suggestion>mais</suggestion>
@@ -34463,12 +34462,16 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <example correction='mais'>Escolheu o <marker>mas</marker> adequado.</example>
             <example correction='mais'>Devemos tornar o sistema o <marker>mas</marker> eficiente possível.</example>
             <example correction='mais'>Ele é o <marker>mas</marker> só de todos.</example>
+            <example correction='mais'>Escolheu o <marker>mas</marker> não convencional de todos.</example>
             <example>Quero resultados o mais rapidamente possível.</example>
             <example>Escolheu o mais adequado.</example>
             <example>Ele é o mais só de todos.</example>
+            <example>Escolheu o mais não convencional de todos.</example>
             <example>O mas também pode funcionar como conjunção adversativa.</example>
             <example>O mas só aparece nesta frase.</example>
+            <example>O mas não aparece nesta frase.</example>
         </rule>
+
 
         <!-- MAS mais -->
         <rule id='CONFUSÃO_MAS_MAIS' name="❓ mas/mais">
