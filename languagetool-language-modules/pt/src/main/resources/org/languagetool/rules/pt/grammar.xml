@@ -34436,15 +34436,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- O MAS o mais -->
-        <rule id='O_MAS' name="❓ mas/mais">
+        <rule id='O_MAS' name='❓ mas/mais'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT, 2027-01-01 -->
+            <antipattern>
+                <token>o</token>
+                <marker>
+                    <token>mas</token>
+                </marker>
+                <token regexp='yes'>também|ainda|já|só|apenas|até|não</token>
+                <token min='0' inflected='yes' regexp='yes'>poder|dever</token>
+                <token inflected='yes' regexp='yes'>aparecer|ocorrer|funcionar</token>
+            </antipattern>
             <pattern>
                 <token>o</token>
-                <token>mas</token>
-                <token postag_regexp="yes" postag="R.|A..[CM]S.+"/>
+                <marker>
+                    <token>mas</token>
+                </marker>
+                <token postag='R.|A..[CM]S.+' postag_regexp='yes'/>
             </pattern>
-            <message>Substitua por <suggestion>\1 mais \3</suggestion>.</message>
-            <example correction="o mais rapidamente">Quero resultados <marker>o mas rapidamente</marker> possível</example>
+            <message>Possível confusão entre a conjunção &quot;mas&quot; e o advérbio &quot;mais&quot;.</message>
+            <suggestion>mais</suggestion>
+            <short>Possível confusão de termos</short>
+            <example correction='mais'>Quero resultados o <marker>mas</marker> rapidamente possível.</example>
+            <example correction='mais'>Pretendo chegar o <marker>mas</marker> cedo possível.</example>
+            <example correction='mais'>Escolheu o <marker>mas</marker> adequado.</example>
+            <example correction='mais'>Devemos tornar o sistema o <marker>mas</marker> eficiente possível.</example>
+            <example correction='mais'>Ele é o <marker>mas</marker> só de todos.</example>
+            <example correction='mais'>Escolheu o <marker>mas</marker> não convencional de todos.</example>
+            <example>Quero resultados o mais rapidamente possível.</example>
+            <example>Escolheu o mais adequado.</example>
+            <example>Ele é o mais só de todos.</example>
+            <example>Escolheu o mais não convencional de todos.</example>
+            <example>O mas também pode funcionar como conjunção adversativa.</example>
+            <example>O mas só aparece nesta frase.</example>
+            <example>O mas não aparece nesta frase.</example>
         </rule>
 
 
