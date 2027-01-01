@@ -34436,15 +34436,27 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <!-- O MAS o mais -->
-        <rule id='O_MAS' name="❓ mas/mais">
+        <rule id='O_MAS' name='❓ mas/mais'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT, 2027-01-01 -->
             <pattern>
                 <token>o</token>
-                <token>mas</token>
-                <token postag_regexp="yes" postag="R.|A..[CM]S.+"/>
+                <marker>
+                    <token>mas</token>
+                </marker>
+                <token postag='R.|AQ.[CM]S.' postag_regexp='yes'>
+                    <exception regexp='yes'>também|ainda|já|só|apenas|até|não</exception>
+                </token>
             </pattern>
-            <message>Substitua por <suggestion>\1 mais \3</suggestion>.</message>
-            <example correction="o mais rapidamente">Quero resultados <marker>o mas rapidamente</marker> possível</example>
+            <message>Possível confusão entre a conjunção «mas» e o advérbio «mais».</message>
+            <suggestion>mais</suggestion>
+            <short>Possível confusão de termos</short>
+            <example correction='mais'>Quero resultados o <marker>mas</marker> rapidamente possível.</example>
+            <example correction='mais'>Pretendo chegar o <marker>mas</marker> cedo possível.</example>
+            <example correction='mais'>Escolheu o <marker>mas</marker> adequado.</example>
+            <example correction='mais'>Devemos tornar o sistema o <marker>mas</marker> eficiente possível.</example>
+            <example>Quero resultados o mais rapidamente possível.</example>
+            <example>Escolheu o mais adequado.</example>
+            <example>O mas também pode funcionar como conjunção adversativa.</example>
         </rule>
 
 
