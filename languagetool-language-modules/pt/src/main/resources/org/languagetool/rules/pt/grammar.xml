@@ -34619,24 +34619,40 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
 
         <rulegroup id='MESTRE_MESTRA' name='❓ mestre/mestra'>
             <!-- Created by Tiago F. Santos, 2017-04-13, based on LightProof rule -->
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2 -->
+
             <rule>
                 <pattern>
-                    <token regexp='yes'>(?:abelha|amostra|arte|bateria|boa|chave|coluna|divina|galeria|ideia|lição|linha|madre|mola|obra|parede|própria|rainha|senha|suprema|unha|velha|viga)s?|lições</token>
+                    <token regexp='yes'>(?:abelha|amostra|arte|bateria|boa|chave|coluna|divina|galeria|ideia|linha|madre|mola|obra|parede|própria|rainha|senha|suprema|unha|velha|viga)s?|lição|lições</token>
                     <token regexp='yes' spacebefore='no'>&hifen;</token>
-                    <token regexp='yes' spacebefore='no'>mestres?</token>
+                    <marker>
+                        <token regexp='yes' spacebefore='no'>mestres?</token>
+                    </marker>
                 </pattern>
-                <message>Possível confusão de termos.</message>
-                <suggestion>\1\2<match no='3' regexp_match='mestre(s?)' regexp_replace='mestra$1' include_skipped='all'/></suggestion>
-                <example correction='chave-mestra'><marker>chave-mestre</marker>.</example>
+                <message>Neste contexto, utilize a forma feminina.</message>
+                <suggestion><match no='3' regexp_match='mestre(s?)' regexp_replace='mestra$1'/></suggestion>
+                <short>Concordância de género</short>
+                <example correction='mestra'>Utilizou uma chave-<marker>mestre</marker>.</example>
+                <example correction='mestras'>Estas são as obras-<marker>mestres</marker>.</example>
+                <example>Utilizou uma chave-mestra.</example>
+                <example>Estas são as obras-mestras.</example>
+                <example>Este é o plano-mestre.</example>
             </rule>
             <rule>
                 <pattern>
-                    <token regexp='yes'>(?:abelha|amostra|arte|bateria|boa|chave|coluna|divina|galeria|ideia|lição|linha|madre|mola|obra|parede|própria|rainha|senha|suprema|unha|velha|viga)s?|lições</token>
-                    <token regexp='yes'>mestres?</token>
+                    <token regexp='yes'>(?:abelha|amostra|arte|bateria|boa|chave|coluna|divina|galeria|ideia|linha|madre|mola|obra|parede|própria|rainha|senha|suprema|unha|velha|viga)s?|lição|lições</token>
+                    <marker>
+                        <token regexp='yes'>mestres?</token>
+                    </marker>
                 </pattern>
-                <message>Possível confusão de termos.</message>
-                <suggestion>\1 <match no='2' regexp_match='mestre(s?)' regexp_replace='mestra$1' include_skipped='all'/></suggestion>
-                <example correction='vigas mestras'><marker>vigas mestres</marker>.</example>
+                <message>Neste contexto, utilize a forma feminina.</message>
+                <suggestion><match no='2' regexp_match='mestre(s?)' regexp_replace='mestra$1'/></suggestion>
+                <short>Concordância de género</short>
+                <example correction='mestras'>As vigas <marker>mestres</marker> sustentam a estrutura.</example>
+                <example correction='mestra'>Ela foi uma boa <marker>mestre</marker>.</example>
+                <example>As vigas mestras sustentam a estrutura.</example>
+                <example>Ela foi uma boa mestra.</example>
+                <example>Ele foi um bom mestre.</example>
             </rule>
         </rulegroup>
 
