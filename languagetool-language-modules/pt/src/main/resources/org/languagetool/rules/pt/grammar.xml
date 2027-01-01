@@ -34375,43 +34375,81 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='a ver'>Isso tem mais <marker>haver</marker> com a economia.</example>
                 <example>Não tem nada a ver com isso.</example>
                 <example>Tem de haver uma solução.</example>
-                <example>Depois da alteração, ficou a haver mais espaço.</example>
             </rule>
             <rule>
                 <antipattern>
                     <token inflected='yes'>ter</token>
-                    <token>nada</token>
+                    <token regexp='yes'>muito|nada|tudo</token>
                     <token>haver</token>
                 </antipattern>
                 <antipattern>
-                    <token>nada</token>
+                    <token regexp='yes'>muito|nada|tudo</token>
                     <token>haver</token>
                     <token>com</token>
                     <token>que</token>
                 </antipattern>
                 <antipattern>
-                    <token>nada</token>
+                    <token regexp='yes'>muito|nada|tudo</token>
                     <token>haver</token>
                     <token>com</token>
                     <token>o</token>
                     <token>que</token>
                 </antipattern>
                 <pattern>
-                    <token>nada</token>
+                    <token regexp='yes'>muito|nada|tudo</token>
                     <marker>
                         <token>haver</token>
                     </marker>
-                    <token>com</token>
+                    <token regexp='yes'>com|comigo|contigo|consigo|connosco|conosco|convosco</token>
                 </pattern>
                 <message>Para indicar uma relação entre coisas ou pessoas, utiliza-se a expressão &quot;a ver&quot; e não o verbo &quot;haver&quot;.</message>
                 <suggestion>a ver</suggestion>
                 <short>Possível confusão de termos</short>
                 <example correction='a ver'>Nada <marker>haver</marker> com isso.</example>
                 <example correction='a ver'>Isto não tem absolutamente nada <marker>haver</marker> com isso.</example>
+                <example correction='a ver'>Isso deve ter mesmo tudo <marker>haver</marker> contigo.</example>
+                <example correction='a ver'>Isso deve ter mesmo muito <marker>haver</marker> contigo.</example>
                 <example>Por nada haver a acrescentar, terminou a reunião.</example>
                 <example>Por nada haver com que se preocupar, ficou tranquilo.</example>
                 <example>Por nada haver com o que se preocupar, ficou tranquilo.</example>
+                <example>Apesar de tudo haver mudado, continuou a trabalhar.</example>
                 <example>Nada a ver com isso.</example>
+            </rule>
+            <rule>
+                <pattern>
+                    <token inflected='yes'>ficar</token>
+                    <marker>
+                        <token>haver</token>
+                    </marker>
+                    <token>navios</token>
+                </pattern>
+                <message>A expressão idiomática escreve-se &quot;ficar a ver navios&quot;.</message>
+                <suggestion>a ver</suggestion>
+                <short>Expressão idiomática incorreta</short>
+                <example correction='a ver'>Vou ficar <marker>haver</marker> navios.</example>
+                <example correction='a ver'>Acabaram por ficar <marker>haver</marker> navios.</example>
+                <example>Vou ficar a ver navios.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <token inflected='yes'>ficar</token>
+                    <token>haver</token>
+                    <token>navios</token>
+                </antipattern>
+                <pattern>
+                    <token inflected='yes'>ficar</token>
+                    <marker>
+                        <token>haver</token>
+                    </marker>
+                </pattern>
+                <message>Consoante o contexto, utilize &quot;a ver&quot; (observar) ou &quot;a haver&quot; (existir).</message>
+                <suggestion>a ver</suggestion>
+                <suggestion>a haver</suggestion>
+                <short>Possível confusão de termos</short>
+                <example correction='a ver|a haver'>Vou ficar <marker>haver</marker> televisão.</example>
+                <example correction='a ver|a haver'>Vai ficar <marker>haver</marker> menos lugares disponíveis.</example>
+                <example>Fiquei a ver televisão.</example>
+                <example>Depois da alteração, ficou a haver mais espaço.</example>
             </rule>
         </rulegroup>
 
