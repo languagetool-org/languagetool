@@ -34358,6 +34358,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
             <rule>
                 <pattern>
                     <token inflected='yes'>ter</token>
+                    <token min='0' regexp='yes'>mesmo|.+mente</token>
                     <token min='0' regexp='yes'>algo|mais|menos|muito|nada|pouco|tudo</token>
                     <marker>
                         <token>haver</token>
@@ -34373,12 +34374,21 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <example correction='a ver'>Isto deve ter algo <marker>haver</marker> com o problema.</example>
                 <example correction='a ver'>Isso tem muito <marker>haver</marker> com a situação atual.</example>
                 <example correction='a ver'>Isso tem mais <marker>haver</marker> com a economia.</example>
+                <example correction='a ver'>Isso não tem mesmo nada <marker>haver</marker>.</example>
+                <example correction='a ver'>Não tem absolutamente nada <marker>haver</marker>.</example>
+                <example correction='a ver'>Isso não tem mesmo nada <marker>haver</marker> com o que disseste.</example>
+                <example correction='a ver'>Isto não tem absolutamente nada <marker>haver</marker> com isso.</example>
+                <example correction='a ver'>Isso deve ter mesmo tudo <marker>haver</marker> contigo.</example>
+                <example correction='a ver'>Isso deve ter mesmo muito <marker>haver</marker> contigo.</example>
+                <example>Não tem absolutamente nada a ver com isso.</example>
                 <example>Não tem nada a ver com isso.</example>
                 <example>Tem de haver uma solução.</example>
+                <example>Por absolutamente nada haver a acrescentar, terminou a reunião.</example>
             </rule>
             <rule>
                 <antipattern>
                     <token inflected='yes'>ter</token>
+                    <token min='0' regexp='yes'>mesmo|.+mente</token>
                     <token regexp='yes'>muito|nada|tudo</token>
                     <token>haver</token>
                 </antipattern>
@@ -34406,9 +34416,8 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
                 <suggestion>a ver</suggestion>
                 <short>Possível confusão de termos</short>
                 <example correction='a ver'>Nada <marker>haver</marker> com isso.</example>
-                <example correction='a ver'>Isto não tem absolutamente nada <marker>haver</marker> com isso.</example>
-                <example correction='a ver'>Isso deve ter mesmo tudo <marker>haver</marker> contigo.</example>
-                <example correction='a ver'>Isso deve ter mesmo muito <marker>haver</marker> contigo.</example>
+                <example correction='a ver'>Isso tem, sem dúvida, tudo <marker>haver</marker> contigo.</example>
+                <example correction='a ver'>Isso tem, sem dúvida, muito <marker>haver</marker> contigo.</example>
                 <example>Por nada haver a acrescentar, terminou a reunião.</example>
                 <example>Por nada haver com que se preocupar, ficou tranquilo.</example>
                 <example>Por nada haver com o que se preocupar, ficou tranquilo.</example>
