@@ -34352,31 +34352,68 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rule>
 
 
-        <rule id='CONFUSÃO_NADA_HAVER' name='❓ haver/a ver'>
+        <rulegroup id='CONFUSÃO_NADA_HAVER' name='❓ haver/a ver'>
             <!-- Created by Tiago F. Santos, 2017-03-12 -->
             <!-- Revised by Marco A.G.Pinto and ChatGPT, 2027-01-01 -->
-            <pattern>
-                <token inflected='yes'>ter</token>
-                <token min='0' regexp='yes'>algo|mais|menos|muito|nada|pouco|tudo</token>
-                <marker>
+            <rule>
+                <pattern>
+                    <token inflected='yes'>ter</token>
+                    <token min='0' regexp='yes'>algo|mais|menos|muito|nada|pouco|tudo</token>
+                    <marker>
+                        <token>haver</token>
+                    </marker>
+                </pattern>
+                <message>Para indicar uma relação entre coisas ou pessoas, utiliza-se a expressão &quot;a ver&quot; e não o verbo &quot;haver&quot;.</message>
+                <suggestion>a ver</suggestion>
+                <short>Possível confusão de termos</short>
+                <example correction='a ver'>Não tem <marker>haver</marker> com isso.</example>
+                <example correction='a ver'>Não tem nada <marker>haver</marker> com isso.</example>
+                <example correction='a ver'>Isso tem tudo <marker>haver</marker> contigo.</example>
+                <example correction='a ver'>O assunto tem pouco <marker>haver</marker> com política.</example>
+                <example correction='a ver'>Isto deve ter algo <marker>haver</marker> com o problema.</example>
+                <example correction='a ver'>Isso tem muito <marker>haver</marker> com a situação atual.</example>
+                <example correction='a ver'>Isso tem mais <marker>haver</marker> com a economia.</example>
+                <example>Não tem nada a ver com isso.</example>
+                <example>Tem de haver uma solução.</example>
+                <example>Depois da alteração, ficou a haver mais espaço.</example>
+            </rule>
+            <rule>
+                <antipattern>
+                    <token inflected='yes'>ter</token>
+                    <token>nada</token>
                     <token>haver</token>
-                </marker>
-            </pattern>
-            <message>Para indicar uma relação entre coisas ou pessoas, utiliza-se a expressão &quot;a ver&quot; e não o verbo &quot;haver&quot;.</message>
-            <suggestion>a ver</suggestion>
-            <short>Possível confusão de termos</short>
-            <example correction='a ver'>Não tem <marker>haver</marker> com isso.</example>
-            <example correction='a ver'>Não tem nada <marker>haver</marker> com isso.</example>
-            <example correction='a ver'>Isso tem tudo <marker>haver</marker> contigo.</example>
-            <example correction='a ver'>O assunto tem pouco <marker>haver</marker> com política.</example>
-            <example correction='a ver'>Isto deve ter algo <marker>haver</marker> com o problema.</example>
-            <example correction='a ver'>Isso tem muito <marker>haver</marker> com a situação atual.</example>
-            <example correction='a ver'>Isso tem mais <marker>haver</marker> com a economia.</example>
-            <example>Não tem nada a ver com isso.</example>
-            <example>Por nada haver a acrescentar, terminou a reunião.</example>
-            <example>Tem de haver uma solução.</example>
-            <example>Depois da alteração, ficou a haver mais espaço.</example>
-        </rule>
+                </antipattern>
+                <antipattern>
+                    <token>nada</token>
+                    <token>haver</token>
+                    <token>com</token>
+                    <token>que</token>
+                </antipattern>
+                <antipattern>
+                    <token>nada</token>
+                    <token>haver</token>
+                    <token>com</token>
+                    <token>o</token>
+                    <token>que</token>
+                </antipattern>
+                <pattern>
+                    <token>nada</token>
+                    <marker>
+                        <token>haver</token>
+                    </marker>
+                    <token>com</token>
+                </pattern>
+                <message>Para indicar uma relação entre coisas ou pessoas, utiliza-se a expressão &quot;a ver&quot; e não o verbo &quot;haver&quot;.</message>
+                <suggestion>a ver</suggestion>
+                <short>Possível confusão de termos</short>
+                <example correction='a ver'>Nada <marker>haver</marker> com isso.</example>
+                <example correction='a ver'>Isto não tem absolutamente nada <marker>haver</marker> com isso.</example>
+                <example>Por nada haver a acrescentar, terminou a reunião.</example>
+                <example>Por nada haver com que se preocupar, ficou tranquilo.</example>
+                <example>Por nada haver com o que se preocupar, ficou tranquilo.</example>
+                <example>Nada a ver com isso.</example>
+            </rule>
+        </rulegroup>
 
 
         <rule id='JÁ_MAIS' name="❓ 'já mais'/jamais">
