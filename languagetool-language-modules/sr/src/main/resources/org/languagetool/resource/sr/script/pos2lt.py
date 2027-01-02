@@ -102,7 +102,7 @@ def parse_file():
                 if lttag not in (None, ''):
                     _out_file_.write("{}\t{}\t{}\n".format(lparts[0], lparts[1], newltag).encode('utf-8'))
                 else:
-                    _logger_.warn("For PoS tag '{}' no LT tag found. Line: '{}'".format(line))
+                    _logger_.warn("For PoS tag '{}' no LT tag found. Line: '{}'".format(lparts[2], line))
             else:
                 _logger_.warn("No PoS tag found on line: {}".format(line))
             if cnt > _args_.first_n_lines > 0:
