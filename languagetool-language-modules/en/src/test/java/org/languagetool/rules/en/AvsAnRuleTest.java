@@ -85,6 +85,9 @@ public class AvsAnRuleTest {
     assertCorrect("He has been a utilities lawyer for over 30 years.");
     assertCorrect("He has a unibrow.");
     assertCorrect("When compensated for temperature, the forward voltage drop of a transistor's base-emitter junction can provide a usably accurate logarithmic or exponential function.");
+    assertCorrect("In C++, an lvalue can appear on the left side of an assignment.");
+    assertCorrect("Binding an rvalue reference to a temporary extends its lifetime.");
+    assertCorrect("Casting an lvalue with std::move gives an xvalue.");
 
     // errors:
     assertIncorrect("It was a hour ago.");
@@ -96,6 +99,7 @@ public class AvsAnRuleTest {
     assertIncorrect("Going to a \"industry party\".");
     assertIncorrect("It was a unidentifiable object.");
     assertIncorrect(" I'll set you up with an userid and password so you can pick the...");
+    assertIncorrect("The left side of an assignment must be a lvalue.");
     RuleMatch[] matches = rule.match(lt.getAnalyzedSentence("It was a uninteresting talk with an long sentence."));
     assertEquals(2, matches.length);
 
