@@ -34509,22 +34509,26 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
         </rulegroup>
 
 
-        <rule id='JÁ_MAIS' name="❓ 'já mais'/jamais">
-            <!--      Created by Marco A.G.Pinto, Portuguese rule      -->
+        <rule id='JÁ_MAIS' name='❓ já mais/jamais'>
+            <!-- Revised by Marco A.G.Pinto and ChatGPT 6.2, 2027-01-02 -->
             <pattern>
-                <token>
-                    <exception>há</exception></token>
-                <token>
-                    <exception postag_regexp='yes' postag='V.+'/></token>
                 <marker>
                     <token>já</token>
                     <token>mais</token>
                 </marker>
+                <token postag='V.I[FC].+' postag_regexp='yes'/>
             </pattern>
-            <message>Pretende dizer <suggestion>jamais</suggestion>? Caso contrário, é uma redundância.</message>
-            <suggestion>mais</suggestion>
-            <suggestion>já, mais</suggestion>
-            <example correction="jamais|mais|já, mais">Eu <marker>já mais</marker> faria mal a um animal.</example>
+            <message>Pretende utilizar o advérbio <suggestion>jamais</suggestion> (nunca, em tempo algum)?</message>
+            <short>Possível confusão de termos</short>
+            <example correction='jamais'>Eu <marker>já mais</marker> faria mal a um animal.</example>
+            <example correction='Jamais'><marker>Já mais</marker> esquecerei aquele dia.</example>
+            <example correction='jamais'>Ele prometeu que <marker>já mais</marker> voltaria.</example>
+            <example correction='jamais'>Eu <marker>já mais</marker> aceitarei essa proposta.</example>
+            <example>Há já mais de dez anos que trabalho neste projeto.</example>
+            <example>Temos já mais de cem participantes.</example>
+            <example>Existem já mais alternativas disponíveis.</example>
+            <example>Aquilo já mais parece uma prisão do que uma escola.</example>
+            <example>Jamais faria semelhante coisa.</example>
         </rule>
 
 
