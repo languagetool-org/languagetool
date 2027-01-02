@@ -248,6 +248,20 @@ public class MorfologikSpanishSpellerRuleTest {
     matches = rule.match(lt.getAnalyzedSentence("El munipe"));
     assertEquals(1, matches.length);
     assertFalse(matches[0].getSuggestedReplacements().contains("munipa"));
+
+    // both stress patterns are correct: biosfera (Spain), biósfera (Latin America). See https://www.rae.es/dpd/-sfera
+    assertEquals(0, rule.match(lt.getAnalyzedSentence("La biosfera, la ionosfera y las litosferas.")).length);
+    assertEquals(0, rule.match(lt.getAnalyzedSentence(
+        "La astenósfera, la biósfera, la cromósfera, la ecósfera, la estratósfera, la exósfera, la fotósfera, la geósfera, "
+            + "la hidrósfera, la ionósfera, la litósfera, la magnetósfera, la mesósfera, la noósfera, la termósfera y la tropósfera.")).length);
+    assertEquals(0, rule.match(lt.getAnalyzedSentence("Las biósferas y las ionósferas.")).length);
+    // match() skips tagged words, so check the speller dictionary directly
+    for (String noun : new String[]{"astenósfera", "biósfera", "cromósfera", "ecósfera", "estratósfera", "exósfera",
+        "fotósfera", "geósfera", "hidrósfera", "ionósfera", "litósfera", "magnetósfera", "mesósfera", "noósfera",
+        "termósfera", "tropósfera"}) {
+      assertFalse(noun, rule.isMisspelled(noun));
+      assertFalse(noun + "s", rule.isMisspelled(noun + "s"));
+    }
   }
 
 }
