@@ -230,7 +230,7 @@ final class ServerTools {
         level = Level.ELEGANT;
       } else {
         throw new BadRequestException("Unknown value '" + param + "' for parameter 'level'. Valid values: " +
-          Arrays.stream(Level.values()).map(k -> k.toString().toLowerCase()).collect(Collectors.joining(", ")));
+          Arrays.stream(Level.values()).map(k -> k.toString().toLowerCase(Locale.ROOT)).collect(Collectors.joining(", ")));
       }
     } else {
       level = Level.DEFAULT;

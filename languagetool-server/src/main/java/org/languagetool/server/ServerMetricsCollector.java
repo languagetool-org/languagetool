@@ -31,6 +31,7 @@ import org.languagetool.Language;
 import org.languagetool.Premium;
 
 import java.io.IOException;
+import java.util.Locale;
 import java.util.Objects;
 
 public class ServerMetricsCollector {
@@ -187,7 +188,7 @@ public class ServerMetricsCollector {
   }
 
   public void logRequestError(RequestErrorType type) {
-    requestErrorCounter.labels(type.name().toLowerCase()).inc();
+    requestErrorCounter.labels(type.name().toLowerCase(Locale.ROOT)).inc();
   }
 
   public void logRequest() {
