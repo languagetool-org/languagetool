@@ -41,6 +41,7 @@ public class UnitConversionRuleImperialTest {
     AbstractUnitConversionRule rule = new UnitConversionRuleImperial(JLanguageTool.getMessageBundle(lang));
     unitConversionRuleTestHelper.assertMatches("I just drank 3 pints.", 1, "1.7 l", rule, lt);
     unitConversionRuleTestHelper.assertMatches("I am 6 feet (2.02 m) tall.", 1, "1.83 metres", rule, lt);
+    unitConversionRuleTestHelper.assertMatches("The steak weighs 8 ounces.", 1, "226.8 g", rule, lt);
   }
 
 }

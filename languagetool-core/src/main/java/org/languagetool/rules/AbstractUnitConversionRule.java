@@ -55,7 +55,7 @@ import static tech.units.indriya.unit.Units.*;
 public abstract class AbstractUnitConversionRule extends Rule {
   
   protected static final Unit<Mass> POUND = KILOGRAM.multiply(0.45359237);
-  protected static final Unit<Mass> OUNCE = POUND.divide(12);
+  protected static final Unit<Mass> OUNCE = POUND.divide(16);
 
   protected static final Unit<Length> FEET = METRE.multiply(0.3048);
   protected static final Unit<Length> YARD = FEET.multiply(3);
