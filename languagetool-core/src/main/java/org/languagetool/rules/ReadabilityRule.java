@@ -28,6 +28,7 @@ import org.languagetool.AnalyzedTokenReadings;
 import org.languagetool.Language;
 import org.languagetool.LinguServices;
 import org.languagetool.UserConfig;
+import org.languagetool.tokenizers.WordTokenizer;
 import org.languagetool.tools.Tools;
 import org.languagetool.rules.Category.Location;
 
@@ -270,22 +271,29 @@ public class ReadabilityRule extends TextLevelRule {
     for (int n = 0; n < sentences.size(); n++) {
       AnalyzedSentence sentence = sentences.get(n);
       AnalyzedTokenReadings[] tokens = sentence.getTokensWithoutWhitespace();
-      if (startPos < 0 && tokens.length > 1) {
-        startPos = pos + tokens[1].getStartPos();
-      }
-      if (endPos < 0 && tokens.length > MARK_WORDS) {
-        endPos = pos + tokens[MARK_WORDS].getEndPos();
-      }
-      nSentences++;
+      int wordsBeforeSentence = nWords;
+      boolean hasUrl = false;
       for (AnalyzedTokenReadings token : tokens) {
         String sToken = token.getToken();
         if (!token.isWhitespace() && !token.isNonWord()) {
+          if (WordTokenizer.isUrl(sToken)) {
+            hasUrl = true;
+            continue;
+          }
           nWords++;
           if (linguServices == null) {
             nSyllables += simpleSyllablesCount(sToken);
           } else {
             nSyllables += linguServices.getNumberOfSyllables(sToken, lang.getDefaultLanguageVariant());
           }
+        }
+      }
+      // A standalone URL should not lower the average sentence length.
+      if (!hasUrl || nWords > wordsBeforeSentence) {
+        nSentences++;
+        if (startPos < 0 && tokens.length > 1) {
+          startPos = pos + tokens[1].getStartPos();
+          endPos = pos + tokens[Math.min(MARK_WORDS, tokens.length - 1)].getEndPos();
         }
       }
       if (Tools.isParagraphEnd(sentences, n, lang)) {
@@ -308,6 +316,9 @@ public class ReadabilityRule extends TextLevelRule {
             ruleMatches.add(ruleMatch);
           }
         }
+        if (nSentences > 0) {
+          nParagraph++;
+        }
         nAllSentences += nSentences;
         nAllWords += nWords;
         nAllSyllables += nSyllables;
@@ -316,9 +327,11 @@ public class ReadabilityRule extends TextLevelRule {
         nSyllables = 0;
         startPos = -1;
         endPos = -1;
-        nParagraph++;
       }
       pos += sentence.getCorrectedTextLength();
+    }
+    if (nAllWords == 0) {
+      return toRuleMatchArray(ruleMatches);
     }
     double asl = (double) nAllWords / (double) nAllSentences;
     double asw = (double) nAllSyllables / (double) nAllWords;
