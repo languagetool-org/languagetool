@@ -32,6 +32,8 @@ import org.languagetool.rules.patterns.PatternToken;
 import org.languagetool.rules.spelling.SpellingCheckRule;
 
 import java.io.IOException;
+import java.io.File;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -339,6 +341,27 @@ public class JLanguageToolTest {
       JLanguageTool lt = new JLanguageTool(Languages.getLanguageForShortCode(langCode));
       assertEquals(0, lt.check(sentence).size());
       assertEquals(1, lt.check(sentence2).size());
+    }
+  }
+
+  @Test
+  public void testSpellerActiveWithoutNgramDataForLanguage() throws IOException {
+    // https://github.com/languagetool-org/languagetool/issues/12244
+    // The server creates JLanguageTool with withLanguageModel=true and then calls
+    // activateLanguageModelRules(). If there's no n-gram data for the language,
+    // the spell checker must still be active.
+    File emptyNgramDir = Files.createTempDirectory("lt-empty-ngrams").toFile();
+    try {
+      JLanguageTool lt = new JLanguageTool(AmericanEnglish.getInstance(), Collections.emptyList(),
+        null, null, null, null, true, true);
+      lt.activateLanguageModelRules(emptyNgramDir);
+      List<RuleMatch> matches = lt.check("We will meet tomorow at the libary.");
+      long spellingMatches = matches.stream()
+        .filter(m -> m.getRule().getId().equals("MORFOLOGIK_RULE_EN_US"))
+        .count();
+      assertEquals(2, spellingMatches);
+    } finally {
+      emptyNgramDir.delete();
     }
   }
 }
