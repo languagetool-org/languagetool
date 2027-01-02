@@ -197,12 +197,35 @@ public class PatternRuleTest extends AbstractPatternRuleTest {
     //validateRegexpInSynthesisMatches(allRulesLt);
     validateParenthesisInSynthesisMatches(allRulesLt);
     List<AbstractPatternRule> rules = getAllPatternRules(lang, lt);
+    validateDateFilterArguments(rules);
     testRegexSyntax(lang, rules);
     testMessages(lang, rules);
     testGrammarRulesFromXML(rules, allRulesLt, lang);
     System.out.println(rules.size() + " rules tested.");
     allRulesLt.shutdown();
     lt.shutdown();
+  }
+
+  /**
+   * Date filters like {@link AbstractFutureDateFilter} and {@link AbstractNewYearDateFilter} read the
+   * date from the matched tokens, so each argument must refer to a token (e.g. {@code month:\2}).
+   * A plain number is used as a fixed value instead, e.g. {@code month:2} always means February.
+   */
+  protected void validateDateFilterArguments(List<AbstractPatternRule> rules) {
+    for (AbstractPatternRule rule : rules) {
+      RuleFilter filter = rule.getFilter();
+      String args = rule.getFilterArguments();
+      if (args == null || !(filter instanceof AbstractFutureDateFilter || filter instanceof AbstractNewYearDateFilter)) {
+        continue;
+      }
+      for (String arg : args.trim().split("\\s+")) {
+        String value = arg.substring(arg.indexOf(':') + 1);
+        if (!value.startsWith("\\")) {
+          fail(rule.getFullId() + ": argument '" + arg + "' of " + filter.getClass().getSimpleName() +
+            " must refer to a token (like '\\2'), not be a fixed value");
+        }
+      }
+    }
   }
 
   @NotNull
