@@ -152,22 +152,31 @@ public class WordTokenizer implements Tokenizer {
     if (text.contains("@") && E_MAIL.matcher(text).find()) {  // explicit check for "@" speeds up method by factor of ~10
       Matcher matcher = E_MAIL.matcher(text);
       List<String> l = new ArrayList<>();
-      int currentPosition = 0, start, end, idx = 0;
+      int currentPosition = 0;  // the text before this position is already in l
+      int tokenStart = 0, idx = 0;
       while (matcher.find()) {
-        start = matcher.start();
-        end = matcher.end();
-        while (currentPosition < end) {
-          if (currentPosition < start) {
-            l.add(list.get(idx));
-          } else if (currentPosition == start) {
-            l.add(matcher.group());
+        // an e-mail can start or end inside a token, so the rest of that token needs to be kept
+        while (currentPosition < matcher.start()) {
+          String token = list.get(idx);
+          int tokenEnd = tokenStart + token.length();
+          int end = Math.min(tokenEnd, matcher.start());
+          l.add(token.substring(currentPosition - tokenStart, end - tokenStart));
+          currentPosition = end;
+          if (end == tokenEnd) {
+            tokenStart = tokenEnd;
+            idx++;
           }
-          currentPosition += list.get(idx).length();
+        }
+        l.add(matcher.group());
+        currentPosition = matcher.end();
+        while (idx < list.size() && tokenStart + list.get(idx).length() <= currentPosition) {
+          tokenStart += list.get(idx).length();
           idx++;
         }
       }
       if (currentPosition < text.length()) {
-        l.addAll(list.subList(idx, list.size()));
+        l.add(list.get(idx).substring(currentPosition - tokenStart));
+        l.addAll(list.subList(idx + 1, list.size()));
       }
       return l;
     }
