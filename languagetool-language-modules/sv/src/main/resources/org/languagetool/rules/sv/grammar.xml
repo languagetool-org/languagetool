@@ -235,6 +235,61 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rulegroup id="DUBBELSUPINUM" name="Dubbelsupinum: infinitiv efter kunnat, velat, måst, hunnit, behövt">
+      <!-- "Double supine": after a supine kunnat, velat, måst, hunnit or
+           behövt, standard Swedish uses the infinitive ("hade kunnat göra",
+           not "hade kunnat gjort"). Left out: "fått" and "brukat" ("få något
+           gjort", "brukat våld") and "bort" (böra), also the adverb "bort".
+           Sub-rule 1 lets the synthesizer build the infinitive, also the
+           passive ("kunnat undvikas"). Sub-rule 2 takes the verbs where it
+           would also offer an archaic form (ha/hava, bli/bliva, ge/giva,
+           be/bedja, ta/taga, dra/draga); sub-rule 3 takes "satt", which is
+           also the past tense of "sitta". -->
+      <rule>
+        <pattern>
+          <token regexp="yes">kunnat|velat|måst|hunnit|behövt</token>
+          <token postag="VB:SUP(:PF)?" postag_regexp="yes">
+            <!-- adverb readings: "velat bort", "velat särskilt tacka" -->
+            <exception regexp="yes">bort|särskilt|satt</exception>
+            <exception regexp="yes">.*(haft|blivit|gett|bett|tagit|dragit)s?</exception>
+          </token>
+        </pattern>
+        <message>I en verbkedja används infinitiv efter "\1", inte supinum. Menade du: <suggestion>\1 <match no="2" postag="VB:SUP(:PF)?" postag_regexp="yes" postag_replace="VB:INF$1"/></suggestion>?</message>
+        <example correction="kunnat göra">Jag hade <marker>kunnat gjort</marker> det bättre.</example>
+        <example correction="kunnat vara">Han hade <marker>kunnat varit</marker> mer försiktig.</example>
+        <example correction="hunnit läsa">Jag har inte <marker>hunnit läst</marker> artikeln.</example>
+        <example correction="behövt gå">Hon har <marker>behövt gått</marker> till doktorn.</example>
+        <example correction="kunnat undvikas">Olyckan hade <marker>kunnat undvikits</marker>.</example>
+        <example correction="velat kunna">Hon hade <marker>velat kunnat</marker> simma.</example>
+        <example>Jag hade kunnat göra det bättre.</example>
+        <example>Det hade kunnat göras bättre.</example>
+        <example>Jag har länge velat bort från stan.</example>
+        <example>Jag hade velat särskilt tacka alla som hjälpt till.</example>
+        <example>Vi har inte hunnit fram än.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token regexp="yes">kunnat|velat|måst|hunnit|behövt</token>
+          <token postag="VB:SUP(:PF)?" postag_regexp="yes" regexp="yes">.*(haft|blivit|gett|bett|tagit|dragit)s?</token>
+        </pattern>
+        <message>I en verbkedja används infinitiv efter "\1", inte supinum. Menade du: <suggestion>\1 <match no="2" regexp_match="(?i)(ft|vit|tt|git)(s?)$" regexp_replace="$2"/></suggestion>?</message>
+        <example correction="velat ha">Vi hade <marker>velat haft</marker> mer tid.</example>
+        <example correction="kunnat bli">Det hade <marker>kunnat blivit</marker> värre.</example>
+        <example correction="hunnit ta">Jag har inte <marker>hunnit tagit</marker> några bilder.</example>
+        <example correction="kunnat ge">Han hade <marker>kunnat gett</marker> mer.</example>
+        <example correction="kunnat tas">Det hade <marker>kunnat tagits</marker> bort.</example>
+        <example>Vi hade velat ha mer tid.</example>
+      </rule>
+      <rule>
+        <!-- "satt" is also the past tense of "sitta" -->
+        <pattern>
+          <token regexp="yes">kunnat|velat|måst|hunnit|behövt</token>
+          <token>satt</token>
+        </pattern>
+        <message>I en verbkedja används infinitiv efter "\1", inte supinum. Menade du: <suggestion>\1 sätta</suggestion>?</message>
+        <example correction="velat sätta">Där hade jag bara <marker>velat satt</marker> mig och målat.</example>
+      </rule>
+    </rulegroup>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
