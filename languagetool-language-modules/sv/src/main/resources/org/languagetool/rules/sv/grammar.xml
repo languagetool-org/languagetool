@@ -235,6 +235,236 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
       <message>Denna ordföljd är ofta otydlig, försök med att flytta "till" efter substantivet eller byt ut det mot ytterligare. Dvs. prova att skriva <suggestion>\1 \3 \2</suggestion>.</message>
       <example correction="en klubba till">Det är nog bäst att du får <marker>en till klubba</marker>.</example>
     </rule>
+    <rulegroup id="HA_SUPINUM" name="Supinum efter har/hade">
+      <!-- "har gått", not "har gick". Weak verbs' past tense in -ade
+           (berättade, hissade) is also the plural past participle, used
+           as an adjective in "vi har hissade segel", "har ökade
+           koncentrationer"; for those forms (rule 2) the rule needs a
+           following word that is not a noun or adjective. Rule 3 covers
+           -ade verbs followed by an infinitive ("har började läsa"). -->
+      <antipattern>
+        <!-- "cellförändringarna jag hade berodde på ...": "hade" ends a
+             relative clause without "som", the next verb is the main one.
+             Only for "hade": with "har" the same shape is a common learner
+             error ("det bästa beslut jag har tog"). -->
+        <token regexp="yes" case_sensitive="yes">[a-zåäö]+
+          <exception postag="(KN|SN|IE|PP|AB|VB).*" postag_regexp="yes"/>
+          <exception regexp="yes">att|som|och|men|när|om|då|så|för|eller|fast|medan|innan|sedan|eftersom|tills</exception>
+        </token>
+        <token postag="PN.*" postag_regexp="yes"/>
+        <token>hade</token>
+        <token postag="VB:PRT.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "den lista som Jerker Ottosson och hans allians hade fanns":
+             a relative clause with "som" ends in "hade". At least two
+             words between, so "precis som jag hade läste om" is still
+             flagged. -->
+        <token>som</token>
+        <token>
+          <exception postag="(VB|SENT_END).*" postag_regexp="yes"/>
+          <exception regexp="yes">[,;:.!?()"]|som|att</exception>
+        </token>
+        <token min="1" max="5">
+          <exception postag="(VB|SENT_END).*" postag_regexp="yes"/>
+          <exception regexp="yes">[,;:.!?()"]|som|att</exception>
+        </token>
+        <token>hade</token>
+        <token postag="VB:PRT.*" postag_regexp="yes"/>
+      </antipattern>
+      <antipattern>
+        <!-- "bilder som du har sparade på datorn", "casinon vi har listade
+             här": object relative clause, the -ade form agrees with the
+             extracted object ("ha bilderna sparade"). -->
+        <token regexp="yes">som|allt|det|vad|vilka|vilken|vilket|något|inget</token>
+        <token postag="PN.*" postag_regexp="yes"/>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju</token>
+        <token regexp="yes">har|hade</token>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+        <token postag="VB:PPC.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+      </antipattern>
+      <antipattern>
+        <!-- same, after the noun: "de casinon vi har listade" -->
+        <token regexp="yes">\p{L}+
+          <exception postag="(VB|KN|SN|AB|PP|IE|PN|JJ|RG).*" postag_regexp="yes"/>
+        </token>
+        <token postag="PN.*" postag_regexp="yes"/>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju</token>
+        <token regexp="yes">har|hade</token>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+        <token postag="VB:PPC.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+      </antipattern>
+      <antipattern>
+        <!-- coordinated modifiers before a noun: "Vi har utbildade och erfarna medarbetare" -->
+        <token regexp="yes">har|hade</token>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+        <token postag="VB:PPC.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+        <token regexp="yes">och|eller</token>
+        <token min="0" regexp="yes">nästan|mycket|väldigt|helt|ganska|mer|mest|lite|riktigt|extremt|delvis</token>
+        <token postag="(JJ|VB:PPC).*" postag_regexp="yes">
+          <exception postag="VB:SUP"/>
+        </token>
+        <token min="0" max="2" postag="JJ.*" postag_regexp="yes">
+          <exception postag="NN.*" postag_regexp="yes"/>
+        </token>
+        <!-- a noun, or an untagged compound ("säkerhetsföreskrifter") -->
+        <token postag="NN.*|UNKNOWN" postag_regexp="yes">
+          <exception regexp="yes">\p{P}+</exception>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the same with an understood noun, when the second word can only
+             be an adjective: "Vi har begagnade och nya." -->
+        <token regexp="yes">har|hade</token>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+        <token postag="VB:PPC.*" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade</token>
+        <token regexp="yes">och|eller</token>
+        <token min="0" regexp="yes">nästan|mycket|väldigt|helt|ganska|mer|mest|lite|riktigt|extremt|delvis</token>
+        <token postag="JJ.*" postag_regexp="yes">
+          <exception postag="VB.*" postag_regexp="yes"/>
+        </token>
+      </antipattern>
+      <antipattern>
+        <!-- the noun: "Vi har steg kvar att ta" -->
+        <token>har</token>
+        <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+        <token case_sensitive="yes">steg</token>
+        <token>kvar</token>
+      </antipattern>
+      <antipattern>
+        <!-- "medan vi har sa bra tillgang" (så) -->
+        <token regexp="yes">har|hade</token>
+        <token>sa</token>
+        <token regexp="yes">mycket|lite|många|få|länge|långt|bra|gott|dåligt|fint|roligt|kul</token>
+      </antipattern>
+      <rule>
+        <pattern>
+          <token regexp="yes">har|hade</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <token postag="VB:PRT(:PF)?" postag_regexp="yes">
+              <exception postag="(VB:SUP|VB:INF|VB:PRS|VB:PPC|NN|JJ|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              <exception regexp="yes" case_sensitive="yes">hade|har|for|torde|.*ade|.*[A-ZÅÄÖ].*</exception>
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</exception>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion><match no="3" postag="VB:PRT(:PF)?" postag_regexp="yes" postag_replace="VB:SUP$1"/></suggestion>?</message>
+        <example correction="gått">Han har <marker>gick</marker> hem.</example>
+        <example correction="tagit">Hon hade <marker>tog</marker> bussen.</example>
+        <example>Han har gått hem.</example>
+        <example>Jag var övertygad om att cellförändringarna jag hade berodde på spiralen.</example>
+        <example>På den lista som Jerker Ottosson och hans allians hade fanns bara ett namn.</example>
+        <example correction="läst">Det var precis som jag hade <marker>läste</marker> om.</example>
+        <example correction="gått">Han sa att jag har <marker>gick</marker> för långt.</example>
+        <example correction="tagit">Det är det bästa beslut jag har <marker>tog</marker>.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token regexp="yes">har|hade</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade
+              <exception>hade</exception>
+              <exception postag="(VB:SUP|VB:INF|VB:PRS|NN|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              <exception scope="next" regexp="yes">jag|du|han|hon|vi|ni|man|de|dom</exception>
+              <exception scope="next" postag="(NN|JJ|VB:PPC|PM|NL|RG).*" postag_regexp="yes"/>
+            </token>
+          </marker>
+          <token postag="(PP|PN|AB|KN|SN|IE|SENT_END).*" postag_regexp="yes"/>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion><match no="3" postag="VB:PRT(:PF)?" postag_regexp="yes" postag_replace="VB:SUP$1"/></suggestion>?</message>
+        <example correction="berättat">Gustaf har <marker>berättade</marker> för mig att de är snälla.</example>
+        <example correction="somnat">Nikolina har <marker>somnade</marker> för en timme sedan.</example>
+        <example correction="pratat">Vi har <marker>pratade</marker>.</example>
+        <example>Vi cyklade hem, har hade väl en km kvar.</example>
+        <example>Hon har hissade segel.</example>
+        <example>Andra forum har dedikerade underforum för ämnet.</example>
+        <example>Området har ökade koncentrationer av kväve.</example>
+        <example>Vi har också uniformerade poliser.</example>
+        <example>Bilder som du inte har sparade på din dator.</example>
+        <example correction="tittat">Filmerna som vi har <marker>tittade</marker> på är bra.</example>
+        <example>Vi har engagerade och kunniga medarbetare.</example>
+        <example>Vi har begagnade och nya bildelar.</example>
+        <example>Vi har engagerade och kunniga lokala medarbetare.</example>
+        <example>Vi har begagnade och nya.</example>
+        <example correction="skadat">Hon hade <marker>skadade</marker> eller utvecklat ett sår.</example>
+        <example correction="studerat">Vi har <marker>studerade</marker> och arbetade i Stockholm.</example>
+      </rule>
+      <rule>
+        <!-- the same at the end of a sentence without punctuation: "Vi har pratade" -->
+        <pattern>
+          <token regexp="yes">har|hade</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <and>
+              <token postag="VB:PRT(:PF)?" postag_regexp="yes" regexp="yes" case_sensitive="yes">[a-zåäö]+ade
+                <exception>hade</exception>
+                <exception postag="(VB:SUP|VB:INF|VB:PRS|NN|AB|KN|PP|SN|PN|PM|NL).*" postag_regexp="yes"/>
+              </token>
+              <token postag="SENT_END"/>
+            </and>
+          </marker>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion><match no="3" postag="VB:PRT(:PF)?" postag_regexp="yes" postag_replace="VB:SUP$1"/></suggestion>?</message>
+        <example correction="pratat">Vi har <marker>pratade</marker></example>
+        <example>Vi har pratat</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token regexp="yes">har|hade</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <token regexp="yes" case_sensitive="yes">började|brukade|orkade|vågade|slutade</token>
+          </marker>
+          <token postag="VB:INF"/>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion><match no="3" postag="VB:PRT" postag_regexp="yes" postag_replace="VB:SUP"/></suggestion>?</message>
+        <example correction="börjat">Många företag har <marker>började</marker> leverera lån.</example>
+        <example correction="brukat">Jag har <marker>brukade</marker> läsa hennes blogg.</example>
+        <example>Vi har brukade marker.</example>
+      </rule>
+      <rule>
+        <!-- Past forms the dictionary also tags as nouns or adverbs, so
+             rule 1 skips them. Only after "har": "hade var" is mostly the
+             end of a relative clause ("planen jag hade var att ..."). -->
+        <pattern>
+          <token>har</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <token case_sensitive="yes">var
+              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|sjätte|sjunde|åttonde|nionde|tionde|elfte|tolfte|hundrade|tusende|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
+              <exception scope="next" postag="RG.*" postag_regexp="yes"/>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion>varit</suggestion>?</message>
+        <example correction="varit">Det har <marker>var</marker> ett stort plus.</example>
+        <example>Ytterst har var och en ansvar för sin säkerhet.</example>
+        <example>De har var för sig ställt sig bakom förslaget.</example>
+        <example>Vi har var sjätte vecka ledigt.</example>
+        <example>Den enda plan jag hade var att vila.</example>
+      </rule>
+      <rule>
+        <pattern>
+          <token>har</token>
+          <token min="0" regexp="yes">inte|aldrig|också|alltid|bara|redan|nog|ju|säkert|verkligen|faktiskt|även|just|precis</token>
+          <marker>
+            <token regexp="yes" case_sensitive="yes">såg|stod|skrev|drog|steg
+              <exception scope="next" regexp="yes">och|för|sin|sitt|sina|annan|annat|andra|tredje|fjärde|femte|eller|[,.]|jag|du|han|hon|vi|ni|man|de|dom</exception>
+              <exception scope="next" postag="RG.*" postag_regexp="yes"/>
+            </token>
+          </marker>
+        </pattern>
+        <message>Efter "\1" används supinum. Menade du: <suggestion><match no="3" postag="VB:PRT" postag_regexp="yes" postag_replace="VB:SUP"/></suggestion>?</message>
+        <example correction="sett">Jag har <marker>såg</marker> filmen.</example>
+        <example correction="stått">Han har <marker>stod</marker> där länge.</example>
+        <example>Huset vi hade stod tomt.</example>
+        <example>Vi har steg kvar att ta.</example>
+        <example correction="stått">Han har <marker>stod</marker> kvar.</example>
+        <example correction="sett">Jag har <marker>såg</marker> sjätte avsnittet.</example>
+      </rule>
+    </rulegroup>
   </category>
   <!-- ====================================================================== -->
   <!-- Felaktiga sammansättningar som Hunspell godkänner... -->
